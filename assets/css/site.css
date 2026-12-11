@@ -127,6 +127,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 3rem 0; }
 .site-header .wrap { display: flex; align-items: center; gap: 1.5rem; height: 3.75rem; }
 .brand { display: flex; align-items: center; gap: .6rem; color: var(--paper); text-decoration: none; font-weight: 700; font-size: 1.05rem; }
 .brand svg { flex: none; }
+.brand .logo { color: var(--brass); }
 .brand small { color: var(--paper-dim); font-weight: 400; }
 .site-nav { margin-left: auto; display: flex; gap: 1.25rem; align-items: center; }
 .site-header .theme-toggle { margin-left: .25rem; }
@@ -361,3 +362,21 @@ canvas.pix { image-rendering: pixelated; background: var(--ink); border: 1px sol
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 @media (max-width: 640px) { h1 { font-size: 2.25rem; } .lab-tool { padding: 1.1rem; } .hero { padding-top: 3.5rem; } }
+
+/* Final manual blocks: aim, procedure, solution, viva */
+p.aim { font-size: var(--step-1); line-height: 1.5; max-width: var(--measure); border-left: 3px solid var(--brass); padding-left: 1rem; }
+.aim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1.25rem 2rem; margin: 1.5rem 0 0; }
+.aim-grid h3 { font-size: var(--step-0); margin: 0 0 .4rem; color: var(--brass); }
+.aim-grid ul { margin: 0; padding-left: 1.1rem; font-size: var(--step--1); }
+.aim-grid li { margin-bottom: .35rem; }
+.muted-s { font-size: var(--step--1); color: var(--paper-dim); margin: 0 0 .3rem; }
+ol.proc { max-width: var(--measure); padding-left: 1.4rem; }
+ol.proc li { margin-bottom: .55rem; padding-left: .3rem; }
+ol.proc li::marker { color: var(--brass); font-family: var(--mono); }
+ol.viva-q { max-width: var(--measure); padding-left: 1.4rem; }
+ol.viva-q li { margin-bottom: .45rem; }
+pre.sol-text { background: var(--ink-2); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 1rem 1.1rem; overflow-x: auto; font-family: var(--mono); font-size: var(--step--1); line-height: 1.6; white-space: pre; }
+.codebar { flex-wrap: wrap; }
+.upload-note { padding: .5rem 1rem; font-size: var(--step--1); color: var(--paper-dim); background: var(--ink-2); border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.upload-note b { color: var(--paper); }
+.upload-note .err { color: var(--rose); }
