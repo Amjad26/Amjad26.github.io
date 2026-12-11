@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Amjad Raza | Lecturer and Machine Learning Researcher</title>
+<meta name="description" content="Muhammad Amjad Raza teaches the Information Security Lab at The University of Lahore and publishes its fourteen labs as interactive pages. PhD researcher in machine learning with 24 journal publications.">
+<meta name="theme-color" content="#15202c">
+<meta name="claude:search" content="Academic portfolio of a computer science lecturer and machine learning researcher. Visitors open his fourteen interactive information security labs, read his research areas, filter a list of journal publications with DOI links, and see his teaching experience, projects, education and contact details. Dark slate page with brass accents and a radar-style signal trace.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;})();</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#d2ae5a" stroke-width="2.5"/><circle cx="16" cy="16" r="5" fill="#d2ae5a"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(0 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(30 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(60 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(90 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(120 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(150 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(180 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(210 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(240 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(270 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(300 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(330 16 16)"/></svg><span>Amjad Raza</span> <small>Lecturer, Computer Science</small></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="labs/index.html">Security labs</a>
+      <a href="index.html#research">Research</a>
+      <a href="index.html#publications">Publications</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Switch theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+<style>
+/* Portfolio page. The idea: a researcher who reads people through signals. One signal trace runs under the hero. */
+.p-hero { padding: 4.5rem 0 0; border-bottom: 1px solid var(--ink-3); overflow: hidden; }
+.p-id { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.75rem; align-items: center; margin-bottom: 1.75rem; }
+.p-photo { width: 148px; height: 148px; border-radius: 50%; object-fit: cover; border: 3px solid var(--brass); background: var(--ink-2); }
+.p-id h1 { font-size: clamp(2.2rem, 5.4vw, 3.6rem); margin: 0 0 .35rem; letter-spacing: -0.025em; }
+.p-role { color: var(--paper-dim); font-size: var(--step-1); margin: 0; }
+.p-lede { max-width: 62ch; font-size: var(--step-1); margin-bottom: 1.75rem; }
+.p-links { display: flex; gap: .75rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+.p-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; margin: 0 0 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--ink-3); }
+.p-facts div { display: flex; flex-direction: column-reverse; gap: .15rem; }
+.p-facts dt { color: var(--paper-dim); font-size: var(--step--1); }
+.p-facts dd { margin: 0; font-size: var(--step-2); font-weight: 700; }
+.p-trace { display: block; width: 100%; height: 120px; }
+.p-trace path { fill: none; stroke: var(--teal); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.p-trace .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: trace 3.2s cubic-bezier(.4,.1,.2,1) .3s forwards; }
+@keyframes trace { to { stroke-dashoffset: 0; } }
+.p-trace-cap { color: var(--paper-dim); font-size: .8rem; padding: .4rem 0 1rem; }
+@media (max-width: 700px) { .p-id { grid-template-columns: 1fr; } .p-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.areas { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 3rem; }
+.areas li { padding: 1.25rem 0; border-top: 1px solid var(--ink-3); margin: 0; }
+.areas h3 { margin: 0 0 .35rem; font-size: var(--step-0); }
+.areas p { color: var(--paper-dim); font-size: var(--step--1); margin: 0 0 .5rem; }
+.areas .ex { font-size: var(--step--1); color: var(--teal); }
+
+.pub-tools { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-bottom: 1.25rem; }
+.pub-tools input { max-width: 320px; font-family: var(--sans); }
+.pub-count { color: var(--paper-dim); font-size: var(--step--1); }
+.pubs { list-style: none; padding: 0; margin: 0; }
+.pub { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: 1rem; padding: 1.1rem 0; border-top: 1px solid var(--ink-3); margin: 0; }
+.pub[hidden] { display: none; }
+.pub-year { font-family: var(--mono); color: var(--brass); font-size: var(--step--1); padding-top: .15rem; }
+.pub-title { display: block; color: var(--paper); font-weight: 700; text-decoration: none; line-height: 1.35; margin-bottom: .3rem; }
+.pub-title:hover { color: var(--brass-2); text-decoration: underline; }
+.pub-authors, .pub-venue, .pub-doi { display: block; font-size: var(--step--1); color: var(--paper-dim); }
+.pub-authors strong { color: var(--paper); }
+.pub-doi { font-family: var(--mono); font-size: .78rem; overflow-wrap: anywhere; }
+.tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .5rem; }
+.tag { font-size: .75rem; padding: .1rem .5rem; border-radius: 999px; border: 1px solid var(--line); color: var(--paper-dim); }
+.tag.q1 { border-color: var(--brass); color: var(--brass-2); }
+.tag.first { border-color: var(--teal); color: var(--teal); }
+
+.cols2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; }
+@media (max-width: 860px) { .cols2 { grid-template-columns: minmax(0, 1fr); } }
+.tl { list-style: none; padding: 0; margin: 0; }
+.tl li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1rem; padding: .9rem 0; border-top: 1px solid var(--ink-3); margin: 0; }
+.tl .when { color: var(--paper-dim); font-size: var(--step--1); }
+.tl b { display: block; }
+.tl .where { display: block; color: var(--paper-dim); font-size: var(--step--1); }
+.tl p { font-size: var(--step--1); margin: .35rem 0 0; }
+@media (max-width: 520px) { .tl li { grid-template-columns: minmax(0, 1fr); gap: .2rem; } }
+.plain { list-style: none; padding: 0; margin: 0; }
+.plain li { padding: .8rem 0; border-top: 1px solid var(--ink-3); margin: 0; }
+.plain b { display: block; }
+.plain .where { color: var(--paper-dim); font-size: var(--step--1); }
+
+.teach { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2.5rem; align-items: center; background: var(--ink-2); border: 1px solid var(--line); border-radius: var(--r-md); padding: 2rem; }
+.teach .demo { font-family: var(--mono); font-size: clamp(1.3rem, 3vw, 1.9rem); line-height: 1.5; }
+.teach .demo span { display: block; }
+@media (max-width: 760px) { .teach { grid-template-columns: minmax(0, 1fr); } }
+.contact-list { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .6rem 1.5rem; font-size: var(--step-1); margin: 0; }
+.contact-list dt { color: var(--paper-dim); font-size: var(--step-0); padding-top: .1rem; }
+.contact-list dd { margin: 0; overflow-wrap: anywhere; }
+</style>
+
+<section class="p-hero">
+  <div class="wrap">
+    <div class="p-id">
+      <img class="p-photo" src="assets/img/amjad-raza.jpg" alt="Portrait of Muhammad Amjad Raza" width="148" height="148">
+      <div>
+        <h1>Muhammad Amjad Raza</h1>
+        <p class="p-role">Lecturer in Computer Science, The University of Lahore. PhD researcher in machine learning.</p>
+      </div>
+    </div>
+    <p class="p-lede">I teach the Information Security Lab at The University of Lahore, and I have turned its fourteen labs into interactive pages that students can use in any browser: ciphers they can step through, DES round by round, RSA and Diffie–Hellman with real numbers, a firewall simulator, and image and audio encryption. My research uses machine learning to read people and machines through their signals.</p>
+    <div class="p-links">
+      <a class="btn" href="labs/index.html">Open the Information Security Labs</a>
+      <a class="btn ghost" href="#publications">Publications</a>
+      <a class="btn ghost" href="mailto:ch.amjadraza@gmail.com">Email</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/amjadraza26">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/Amjad26">GitHub</a>
+    </div>
+    <dl class="p-facts">
+      <div><dt>interactive security labs</dt><dd>14</dd></div>
+      <div><dt>journal articles</dt><dd>24</dd></div>
+      <div><dt>in Q1 journals</dt><dd>7</dd></div>
+      <div><dt>teaching at university level</dt><dd>Since 2021</dd></div>
+    </dl>
+  </div>
+  <svg class="p-trace" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+    <path id="traceBg" style="stroke:var(--ink-3)"></path>
+    <path id="trace" class="draw" pathLength="1"></path>
+  </svg>
+  <div class="wrap p-trace-cap">Illustration: a breathing pattern as an ultra-wideband radar sees it, the kind of signal behind several of the papers below.</div>
+</section>
+
+<section class="section" id="labs">
+  <div class="wrap">
+    <div class="teach" style="margin-bottom:2.5rem">
+      <div>
+        <h2>Information Security Labs</h2>
+        <p>The fourteen labs of the Information Security Lab, rebuilt as interactive pages. Each one has the theory, a tool that works in the browser, the Python code from the lab manual (most of it runs in the page) and the lab tasks and viva questions. Students need nothing installed.</p>
+        <a class="btn" href="labs/index.html">Open the labs</a>
+      </div>
+      <div class="demo" aria-label="KHOOR ZRUOG decrypts to HELLO WORLD with a key of 3">
+        <span class="c-cipher">KHOOR ZRUOG</span>
+        <span class="c-key" style="font-size:.6em">key 3</span>
+        <span class="c-plain">HELLO WORLD</span>
+      </div>
+    </div>
+    <div class="part"><div class="part-name"><h3>Foundations</h3><p>The Python you need for every later lab.</p></div><ol class="lab-list"><li><a class="lab-link" href="labs/lab-01-python-crash-course.html"><span class="num">01</span><span><span class="t">Python Crash Course</span><span class="d">Variables, decisions, loops, functions and data structures, with every example runnable here.</span></span><span class="tool">Run Python in the page</span></a></li></ol></div>
+<div class="part"><div class="part-name"><h3>Classical ciphers</h3><p>Substitution and transposition by hand and in code.</p></div><ol class="lab-list"><li><a class="lab-link" href="labs/lab-02-caesar-polyalphabetic.html"><span class="num">02</span><span><span class="t">Caesar and Polyalphabetic Ciphers</span><span class="d">Shift letters by a key, break it by trying all 25 shifts, then see why many alphabets beat one.</span></span><span class="tool">Cipher wheel and brute force</span></a></li><li><a class="lab-link" href="labs/lab-03-playfair.html"><span class="num">03</span><span><span class="t">Playfair Cipher</span><span class="d">Build the 5×5 key square and encrypt letter pairs by row, column and rectangle rules.</span></span><span class="tool">Key square stepper</span></a></li><li><a class="lab-link" href="labs/lab-04-vigenere-rail-fence.html"><span class="num">04</span><span><span class="t">Vigenère and Rail Fence Ciphers</span><span class="d">Encrypt with a repeating keyword, then scramble positions on a zigzag fence.</span></span><span class="tool">Tabula recta and zigzag fence</span></a></li></ol></div>
+<div class="part"><div class="part-name"><h3>Modern cryptography</h3><p>Block ciphers, key exchange and public-key encryption.</p></div><ol class="lab-list"><li><a class="lab-link" href="labs/lab-05-des-encryption.html"><span class="num">05</span><span><span class="t">DES Encryption</span><span class="d">Follow a 64-bit block through the initial permutation, 16 Feistel rounds and the final permutation.</span></span><span class="tool">Round-by-round DES</span></a></li><li><a class="lab-link" href="labs/lab-06-des-decryption.html"><span class="num">06</span><span><span class="t">DES Decryption</span><span class="d">Run the same network with the round keys reversed and recover the plaintext.</span></span><span class="tool">Reverse-key DES</span></a></li><li><a class="lab-link" href="labs/lab-07-diffie-hellman.html"><span class="num">07</span><span><span class="t">Diffie–Hellman Key Exchange</span><span class="d">Two people agree on a shared secret while an eavesdropper watches every message.</span></span><span class="tool">Alice, Bob and Eve</span></a></li><li><a class="lab-link" href="labs/lab-08-rsa.html"><span class="num">08</span><span><span class="t">RSA Key Generation, Encryption and Decryption</span><span class="d">Choose primes, derive the key pair and encrypt student grades with a public key.</span></span><span class="tool">RSA key builder</span></a></li></ol></div>
+<div class="part"><div class="part-name"><h3>Network security</h3><p>Packets, protocols and firewall rules.</p></div><ol class="lab-list"><li><a class="lab-link" href="labs/lab-09-wireshark-intro.html"><span class="num">09</span><span><span class="t">Wireshark: Getting Started</span><span class="d">Capture packets, filter for HTTP and read a GET request layer by layer.</span></span><span class="tool">Practice capture</span></a></li><li><a class="lab-link" href="labs/lab-10-wireshark-http.html"><span class="num">10</span><span><span class="t">Wireshark: HTTP</span><span class="d">Basic and conditional GET, long documents, embedded objects and Basic authentication.</span></span><span class="tool">HTTP exchanges and Base64</span></a></li><li><a class="lab-link" href="labs/lab-11-firewall.html"><span class="num">11</span><span><span class="t">Configuring a Firewall</span><span class="d">Write Drop, Deny and Permit rules, then ping across the firewall and watch the log.</span></span><span class="tool">Firewall simulator</span></a></li></ol></div>
+<div class="part"><div class="part-name"><h3>Multimedia security</h3><p>Protecting and hiding data in images and sound.</p></div><ol class="lab-list"><li><a class="lab-link" href="labs/lab-12-image-encryption.html"><span class="num">12</span><span><span class="t">Image Encryption</span><span class="d">Scramble rows and columns for confusion, then XOR pixels for diffusion.</span></span><span class="tool">Image encryptor</span></a></li><li><a class="lab-link" href="labs/lab-13-steganography.html"><span class="num">13</span><span><span class="t">LSB Steganography</span><span class="d">Hide a text message in the lowest bit of each pixel and measure the damage with PSNR.</span></span><span class="tool">Hide and reveal</span></a></li><li><a class="lab-link" href="labs/lab-14-audio-encryption.html"><span class="num">14</span><span><span class="t">Audio Encryption</span><span class="d">Sample and quantise a voice signal, then encrypt it with XOR and with AES-CBC.</span></span><span class="tool">Waveform encryptor</span></a></li></ol></div>
+
+  </div>
+</section>
+
+<section class="section" id="research">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Research</h2>
+      <p>My PhD and MS work at KFUEIT, Rahim Yar Khan, sits where machine learning meets sensing, health and the Internet of Things.</p>
+    </div>
+    <ul class="areas">
+      <li><h3>Contactless sensing of people</h3><p>Ultra-wideband radar and optical methods that recognise daily activities, therapeutic exercises, gait, driver drowsiness and emotion from breathing, without wearables.</p><span class="ex">Sensors 2024, 2026; Array 2025; Multimedia Tools and Applications 2022</span></li>
+      <li><h3>Medical AI</h3><p>Feature extraction and ensemble models for cervical and breast cancer images, lower-limb disorders from pose and pressure sensors, and smart physiotherapy.</p><span class="ex">Sensors 2025; Diagnostics 2023; Eng. Appl. of AI 2024</span></li>
+      <li><h3>Security of industrial systems</h3><p>Machine learning defences against advanced persistent threats in industrial control systems and malware detection for the Industrial IoT.</p><span class="ex">Computers &amp; Security 2023; CMC 2026</span></li>
+      <li><h3>IoT and embedded systems</h3><p>Hardware with Arduino, ESP32 and Raspberry Pi: railway track fault detection by sound, smart hearing aids, smart farming vehicles and smart waste bins.</p><span class="ex">IEEE Access 2022; Sensors 2022</span></li>
+      <li><h3>Signals and forecasting</h3><p>Time-series learning for power grid faults, cryptocurrency trends, plant electrical signals, bankruptcy prediction and speech emotion.</p><span class="ex">Forecasting 2026; IEEE Access 2024, 2026; PeerJ CS 2023</span></li>
+      <li><h3>Sports biomechanics</h3><p>Neural networks that predict cricket batting motion for stroke analysis.</p><span class="ex"><a href="https://github.com/Amjad26/Advancing-Cricket-Biomechanics-Neural-Network-Based-Motion-Prediction-for-Stroke-Analysis">Code on GitHub</a> for the Array 2025 paper</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="publications">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Publications</h2>
+      <p>24 journal articles, 21 of them in Q1 or Q2 journals. Each title opens the paper through its DOI. Quartile, HEC category and impact factor are as listed in my CV.</p>
+    </div>
+    <div class="pub-tools">
+      <div class="seg" id="pubFilter" role="group" aria-label="Filter publications">
+        <button type="button" data-value="all" aria-pressed="true">All</button>
+        <button type="button" data-value="first" aria-pressed="false">First author</button>
+        <button type="button" data-value="Q1" aria-pressed="false">Q1</button>
+        <button type="button" data-value="2026" aria-pressed="false">2026</button>
+        <button type="button" data-value="2025" aria-pressed="false">2025</button>
+        <button type="button" data-value="2024" aria-pressed="false">2024</button>
+        <button type="button" data-value="old" aria-pressed="false">2022–2023</button>
+      </div>
+      <input type="search" id="pubSearch" placeholder="Search titles, authors or journals" aria-label="Search publications">
+      <span class="pub-count" id="pubCount" aria-live="polite"></span>
+    </div>
+    <ol class="pubs" id="pubs">
+<li class="pub" data-year="2026" data-q="Q2" data-first="1"><span class="pub-year">2026</span><div><a class="pub-title" href="https://doi.org/10.3390/s26216714">Human Activity Recognition in Domestic Settings: An Ultra-Wideband Radar and Deep Learning Ensemble Approach</a><span class="pub-authors"><strong>Muhammad Amjad Raza</strong>, Nasir Mehmood, Hafeez Ur Rehman Siddiqui, Adil Ali Saleem, Lázaro Javier Hernández Rodríguez, Pablo Herrero García, Isabel de la Torre Díez</span><span class="pub-venue"><i>Sensors</i></span><span class="pub-doi">doi:10.3390/s26216714</span><span class="tags"><span class="tag q2">Q2</span><span class="tag">HEC W</span><span class="tag">IF 4</span><span class="tag first">First author</span></span></div></li>
+<li class="pub" data-year="2026" data-q="Q2" data-first="1"><span class="pub-year">2026</span><div><a class="pub-title" href="https://doi.org/10.3390/s26051516">Human Activity Recognition in Domestic Settings Based on Optical Techniques and Ensemble Models</a><span class="pub-authors"><strong>Muhammad Amjad Raza</strong>, Nasir Mehmood, Hafeez Ur Rehman Siddiqui, Adil Ali Saleem, Roberto Marcelo Alvarez, Yini Miró, Isabel de la Torre Díez</span><span class="pub-venue"><i>Sensors</i></span><span class="pub-doi">doi:10.3390/s26051516</span><span class="tags"><span class="tag q2">Q2</span><span class="tag">HEC W</span><span class="tag">IF 4</span><span class="tag first">First author</span></span></div></li>
+<li class="pub" data-year="2026" data-q="Q3" data-first="0"><span class="pub-year">2026</span><div><a class="pub-title" href="https://doi.org/10.32604/cmc.2026.077084">HMF-Net: Hierarchical Multi-Feature Network for IIoT Malware Detection</a><span class="pub-authors">Faten S. Alamri, <strong>Muhammad Amjad Raza</strong>, Abeer Rashad Mirdad, Adil Ali Saleem, Tanzila Saba</span><span class="pub-venue"><i>CMC: Computers, Materials &amp; Continua</i></span><span class="pub-doi">doi:10.32604/cmc.2026.077084</span><span class="tags"><span class="tag q3">Q3</span><span class="tag">HEC W</span><span class="tag">IF 2.4</span></span></div></li>
+<li class="pub" data-year="2026" data-q="Q1" data-first="0"><span class="pub-year">2026</span><div><a class="pub-title" href="https://doi.org/10.3390/forecast8060124">Forecast-Origin Phase Support in Periodic Time-Series Learning: Evaluation Bias across Linear, Tree, and Neural Forecasters</a><span class="pub-authors">Adil Ali Saleem, <strong>Muhammad Amjad Raza</strong>, Humaira Anwer, Hafeez Ur Rehman Siddiqui</span><span class="pub-venue"><i>Forecasting (MDPI)</i></span><span class="pub-doi">doi:10.3390/forecast8060124</span><span class="tags"><span class="tag q1">Q1</span><span class="tag">HEC W</span><span class="tag">IF 4.2</span></span></div></li>
+<li class="pub" data-year="2026" data-q="Q2" data-first="0"><span class="pub-year">2026</span><div><a class="pub-title" href="https://doi.org/10.1007/s44196-026-01335-7">Adaptive Feature Ensemble Network with Multi-Scale Attention for Robust Breast Cancer Classification</a><span class="pub-authors">Shaha Al-Otaibi, Hafeez Ur Rehman Siddiqui, Abdallah Yousif, Noor Ayesha, <strong>Muhammad Amjad Raza</strong>, Amjad R. Khan</span><span class="pub-venue"><i>International Journal of Computational Intelligence Systems</i></span><span class="pub-doi">doi:10.1007/s44196-026-01335-7</span><span class="tags"><span class="tag q2">Q2</span><span class="tag">HEC W</span><span class="tag">IF 4</span></span></div></li>
+<li class="pub" data-year="2026" data-q="Q3" data-first="0"><span class="pub-year">2026</span><div><a class="pub-title" href="https://doi.org/10.32604/cmc.2026.084269">Cryptocurrency Market Trends: A Machine Learning-Driven Time Series Forecasting with Twitter Sentiment Integration</a><span class="pub-authors">Mubariz Khan, Hafeez Ur Rehman Siddiqui, Adil Ali Saleem, <strong>Muhammad Amjad Raza</strong>, Lázaro Javier Hernández Rodríguez, Pablo Herrero García, Isabel de la Torre Díez</span><span class="pub-venue"><i>CMC: Computers, Materials &amp; Continua</i></span><span class="pub-doi">doi:10.32604/cmc.2026.084269</span><span class="tags"><span class="tag q3">Q3</span><span class="tag">HEC W</span><span class="tag">IF 2.4</span></span></div></li>
+<li class="pub" data-year="2026" data-q="Q2" data-first="0"><span class="pub-year">2026</span><div><a class="pub-title" href="https://doi.org/10.1109/ACCESS.2025.3650618">Investigating the Impact of Combined Spectral and Prosodic Features on Speech Emotion Recognition</a><span class="pub-authors">Faten S. Alamri, Abeer Rashad Mirdad, Tanzila Saba, <strong>Muhammad Amjad Raza</strong>, Usama Siddique</span><span class="pub-venue"><i>IEEE Access 14, 5719–5732</i></span><span class="pub-doi">doi:10.1109/ACCESS.2025.3650618</span><span class="tags"><span class="tag q2">Q2</span><span class="tag">HEC W</span><span class="tag">IF 3.6</span></span></div></li>
+<li class="pub" data-year="2025" data-q="Q2" data-first="1"><span class="pub-year">2025</span><div><a class="pub-title" href="https://doi.org/10.3390/s25092826">Advanced Feature Extraction for Cervical Cancer Image Classification: Integrating Neural Feature Extraction and AutoInt Models</a><span class="pub-authors"><strong>Muhammad Amjad Raza</strong>, Hafeez Ur Rehman Siddiqui, Adil Ali Saleem, Kainat Zafar, Afia Zafar, Sandra Dudley, Muhammad Iqbal</span><span class="pub-venue"><i>Sensors 25(9), 2826</i></span><span class="pub-doi">doi:10.3390/s25092826</span><span class="tags"><span class="tag q2">Q2</span><span class="tag">HEC W</span><span class="tag">IF 4</span><span class="tag first">First author</span></span></div></li>
+<li class="pub" data-year="2025" data-q="Q2" data-first="0"><span class="pub-year">2025</span><div><a class="pub-title" href="https://doi.org/10.1080/27685241.2025.2534470">Classifying Plant Electrical Signals in Response to External Stimuli Using Machine Learning for Enhanced Agricultural Sustainability</a><span class="pub-authors">Hafeez Ur Rehman Siddiqui, Muhammad Nauman Saeed, Adil Ali Saleem, <strong>Muhammad Amjad Raza</strong>, Muther Mansoor Qaisrani, Furqan Rustam, Jonghee Youn, Imran Ashraf</span><span class="pub-venue"><i>NJAS: Impact in Agricultural and Life Sciences 97(1), 2534470</i></span><span class="pub-doi">doi:10.1080/27685241.2025.2534470</span><span class="tags"><span class="tag q2">Q2</span><span class="tag">HEC W</span><span class="tag">IF 2.6</span></span></div></li>
+<li class="pub" data-year="2025" data-q="Q1" data-first="0"><span class="pub-year">2025</span><div><a class="pub-title" href="https://doi.org/10.1016/j.array.2025.100644">Advancing Cricket Biomechanics: Neural Network Based Motion Prediction for Stroke Analysis</a><span class="pub-authors">Hafeez Ur Rehman Siddiqui, <strong>Muhammad Amjad Raza</strong>, Adil Ali Saleem, Josep Alemany Iturriaga, Fernando Maniega Legarda, Isabel de la Torre Díez</span><span class="pub-venue"><i>Array, 100644</i></span><span class="pub-doi">doi:10.1016/j.array.2025.100644</span><span class="tags"><span class="tag q1">Q1</span><span class="tag">HEC X</span><span class="tag">IF 5.3</span></span></div></li>
+<li class="pub" data-year="2025" data-q="Q1" data-first="0"><span class="pub-year">2025</span><div><a class="pub-title" href="https://doi.org/10.1016/j.array.2025.100477">Ultra Wideband Radar-Based Gait Analysis for Gender Classification Using Artificial Intelligence</a><span class="pub-authors">Adil Ali Saleem, Hafeez Ur Rehman Siddiqui, <strong>Muhammad Amjad Raza</strong>, Sandra Dudley, Julio César Martínez Espinosa, Luis Alonso Dzul López, Isabel de la Torre Díez</span><span class="pub-venue"><i>Array 27, 100477</i></span><span class="pub-doi">doi:10.1016/j.array.2025.100477</span><span class="tags"><span class="tag q1">Q1</span><span class="tag">HEC X</span><span class="tag">IF 5.3</span></span></div></li>
+<li class="pub" data-year="2024" data-q="Q2" data-first="0"><span class="pub-year">2024</span><div><a class="pub-title" href="https://doi.org/10.1109/ACCESS.2024.3524061">Enhancing Power Grid Reliability with Machine Learning and Auxiliary Classifier Generative Adversarial Networks: A Study on Fault Detection Using the Georgia Electric System Load Dataset</a><span class="pub-authors">Hafeez Ur Rehman Siddiqui, Robert Brown, Adil Ali Saleem, <strong>Muhammad Amjad Raza</strong>, Sandra Dudley</span><span class="pub-venue"><i>IEEE Access</i></span><span class="pub-doi">doi:10.1109/ACCESS.2024.3524061</span><span class="tags"><span class="tag q2">Q2</span><span class="tag">HEC W</span><span class="tag">IF 3.6</span></span></div></li>
+<li class="pub" data-year="2024" data-q="Q2" data-first="0"><span class="pub-year">2024</span><div><a class="pub-title" href="https://doi.org/10.3390/s24196325">Smart Physiotherapy: Advancing Arm-Based Exercise Classification with PoseNet and Ensemble Models</a><span class="pub-authors">Shahzad Hussain, Hafeez Ur Rehman Siddiqui, Adil Ali Saleem, <strong>Muhammad Amjad Raza</strong>, Josep Alemany Iturriaga, Álvaro Velarde-Sotres, Isabel de la Torre Díez, Sandra Dudley</span><span class="pub-venue"><i>Sensors 24(19), 6325</i></span><span class="pub-doi">doi:10.3390/s24196325</span><span class="tags"><span class="tag q2">Q2</span><span class="tag">HEC W</span><span class="tag">IF 4</span></span></div></li>
+<li class="pub" data-year="2024" data-q="Q2" data-first="0"><span class="pub-year">2024</span><div><a class="pub-title" href="https://doi.org/10.3390/s24175533">Therapeutic Exercise Recognition Using a Single UWB Radar with AI-Driven Feature Fusion and ML Techniques in a Real Environment</a><span class="pub-authors">Shahzad Hussain, Hafeez Ur Rehman Siddiqui, Adil Ali Saleem, <strong>Muhammad Amjad Raza</strong>, Josep Alemany Iturriaga, Álvaro Velarde-Sotres, Isabel de la Torre Díez</span><span class="pub-venue"><i>Sensors 24(17), 5533</i></span><span class="pub-doi">doi:10.3390/s24175533</span><span class="tags"><span class="tag q2">Q2</span><span class="tag">HEC W</span><span class="tag">IF 4</span></span></div></li>
+<li class="pub" data-year="2024" data-q="Q2" data-first="0"><span class="pub-year">2024</span><div><a class="pub-title" href="https://doi.org/10.3390/s24123754">Ultra-Wide Band Radar Empowered Driver Drowsiness Detection with Convolutional Spatial Feature Engineering and Artificial Intelligence</a><span class="pub-authors">Hafeez Ur Rehman Siddiqui, Ambreen Akmal, Muhammad Iqbal, Adil Ali Saleem, <strong>Muhammad Amjad Raza</strong>, Kainat Zafar, Aqsa Zaib, et al.</span><span class="pub-venue"><i>Sensors 24(12), 3754</i></span><span class="pub-doi">doi:10.3390/s24123754</span><span class="tags"><span class="tag q2">Q2</span><span class="tag">HEC W</span><span class="tag">IF 4</span></span></div></li>
+<li class="pub" data-year="2024" data-q="Q1" data-first="0"><span class="pub-year">2024</span><div><a class="pub-title" href="https://doi.org/10.1016/j.engappai.2023.107205">Footwear-Integrated Force Sensing Resistor Sensors: A Machine Learning Approach for Categorizing Lower Limb Disorders</a><span class="pub-authors">Hafeez Ur Rehman Siddiqui, Sunwan Nawaz, Muhammad Nauman Saeed, Adil Ali Saleem, <strong>Muhammad Amjad Raza</strong>, Ali Raza, Muhammad Ahsan Aslam, Sandra Dudley</span><span class="pub-venue"><i>Engineering Applications of Artificial Intelligence 127, 107205</i></span><span class="pub-doi">doi:10.1016/j.engappai.2023.107205</span><span class="tags"><span class="tag q1">Q1</span><span class="tag">HEC W</span><span class="tag">IF 9</span></span></div></li>
+<li class="pub" data-year="2023" data-q="Q2" data-first="0"><span class="pub-year">2023</span><div><a class="pub-title" href="https://doi.org/10.7717/peerj-cs.1134">Predicting Bankruptcy of Firms Using Earnings Call Data and Transfer Learning</a><span class="pub-authors">Hafeez Ur Rehman Siddiqui, Beatriz Sainz de Abajo, Isabel de la Torre Díez, Furqan Rustam, <strong>Amjad Raza</strong>, Sajjad Atta, Imran Ashraf</span><span class="pub-venue"><i>PeerJ Computer Science 9, e1134</i></span><span class="pub-doi">doi:10.7717/peerj-cs.1134</span><span class="tags"><span class="tag q2">Q2</span><span class="tag">HEC W</span><span class="tag">IF 3.6</span></span></div></li>
+<li class="pub" data-year="2023" data-q="Q1" data-first="0"><span class="pub-year">2023</span><div><a class="pub-title" href="https://doi.org/10.1016/j.cose.2023.103445">A Performance Overview of Machine Learning-Based Defense Strategies for Advanced Persistent Threats in Industrial Control Systems</a><span class="pub-authors">M. Imran, Hafeez Ur Rehman Siddiqui, A. Raza, <strong>Muhammad Amjad Raza</strong>, Furqan Rustam, Imran Ashraf</span><span class="pub-venue"><i>Computers &amp; Security, 103445</i></span><span class="pub-doi">doi:10.1016/j.cose.2023.103445</span><span class="tags"><span class="tag q1">Q1</span><span class="tag">HEC W</span><span class="tag">IF 6.8</span></span></div></li>
+<li class="pub" data-year="2023" data-q="Q1" data-first="0"><span class="pub-year">2023</span><div><a class="pub-title" href="https://doi.org/10.3390/diagnostics13182881">Empowering Lower Limb Disorder Identification through PoseNet and Artificial Intelligence</a><span class="pub-authors">Hafeez Ur Rehman Siddiqui, Adil Ali Saleem, <strong>Muhammad Amjad Raza</strong>, Santos Gracia Villar, Luis Alonso Dzul López, Isabel de la Torre Díez, Furqan Rustam, Sandra Dudley</span><span class="pub-venue"><i>Diagnostics 13(18), 2881</i></span><span class="pub-doi">doi:10.3390/diagnostics13182881</span><span class="tags"><span class="tag q1">Q1</span><span class="tag">HEC W</span><span class="tag">IF 3.6</span></span></div></li>
+<li class="pub" data-year="2022" data-q="Q2" data-first="0"><span class="pub-year">2022</span><div><a class="pub-title" href="https://doi.org/10.1109/ACCESS.2022.3210326">IoT Based Railway Track Faults Detection and Localization Using Acoustic Analysis</a><span class="pub-authors">Hafeez Ur Rehman Siddiqui, Adil Ali Saleem, <strong>Muhammad Amjad Raza</strong>, Kainat Zafar, Kashif Munir, Sandra Dudley</span><span class="pub-venue"><i>IEEE Access 10, 106520–106533</i></span><span class="pub-doi">doi:10.1109/ACCESS.2022.3210326</span><span class="tags"><span class="tag q2">Q2</span><span class="tag">HEC W</span><span class="tag">IF 3.6</span></span></div></li>
+<li class="pub" data-year="2022" data-q="Q2" data-first="0"><span class="pub-year">2022</span><div><a class="pub-title" href="https://doi.org/10.3390/s22208031">Automatic User Preferences Selection of Smart Hearing Aid Using BioAid</a><span class="pub-authors">Hafeez Ur Rehman Siddiqui, Adil Ali Saleem, <strong>Muhammad Amjad Raza</strong>, Kainat Zafar, Riccardo Russo, Sandra Dudley</span><span class="pub-venue"><i>Sensors 22(20)</i></span><span class="pub-doi">doi:10.3390/s22208031</span><span class="tags"><span class="tag q2">Q2</span><span class="tag">HEC W</span><span class="tag">IF 4</span></span></div></li>
+<li class="pub" data-year="2022" data-q="Q1" data-first="0"><span class="pub-year">2022</span><div><a class="pub-title" href="https://doi.org/10.1007/s11042-022-14091-5">Emotion Classification Using Temporal and Spectral Features from IR-UWB-Based Respiration Data</a><span class="pub-authors">Hafeez Ur Rehman Siddiqui, Kainat Zafar, Adil Ali Saleem, <strong>Muhammad Amjad Raza</strong>, Sandra Dudley, Furqan Rustam, Imran Ashraf</span><span class="pub-venue"><i>Multimedia Tools and Applications</i></span><span class="pub-doi">doi:10.1007/s11042-022-14091-5</span><span class="tags"><span class="tag q1">Q1</span><span class="tag">HEC W</span><span class="tag">IF 3.6</span></span></div></li>
+<li class="pub" data-year="2022" data-q="Q2" data-first="0"><span class="pub-year">2022</span><div><a class="pub-title" href="https://doi.org/10.1007/s11571-022-09898-9">A Systematic Review of Physiological Signals Based Driver Drowsiness Detection Systems</a><span class="pub-authors">Adil Ali Saleem, Hafeez Ur Rehman Siddiqui, <strong>Muhammad Amjad Raza</strong>, Furqan Rustam, Sandra Dudley, Imran Ashraf</span><span class="pub-venue"><i>Cognitive Neurodynamics</i></span><span class="pub-doi">doi:10.1007/s11571-022-09898-9</span><span class="tags"><span class="tag q2">Q2</span><span class="tag">HEC W</span><span class="tag">IF 3.9</span></span></div></li>
+<li class="pub" data-year="2022" data-q="" data-first="0"><span class="pub-year">2022</span><div><a class="pub-title" href="https://doi.org/10.55708/js0110007">IoT Based Smart Physiotherapy System: A Review</a><span class="pub-authors">Adil Ali Saleem, Kainat Zafar, <strong>Muhammad Amjad Raza</strong>, Zahid Kareem, Mui-zzud-din, Hafeez Ur Rehman Siddiqui, Sandra Dudley</span><span class="pub-venue"><i>Journal of Engineering Research and Sciences 1(10), 45–55</i></span><span class="pub-doi">doi:10.55708/js0110007</span><span class="tags"></span></div></li>
+
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="experience">
+  <div class="wrap cols2">
+    <div>
+      <h2>Experience</h2>
+      <ol class="tl"><li><span class="when">Aug 2025 – present</span><div><b>Lecturer</b><span class="where">The University of Lahore, Lahore</span><p>Teaches in the Faculty of Information Technology, including the Information Security Lab.</p></div></li><li><span class="when">Sep 2024 – Aug 2025</span><div><b>Lecturer</b><span class="where">Riphah International University, Sahiwal Campus</span></div></li><li><span class="when">Mar 2021 – Jun 2023</span><div><b>Teaching Assistant and Visiting Lecturer</b><span class="where">Khwaja Fareed University of Engineering and Information Technology, Rahim Yar Khan</span><p>Teaching assistant across five terms, and visiting lecturer from February to June 2022.</p></div></li><li><span class="when">Nov 2018 – Jun 2019</span><div><b>College Teaching Internee</b><span class="where">Govt. Boys Degree College, Liaquatpur</span></div></li><li><span class="when">Jul 2017 – Jun 2018</span><div><b>Internee</b><span class="where">Star Town Planners &amp; Developers, Bahawalpur</span></div></li></ol>
+    </div>
+    <div>
+      <h2>Education</h2>
+      <ol class="tl"><li><span class="when">Sep 2023 – in progress</span><div><b>PhD, Computer Science</b><span class="where">Khwaja Fareed University of Engineering and Information Technology, Rahim Yar Khan</span><p>Machine learning, biomedical engineering, Internet of Things, matching and recognition. CGPA 3.67/4.00. Courses include Advanced Machine Learning, Advanced Deep Learning, Embedded Systems and IoT, Cloud Computing Security and Advanced Research Methodology.</p></div></li><li><span class="when">Oct 2019 – Oct 2021</span><div><b>MS, Computer Science</b><span class="where">Khwaja Fareed University of Engineering and Information Technology, Rahim Yar Khan</span><p>CGPA 3.48/4.00. Thesis: IoT Based Unmanned Vehicle for Smart Farming. Courses include Machine Learning, NLP, Advanced Computer Networks and Internet of Things.</p></div></li><li><span class="when">Feb 2018 – Jul 2020</span><div><b>Bachelor of Education (B.Ed.)</b><span class="where">The Islamia University of Bahawalpur</span></div></li><li><span class="when">Oct 2013 – Jul 2017</span><div><b>BS, Information Technology</b><span class="where">The Islamia University of Bahawalpur</span><p>CGPA 3.27/4.00. Final year project: IUB Project Repository.</p></div></li><li><span class="when">Sep 2008 – Sep 2011</span><div><b>DAE, Mechanical Technology (Power)</b><span class="where">Govt. College of Technology, Bahawalpur</span><p>Specialisation in auto and farm machinery technology.</p></div></li></ol>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="wrap cols2">
+    <div>
+      <h2>Projects</h2>
+      <ul class="plain">
+        <li><b>Railway track health monitoring by acoustic analysis</b><span class="where">An IoT system that detects and locates railway track faults using acoustic analysis. Published in IEEE Access, 2022.</span></li>
+        <li><b>DANCE: IoT-based unmanned vehicle for smart farming</b><span class="where">MS thesis project at KFUEIT.</span></li>
+        <li><b>IoT-based smart waste bin using machine learning</b></li>
+        <li><b>IUB Project Repository</b><span class="where">Final year project, BS Information Technology, The Islamia University of Bahawalpur.</span></li>
+        <li><b>Cricket stroke motion prediction</b><span class="where"><a href="https://github.com/Amjad26/Advancing-Cricket-Biomechanics-Neural-Network-Based-Motion-Prediction-for-Stroke-Analysis">Code on GitHub</a>. More projects at <a href="https://github.com/Amjad26">github.com/Amjad26</a>.</span></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Certifications and training</h2>
+      <ul class="plain"><li><b>Faculty Development Program on Outcome-Based Education (OBE)</b><span class="where">Faculty of Information Technology, The University of Lahore, July 2026</span></li><li><b>International workshop: Image and Signal Processing of Real-time Biomedical Data</b><span class="where">Universiti Tun Hussein Onn Malaysia (UTHM), May–June 2022</span></li><li><b>Certificate of Merit, Machine Learning</b><span class="where">CORVIT, Pakistan, June 2021</span></li><li><b>e-Rozgaar Training, Creative Design track</b><span class="where">KFUEIT e-Rozgaar Center / PITB, Feb–Apr 2020</span></li><li><b>IP to MPLS Iteration Workshop</b><span class="where">IEEE, The Islamia University of Bahawalpur, April 2016</span></li><li><b>USAID Millennium Award, Entrepreneurship Program</b><span class="where">USAID / The Islamia University of Bahawalpur, December 2015</span></li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Contact</h2>
+      <p>I welcome research collaboration in machine learning for sensing and healthcare, and questions from students about the labs.</p>
+    </div>
+    <dl class="contact-list">
+      <dt>Email</dt><dd><a href="mailto:ch.amjadraza@gmail.com">ch.amjadraza@gmail.com</a></dd>
+      <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/amjadraza26">linkedin.com/in/amjadraza26</a></dd>
+      <dt>GitHub</dt><dd><a href="https://github.com/Amjad26">github.com/Amjad26</a></dd>
+      <dt>Department</dt><dd>Computer Science &amp; IT, The University of Lahore, Lahore</dd>
+    </dl>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Muhammad Amjad Raza, Department of Computer Science &amp; IT, The University of Lahore.</span>
+    <span><a href="labs/index.html">Information Security Labs</a> are free to use for learning and teaching.</span>
+  </div>
+</footer>
+<script src="assets/vendor/prism.js"></script>
+<script src="assets/js/site.js"></script>
+
+<script>
+(function () {
+  // breathing-like trace: slow respiration wave with a faint heartbeat ripple
+  const W = 1200, H = 120, pts = [];
+  for (let x = 0; x <= W; x += 3) {
+    const t = x / W;
+    const breath = Math.sin(2 * Math.PI * 4.2 * t) * 0.55 + Math.sin(2 * Math.PI * 8.4 * t + 1) * 0.08;
+    const beat = Math.sin(2 * Math.PI * 21 * t) * 0.06;
+    pts.push(`${x},${(H / 2 - (breath + beat) * (H * 0.38)).toFixed(1)}`);
+  }
+  const d = "M" + pts.join(" L");
+  document.getElementById("trace").setAttribute("d", d);
+  document.getElementById("traceBg").setAttribute("d", d);
+
+  // publication filter and search
+  const items = $$("#pubs .pub"), q = $("#pubSearch");
+  let mode = "all";
+  function apply() {
+    const s = q.value.trim().toLowerCase();
+    let n = 0;
+    items.forEach(li => {
+      const y = +li.dataset.year;
+      const okMode = mode === "all" || (mode === "first" && li.dataset.first === "1") || (mode === "Q1" && li.dataset.q === "Q1") || (mode === "old" && y <= 2023) || String(y) === mode;
+      const ok = okMode && (!s || li.textContent.toLowerCase().includes(s));
+      li.hidden = !ok; if (ok) n++;
+    });
+    $("#pubCount").textContent = `Showing ${n} of ${items.length}`;
+  }
+  mode = Lab.seg($("#pubFilter"), v => { mode = v; apply(); });
+  q.addEventListener("input", apply);
+  apply();
+})();
+</script>
+
+</body>
+</html>
