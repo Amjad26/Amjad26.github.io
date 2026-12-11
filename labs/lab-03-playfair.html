@@ -371,6 +371,57 @@ print(&quot;during encryption to separate duplicate letters or pad odd length.&q
   </div>
   <div class="prose">
     <h3>How big is the key space?</h3>
+    <p>Run the program below to draw both frequency charts and print the entropy values.</p>
+  </div>
+  <div class="codeblock" data-run="python" data-name="Extra: frequency and entropy plot"><pre><code class="language-python"># Extra: frequency and entropy of Playfair ciphertext
+import math
+import matplotlib.pyplot as plt
+
+def key_square(keyword):
+    seen, sq = set(), []
+    for ch in keyword.upper().replace(&quot;J&quot;, &quot;I&quot;) + &quot;ABCDEFGHIKLMNOPQRSTUVWXYZ&quot;:
+        if ch.isalpha() and ch not in seen:
+            seen.add(ch); sq.append(ch)
+    return sq
+
+def playfair(text, keyword):
+    sq = key_square(keyword)
+    t = &quot;&quot;.join(c for c in text.upper().replace(&quot;J&quot;, &quot;I&quot;) if c.isalpha())
+    pairs, i = [], 0
+    while i &lt; len(t):
+        a = t[i]; b = t[i + 1] if i + 1 &lt; len(t) else &quot;X&quot;
+        if a == b: b = &quot;X&quot;; i += 1
+        else: i += 2
+        pairs.append((a, b))
+    out = &quot;&quot;
+    for a, b in pairs:
+        ra, ca = divmod(sq.index(a), 5); rb, cb = divmod(sq.index(b), 5)
+        if ra == rb: out += sq[ra*5 + (ca+1) % 5] + sq[rb*5 + (cb+1) % 5]
+        elif ca == cb: out += sq[((ra+1) % 5)*5 + ca] + sq[((rb+1) % 5)*5 + cb]
+        else: out += sq[ra*5 + cb] + sq[rb*5 + ca]
+    return out
+
+def entropy(s):
+    n = len(s)
+    return -sum((s.count(c)/n) * math.log2(s.count(c)/n) for c in set(s))
+
+text = (&quot;Information security protects data from unauthorised access. The Playfair &quot;
+        &quot;cipher encrypts pairs of letters, so single letter frequencies are hidden, &quot;
+        &quot;but common pairs such as TH and HE still leave patterns.&quot;)
+plain = &quot;&quot;.join(c for c in text.upper() if c.isalpha())
+cipher = playfair(text, &quot;PLAYFAIR&quot;)
+print(&quot;Plaintext entropy :&quot;, round(entropy(plain), 3), &quot;bits per letter&quot;)
+print(&quot;Ciphertext entropy:&quot;, round(entropy(cipher), 3), &quot;bits per letter&quot;)
+
+letters = [chr(65 + i) for i in range(26)]
+fig, ax = plt.subplots(2, 1, figsize=(9, 5), sharex=True)
+ax[0].bar(letters, [plain.count(c) for c in letters], color=&quot;#16705f&quot;)
+ax[0].set_title(&quot;Plaintext letter counts&quot;)
+ax[1].bar(letters, [cipher.count(c) for c in letters], color=&quot;#94680c&quot;)
+ax[1].set_title(&quot;Playfair ciphertext letter counts&quot;)
+plt.tight_layout()
+plt.show()</code></pre></div>
+  <div class="prose">
     <p>Any arrangement of the 25 letters is a valid key square, so there are 25! ≈ 1.55 × 10²⁵ squares. Many give the same cipher (for example rotating rows), which reduces the count to about 6 × 10²³, still far too many to try one by one. Playfair is broken in practice with digraph frequency analysis, not brute force.</p>
   </div>
   <div class="lab-tool">

@@ -76,16 +76,69 @@
     return pyReady;
   }
 
-  async function runPython(code, packages, log) {
+  const PY_FIG_SETUP = [
+    "import matplotlib",
+    "matplotlib.use('Agg')",
+    "import matplotlib.pyplot as plt, io, base64, js",
+    "def _web_show(*args, **kwargs):",
+    "    for n in plt.get_fignums():",
+    "        f = plt.figure(n)",
+    "        b = io.BytesIO()",
+    "        f.savefig(b, format='png', dpi=110, bbox_inches='tight')",
+    "        js.window.__pyShowFigure(base64.b64encode(b.getvalue()).decode())",
+    "    plt.close('all')",
+    "plt.show = _web_show",
+  ].join("\n");
+
+  function listFiles(py) {
+    const out = {};
+    try {
+      for (const name of py.FS.readdir(".")) {
+        if (name === "." || name === "..") continue;
+        const st = py.FS.stat(name);
+        if (py.FS.isFile(st.mode)) out[name] = st.mtime.getTime ? st.mtime.getTime() : +st.mtime;
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  async function runPython(code, packages, log, opts = {}) {
     const py = await getPython(log);
-    if (packages && packages.length) {
-      log("Installing " + packages.join(", ") + "…", "sys");
-      await py.loadPackage(packages);
+    // Packages: those named on the block plus anything the code imports (numpy, matplotlib, cv2, cryptography…)
+    const msg = m => { if (/^Loading|^Loaded/.test(m)) return; log(m, "sys"); };
+    if (packages && packages.length) { log("Installing " + packages.join(", ") + "…", "sys"); await py.loadPackage(packages, { messageCallback: msg }); }
+    const before = py.loadedPackages ? Object.keys(py.loadedPackages).length : 0;
+    await py.loadPackagesFromImports(code, { messageCallback: msg });
+    if (py.loadedPackages && Object.keys(py.loadedPackages).length > before) log("Libraries ready.", "sys");
+    // Input files the lab expects (sample image, voice file…)
+    for (const f of opts.files || []) {
+      try { py.FS.stat(f.name); continue; } catch (e) {}
+      log("Loading sample file " + f.name + "…", "sys");
+      const r = await fetch(f.url);
+      if (!r.ok) throw new Error("Could not load " + f.url);
+      py.FS.writeFile(f.name, new Uint8Array(await r.arrayBuffer()));
+    }
+    if (/matplotlib|pyplot|plt\./.test(code)) {
+      await py.loadPackage("matplotlib", { messageCallback: msg });
+      await py.runPythonAsync(PY_FIG_SETUP);
+      if (!/import matplotlib|from matplotlib/.test(code)) await py.runPythonAsync("import matplotlib.pyplot as plt");
     }
     py.setStdout({ batched: s => log(s) });
     py.setStderr({ batched: s => log(s, "err") });
-    await py.runPythonAsync("import random\n" + "__name__ = '__main__'\n");
+    const filesBefore = listFiles(py);
+    await py.runPythonAsync("__name__ = '__main__'\n");
     await py.runPythonAsync(code);
+    if (/matplotlib|pyplot|plt\./.test(code)) await py.runPythonAsync("plt.show()");
+    // Show images and sounds the program wrote
+    const after = listFiles(py);
+    for (const [name, t] of Object.entries(after)) {
+      if (filesBefore[name] === t) continue;
+      const ext = name.split(".").pop().toLowerCase();
+      const data = py.FS.readFile(name);
+      if (["png", "jpg", "jpeg", "bmp", "gif", "webp"].includes(ext) && opts.onImage) opts.onImage(name, new Blob([data], { type: ext === "jpg" ? "image/jpeg" : "image/" + ext }));
+      else if (ext === "wav" && opts.onAudio) opts.onAudio(name, new Blob([data], { type: "audio/wav" }));
+      else if (opts.onFile) opts.onFile(name, data.length);
+    }
   }
 
   /* ---------- Code blocks ---------- */
@@ -145,8 +198,21 @@
           out.scrollTop = out.scrollHeight;
         };
         const pkgs = (block.dataset.packages || "").split(",").map(s => s.trim()).filter(Boolean);
+        const files = (block.dataset.files || "").split(",").map(s => s.trim()).filter(Boolean).map(s => { const [name, url] = s.split("="); return { name, url }; });
+        const addMedia = (el, label) => {
+          const wrap = document.createElement("figure"); wrap.className = "runfig";
+          wrap.appendChild(el);
+          if (label) { const c = document.createElement("figcaption"); c.textContent = label; wrap.appendChild(c); }
+          out.appendChild(wrap); out.scrollTop = out.scrollHeight;
+        };
+        window.__pyShowFigure = b64 => { const img = new Image(); img.src = "data:image/png;base64," + b64; img.alt = "Plot drawn by the program"; addMedia(img, "Plot"); };
         try {
-          await runPython(block.classList.contains("editing") ? editor.value : editor.value, pkgs, log);
+          await runPython(editor.value, pkgs, log, {
+            files,
+            onImage: (name, blob) => { const img = new Image(); img.src = URL.createObjectURL(blob); img.alt = name; img.className = "pix"; addMedia(img, "Saved " + name); },
+            onAudio: (name, blob) => { const a = document.createElement("audio"); a.controls = true; a.src = URL.createObjectURL(blob); addMedia(a, "Saved " + name); },
+            onFile: (name, size) => log(`Saved ${name} (${size.toLocaleString()} bytes)`, "sys"),
+          });
           if (!out.textContent.trim()) log("(finished with no output)", "sys");
         } catch (err) {
           const msg = String(err && err.message || err);

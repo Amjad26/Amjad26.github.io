@@ -130,6 +130,31 @@ decrypted_text = caesar_cipher(encrypted_text, shift_value, &quot;decrypt&quot;)
 print(&quot;Original Message:&quot;, message)
 print(&quot;Encrypted Message:&quot;, encrypted_text)
 print(&quot;Decrypted Message:&quot;, decrypted_text)</code></pre></div>
+  <div class="codeblock" data-run="python" data-name="Extra: plot the letter frequencies"><pre><code class="language-python"># Extra: compare letter frequencies before and after Caesar encryption
+import matplotlib.pyplot as plt
+
+def caesar(text, shift):
+    out = &quot;&quot;
+    for ch in text.upper():
+        out += chr((ord(ch) - 65 + shift) % 26 + 65) if ch.isalpha() else ch
+    return out
+
+text = (&quot;Security is not a product but a process. Every secret message we send &quot;
+        &quot;relies on a key that only the receiver knows, and the strength of the &quot;
+        &quot;cipher depends on how hard it is to guess that key.&quot;)
+cipher = caesar(text, 3)
+
+letters = [chr(65 + i) for i in range(26)]
+plain_counts = [text.upper().count(c) for c in letters]
+cipher_counts = [cipher.count(c) for c in letters]
+
+fig, ax = plt.subplots(2, 1, figsize=(9, 5), sharex=True)
+ax[0].bar(letters, plain_counts, color=&quot;#16705f&quot;)
+ax[0].set_title(&quot;Plaintext letter counts&quot;)
+ax[1].bar(letters, cipher_counts, color=&quot;#94680c&quot;)
+ax[1].set_title(&quot;Caesar ciphertext letter counts (shift 3): the same shape, moved 3 places&quot;)
+plt.tight_layout()
+plt.show()</code></pre></div>
 </section>
 
 <section id="polyalphabetic">

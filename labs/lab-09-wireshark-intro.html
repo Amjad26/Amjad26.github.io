@@ -70,8 +70,10 @@
       <li>The <b>packet capture library</b> receives a copy of every link-layer frame (for example every Ethernet frame) your computer sends or receives. Because every protocol's messages travel inside frames, capturing frames captures everything.</li>
       <li>The <b>packet analyser</b> understands the structure of each protocol and displays every field. For an HTTP request, it finds the Ethernet frame, takes the IP datagram out of it, the TCP segment out of that, and finally the HTTP message.</li>
     </ul>
+<figure class="manual-fig"><a href="../assets/img/labs/lab09-packet-sniffer.webp" title="Open the full-size figure"><img src="../assets/img/labs/lab09-packet-sniffer.webp" alt="Figure 1: Packet sniffer structure. The capture library copies every frame; the analyser decodes each protocol layer." loading="lazy"></a><figcaption>Figure 1: Packet sniffer structure. The capture library copies every frame; the analyser decodes each protocol layer.</figcaption></figure>
     <p>Wireshark is a free packet analyser that runs on Windows, macOS and Linux. Download it from <a href="https://www.wireshark.org/download.html">wireshark.org</a>; the capture library (libpcap or Npcap) is installed with it.</p>
     <h3>The Wireshark window</h3>
+    <figure class="manual-fig"><a href="../assets/img/labs/lab09-start-screen.webp" title="Open the full-size figure"><img src="../assets/img/labs/lab09-start-screen.webp" alt="Figure 2: Initial Wireshark screen, with the list of network interfaces." loading="lazy"></a><figcaption>Figure 2: Initial Wireshark screen, with the list of network interfaces.</figcaption></figure><figure class="manual-fig"><a href="../assets/img/labs/lab09-capture-window.webp" title="Open the full-size figure"><img src="../assets/img/labs/lab09-capture-window.webp" alt="Figure 3: Wireshark during packet capture and analysis: packet list, packet details and packet bytes." loading="lazy"></a><figcaption>Figure 3: Wireshark during packet capture and analysis: packet list, packet details and packet bytes.</figcaption></figure>
     <table class="data">
       <tr><th>Part</th><th>What it shows</th></tr>
       <tr><td>Command menus</td><td>File (save or open captures, exit) and Capture (start and stop capturing, choose interfaces).</td></tr>
@@ -115,6 +117,7 @@
     <li>Open your web browser.</li>
     <li>Start Wireshark. It is not capturing yet.</li>
     <li>From the <b>Capture</b> menu choose <b>Interfaces</b> (in newer versions, the interface list is on the start screen). You will see your computer's network interfaces and how many packets each has seen.</li>
+<figure class="manual-fig"><a href="../assets/img/labs/lab09-capture-interfaces.webp" title="Open the full-size figure"><img src="../assets/img/labs/lab09-capture-interfaces.webp" alt="Figure 4: Wireshark capture interfaces window." loading="lazy"></a><figcaption>Figure 4: Wireshark capture interfaces window.</figcaption></figure>
     <li>Start capturing on the interface that is carrying traffic (the one whose packet count is rising).</li>
     <li>Leave the capture running. The packet list fills up as packets arrive.</li>
     <li>In the browser, open <a href="http://gaia.cs.umass.edu/wireshark-labs/INTRO-wireshark-file1.html">http://gaia.cs.umass.edu/wireshark-labs/INTRO-wireshark-file1.html</a>. Your browser exchanges HTTP messages with the server at gaia.cs.umass.edu, and Wireshark captures the frames that carry them.</li>
@@ -123,10 +126,12 @@
     <li>Find the HTTP GET message sent from your computer to gaia.cs.umass.edu and select it. The details pane shows the Ethernet frame, IP datagram, TCP segment and HTTP message.</li>
     <li>Exit Wireshark.</li>
   </ol>
+  <figure class="manual-fig"><a href="../assets/img/labs/lab09-after-step9.webp" title="Open the full-size figure"><img src="../assets/img/labs/lab09-after-step9.webp" alt="Figure 5: Wireshark window after step 9, with the HTTP GET message selected." loading="lazy"></a><figcaption>Figure 5: Wireshark window after step 9, with the HTTP GET message selected.</figcaption></figure>
 </section>
 
 <section id="tasks">
   <h2>Home tasks</h2>
+  <p class="c-dim" style="font-size:var(--step--1)">Figures 1 to 5 are from the lab manual, which adapts the Wireshark labs of J.F. Kurose and K.W. Ross, <i>Computer Networking: A Top-Down Approach</i>.</p>
   <div class="prose"><p>Answer these from <em>your own</em> capture. You can practise first with the capture above, but your values will differ.</p></div>
   <ol class="tasklist">
     <li>List three different protocols that appear in the Protocol column of the unfiltered packet list from step 7.</li>

@@ -71,7 +71,9 @@
   <div class="prose">
     <p>A voice is an analogue signal. A computer stores it in two steps.</p>
     <p><b>Sampling</b> measures the sound wave at regular instants. The <b>sampling rate</b> is how many samples are taken per second, in hertz (Hz): about 44,000 Hz for CD quality, 22,000 or 11,000 Hz is still good for music, and about 5,000 Hz is AM-radio quality. The <b>sample size</b> (bit depth) is how many bits store each sample: 8-bit sound has 256 possible values, 16-bit sound (CD quality) has 65,536. More bits sound better but make bigger files.</p>
+<figure class="manual-fig"><a href="../assets/img/labs/lab14-sampling.webp" title="Open the full-size figure"><img src="../assets/img/labs/lab14-sampling.webp" alt="Figure 1: Sampling. The sound wave is measured at a set rate, and each sample is stored with a set number of bits." loading="lazy"></a><figcaption>Figure 1: Sampling. The sound wave is measured at a set rate, and each sample is stored with a set number of bits.</figcaption></figure>
     <p><b>Quantisation</b> rounds each sampled amplitude to the nearest of a fixed set of levels. 8 bits give 2⁸ = 256 levels (less accurate, more distortion); 16 bits give 2¹⁶ = 65,536 levels. The rounding causes a small <b>quantisation error</b>: more bits mean smaller error, and too few bits make quiet speech sound noisy.</p>
+<figure class="manual-fig"><a href="../assets/img/labs/lab14-quantization.webp" title="Open the full-size figure"><img src="../assets/img/labs/lab14-quantization.webp" alt="Figure 2: Audio quantisation. Each sample is rounded to the nearest allowed level." loading="lazy"></a><figcaption>Figure 2: Audio quantisation. Each sample is rounded to the nearest allowed level.</figcaption></figure>
     <ul>
       <li><b>Uniform quantisation</b>: equally spaced levels, simple, used in basic audio systems.</li>
       <li><b>Non-uniform quantisation</b>: closer levels for quiet sounds, better for speech; used by μ-law and A-law coding.</li>
@@ -119,6 +121,7 @@ Write decrypted voice file
 END</td></tr></table></div>
     <h3>AES encryption</h3>
     <p>AES (Advanced Encryption Standard) is a symmetric block cipher used throughout secure communication. It works on 128-bit blocks, supports 128, 192 or 256-bit keys, and resists all known practical attacks. In this lab AES runs in <b>CBC mode</b> (Cipher Block Chaining: each block is XORed with the previous ciphertext block before encryption, starting from a random Initialisation Vector, IV) with <b>PKCS7 padding</b> to fill the last block.</p>
+<figure class="manual-fig"><a href="../assets/img/labs/lab14-aes-structure.webp" title="Open the full-size figure"><img src="../assets/img/labs/lab14-aes-structure.webp" alt="Structure of the AES algorithm: rounds of SubBytes, ShiftRows, MixColumns and AddRoundKey, reversed for decryption." loading="lazy"></a><figcaption>Structure of the AES algorithm: rounds of SubBytes, ShiftRows, MixColumns and AddRoundKey, reversed for decryption.</figcaption></figure>
     <div class="table-scroll"><table class="data"><tr><th>AES encryption</th><th>AES decryption</th></tr><tr><td class="mono" style="white-space:pre">START
 Open input voice file
 Read samples, convert to bytes
@@ -186,11 +189,12 @@ END</td></tr></table></div>
 <section id="code">
   <h2>Python: the lab program</h2>
   <div class="prose">
-    <p>Required: Python 3 with <code>wave</code> (built in), <code>numpy</code>, <code>matplotlib</code> and <code>cryptography</code> (<code>pip install numpy matplotlib cryptography</code>), and the voice file <code>input_voice.wav</code> from your instructor. Run the five parts in order in one script or notebook. Voice analysis comes first, to make sure the data is correctly digitised before it is encrypted.</p>
+    <p>Press <b>Run</b> on each part in order to try it here. The page supplies a short synthetic voice clip as <code>input_voice.wav</code>, draws each plot, and lets you play the audio files the program saves. Parts 2 to 5 use variables from the parts before them, so start with Part 1. The first run downloads NumPy, Matplotlib and cryptography.</p>
+    <p>Required on your own computer: Python 3 with <code>wave</code> (built in), <code>numpy</code>, <code>matplotlib</code> and <code>cryptography</code> (<code>pip install numpy matplotlib cryptography</code>), and the voice file <code>input_voice.wav</code> from your instructor. Run the five parts in order in one script or notebook. Voice analysis comes first, to make sure the data is correctly digitised before it is encrypted.</p>
     <p>Sample output of Part 1 for the instructor's file: sample rate 44100 Hz, 2 channels, 16 bits, 1,619,016 samples, minimum −32768, maximum 20329.</p>
   </div>
   <div class="note fix"><p><b>Corrected program.</b> As printed, the parts would stop with errors: <code>matplotlib</code> is never imported, <code>params</code> and <code>samples_enc</code> are used before they exist, and Part 5 plots <code>aes_decrypted</code> but names its result <code>restored_samples</code>. The versions below fix these and check that AES decryption gives back exactly the original samples.</p></div>
-  <div class="codeblock" data-name="Part 1: voice file analysis"><pre><code class="language-python">import wave
+  <div class="codeblock" data-run="python" data-files="input_voice.wav=../assets/data/sample-voice.wav" data-name="Part 1: voice file analysis"><pre><code class="language-python">import wave
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -229,7 +233,8 @@ plt.xlabel(&quot;Sample Index&quot;)
 plt.ylabel(&quot;Amplitude&quot;)
 plt.grid(True)
 plt.show()</code></pre></div>
-  <div class="codeblock" data-name="Part 2: XOR encryption"><pre><code class="language-python"># Encrypt: XOR every 16-bit sample with the key
+  <figure class="manual-fig"><a href="../assets/img/labs/lab14-plot-original.webp" title="Open the full-size figure"><img src="../assets/img/labs/lab14-plot-original.webp" alt="Expected plot from the lab manual: the original voice signal (first 500 samples of the instructor's file)." loading="lazy"></a><figcaption>Expected plot from the lab manual: the original voice signal (first 500 samples).</figcaption></figure>
+  <div class="codeblock" data-run="python" data-files="input_voice.wav=../assets/data/sample-voice.wav" data-name="Part 2: XOR encryption"><pre><code class="language-python"># Encrypt: XOR every 16-bit sample with the key
 key = 123
 xor_encrypted = samples ^ key
 
@@ -247,7 +252,8 @@ plt.xlabel(&quot;Sample Index&quot;)
 plt.ylabel(&quot;Amplitude&quot;)
 plt.grid(True)
 plt.show()</code></pre></div>
-  <div class="codeblock" data-name="Part 3: XOR decryption"><pre><code class="language-python"># Read the XOR-encrypted file back
+  <figure class="manual-fig"><a href="../assets/img/labs/lab14-plot-xor-encrypted.webp" title="Open the full-size figure"><img src="../assets/img/labs/lab14-plot-xor-encrypted.webp" alt="Expected plot from the lab manual: XOR-encrypted samples. The manual's voice file starts almost silent, so the encrypted values sit near the key (123). Your plot uses the sample clip, so it will look different." loading="lazy"></a><figcaption>Expected plot: XOR-encrypted signal. The shape is still visible, which is why XOR is weak.</figcaption></figure>
+  <div class="codeblock" data-run="python" data-files="input_voice.wav=../assets/data/sample-voice.wav" data-name="Part 3: XOR decryption"><pre><code class="language-python"># Read the XOR-encrypted file back
 wav_in = wave.open(&#x27;xor_encrypted.wav&#x27;, &#x27;rb&#x27;)
 samples_enc = np.frombuffer(wav_in.readframes(wav_in.getnframes()), dtype=np.int16)
 wav_in.close()
@@ -271,7 +277,8 @@ plt.xlabel(&quot;Sample Index&quot;)
 plt.ylabel(&quot;Amplitude&quot;)
 plt.grid(True)
 plt.show()</code></pre></div>
-  <div class="codeblock" data-name="Part 4: AES encryption"><pre><code class="language-python">from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+  <figure class="manual-fig"><a href="../assets/img/labs/lab14-plot-xor-decrypted.webp" title="Open the full-size figure"><img src="../assets/img/labs/lab14-plot-xor-decrypted.webp" alt="Expected plot: XOR-decrypted signal, identical to the original." loading="lazy"></a><figcaption>Expected plot: XOR-decrypted signal, identical to the original.</figcaption></figure>
+  <div class="codeblock" data-run="python" data-files="input_voice.wav=../assets/data/sample-voice.wav" data-name="Part 4: AES encryption"><pre><code class="language-python">from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 from cryptography.hazmat.primitives import padding
 from cryptography.hazmat.backends import default_backend
 import os
@@ -298,7 +305,8 @@ plt.xlabel(&quot;Sample Index&quot;)
 plt.ylabel(&quot;Amplitude&quot;)
 plt.grid(True)
 plt.show()</code></pre></div>
-  <div class="codeblock" data-name="Part 5: AES decryption"><pre><code class="language-python">with open(&#x27;aes_encrypted.bin&#x27;, &#x27;rb&#x27;) as f:
+  <figure class="manual-fig"><a href="../assets/img/labs/lab14-plot-aes-encrypted.webp" title="Open the full-size figure"><img src="../assets/img/labs/lab14-plot-aes-encrypted.webp" alt="Expected plot: AES-encrypted data. It looks like noise across the whole range." loading="lazy"></a><figcaption>Expected plot: AES-encrypted data. It looks like noise across the whole range.</figcaption></figure>
+  <div class="codeblock" data-run="python" data-files="input_voice.wav=../assets/data/sample-voice.wav" data-name="Part 5: AES decryption"><pre><code class="language-python">with open(&#x27;aes_encrypted.bin&#x27;, &#x27;rb&#x27;) as f:
     data = f.read()
 iv = data[:16]
 aes_data = data[16:]
@@ -320,6 +328,7 @@ plt.xlabel(&quot;Sample Index&quot;)
 plt.ylabel(&quot;Amplitude&quot;)
 plt.grid(True)
 plt.show()</code></pre></div>
+  <figure class="manual-fig"><a href="../assets/img/labs/lab14-plot-aes-decrypted.webp" title="Open the full-size figure"><img src="../assets/img/labs/lab14-plot-aes-decrypted.webp" alt="Expected plot: AES-decrypted signal, identical to the original." loading="lazy"></a><figcaption>Expected plot: AES-decrypted signal, identical to the original.</figcaption></figure>
 </section>
 
 <section id="tasks">

@@ -316,10 +316,20 @@ table.data th { color: var(--paper-dim); font-weight: 400; }
 .codeblock textarea.editor { display: none; border: 0; border-radius: 0; min-height: 14rem; background: var(--code-bg); padding: 1rem 1.1rem; font-size: .86rem; line-height: 1.6; tab-size: 4; }
 .codeblock.editing textarea.editor { display: block; }
 .codeblock.editing pre { display: none; }
-.codeblock .runout { display: none; margin: 0; border-top: 1px solid var(--line); padding: .9rem 1.1rem; font-family: var(--mono); font-size: .84rem; white-space: pre-wrap; background: var(--ink); color: var(--paper); max-height: 22rem; overflow: auto; }
+.codeblock .runout { display: none; margin: 0; border-top: 1px solid var(--line); padding: .9rem 1.1rem; font-family: var(--mono); font-size: .84rem; white-space: pre-wrap; background: var(--ink); color: var(--paper); max-height: 44rem; overflow: auto; }
 .codeblock .runout.show { display: block; }
 .codeblock .runout .err { color: var(--rose); }
 .codeblock .runout .sys { color: var(--paper-dim); }
+.codeblock .runout .runfig { margin: .6rem 0 .9rem; white-space: normal; font-family: var(--sans); }
+.codeblock .runout .runfig img { display: block; max-width: 100%; height: auto; background: #fff; border-radius: 6px; }
+.codeblock .runout .runfig img.pix { image-rendering: pixelated; max-width: 320px; }
+.codeblock .runout .runfig audio { width: 100%; max-width: 420px; }
+.codeblock .runout .runfig figcaption { font-size: .78rem; color: var(--paper-dim); margin-top: .3rem; }
+.manual-fig { margin: 0 0 1.75rem; max-width: 760px; }
+.manual-fig img { display: block; max-width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: var(--r-sm); padding: .4rem; }
+.manual-fig figcaption { font-size: var(--step--1); color: var(--paper-dim); margin-top: .45rem; }
+.fig-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 0 0 1.75rem; }
+.fig-row .manual-fig { margin: 0; }
 
 /* Prism tokens */
 .token.comment, .token.prolog { color: var(--tok-comment); font-style: italic; }

@@ -120,10 +120,11 @@
 <section id="code">
   <h2>Python: the lab program</h2>
   <div class="prose">
-    <p>The program uses only loops, lists and conditions, plus OpenCV to read and write the image. Install the libraries with <code>pip install opencv-python numpy</code> and put a grayscale image named <code>lena1.png</code> (or any image, renamed) next to the script.</p>
+    <p>The program uses only loops, lists and conditions, plus OpenCV to read and write the image. On your computer, install the libraries with <code>pip install opencv-python numpy</code> and put a grayscale image named <code>lena1.png</code> (or any image, renamed) next to the script.</p>
+    <p>Press <b>Run</b> to try it here. The page supplies a built-in test picture as <code>lena1.png</code> and shows the images the program saves. The first run downloads OpenCV and NumPy, which takes a little while.</p>
     <p>Advantages of this scheme: it uses only basic Python, it shows confusion and diffusion clearly, it is fast and easy to implement, it is perfectly reversible (lossless), and it is a good base for understanding advanced image encryption.</p>
   </div>
-  <div class="codeblock" data-name="image_encryption.py"><pre><code class="language-python">import cv2
+  <div class="codeblock" data-run="python" data-files="lena1.png=../assets/data/test-image.png" data-name="image_encryption.py"><pre><code class="language-python">import cv2
 import random
 import numpy as np
 
@@ -236,6 +237,27 @@ if __name__ == &quot;__main__&quot;:
         print(&quot;Success: Decryption perfectly recovered the original image.&quot;)
     else:
         print(&quot;Warning: Decryption mismatch detected.&quot;)</code></pre></div>
+  <div class="codeblock" data-run="python" data-files="lena1.png=../assets/data/test-image.png" data-name="Extra: histograms and correlation"><pre><code class="language-python"># Extra: compare the original and cipher images with histograms
+# (run image_encryption.py first, so cipher_basic.png exists)
+import cv2
+import numpy as np
+import matplotlib.pyplot as plt
+
+img = cv2.imread(&quot;lena1.png&quot;, cv2.IMREAD_GRAYSCALE)
+cipher = cv2.imread(&quot;cipher_basic.png&quot;, cv2.IMREAD_GRAYSCALE)
+
+fig, ax = plt.subplots(2, 2, figsize=(9, 7))
+ax[0, 0].imshow(img, cmap=&quot;gray&quot;); ax[0, 0].set_title(&quot;Original&quot;); ax[0, 0].axis(&quot;off&quot;)
+ax[0, 1].imshow(cipher, cmap=&quot;gray&quot;); ax[0, 1].set_title(&quot;Cipher image&quot;); ax[0, 1].axis(&quot;off&quot;)
+ax[1, 0].hist(img.ravel(), bins=256, color=&quot;#16705f&quot;); ax[1, 0].set_title(&quot;Original histogram&quot;)
+ax[1, 1].hist(cipher.ravel(), bins=256, color=&quot;#94680c&quot;); ax[1, 1].set_title(&quot;Cipher histogram&quot;)
+plt.tight_layout()
+plt.show()
+
+h = np.corrcoef(img[:, :-1].ravel(), img[:, 1:].ravel())[0, 1]
+hc = np.corrcoef(cipher[:, :-1].ravel(), cipher[:, 1:].ravel())[0, 1]
+print(&quot;Horizontal neighbour correlation, original:&quot;, round(h, 4))
+print(&quot;Horizontal neighbour correlation, cipher:  &quot;, round(hc, 4))</code></pre></div>
 </section>
 
 <section id="tasks">

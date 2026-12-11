@@ -120,8 +120,8 @@ PSNR = 10 · log₁₀(255² / MSE)   dB</div>
 
 <section id="code">
   <h2>Python: the lab program</h2>
-  <div class="prose"><p>Install OpenCV with <code>pip install opencv-python</code> and put a grayscale cover image named <code>lena1.png</code> (or any image, renamed) next to the script.</p></div>
-  <div class="codeblock" data-name="lsb_steganography.py"><pre><code class="language-python">import cv2
+  <div class="prose"><p>On your computer, install OpenCV with <code>pip install opencv-python</code> and put a grayscale cover image named <code>lena1.png</code> (or any image, renamed) next to the script. Press <b>Run</b> to try it here: the page supplies a test picture as <code>lena1.png</code> and shows the stego image the program saves.</p></div>
+  <div class="codeblock" data-run="python" data-files="lena1.png=../assets/data/test-image.png" data-name="lsb_steganography.py"><pre><code class="language-python">import cv2
 import math
 
 # --------------------------------------------------
@@ -252,6 +252,24 @@ if __name__ == &quot;__main__&quot;:
     print(&quot;Recovered message:&quot;, recovered_message)
     print(&quot;MSE:&quot;, MSE)
     print(&quot;PSNR:&quot;, PSNR)</code></pre></div>
+  <div class="codeblock" data-run="python" data-files="lena1.png=../assets/data/test-image.png" data-name="Extra: plot the bit planes"><pre><code class="language-python"># Extra: where did the message go? Compare the lowest bit of each pixel
+# (run lsb_steganography.py first, so lena_stego_basic.png exists)
+import cv2
+import matplotlib.pyplot as plt
+
+cover = cv2.imread(&quot;lena1.png&quot;, cv2.IMREAD_GRAYSCALE)
+stego = cv2.imread(&quot;lena_stego_basic.png&quot;, cv2.IMREAD_GRAYSCALE)
+diff = (cover != stego)
+
+fig, ax = plt.subplots(1, 4, figsize=(12, 3.4))
+ax[0].imshow(cover, cmap=&quot;gray&quot;); ax[0].set_title(&quot;Cover&quot;)
+ax[1].imshow(stego, cmap=&quot;gray&quot;); ax[1].set_title(&quot;Stego&quot;)
+ax[2].imshow(stego &amp; 1, cmap=&quot;gray&quot;); ax[2].set_title(&quot;LSB plane of stego&quot;)
+ax[3].imshow(diff[:8, :64], cmap=&quot;Reds&quot;, interpolation=&quot;nearest&quot;); ax[3].set_title(&quot;Changed pixels (first 8 rows)&quot;)
+for a in ax: a.axis(&quot;off&quot;)
+plt.tight_layout()
+plt.show()
+print(&quot;Pixels changed:&quot;, int(diff.sum()), &quot;of&quot;, diff.size)</code></pre></div>
 </section>
 
 <section id="tasks">
