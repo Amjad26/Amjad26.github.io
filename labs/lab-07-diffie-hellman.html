@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 07: Diffie–Hellman Key Exchange | Information Security Labs</title>
+<meta name="description" content="Two people agree on a shared secret while an eavesdropper watches every message.">
+<meta name="theme-color" content="#15202c">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;})();</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#d2ae5a" stroke-width="2.5"/><circle cx="16" cy="16" r="5" fill="#d2ae5a"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(0 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(30 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(60 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(90 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(120 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(150 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(180 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(210 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(240 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(270 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(300 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(330 16 16)"/></svg><span>Amjad Raza</span> <small>Information Security Labs</small></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../labs/index.html" aria-current="page">Security labs</a>
+      <a href="../index.html#research">Research</a>
+      <a href="../index.html#publications">Publications</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Switch theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+<div class="lab-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html#labs">All labs</a> / Modern cryptography</div>
+    <span class="lab-no">Lab 07</span>
+    <h1>Diffie–Hellman Key Exchange</h1>
+    <p class="summary">Two people agree on a shared secret while an eavesdropper watches every message.</p>
+    <dl class="facts">
+      <div><dt>Part</dt><dd>Modern cryptography</dd></div>
+      <div><dt>You will use</dt><dd>Python 3</dd></div>
+      <div><dt>Try it here</dt><dd>Alice, Bob and Eve</dd></div>
+    </dl>
+  </div>
+</div>
+<div class="wrap lab-layout">
+  <nav class="toc" aria-label="On this page"><ol>
+<li><a href="#theory">The protocol</a></li>
+<li><a href="#exchange">Alice, Bob and Eve</a></li>
+<li><a href="#code">Python: the spy number exchange</a></li>
+<li><a href="#tasks">Tasks</a></li>
+  </ol></nav>
+  <div class="lab-main">
+<section id="theory">
+  <h2>The protocol</h2>
+  <div class="prose">
+    <p>Diffie–Hellman (DH) key exchange lets two parties create a shared secret over an insecure channel, without ever sending the secret itself. It is a foundation of secure internet communication such as TLS. We call the two parties Alice and Bob.</p>
+    <h3>Phase I: public setup</h3>
+    <p>Alice and Bob agree on two public numbers, which anyone may know:</p>
+    <ul>
+      <li><b>p</b>, a large prime number (the modulus)</li>
+      <li><b>g</b>, a generator: a primitive root modulo p, usually a small number such as 2 or 5</li>
+    </ul>
+    <h3>Phase II: private and public keys</h3>
+    <div class="formula">Alice picks a secret a < p    and computes  A = gᵃ mod p
+Bob   picks a secret b < p    and computes  B = gᵇ mod p</div>
+    <h3>Phase III: the exchange</h3>
+    <p>Alice sends A to Bob and Bob sends B to Alice over the open network. An eavesdropper, Eve, can see p, g, A and B, but she cannot work out a or b when p is large.</p>
+    <h3>Phase IV: the shared secret</h3>
+    <div class="formula">Alice computes  s = Bᵃ mod p
+Bob   computes  s = Aᵇ mod p</div>
+    <p>Both get the same value because</p>
+    <div class="formula">Bᵃ = (gᵇ)ᵃ = gᵃᵇ = (gᵃ)ᵇ = Aᵇ   (mod p)</div>
+    <p>The shared value s can then be used as the key for a symmetric cipher such as AES.</p>
+  </div>
+</section>
+
+<section id="exchange">
+  <h2>Alice, Bob and Eve</h2>
+  <div class="lab-tool">
+    <h3>Run an exchange</h3>
+    <p class="hint">The defaults match the lab task: p = 23, g = 5. Move the private keys and follow the numbers. The colour swatches are the "paint mixing" analogy: mixing is easy, un-mixing is not.</p>
+    <div class="row">
+      <div class="field"><label for="dhP">Prime p</label><input type="text" id="dhP" value="23"></div>
+      <div class="field"><label for="dhG">Generator g</label><input type="text" id="dhG" value="5"></div>
+      <div class="field"><button class="btn ghost small" type="button" id="dhBig">Use a 127-bit prime</button> <button class="btn ghost small" type="button" id="dhSmall">Back to p = 23</button></div>
+    </div>
+    <p id="dhPrimeMsg" class="c-dim" style="font-size:var(--step--1)"></p>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem" class="dh-cols">
+      <div style="border:1px solid var(--ink-3);border-radius:var(--r-sm);padding:1rem">
+        <h4>Alice</h4>
+        <label for="dhA">Private key a</label>
+        <div class="inline"><input type="range" id="dhA" min="1" max="21" value="7" style="flex:1"><output id="dhAo" class="mono c-key"></output></div>
+        <p class="mono" style="font-size:.85rem;word-break:break-all;margin-top:.75rem" id="dhAcalc"></p>
+        <div id="swA"></div>
+      </div>
+      <div style="border:1px dashed var(--line);border-radius:var(--r-sm);padding:1rem">
+        <h4>Public network</h4>
+        <p class="c-dim" style="font-size:var(--step--1)">Everything here can be seen by Eve.</p>
+        <p class="mono" style="font-size:.85rem;word-break:break-all" id="dhPub"></p>
+        <div id="swPub"></div>
+      </div>
+      <div style="border:1px solid var(--ink-3);border-radius:var(--r-sm);padding:1rem">
+        <h4>Bob</h4>
+        <label for="dhB">Private key b</label>
+        <div class="inline"><input type="range" id="dhB" min="1" max="21" value="2" style="flex:1"><output id="dhBo" class="mono c-key"></output></div>
+        <p class="mono" style="font-size:.85rem;word-break:break-all;margin-top:.75rem" id="dhBcalc"></p>
+        <div id="swB"></div>
+      </div>
+    </div>
+    <style>@media (max-width:760px){.dh-cols{grid-template-columns:minmax(0,1fr) !important}}</style>
+    <div class="out big" id="dhResult" style="margin-top:1rem;font-family:var(--sans)"></div>
+  </div>
+
+  <div class="lab-tool">
+    <h3>Eve tries to find a private key</h3>
+    <p class="hint">Eve knows g, p and Alice's public key A. To find a she must try exponents until gˣ mod p equals A. This is the discrete logarithm problem. With p = 23 it is instant; with a 2048-bit prime it is out of reach.</p>
+    <div class="inline"><button class="btn small" type="button" id="eveGo">Let Eve search</button><span id="eveOut" class="c-dim"></span></div>
+  </div>
+
+  <div class="lab-tool">
+    <h3>Is g a primitive root?</h3>
+    <p class="hint">g is a primitive root modulo p if its powers g¹, g², …, gᵖ⁻¹ produce every number from 1 to p − 1. Then every public key is possible and none is easier to guess.</p>
+    <div id="prTable" class="scroll-x"></div>
+  </div>
+</section>
+
+<section id="code">
+  <h2>Python: the spy number exchange</h2>
+  <div class="prose">
+    <p><b>Task.</b> Write a script in which two spies, Alice and Bob, agree on a secret number over the public internet. Use small numbers so you can check the maths yourself.</p>
+    <ol>
+      <li>Use p = 23 (prime) and g = 5 (generator).</li>
+      <li>Alice and Bob each pick a random secret number from 1 to 10.</li>
+      <li>Print the public values ("mixed colours") they send to each other.</li>
+      <li>Print the final shared secret both of them calculate.</li>
+    </ol>
+    <p>Sample run: Alice's private key 7 gives public key 17, Bob's private key 2 gives public key 2, and both calculate the shared secret 13. Each run picks new random keys.</p>
+  </div>
+  <div class="codeblock" data-run="python" data-name="spy_number_exchange.py"><pre><code class="language-python">import random
+
+def simple_diffie_hellman():
+    # Step 1: Publicly Agreed Numbers (The &quot;Paint&quot;)
+    p = 23  # The Prime Number
+    g = 5   # The Base (Generator)
+    print(f&quot;Public Parameters: Prime(p)={p}, Base(g)={g}&quot;)
+    print(&quot;-&quot; * 40)
+
+    # Step 2: Alice Generates Keys
+    alice_private = random.randint(1, 10)  # Alice&#x27;s Secret
+    # Formula: (g ^ private) % p
+    alice_public = (g ** alice_private) % p
+    print(f&quot;Alice: My private key is {alice_private}&quot;)
+    print(f&quot;Alice: I am sending public key {alice_public} -&gt; [NETWORK] -&gt; Bob&quot;)
+
+    # Step 3: Bob Generates Keys
+    bob_private = random.randint(1, 10)    # Bob&#x27;s Secret
+    # Formula: (g ^ private) % p
+    bob_public = (g ** bob_private) % p
+    print(f&quot;Bob:   My private key is {bob_private}&quot;)
+    print(f&quot;Bob:   I am sending public key {bob_public} -&gt; [NETWORK] -&gt; Alice&quot;)
+    print(&quot;-&quot; * 40)
+
+    # Step 4: Calculate Shared Secret
+    # Alice takes Bob&#x27;s public key (bob_public) and uses her private key
+    # Formula: (public_from_other ^ my_private) % p
+    alice_shared = (bob_public ** alice_private) % p
+
+    # Bob takes Alice&#x27;s public key (alice_public) and uses his private key
+    bob_shared = (alice_public ** bob_private) % p
+    # Step 5: Verify
+    print(f&quot;Alice calculated secret: {alice_shared}&quot;)
+    print(f&quot;Bob   calculated secret: {bob_shared}&quot;)
+
+    if alice_shared == bob_shared:
+        print(&quot;\nSUCCESS: Both spies have the same secret number!&quot;)
+    else:
+        print(&quot;\nERROR: Numbers do not match.&quot;)
+
+if __name__ == &quot;__main__&quot;:
+    simple_diffie_hellman()</code></pre></div>
+</section>
+
+<section id="tasks">
+  <h2>Tasks</h2>
+  <ol class="tasklist">
+    <li>Run the program several times. Record the private keys, public keys and shared secret of three runs, and verify one of them by hand.</li>
+    <li>Replace <code>(g ** a) % p</code> with Python's built-in <code>pow(g, a, p)</code>. Why is <code>pow</code> much faster when a is large?</li>
+    <li>Change p and g to p = 47, g = 5. Use the tool above to check whether 5 is a primitive root of 47.</li>
+    <li>Add Eve to the program: given p, g and Alice's public key, find Alice's private key by trying every exponent. Count how many tries it takes.</li>
+    <li>Explain in a few sentences why real systems use primes of 2048 bits or more.</li>
+  </ol>
+  <details class="viva"><summary>Is the shared secret ever sent over the network?</summary><div>No. Only p, g, A and B are sent. Alice and Bob each compute s on their own.</div></details>
+  <details class="viva"><summary>Does Diffie–Hellman on its own stop a man-in-the-middle attack?</summary><div>No. An attacker who can change messages can run one exchange with Alice and another with Bob. The public keys must be authenticated, for example with certificates and digital signatures, as TLS does.</div></details>
+</section>
+
+<nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-06-des-decryption.html"><small>Previous: Lab 06</small>DES Decryption</a><a class="next" href="lab-08-rsa.html"><small>Next: Lab 08</small>RSA Key Generation, Encryption and Decryption</a></nav>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Muhammad Amjad Raza, Department of Computer Science &amp; IT, The University of Lahore.</span>
+    <span><a href="../labs/index.html">Information Security Labs</a> are free to use for learning and teaching.</span>
+  </div>
+</footer>
+<script src="../assets/vendor/prism.js"></script>
+<script src="../assets/js/site.js"></script>
+
+<script>
+(function () {
+  const P127 = (1n << 127n) - 1n;
+  let big = false;
+  function isPrimeSmall(n) { if (n < 2n) return false; for (let i = 2n; i * i <= n; i++) if (n % i === 0n) return false; return true; }
+  function rand(lo, hi) { // BigInt in [lo, hi]
+    const span = hi - lo + 1n; const bytes = new Uint8Array(20); crypto.getRandomValues(bytes);
+    let r = 0n; bytes.forEach(b => (r = (r << 8n) | BigInt(b))); return lo + (r % span);
+  }
+  let aBig = 0n, bBig = 0n;
+  function getP() { try { return BigInt($("#dhP").value.trim()); } catch { return 0n; } }
+  function getG() { try { return BigInt($("#dhG").value.trim()); } catch { return 0n; } }
+
+  function color(n, p) { // map a number to a hue, for the paint analogy
+    const h = Number((BigInt(n) * 360n) / (p > 0n ? p : 1n)) % 360;
+    return `hsl(${h} 55% 55%)`;
+  }
+  const sw = (n, p, label) => `<div class="inline" style="gap:.5rem;margin-top:.5rem"><span style="width:1.4rem;height:1.4rem;border-radius:50%;background:${color(n, p)};display:inline-block;border:2px solid var(--ink)"></span><span style="font-size:var(--step--1)" class="c-dim">${label}</span></div>`;
+
+  function draw() {
+    const p = getP(), g = getG();
+    const small = p < 1000000n;
+    let msg = "";
+    if (small && !isPrimeSmall(p)) msg = `<span class="c-bad">${p} is not prime. Diffie–Hellman needs a prime modulus.</span>`;
+    else if (p === P127) msg = "p = 2¹²⁷ − 1, a 39-digit prime. The private keys are random 127-bit numbers.";
+    if (p < 3n || g < 2n) { $("#dhPrimeMsg").innerHTML = '<span class="c-bad">Use a prime p of at least 3 and a generator g of at least 2.</span>'; return; }
+    $("#dhPrimeMsg").innerHTML = msg;
+    let a, b;
+    if (!big) {
+      const max = Math.max(2, Math.min(Number(p > 3n ? p - 2n : 2n), 500));
+      $("#dhA").max = max; $("#dhB").max = max;
+      a = BigInt($("#dhA").value); b = BigInt($("#dhB").value);
+    } else { a = aBig; b = bBig; }
+    $("#dhAo").textContent = big ? "random" : a; $("#dhBo").textContent = big ? "random" : b;
+    const A = Lab.powMod(g, a, p), B = Lab.powMod(g, b, p);
+    const sA = Lab.powMod(B, a, p), sB = Lab.powMod(A, b, p);
+    $("#dhAcalc").innerHTML = `${big ? `a = <span class="c-key">${a}</span><br>` : ""}A = ${g}<sup class="c-key">${big ? "a" : a}</sup> mod ${big ? "p" : p}<br>= <b>${A}</b><br><br>s = B<sup class="c-key">${big ? "a" : a}</sup> mod ${big ? "p" : p}<br>= <b class="c-plain">${sA}</b>`;
+    $("#dhBcalc").innerHTML = `${big ? `b = <span class="c-key">${b}</span><br>` : ""}B = ${g}<sup class="c-key">${big ? "b" : b}</sup> mod ${big ? "p" : p}<br>= <b>${B}</b><br><br>s = A<sup class="c-key">${big ? "b" : b}</sup> mod ${big ? "p" : p}<br>= <b class="c-plain">${sB}</b>`;
+    $("#dhPub").innerHTML = `p = ${p}<br>g = ${g}<br><br>Alice → Bob: A = <b class="c-cipher">${A}</b><br>Bob → Alice: B = <b class="c-cipher">${B}</b>`;
+    $("#swA").innerHTML = sw(g, p, "common paint g") + sw(a, p, "Alice's secret colour") + sw(A, p, "her mixture A (sent)") + sw(sA, p, "final colour s");
+    $("#swB").innerHTML = sw(g, p, "common paint g") + sw(b, p, "Bob's secret colour") + sw(B, p, "his mixture B (sent)") + sw(sB, p, "final colour s");
+    $("#swPub").innerHTML = sw(g, p, "g") + sw(A, p, "A") + sw(B, p, "B");
+    $("#dhResult").innerHTML = sA === sB ? `<span class="c-ok">Both calculated the same shared secret: </span><span class="c-plain">${sA}</span>` : `<span class="c-bad">The secrets differ (${sA} and ${sB}). Check that p is prime.</span>`;
+    drawPR(p, g);
+    window.__dh = { p, g, A, a };
+  }
+  function drawPR(p, g) {
+    if (p > 200n || p < 3n) { $("#prTable").innerHTML = `<p class="c-dim">Shown for primes up to 200. Current p is ${p > 200n ? "too large to list" : "too small"}.</p>`; return; }
+    const n = Number(p); const seen = new Set(); let cells = "";
+    for (let k = 1; k < n; k++) { const v = Number(Lab.powMod(g, k, p)); const dup = seen.has(v); seen.add(v); cells += `<span style="text-align:center;padding:.2rem 0;border-radius:3px;background:var(--ink);${dup ? "color:var(--rose)" : ""}"><small class="c-dim" style="display:block;font-size:.65rem">${g}^${k}</small>${v}</span>`; }
+    const prim = seen.size === n - 1;
+    $("#prTable").innerHTML = `<p class="${prim ? "c-ok" : "c-bad"}">${prim ? `Yes: ${g} is a primitive root of ${p}. Its powers give all ${n - 1} values.` : `No: the powers of ${g} give only ${seen.size} of the ${n - 1} values (repeats are shown in red).`}</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(3rem,1fr));gap:3px;font-family:var(--mono);font-size:.85rem">${cells}</div>`;
+  }
+  $("#eveGo").addEventListener("click", () => {
+    const { p, g, A, a } = window.__dh;
+    if (p > 10000000n) {
+      const tries = Number(p) / 2;
+      const years = tries / 1e12 / 31557600;
+      $("#eveOut").innerHTML = `Eve would need about ${tries.toExponential(1)} tries on average. At a trillion tries per second that is about <span class="c-key">${years.toExponential(1)} years</span>. She gives up.`;
+      return;
+    }
+    let x = 1n, v = g % p, tries = 1;
+    while (v !== A && x < p) { x++; v = (v * g) % p; tries++; }
+    $("#eveOut").innerHTML = v === A ? `Found x = <b class="c-key">${x}</b> after ${tries} tries, since ${g}<sup>${x}</sup> mod ${p} = ${A}.${x !== a ? ` (Alice used ${a}, which gives the same public key, so it works just as well.)` : ""} Now Eve can compute the shared secret too.` : "Not found.";
+  });
+  $("#dhBig").addEventListener("click", () => { big = true; $("#dhP").value = P127.toString(); $("#dhG").value = "3"; aBig = rand(2n, P127 - 2n); bBig = rand(2n, P127 - 2n); $("#dhA").disabled = $("#dhB").disabled = true; $("#eveOut").textContent = ""; draw(); });
+  $("#dhSmall").addEventListener("click", () => { big = false; $("#dhP").value = "23"; $("#dhG").value = "5"; $("#dhA").disabled = $("#dhB").disabled = false; $("#dhA").value = 7; $("#dhB").value = 2; $("#eveOut").textContent = ""; draw(); });
+  ["#dhP", "#dhG"].forEach(s => $(s).addEventListener("input", () => { big = getP() === P127 && big; $("#dhA").disabled = $("#dhB").disabled = big; $("#eveOut").textContent = ""; draw(); }));
+  ["#dhA", "#dhB"].forEach(s => $(s).addEventListener("input", () => { $("#eveOut").textContent = ""; draw(); }));
+  draw();
+})();
+</script>
+
+</body>
+</html>

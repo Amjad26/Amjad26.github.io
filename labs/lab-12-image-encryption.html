@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 12: Image Encryption | Information Security Labs</title>
+<meta name="description" content="Scramble rows and columns for confusion, then XOR pixels for diffusion.">
+<meta name="theme-color" content="#15202c">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;})();</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#d2ae5a" stroke-width="2.5"/><circle cx="16" cy="16" r="5" fill="#d2ae5a"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(0 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(30 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(60 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(90 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(120 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(150 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(180 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(210 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(240 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(270 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(300 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(330 16 16)"/></svg><span>Amjad Raza</span> <small>Information Security Labs</small></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../labs/index.html" aria-current="page">Security labs</a>
+      <a href="../index.html#research">Research</a>
+      <a href="../index.html#publications">Publications</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Switch theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+<div class="lab-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html#labs">All labs</a> / Multimedia security</div>
+    <span class="lab-no">Lab 12</span>
+    <h1>Image Encryption</h1>
+    <p class="summary">Scramble rows and columns for confusion, then XOR pixels for diffusion.</p>
+    <dl class="facts">
+      <div><dt>Part</dt><dd>Multimedia security</dd></div>
+      <div><dt>You will use</dt><dd>Python 3, OpenCV, NumPy</dd></div>
+      <div><dt>Try it here</dt><dd>Image encryptor</dd></div>
+    </dl>
+  </div>
+</div>
+<div class="wrap lab-layout">
+  <nav class="toc" aria-label="On this page"><ol>
+<li><a href="#intro">Why images need their own approach</a></li>
+<li><a href="#scheme">The scheme in this lab</a></li>
+<li><a href="#encryptor">Image encryptor</a></li>
+<li><a href="#code">Python: the lab program</a></li>
+<li><a href="#tasks">Tasks</a></li>
+  </ol></nav>
+  <div class="lab-main">
+<section id="intro">
+  <h2>Why images need their own approach</h2>
+  <div class="prose">
+    <p>Images are sent over public, insecure networks all the time, so they can be intercepted, viewed or changed. Image encryption turns a picture into noise that only the key holder can turn back.</p>
+    <p>Images are not like text. Neighbouring pixels are strongly correlated and images contain a lot of redundancy, so text ciphers applied directly to images are often inefficient. Image encryption schemes therefore aim for two properties:</p>
+    <ul>
+      <li><b>Confusion</b> hides the relationship between the plain image and the key.</li>
+      <li><b>Diffusion</b> spreads the influence of one pixel across the whole image.</li>
+    </ul>
+    <p>A grayscale image is a two-dimensional matrix of pixel intensities from 0 (black) to 255 (white). Each row is a horizontal line of pixels and each column a vertical line. Encryption works by changing the rows, the columns and the pixel values of this matrix.</p>
+  </div>
+</section>
+
+<section id="scheme">
+  <h2>The scheme in this lab</h2>
+  <div class="prose">
+    <p>The algorithm has three stages, and decryption runs them backwards:</p>
+    <table class="data">
+      <tr><th>Stage</th><th>Purpose</th><th>How</th></tr>
+      <tr><td>1. Row swapping</td><td>Confusion</td><td>Swap randomly chosen pairs of rows many times. Breaks the link between vertically adjacent pixels.</td></tr>
+      <tr><td>2. Column swapping</td><td>Confusion</td><td>Swap randomly chosen pairs of columns many times. Breaks the link between horizontally adjacent pixels.</td></tr>
+      <tr><td>3. XOR</td><td>Diffusion</td><td>XOR every pixel with an integer key from 0 to 255.</td></tr>
+    </table>
+    <p>The swap sequences come from a pseudo-random generator seeded with the secret key, so the same key always produces the same swaps. XOR is reversible because applying it twice with the same key gives the original value:</p>
+    <div class="formula">(A ⊕ K) ⊕ K = A</div>
+    <p><b>Decryption</b>: XOR again with the key, undo the column swaps in reverse order, then undo the row swaps in reverse order. Because every step is reversible and the swap sequences are kept, the original image comes back exactly.</p>
+    <p>The key controls the row swap sequence, the column swap sequence and the XOR value. Without it, recovering the image is very difficult.</p>
+  </div>
+</section>
+
+<section id="encryptor">
+  <h2>Image encryptor</h2>
+  <div class="lab-tool">
+    <h3>Encrypt and decrypt a picture</h3>
+    <p class="hint">Uses a built-in test picture, or your own image (converted to grayscale and reduced to at most 256 pixels wide). Nothing is uploaded: it all runs in your browser.</p>
+    <div class="row">
+      <div class="field"><label for="ieKey">Encryption key (0 to 255)</label><input type="number" id="ieKey" min="0" max="255" value="123"></div>
+      <div class="field"><label for="ieRows">Row swaps</label><input type="number" id="ieRows" min="0" max="5000" value="500"></div>
+      <div class="field"><label for="ieCols">Column swaps</label><input type="number" id="ieCols" min="0" max="5000" value="500"></div>
+      <div class="field"><label for="ieFile">Your own image (optional)</label><input type="file" id="ieFile" accept="image/*" style="font-family:var(--sans);font-size:.85rem"></div>
+    </div>
+    <div class="imgs">
+      <figure><canvas class="pix" id="cv0"></canvas><figcaption>Original</figcaption></figure>
+      <figure><canvas class="pix" id="cv1"></canvas><figcaption>After row swaps</figcaption></figure>
+      <figure><canvas class="pix" id="cv2"></canvas><figcaption>After column swaps</figcaption></figure>
+      <figure><canvas class="pix" id="cv3"></canvas><figcaption>After XOR: the cipher image</figcaption></figure>
+    </div>
+    <h3 style="margin-top:1.5rem">Decrypt</h3>
+    <div class="row">
+      <div class="field"><label for="ieDKey">Decryption key</label><input type="number" id="ieDKey" min="0" max="255" value="123"></div>
+      <div class="field"><button class="btn ghost small" type="button" id="ieSave">Download cipher image</button></div>
+    </div>
+    <div class="imgs" style="grid-template-columns:repeat(auto-fit,minmax(160px,240px))">
+      <figure><canvas class="pix" id="cv4"></canvas><figcaption id="ieDecCap">Decrypted</figcaption></figure>
+    </div>
+    <h3 style="margin-top:1.5rem">Measure it</h3>
+    <div class="stats" id="ieStats"></div>
+    <div class="row" style="align-items:start">
+      <div><label>Histogram of the original</label><div id="h0"></div></div>
+      <div><label>Histogram of the cipher image</label><div id="h3"></div></div>
+    </div>
+  </div>
+  <div class="note"><p><b>Look closely at the histograms.</b> Swapping rows and columns never changes pixel values, and XOR with one fixed number only relabels them. So the cipher image has exactly the same histogram shape, just shuffled along the axis. An attacker learns the image's statistics from it. Stronger schemes change the XOR key from pixel to pixel.</p></div>
+  <div class="note"><p>The swap sequences here come from a JavaScript random generator, so they are not the same as Python's <code>random</code> for the same key. The idea and the results are the same.</p></div>
+</section>
+
+<section id="code">
+  <h2>Python: the lab program</h2>
+  <div class="prose">
+    <p>The program uses only loops, lists and conditions, plus OpenCV to read and write the image. Install the libraries with <code>pip install opencv-python numpy</code> and put a grayscale image named <code>lena1.png</code> (or any image, renamed) next to the script.</p>
+    <p>Advantages of this scheme: it uses only basic Python, it shows confusion and diffusion clearly, it is fast and easy to implement, it is perfectly reversible (lossless), and it is a good base for understanding advanced image encryption.</p>
+  </div>
+  <div class="codeblock" data-name="image_encryption.py"><pre><code class="language-python">import cv2
+import random
+import numpy as np
+
+# -----------------------------
+# Helper: generate swap pairs
+# -----------------------------
+def generate_swaps(count, size, seed):
+    random.seed(seed)
+    swaps = []
+    for _ in range(count):
+        a = random.randint(0, size - 1)
+        b = random.randint(0, size - 1)
+        while b == a:
+            b = random.randint(0, size - 1)
+        swaps.append((a, b))
+    return swaps
+
+# -----------------------------
+# Apply row swaps
+# -----------------------------
+def apply_row_swaps(img, swaps):
+    rows = len(img)
+    for (r1, r2) in swaps:
+        # swap entire rows
+        img[r1], img[r2] = img[r2].copy(), img[r1].copy()
+    return img
+
+# -----------------------------
+# Apply column swaps
+# -----------------------------
+def apply_col_swaps(img, swaps):
+    rows = len(img)
+    for (c1, c2) in swaps:
+        for r in range(rows):
+            img[r][c1], img[r][c2] = img[r][c2], img[r][c1]
+    return img
+
+# -----------------------------
+# XOR operation (reversible)
+# -----------------------------
+def xor_operation(img, key):
+    rows = len(img)
+    cols = len(img[0])
+    for i in range(rows):
+        for j in range(cols):
+            img[i][j] = img[i][j] ^ key
+    return img
+
+# -----------------------------
+# Encrypt
+# -----------------------------
+def encrypt(img, key, row_swap_count=200, col_swap_count=200):
+    rows = img.shape[0]
+    cols = img.shape[1]
+
+    # Generate swap sequences (store them for decryption)
+    row_swaps = generate_swaps(row_swap_count, rows, seed=key)
+    col_swaps = generate_swaps(col_swap_count, cols, seed=key + 999)
+
+    work = img.copy()
+
+    # Confusion
+    work = apply_row_swaps(work, row_swaps)
+    work = apply_col_swaps(work, col_swaps)
+
+    # Diffusion
+    work = xor_operation(work, key)
+
+    meta = {&quot;row_swaps&quot;: row_swaps, &quot;col_swaps&quot;: col_swaps}
+    return work, meta
+
+# -----------------------------
+# Decrypt (reverse order)
+# -----------------------------
+def decrypt(cipher, key, meta):
+    work = cipher.copy()
+
+    # Undo diffusion (XOR again)
+    work = xor_operation(work, key)
+
+    # Undo confusion in reverse order
+    col_swaps_rev = list(reversed(meta[&quot;col_swaps&quot;]))
+    row_swaps_rev = list(reversed(meta[&quot;row_swaps&quot;]))
+
+    work = apply_col_swaps(work, col_swaps_rev)
+    work = apply_row_swaps(work, row_swaps_rev)
+
+    return work
+
+# -----------------------------
+# Main
+# -----------------------------
+if __name__ == &quot;__main__&quot;:
+    # Read grayscale image
+    img = cv2.imread(&quot;lena1.png&quot;, cv2.IMREAD_GRAYSCALE)
+    if img is None:
+        print(&quot;Error: lena.png not found!&quot;)
+        raise SystemExit
+
+    key = 123  # integer key (0..255)
+
+    cipher, meta = encrypt(img, key, row_swap_count=500, col_swap_count=500)
+    dec = decrypt(cipher, key, meta)
+
+    cv2.imwrite(&quot;cipher_basic.png&quot;, cipher)
+    cv2.imwrite(&quot;decrypted_basic.png&quot;, dec)
+
+    # Verification
+    if np.array_equal(img, dec):
+        print(&quot;Success: Decryption perfectly recovered the original image.&quot;)
+    else:
+        print(&quot;Warning: Decryption mismatch detected.&quot;)</code></pre></div>
+</section>
+
+<section id="tasks">
+  <h2>Tasks</h2>
+  <ol class="tasklist">
+    <li>Run the program on a grayscale image of your choice. Include the original, cipher and decrypted images in your report and confirm the "Success" message.</li>
+    <li>Decrypt with a key that is off by one. What do you see, and why?</li>
+    <li>Encrypt with only row swaps, then only column swaps, then only XOR. Describe what each stage hides and what it leaves visible.</li>
+    <li>Plot the histograms of the original and cipher images with <code>matplotlib</code>. Explain why they have the same shape.</li>
+    <li>Calculate the correlation of horizontally adjacent pixels before and after encryption (use <code>numpy.corrcoef</code>). What value would an ideal cipher image have?</li>
+    <li>Suggest one change that would make the XOR stage stronger, and implement it.</li>
+  </ol>
+</section>
+
+<nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-11-firewall.html"><small>Previous: Lab 11</small>Configuring a Firewall</a><a class="next" href="lab-13-steganography.html"><small>Next: Lab 13</small>LSB Steganography</a></nav>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Muhammad Amjad Raza, Department of Computer Science &amp; IT, The University of Lahore.</span>
+    <span><a href="../labs/index.html">Information Security Labs</a> are free to use for learning and teaching.</span>
+  </div>
+</footer>
+<script src="../assets/vendor/prism.js"></script>
+<script src="../assets/js/site.js"></script>
+
+<script src="../assets/js/img.js"></script>
+<script>
+(function () {
+  let src = Gray.sample(256);
+  let cipherImg = null, meta = null;
+  function swaps(count, size, seed) {
+    const r = Lab.rng(seed), out = [];
+    if (size < 2) return out;
+    for (let i = 0; i < count; i++) { const a = Math.floor(r() * size); let b = Math.floor(r() * size); while (b === a) b = Math.floor(r() * size); out.push([a, b]); }
+    return out;
+  }
+  function rowSwap(img, sw) { const { w, g } = img; for (const [a, b] of sw) { const t = g.slice(a * w, a * w + w); g.copyWithin(a * w, b * w, b * w + w); g.set(t, b * w); } }
+  function colSwap(img, sw) { const { w, h, g } = img; for (const [a, b] of sw) for (let y = 0; y < h; y++) { const t = g[y * w + a]; g[y * w + a] = g[y * w + b]; g[y * w + b] = t; } }
+  const xor = (img, k) => { for (let i = 0; i < img.g.length; i++) img.g[i] ^= k; };
+  const copy = img => ({ w: img.w, h: img.h, g: img.g.slice() });
+  const keyOf = id => Math.max(0, Math.min(255, parseInt($(id).value, 10) || 0));
+
+  function encrypt() {
+    const k = keyOf("#ieKey");
+    meta = { rows: swaps(+$("#ieRows").value || 0, src.h, k), cols: swaps(+$("#ieCols").value || 0, src.w, k + 999) };
+    const a = copy(src); rowSwap(a, meta.rows);
+    const b = copy(a); colSwap(b, meta.cols);
+    const c = copy(b); xor(c, k);
+    cipherImg = c;
+    Gray.show($("#cv0"), src); Gray.show($("#cv1"), a); Gray.show($("#cv2"), b); Gray.show($("#cv3"), c);
+    Gray.hist($("#h0"), src.g, "var(--teal)"); Gray.hist($("#h3"), c.g, "var(--brass)");
+    decrypt();
+  }
+  function decrypt() {
+    const dk = keyOf("#ieDKey");
+    // a receiver with a different key regenerates different swap sequences
+    const m = dk === keyOf("#ieKey") ? meta : { rows: swaps(+$("#ieRows").value || 0, src.h, dk), cols: swaps(+$("#ieCols").value || 0, src.w, dk + 999) };
+    const d = copy(cipherImg); xor(d, dk);
+    colSwap(d, m.cols.slice().reverse()); rowSwap(d, m.rows.slice().reverse());
+    Gray.show($("#cv4"), d);
+    let same = 0; for (let i = 0; i < d.g.length; i++) if (d.g[i] === src.g[i]) same++;
+    const exact = same === d.g.length;
+    $("#ieDecCap").innerHTML = exact ? '<span class="c-ok">Decrypted: identical to the original</span>' : `<span class="c-bad">Wrong key: ${(100 * same / d.g.length).toFixed(1)}% of pixels correct</span>`;
+    const f = x => x.toFixed(4);
+    $("#ieStats").innerHTML = `<div class="stat"><b>${src.w} × ${src.h}</b><span>Image size</span></div><div class="stat"><b>${f(Gray.corr(src, "h"))}</b><span>Original: horizontal correlation</span></div><div class="stat"><b>${f(Gray.corr(src, "v"))}</b><span>Original: vertical correlation</span></div><div class="stat"><b class="c-cipher">${f(Gray.corr(cipherImg, "h"))}</b><span>Cipher: horizontal correlation</span></div><div class="stat"><b class="c-cipher">${f(Gray.corr(cipherImg, "v"))}</b><span>Cipher: vertical correlation</span></div>`;
+  }
+  ["#ieKey", "#ieRows", "#ieCols"].forEach(s => $(s).addEventListener("change", () => { $("#ieDKey").value = $("#ieKey").value; encrypt(); }));
+  $("#ieDKey").addEventListener("input", decrypt);
+  $("#ieFile").addEventListener("change", async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try { src = await Gray.fromFile(f, 256); encrypt(); } catch (err) { $("#ieStats").innerHTML = `<span class="c-bad">${Lab.esc(err.message)}</span>`; }
+  });
+  $("#ieSave").addEventListener("click", async () => Lab.download(await Gray.toPNG(cipherImg), "cipher_image.png"));
+  encrypt();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 06: DES Decryption | Information Security Labs</title>
+<meta name="description" content="Run the same network with the round keys reversed and recover the plaintext.">
+<meta name="theme-color" content="#15202c">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;})();</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#d2ae5a" stroke-width="2.5"/><circle cx="16" cy="16" r="5" fill="#d2ae5a"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(0 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(30 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(60 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(90 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(120 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(150 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(180 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(210 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(240 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(270 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(300 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(330 16 16)"/></svg><span>Amjad Raza</span> <small>Information Security Labs</small></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../labs/index.html" aria-current="page">Security labs</a>
+      <a href="../index.html#research">Research</a>
+      <a href="../index.html#publications">Publications</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Switch theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+<div class="lab-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html#labs">All labs</a> / Modern cryptography</div>
+    <span class="lab-no">Lab 06</span>
+    <h1>DES Decryption</h1>
+    <p class="summary">Run the same network with the round keys reversed and recover the plaintext.</p>
+    <dl class="facts">
+      <div><dt>Part</dt><dd>Modern cryptography</dd></div>
+      <div><dt>You will use</dt><dd>Python 3</dd></div>
+      <div><dt>Try it here</dt><dd>Reverse-key DES</dd></div>
+    </dl>
+  </div>
+</div>
+<div class="wrap lab-layout">
+  <nav class="toc" aria-label="On this page"><ol>
+<li><a href="#aim">Aim and theory</a></li>
+<li><a href="#explorer">Reverse-key DES</a></li>
+<li><a href="#code">Python: the lab program</a></li>
+<li><a href="#tasks">Outcomes, report and viva</a></li>
+  </ol></nav>
+  <div class="lab-main">
+<section id="aim">
+  <h2>Aim and theory</h2>
+  <div class="prose">
+    <p><b>Aim.</b> Implement DES decryption and check that the original plaintext comes back when the same secret key is used.</p>
+    <p>DES decryption uses exactly the same structure as encryption: IP, 16 Feistel rounds, swap, FP. The only change is the order of the round keys: decryption uses K₁₆ first and K₁ last. This symmetry is a big advantage of Feistel designs, because encryption and decryption cost the same and can share the same code or hardware.</p>
+    <p>Why reversing works: every round can be undone using the same round key, because</p>
+    <div class="formula">Rᵢ₋₁ = Lᵢ
+Lᵢ₋₁ = Rᵢ ⊕ f(Lᵢ, Kᵢ)</div>
+    <p>Because DES is symmetric, the receiver needs the same secret key that the sender used.</p>
+  </div>
+</section>
+
+<section id="explorer">
+  <h2>Reverse-key DES</h2>
+  <div class="lab-tool">
+    <h3>Decrypt one block</h3>
+    <p class="hint">The default ciphertext is the Lab 05 result for plaintext <span class="mono">0123456789ABCDEF</span>. Untick the box to see what happens if the round keys are used in the encryption order.</p>
+    <div class="row">
+      <div class="field"><label for="xCt">Ciphertext (hex)</label><input type="text" id="xCt" value="85E813540F0AB405" maxlength="16"></div>
+      <div class="field"><label for="xKey">Key (hex)</label><input type="text" id="xKey" value="133457799BBCDFF1" maxlength="16"></div>
+      <div class="field"><label class="inline" style="color:var(--paper);gap:.5rem"><input type="checkbox" id="xRev" checked> Use round keys in reverse order</label></div>
+    </div>
+    <div class="stats" id="xStats"></div>
+    <div class="table-scroll"><table class="data" id="xRounds"></table></div>
+    <h3 id="xDetailH" style="margin-top:1.5rem"></h3>
+    <div id="xDetail"></div>
+  </div>
+
+  <div class="lab-tool">
+    <h3>Round trip</h3>
+    <p class="hint">Type a short message. It is encrypted with DES and then decrypted with the same key, and with a key that differs in one bit.</p>
+    <div class="row">
+      <div class="field"><label for="rtMsg">Message (8 characters)</label><input type="text" id="rtMsg" value="InfoSec!" maxlength="8"></div>
+      <div class="field"><label for="rtKey">Key (hex)</label><input type="text" id="rtKey" value="0E329232EA6D0D73" maxlength="16"></div>
+    </div>
+    <div class="table-scroll"><table class="data" id="rtT"></table></div>
+  </div>
+</section>
+
+<section id="code">
+  <h2>Python: the lab program</h2>
+  <div class="prose">
+    <p><b>Task.</b> Take the ciphertext from Lab 05, decrypt it with the same secret key and the round keys in reverse order, and check that the output equals the original plaintext.</p>
+    <p>Algorithm: take the ciphertext, split it into left and right halves, run 16 rounds with the keys in reverse order, then join the halves.</p>
+  </div>
+  <div class="note fix">
+    <p><b>Corrected program.</b> The program in the printed manual does not recover the plaintext. Two things were changed so that it exactly undoes the Lab 05 program:</p>
+    <ul style="margin-bottom:.5rem">
+      <li>The ciphertext is the real output of the Lab 05 program with the fixed key.</li>
+      <li>Each round now updates <code>right</code> from <code>left</code> (the same round as encryption), and the halves are swapped back at the end.</li>
+    </ul>
+    <p>The program prints the original plaintext underneath so you can compare them bit by bit.</p>
+  </div>
+  <div class="codeblock" data-run="python" data-name="des_decryption.py"><pre><code class="language-python">def xor_bits(a, b):
+    return a ^ b
+
+def round_function(right, key):
+    return xor_bits(right, key)
+
+# Ciphertext produced by the Lab 05 program with the fixed key
+ciphertext = int(
+    &quot;1100001011110110000110011001011000111001001110000100001100101100&quot;, 2)
+
+# Same secret key (fixed key)
+key = int(
+    &quot;0001001100110100010101110111100110011011101111001101111111110001&quot;, 2)
+
+# Encryption finished by swapping the halves, so the first half
+# of the ciphertext is the last R and the second half is the last L.
+left = (ciphertext &gt;&gt; 32) &amp; 0xFFFFFFFF
+right = ciphertext &amp; 0xFFFFFFFF
+
+# 16 rounds with the round keys in reverse order (15 down to 0)
+for i in range(15, -1, -1):
+    round_key = (key &gt;&gt; i) &amp; 0xFFFFFFFF
+    temp = right
+    right = xor_bits(left, round_function(right, round_key))
+    left = temp
+
+# Undo the final swap
+decrypted = (right &lt;&lt; 32) | left
+print(&quot;Decrypted Plaintext (Binary):&quot;, format(decrypted, &#x27;064b&#x27;))
+print(&quot;Original Plaintext  (Binary):&quot;, &quot;0001001000110100010101100111100010011010101111001101111011110001&quot;)</code></pre></div>
+</section>
+
+<section id="tasks">
+  <h2>Outcomes, report and viva</h2>
+  <div class="prose">
+    <h3>Expected outcomes</h3>
+    <ul>
+      <li>Ability to reverse DES encryption</li>
+      <li>Understanding of why the key order matters</li>
+      <li>Confirmation of symmetric cryptography principles</li>
+    </ul>
+    <h3>Lab report requirements</h3>
+    <ol class="tasklist">
+      <li>Screenshot of the decrypted output.</li>
+      <li>Comparison of the original and decrypted plaintext.</li>
+      <li>A written explanation of reverse key scheduling.</li>
+    </ol>
+    <h3>Viva questions</h3>
+  </div>
+  <details class="viva"><summary>Why does DES decryption use the same algorithm as encryption?</summary><div>Each Feistel round can be undone by running the same round again with the same subkey, because XORing f(…) a second time cancels it. So running the whole network with the subkeys reversed undoes encryption, and f never needs to be inverted.</div></details>
+  <details class="viva"><summary>What happens if the round keys are not reversed during decryption?</summary><div>The rounds are undone with the wrong subkeys, so the output is another random-looking 64-bit block instead of the plaintext. Untick the box in the tool above to see this.</div></details>
+  <details class="viva"><summary>Why is DES considered weak by modern security standards?</summary><div>Its 56-bit key is too short: there are only about 7.2 × 10¹⁶ keys, which purpose-built hardware searched in days as early as 1998, and far faster today. Its 64-bit block is also small. DES has been replaced by AES; Triple DES was a stop-gap that is now also retired.</div></details>
+</section>
+
+<nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-05-des-encryption.html"><small>Previous: Lab 05</small>DES Encryption</a><a class="next" href="lab-07-diffie-hellman.html"><small>Next: Lab 07</small>Diffie–Hellman Key Exchange</a></nav>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Muhammad Amjad Raza, Department of Computer Science &amp; IT, The University of Lahore.</span>
+    <span><a href="../labs/index.html">Information Security Labs</a> are free to use for learning and teaching.</span>
+  </div>
+</footer>
+<script src="../assets/vendor/prism.js"></script>
+<script src="../assets/js/site.js"></script>
+
+<script src="../assets/js/des.js"></script>
+<script>
+(function () {
+  let sel = 1;
+  const PLAIN0 = "0123456789ABCDEF";
+  function draw() {
+    const c = DES.clean($("#xCt").value).padEnd(16, "0").slice(0, 16);
+    const k = DES.clean($("#xKey").value).padEnd(16, "0").slice(0, 16);
+    const rev = $("#xRev").checked;
+    const res = DES.run(c, k, "dec", rev);
+    const order = rev ? "K16, K15, …, K1" : "K1, K2, …, K16 (wrong order)";
+    const enc = DES.run(res.outHex, k, "enc").outHex === c;
+    $("#xStats").innerHTML = `<div class="stat"><b class="c-cipher">${c}</b><span>Ciphertext</span></div><div class="stat"><b class="${rev ? "c-plain" : "c-bad"}">${res.outHex}</b><span>Decrypted block</span></div><div class="stat"><b style="font-family:var(--sans);font-size:1rem" class="${rev ? "c-ok" : "c-bad"}">${rev ? "Encrypting this gives the ciphertext back" : "Not the plaintext"}</b><span>Key order: ${order}</span></div>`;
+    $("#xRounds").innerHTML = DESView.roundsTable(res, sel, "").replace("<th>Subkey K (48 bits, hex)</th>", "<th>Subkey used</th>") + `<tr><td class="c-dim">After swap and FP</td><td></td><td colspan="2" class="mono ${rev ? "c-plain" : "c-bad"}">${res.outHex}</td></tr>`;
+    // label which K is used
+    $$("#xRounds tr[data-round]").forEach(tr => {
+      const r = +tr.dataset.round; const kn = rev ? 17 - r : r;
+      tr.children[1].innerHTML = `<span class="c-dim">K${kn}</span> ` + tr.children[1].innerHTML;
+      tr.addEventListener("click", () => { sel = r; draw(); });
+    });
+    $("#xDetailH").textContent = `Inside round ${sel}`;
+    $("#xDetail").innerHTML = DESView.roundDetail(res.rounds[sel - 1]);
+  }
+  ["#xCt", "#xKey", "#xRev"].forEach(s => $(s).addEventListener("input", draw));
+  function rt() {
+    const m = $("#rtMsg").value.padEnd(8, " ").slice(0, 8);
+    const k = DES.clean($("#rtKey").value).padEnd(16, "0").slice(0, 16);
+    const p = DES.textToHex(m);
+    const c = DES.run(p, k).outHex;
+    const d = DES.run(c, k, "dec").outHex;
+    const kb = DES.hexToBits(k); const k2 = DES.bitsToHex(kb.slice(0, 6) + (kb[6] === "0" ? "1" : "0") + kb.slice(7));
+    const d2 = DES.run(c, k2, "dec").outHex;
+    const show = h => Lab.esc(DES.hexToText(h).replace(/[\x00-\x1f\x7f]/g, "·"));
+    $("#rtT").innerHTML = `<tr><th>Step</th><th>Hex</th><th>As text</th></tr>
+<tr><td>Plaintext</td><td class="mono c-plain">${p}</td><td class="mono">${Lab.esc(m)}</td></tr>
+<tr><td>Ciphertext</td><td class="mono c-cipher">${c}</td><td class="mono c-dim">${show(c)}</td></tr>
+<tr><td>Decrypted with the same key</td><td class="mono c-plain">${d}</td><td class="mono c-ok">${show(d)}</td></tr>
+<tr><td>Decrypted with key <span class="mono c-key">${k2}</span> (one bit different)</td><td class="mono c-bad">${d2}</td><td class="mono c-bad">${show(d2)}</td></tr>`;
+  }
+  ["#rtMsg", "#rtKey"].forEach(s => $(s).addEventListener("input", rt));
+  draw(); rt();
+})();
+</script>
+
+</body>
+</html>

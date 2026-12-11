@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 11: Configuring a Firewall | Information Security Labs</title>
+<meta name="description" content="Write Drop, Deny and Permit rules, then ping across the firewall and watch the log.">
+<meta name="theme-color" content="#15202c">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;})();</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#d2ae5a" stroke-width="2.5"/><circle cx="16" cy="16" r="5" fill="#d2ae5a"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(0 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(30 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(60 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(90 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(120 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(150 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(180 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(210 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(240 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(270 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(300 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(330 16 16)"/></svg><span>Amjad Raza</span> <small>Information Security Labs</small></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../labs/index.html" aria-current="page">Security labs</a>
+      <a href="../index.html#research">Research</a>
+      <a href="../index.html#publications">Publications</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Switch theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+<div class="lab-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html#labs">All labs</a> / Network security</div>
+    <span class="lab-no">Lab 11</span>
+    <h1>Configuring a Firewall</h1>
+    <p class="summary">Write Drop, Deny and Permit rules, then ping across the firewall and watch the log.</p>
+    <dl class="facts">
+      <div><dt>Part</dt><dd>Network security</dd></div>
+      <div><dt>You will use</dt><dd>Network simulator</dd></div>
+      <div><dt>Try it here</dt><dd>Firewall simulator</dd></div>
+    </dl>
+  </div>
+</div>
+<div class="wrap lab-layout">
+  <nav class="toc" aria-label="On this page"><ol>
+<li><a href="#theory">Packet-filtering firewalls</a></li>
+<li><a href="#simulator">Firewall simulator</a></li>
+<li><a href="#steps">Lab steps in the simulator</a></li>
+<li><a href="#questions">Questions</a></li>
+  </ol></nav>
+  <div class="lab-main">
+<section id="theory">
+  <h2>Packet-filtering firewalls</h2>
+  <div class="prose">
+    <p>The firewall in this lab is a <strong>packet-filtering firewall</strong>. It holds a rule set of zero or more rules. Each rule looks at a packet's protocol, source IP address, source port, destination IP address and destination port, and has an action that is carried out when a packet matches.</p>
+    <table class="data">
+      <tr><th>Action</th><th>What happens</th></tr>
+      <tr><td class="c-bad">Deny</td><td>The packet is blocked and the sender is told, with an ICMP Destination Unreachable message.</td></tr>
+      <tr><td class="c-bad">Drop</td><td>The packet is blocked silently. The sender is not told anything.</td></tr>
+      <tr><td class="c-ok">Permit</td><td>The packet passes through the firewall.</td></tr>
+    </table>
+    <p>The firewall only examines packets that arrive on its <b>external port</b>. Packets that start on the internal port are always permitted. Rules are checked in order, from Rule 0 down, and the first rule that matches decides what happens.</p>
+  </div>
+</section>
+
+<section id="simulator">
+  <h2>Firewall simulator</h2>
+  <div class="lab-tool">
+    <h3>The lab network</h3>
+    <p class="hint">pc1 is on the firewall's internal port. The switch, with pc2, pc3 and pc4, is on the external port. All addresses use subnet mask 255.0.0.0. The rule set starts as in the lab steps.</p>
+    <div id="fwNet" class="scroll-x"></div>
+
+    <h3 style="margin-top:1.5rem">Rule set</h3>
+    <div class="table-scroll"><table class="data" id="fwRules"></table></div>
+    <details style="margin-bottom:1rem"><summary style="cursor:pointer;font-weight:700">Add a rule</summary>
+      <div class="row" style="margin-top:.75rem">
+        <div class="field"><label for="nrAct">Action</label><select id="nrAct"><option>Drop</option><option>Deny</option><option>Permit</option></select></div>
+        <div class="field"><label for="nrProto">Protocol</label><select id="nrProto"><option>ICMP</option><option>TCP</option><option>UDP</option><option>Any</option></select></div>
+        <div class="field"><label for="nrSrc">Source IP</label><input type="text" id="nrSrc" value="Any"></div>
+        <div class="field"><label for="nrDst">Destination IP</label><input type="text" id="nrDst" value="Any"></div>
+        <div class="field"><label for="nrSp">Source port</label><input type="text" id="nrSp" value="Any"></div>
+        <div class="field"><label for="nrDp">Destination port</label><input type="text" id="nrDp" value="Any"></div>
+      </div>
+      <div class="inline"><button class="btn small" type="button" id="nrAdd">Add rule</button><button class="btn ghost small" type="button" id="fwResetRules">Restore the lab's three rules</button></div>
+    </details>
+
+    <h3>Send traffic</h3>
+    <div class="row">
+      <div class="field"><label for="pgFrom">Ping from</label><select id="pgFrom"><option value="pc2">pc2 (10.1.1.3)</option><option value="pc3">pc3 (10.1.1.4)</option><option value="pc4">pc4 (10.1.1.5)</option><option value="pc1">pc1 (10.1.1.2)</option></select></div>
+      <div class="field"><label for="pgTo">to</label><select id="pgTo"><option value="pc1">pc1 (10.1.1.2)</option><option value="pc2">pc2 (10.1.1.3)</option><option value="pc3">pc3 (10.1.1.4)</option><option value="pc4">pc4 (10.1.1.5)</option></select></div>
+      <div class="field"><button class="btn" type="button" id="pgGo">Ping</button></div>
+    </div>
+    <details style="margin-bottom:1rem"><summary style="cursor:pointer;font-weight:700">Send a TCP or UDP packet</summary>
+      <div class="row" style="margin-top:.75rem">
+        <div class="field"><label for="spProto">Protocol</label><select id="spProto"><option>UDP</option><option>TCP</option></select></div>
+        <div class="field"><label for="spFrom">From</label><select id="spFrom"><option value="pc1">pc1 (10.1.1.2)</option><option value="pc2">pc2 (10.1.1.3)</option><option value="pc3">pc3 (10.1.1.4)</option><option value="pc4">pc4 (10.1.1.5)</option></select></div>
+        <div class="field"><label for="spSp">Source port</label><input type="number" id="spSp" value="6001"></div>
+        <div class="field"><label for="spTo">To</label><select id="spTo"><option value="pc3">pc3 (10.1.1.4)</option><option value="pc1">pc1 (10.1.1.2)</option><option value="pc2">pc2 (10.1.1.3)</option><option value="pc4">pc4 (10.1.1.5)</option></select></div>
+        <div class="field"><label for="spDp">Destination port</label><input type="number" id="spDp" value="6001"></div>
+      </div>
+      <button class="btn small" type="button" id="spGo">Send packet</button>
+    </details>
+    <div class="row" style="align-items:start">
+      <div><label>Command prompt</label><pre class="out" id="fwCmd" style="min-height:9rem;white-space:pre-wrap"></pre></div>
+      <div><label class="inline" style="justify-content:space-between">Firewall activity log <button class="btn ghost small" type="button" id="fwClear">Reset log</button></label><pre class="out" id="fwLog" style="min-height:9rem;white-space:pre-wrap;font-size:.8rem"></pre></div>
+    </div>
+    <div class="row" style="align-items:start;margin-top:1rem">
+      <div><label>Switch forwarding table</label><div class="out" id="fwSwitch" style="font-size:.8rem"></div></div>
+      <div><label>ARP caches</label><div class="out" id="fwArp" style="font-size:.8rem"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="steps">
+  <h2>Lab steps in the simulator</h2>
+  <div class="prose"><p>Your lab uses a network simulator with a firewall device. These are the steps; the tool above is already set up as they describe, so you can check your results.</p></div>
+  <h3>1. Add the firewall and connect it</h3>
+  <ol class="tasklist">
+    <li>Right-click the drawing pane and choose <b>Add Firewall</b>.</li>
+    <li>Add another device, such as a workstation or switch. Move the mouse over the firewall until it glows green, right-click it and choose <b>Connect with Cable</b>.</li>
+    <li>Move over the other device until it glows green and right-click it. Choose the firewall port (internal or external) and click <b>OK</b>.</li>
+  </ol>
+  <h3>2. Set up the network</h3>
+  <ol class="tasklist">
+    <li>Place a firewall, a switch and four workstations.</li>
+    <li>Give the firewall IP address 10.1.1.1 and pc1 to pc4 the addresses 10.1.1.2 to 10.1.1.5, all with subnet mask 255.0.0.0.</li>
+    <li>Connect pc1 to the firewall's <b>internal port</b>, and the switch to the firewall's <b>external port</b>. Connect pc2, pc3 and pc4 to the switch.</li>
+  </ol>
+  <h3>3. Create the rule set</h3>
+  <ol class="tasklist">
+    <li>Right-click the firewall, choose <b>Configure Firewall</b> and open the <b>Rules</b> tab.</li>
+    <li>Rule 0: Drop, ICMP, from 10.1.1.3 to 10.1.1.2, any ports. This drops all ICMP from pc2 to pc1.</li>
+    <li>Rule 1: Deny, ICMP, from 10.1.1.4 to 10.1.1.2, any ports. This denies all ICMP from pc3 to pc1.</li>
+    <li>Rule 2: Permit, any protocol, any address, any port. Because rules are applied in order, this permits everything that did not match Rule 0 or Rule 1.</li>
+  </ol>
+  <h3>4. Simulate</h3>
+  <ol class="tasklist">
+    <li>Right-click pc2, open <b>Command Prompt</b> and ping pc1. The requests time out, and the activity log shows the packet was dropped by Rule 0.</li>
+    <li>Reset the log. From pc3, ping pc1. The firewall replies "Destination host unreachable", and the log shows the packet was denied by Rule 1. Note the difference: with Deny the sender is told; with Drop there is no response.</li>
+    <li>From pc4, ping pc1. The packet matches neither Rule 0 nor Rule 1, so Rule 2 permits it and pc1 replies.</li>
+  </ol>
+</section>
+
+<section id="questions">
+  <h2>Questions</h2>
+  <ol class="tasklist">
+    <li>What happens if Rule 2 and Rule 1 are swapped? Explain in your own words, without screenshots, why it happens. Use <b>Move Up</b> or <b>Move Down</b> to change the order and repeat the pings.</li>
+    <li>What happens if you send TCP or UDP packets across the firewall?</li>
+    <li>Use the <b>Firewall Simulation</b> window (right-click a workstation) to send a UDP packet: source 10.1.1.2 port 6001, destination 10.1.1.4 port 6001. Click <b>Send Packet</b> and use the activity log to analyse the result. On the lab figures, draw or label:
+      <ul style="margin-top:.5rem">
+        <li><b>3a, ARP request phase:</b> every ARP request (arrows), the firewall rule invoked, the switch forwarding table, and the ARP cache at pc3.</li>
+        <li><b>3b, ARP response phase:</b> every ARP message, the firewall rule invoked, the switch forwarding table, and the ARP caches at pc3 and pc1.</li>
+        <li><b>3c, UDP send phase:</b> every UDP message, the firewall rule invoked, the switch forwarding table, and the ARP caches at pc3 and pc1.</li>
+      </ul>
+    </li>
+  </ol>
+</section>
+
+<nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-10-wireshark-http.html"><small>Previous: Lab 10</small>Wireshark: HTTP</a><a class="next" href="lab-12-image-encryption.html"><small>Next: Lab 12</small>Image Encryption</a></nav>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Muhammad Amjad Raza, Department of Computer Science &amp; IT, The University of Lahore.</span>
+    <span><a href="../labs/index.html">Information Security Labs</a> are free to use for learning and teaching.</span>
+  </div>
+</footer>
+<script src="../assets/vendor/prism.js"></script>
+<script src="../assets/js/site.js"></script>
+
+<script>
+(function () {
+  const H = {
+    pc1: { ip: "10.1.1.2", mac: "00:0A:41:01:01:02", side: "int" },
+    pc2: { ip: "10.1.1.3", mac: "00:0A:41:01:01:03", side: "ext", port: 1 },
+    pc3: { ip: "10.1.1.4", mac: "00:0A:41:01:01:04", side: "ext", port: 2 },
+    pc4: { ip: "10.1.1.5", mac: "00:0A:41:01:01:05", side: "ext", port: 3 },
+  };
+  const FW = { ip: "10.1.1.1" };
+  const DEFAULT = [
+    { act: "Drop", proto: "ICMP", src: "10.1.1.3", dst: "10.1.1.2", sp: "Any", dp: "Any" },
+    { act: "Deny", proto: "ICMP", src: "10.1.1.4", dst: "10.1.1.2", sp: "Any", dp: "Any" },
+    { act: "Permit", proto: "Any", src: "Any", dst: "Any", sp: "Any", dp: "Any" },
+  ];
+  let rules = DEFAULT.map(r => ({ ...r }));
+  let sw = {}; // mac -> port
+  let arp = { pc1: {}, pc2: {}, pc3: {}, pc4: {} };
+  let flash = null;
+
+  function net() {
+    const on = k => flash && flash.includes(k);
+    const box = (x, y, label, sub, k) => `<g><rect x="${x}" y="${y}" width="120" height="52" rx="8" fill="var(--ink)" stroke="${on(k) ? "var(--brass)" : "var(--line)"}" stroke-width="${on(k) ? 2.5 : 1.2}"/><text x="${x + 60}" y="${y + 22}" text-anchor="middle" fill="var(--paper)" font-size="14" font-weight="700">${label}</text><text x="${x + 60}" y="${y + 40}" text-anchor="middle" fill="var(--paper-dim)" font-size="12" font-family="JBMono, monospace">${sub}</text></g>`;
+    const ln = (x1, y1, x2, y2, k) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${on(k) ? "var(--brass)" : "var(--line)"}" stroke-width="${on(k) ? 3 : 1.5}"/>`;
+    $("#fwNet").innerHTML = `<svg viewBox="0 0 760 250" style="width:100%;min-width:600px;font-family:var(--sans)" role="img" aria-label="pc1 on the internal port of the firewall; the switch on the external port connects pc2, pc3 and pc4">
+${ln(130, 125, 200, 125, "l1")}${ln(320, 125, 410, 125, "l2")}${ln(530, 125, 600, 40, "l3")}${ln(530, 125, 600, 125, "l4")}${ln(530, 125, 600, 210, "l5")}
+<text x="165" y="115" text-anchor="middle" fill="var(--teal)" font-size="11">internal</text><text x="365" y="115" text-anchor="middle" fill="var(--rose)" font-size="11">external</text>
+${box(10, 99, "pc1", "10.1.1.2", "pc1")}${box(200, 99, "Firewall", "10.1.1.1", "fw")}${box(410, 99, "Switch", "", "sw")}
+${box(600, 14, "pc2", "10.1.1.3", "pc2")}${box(600, 99, "pc3", "10.1.1.4", "pc3")}${box(600, 184, "pc4", "10.1.1.5", "pc4")}
+<text x="545" y="78" fill="var(--paper-dim)" font-size="10">port 1</text><text x="545" y="120" fill="var(--paper-dim)" font-size="10">port 2</text><text x="545" y="175" fill="var(--paper-dim)" font-size="10">port 3</text><text x="425" y="170" fill="var(--paper-dim)" font-size="10">port 0 (uplink)</text>
+</svg>`;
+  }
+  function drawRules() {
+    $("#fwRules").innerHTML = "<tr><th>Rule</th><th>Action</th><th>Protocol</th><th>Source IP</th><th>Destination IP</th><th>Source port</th><th>Destination port</th><th></th></tr>" +
+      rules.map((r, i) => `<tr><td class="mono">${i}</td><td class="${r.act === "Permit" ? "c-ok" : "c-bad"}">${r.act}</td><td>${r.proto}</td><td class="mono">${r.src}</td><td class="mono">${r.dst}</td><td class="mono">${r.sp}</td><td class="mono">${r.dp}</td>
+<td style="white-space:nowrap"><button class="btn ghost small" data-up="${i}" ${i === 0 ? "disabled" : ""} aria-label="Move rule ${i} up">Move up</button> <button class="btn ghost small" data-down="${i}" ${i === rules.length - 1 ? "disabled" : ""} aria-label="Move rule ${i} down">Move down</button> <button class="btn ghost small" data-del="${i}" aria-label="Delete rule ${i}">Delete</button></td></tr>`).join("") +
+      (rules.length ? "" : '<tr><td colspan="8" class="c-dim">No rules. Packets from the external port that match no rule are dropped.</td></tr>');
+    $$("#fwRules [data-up]").forEach(b => b.onclick = () => { const i = +b.dataset.up; [rules[i - 1], rules[i]] = [rules[i], rules[i - 1]]; drawRules(); });
+    $$("#fwRules [data-down]").forEach(b => b.onclick = () => { const i = +b.dataset.down; [rules[i + 1], rules[i]] = [rules[i], rules[i + 1]]; drawRules(); });
+    $$("#fwRules [data-del]").forEach(b => b.onclick = () => { rules.splice(+b.dataset.del, 1); drawRules(); });
+  }
+  const m = (rv, v) => rv === "Any" || String(rv).trim() === String(v);
+  function check(pkt) { // returns {act, rule}
+    for (let i = 0; i < rules.length; i++) {
+      const r = rules[i];
+      if ((r.proto === "Any" || r.proto === pkt.proto) && m(r.src, pkt.src) && m(r.dst, pkt.dst) && (pkt.proto === "ICMP" || (m(r.sp, pkt.sp) && m(r.dp, pkt.dp)))) return { act: r.act, rule: i };
+    }
+    return { act: "Drop", rule: null };
+  }
+  const log = s => { $("#fwLog").textContent += s + "\n"; };
+  const cmd = s => { $("#fwCmd").textContent += s + "\n"; };
+  const crosses = (a, b) => H[a].side !== H[b].side;
+
+  function learn(fromHost) { // switch learns source MAC
+    const port = H[fromHost].side === "ext" ? H[fromHost].port : 0;
+    sw[H[fromHost].mac] = port;
+  }
+  function arpResolve(a, b) {
+    if (arp[a][H[b].ip]) return true;
+    log(`ARP   ${H[a].ip} broadcasts "Who has ${H[b].ip}?"${crosses(a, b) ? "  (ARP is not IP traffic: the firewall forwards it)" : ""}`);
+    learn(a);
+    log(`ARP   ${H[b].ip} replies "${H[b].ip} is at ${H[b].mac}"`);
+    arp[b][H[a].ip] = H[a].mac; arp[a][H[b].ip] = H[b].mac; learn(b);
+    return true;
+  }
+  function fwPass(pkt, a, b, label) { // returns act
+    if (!crosses(a, b)) return "Local";
+    if (H[a].side === "int") { log(`${label}  ${pkt.src} → ${pkt.dst}  from the internal port: permitted (not examined)`); return "Permit"; }
+    const res = check(pkt);
+    log(`${label}  ${pkt.src} → ${pkt.dst}  ${res.rule === null ? "matched no rule: dropped" : `matched Rule ${res.rule}: ${res.act === "Permit" ? "permitted" : res.act === "Deny" ? "denied" : "dropped"}`}`);
+    return res.act;
+  }
+  function tables() {
+    const names = Object.fromEntries(Object.entries(H).map(([k, v]) => [v.mac, k]));
+    $("#fwSwitch").innerHTML = Object.keys(sw).length ? "<table class='data' style='margin:0'><tr><th>MAC address</th><th>Port</th></tr>" + Object.entries(sw).map(([mac, p]) => `<tr><td class='mono'>${mac} (${names[mac]})</td><td class='mono'>${p}</td></tr>`).join("") + "</table>" : "<span class='c-dim'>Empty</span>";
+    $("#fwArp").innerHTML = Object.entries(arp).map(([h, t]) => `<div><b>${h}</b>: ${Object.keys(t).length ? Object.entries(t).map(([ip, mac]) => `<span class='mono'>${ip} → ${mac}</span>`).join(", ") : "<span class='c-dim'>empty</span>"}</div>`).join("");
+  }
+  function path(a, b) { const k = []; if (a === "pc1" || b === "pc1") k.push("l1", "fw"); if (crosses(a, b)) k.push("l2"); if (a !== "pc1" || b !== "pc1") k.push("sw"); [a, b].forEach(x => { if (x === "pc2") k.push("l3"); if (x === "pc3") k.push("l4"); if (x === "pc4") k.push("l5"); }); k.push(a, b); if (crosses(a, b)) k.push("l2"); return k; }
+
+  $("#pgGo").addEventListener("click", () => {
+    const a = $("#pgFrom").value, b = $("#pgTo").value;
+    $("#fwCmd").textContent = "";
+    if (a === b) { cmd("Choose two different computers."); return; }
+    cmd(`C:\\> ping ${H[b].ip}\n\nPinging ${H[b].ip} with 32 bytes of data:`);
+    arpResolve(a, b);
+    let replies = 0;
+    for (let i = 0; i < 4; i++) {
+      const req = { proto: "ICMP", src: H[a].ip, dst: H[b].ip };
+      const act = fwPass(req, a, b, "ICMP echo request");
+      if (act === "Drop") { cmd("Request timed out."); continue; }
+      if (act === "Deny") { cmd(`Reply from ${FW.ip}: Destination host unreachable.`); log(`ICMP  ${FW.ip} → ${H[a].ip}  Destination Unreachable sent by the firewall`); continue; }
+      const rep = { proto: "ICMP", src: H[b].ip, dst: H[a].ip };
+      const back = fwPass(rep, b, a, "ICMP echo reply  ");
+      if (back === "Drop") { cmd("Request timed out."); continue; }
+      if (back === "Deny") { cmd("Request timed out."); log(`ICMP  ${FW.ip} → ${H[b].ip}  Destination Unreachable sent by the firewall`); continue; }
+      cmd(`Reply from ${H[b].ip}: bytes=32 time<1ms TTL=128`); replies++;
+    }
+    cmd(`\nPing statistics for ${H[b].ip}:\n    Packets: Sent = 4, Received = ${replies}, Lost = ${4 - replies} (${(4 - replies) * 25}% loss)`);
+    flash = path(a, b); net(); tables();
+  });
+  $("#spGo").addEventListener("click", () => {
+    const a = $("#spFrom").value, b = $("#spTo").value, proto = $("#spProto").value;
+    $("#fwCmd").textContent = "";
+    if (a === b) { cmd("Choose two different computers."); return; }
+    const pkt = { proto, src: H[a].ip, dst: H[b].ip, sp: $("#spSp").value, dp: $("#spDp").value };
+    cmd(`Sending ${proto} packet ${pkt.src}:${pkt.sp} → ${pkt.dst}:${pkt.dp}`);
+    arpResolve(a, b);
+    const act = fwPass(pkt, a, b, proto + "  ");
+    if (act === "Drop") cmd("No response. The packet was dropped.");
+    else if (act === "Deny") { cmd(`ICMP Destination Unreachable received from ${FW.ip}.`); log(`ICMP  ${FW.ip} → ${H[a].ip}  Destination Unreachable sent by the firewall`); }
+    else cmd(`Delivered to ${H[b].ip} port ${pkt.dp}.`);
+    flash = path(a, b); net(); tables();
+  });
+  $("#fwClear").addEventListener("click", () => { $("#fwLog").textContent = ""; $("#fwCmd").textContent = ""; sw = {}; arp = { pc1: {}, pc2: {}, pc3: {}, pc4: {} }; flash = null; net(); tables(); });
+  $("#nrAdd").addEventListener("click", () => {
+    const r = { act: $("#nrAct").value, proto: $("#nrProto").value, src: $("#nrSrc").value.trim() || "Any", dst: $("#nrDst").value.trim() || "Any", sp: $("#nrSp").value.trim() || "Any", dp: $("#nrDp").value.trim() || "Any" };
+    rules.push(r); drawRules();
+  });
+  $("#fwResetRules").addEventListener("click", () => { rules = DEFAULT.map(r => ({ ...r })); drawRules(); });
+  net(); drawRules(); tables();
+})();
+</script>
+
+</body>
+</html>

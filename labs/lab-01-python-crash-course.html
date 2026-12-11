@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 01: Python Crash Course | Information Security Labs</title>
+<meta name="description" content="Variables, decisions, loops, functions and data structures, with every example runnable here.">
+<meta name="theme-color" content="#15202c">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;})();</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#d2ae5a" stroke-width="2.5"/><circle cx="16" cy="16" r="5" fill="#d2ae5a"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(0 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(30 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(60 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(90 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(120 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(150 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(180 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(210 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(240 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(270 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(300 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(330 16 16)"/></svg><span>Amjad Raza</span> <small>Information Security Labs</small></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../labs/index.html" aria-current="page">Security labs</a>
+      <a href="../index.html#research">Research</a>
+      <a href="../index.html#publications">Publications</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Switch theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+<div class="lab-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html#labs">All labs</a> / Foundations</div>
+    <span class="lab-no">Lab 01</span>
+    <h1>Python Crash Course</h1>
+    <p class="summary">Variables, decisions, loops, functions and data structures, with every example runnable here.</p>
+    <dl class="facts">
+      <div><dt>Part</dt><dd>Foundations</dd></div>
+      <div><dt>You will use</dt><dd>Python 3</dd></div>
+      <div><dt>Try it here</dt><dd>Run Python in the page</dd></div>
+    </dl>
+  </div>
+</div>
+<div class="wrap lab-layout">
+  <nav class="toc" aria-label="On this page"><ol>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#variables">Variables, types and operators</a></li>
+<li><a href="#decisions">Making decisions</a></li>
+<li><a href="#loops">Loops</a></li>
+<li><a href="#functions">Functions</a></li>
+<li><a href="#data">Lists, tuples, sets and dictionaries</a></li>
+<li><a href="#strings">Strings, characters and bits</a></li>
+<li><a href="#practice">Practice</a></li>
+  </ol></nav>
+  <div class="lab-main">
+<section id="overview">
+  <h2>Overview</h2>
+  <div class="prose">
+    <p>Python is a high-level, interpreted, dynamically typed language that is easy to read. It is used in web development, data science, AI, automation and cybersecurity, and it was created by Guido van Rossum in 1991. Every later lab in this course is written in Python, so this crash course covers exactly what you will need.</p>
+    <p>Why Python for security work: the syntax is simple, the libraries are extensive (NumPy, OpenCV, cryptography), it runs on Windows, macOS and Linux, and the community is large.</p>
+    <p>On your own computer, install Python from <a href="https://www.python.org">python.org</a> and use IDLE, Jupyter Notebook, VS Code or PyCharm. You can run code interactively (type <code>python3</code>) or as a script saved in a <code>.py</code> file.</p>
+    <div class="note"><p><b>Every code block on this page runs.</b> Press <b>Run</b> to see the output, or <b>Edit</b> to change the code first. The first run loads Python into the page, which takes a few seconds. When a program asks for input, a box pops up.</p></div>
+  </div>
+  <div class="codeblock" data-run="python" data-name="Module 1: your first program"><pre><code class="language-python"># Single-line comment
+print(&quot;Hello, Python!&quot;)
+
+&quot;&quot;&quot;
+Multi-line comment/docstring style.
+&quot;&quot;&quot;</code></pre></div>
+</section>
+
+<section id="variables">
+  <h2>Variables, types and operators</h2>
+  <div class="prose">
+    <p>A variable is a name that refers to an object. The common types are <code>int</code>, <code>float</code>, <code>str</code> and <code>bool</code>, and you convert between them with <code>int()</code>, <code>float()</code> and <code>str()</code>. Anything typed with <code>input()</code> arrives as a string, so convert it before doing arithmetic.</p>
+  </div>
+  <div class="codeblock" data-run="python" data-name="Module 2: variables and input"><pre><code class="language-python">age = 20              # int
+cgpa = 3.45           # float
+name = &quot;Ali&quot;          # str
+is_student = True     # bool
+
+print(type(age), type(cgpa), type(name), type(is_student))
+
+x = input(&quot;Enter a number: &quot;)   # str
+x = int(x)                      # convert
+print(&quot;Square =&quot;, x * x)</code></pre></div>
+  <div class="prose">
+    <table class="data">
+      <tr><th>Kind</th><th>Operators</th></tr>
+      <tr><td>Arithmetic</td><td><code>+ - * / // % **</code></td></tr>
+      <tr><td>Relational</td><td><code>== != &gt; &lt; &gt;= &lt;=</code></td></tr>
+      <tr><td>Logical</td><td><code>and or not</code></td></tr>
+      <tr><td>Assignment</td><td><code>= += -= *= …</code></td></tr>
+    </table>
+    <p>Pay special attention to <code>%</code> (remainder). Every classical cipher in Labs 02 to 04 uses it to wrap Z back round to A.</p>
+  </div>
+  <div class="codeblock" data-run="python" data-name="Module 3: operators"><pre><code class="language-python">a, b = 10, 3
+print(a / b)    # 3.333...
+print(a // b)   # 3
+print(a % b)    # 1
+print(a ** b)   # 1000
+
+print(a &gt; b and b == 3)  # True</code></pre></div>
+</section>
+
+<section id="decisions">
+  <h2>Making decisions</h2>
+  <div class="prose">
+    <p>Selection structures run different blocks of code depending on a condition. Python has the <code>if</code>, <code>if-else</code> and <code>if-elif-else</code> statements, nested <code>if</code> statements, and the one-line ternary form <code>value_if_true if condition else value_if_false</code>. Indentation defines which lines belong to each block.</p>
+  </div>
+  <div class="codeblock" data-run="python" data-name="Module 4: if, elif, else"><pre><code class="language-python">marks = 85
+
+if marks &gt;= 90:
+    print(&quot;Grade: A&quot;)
+elif marks &gt;= 80:
+    print(&quot;Grade: B&quot;)
+elif marks &gt;= 70:
+    print(&quot;Grade: C&quot;)
+else:
+    print(&quot;Grade: D&quot;)
+
+# Nested if
+x = 10
+if x &gt; 5:
+    print(&quot;x is greater than 5&quot;)
+    if x &gt; 8:
+        print(&quot;x is also greater than 8&quot;)
+
+# Ternary operator
+age = 20
+status = &quot;Adult&quot; if age &gt;= 18 else &quot;Minor&quot;
+print(status)</code></pre></div>
+  <div class="prose"><p>Two practical examples: a leap-year check, which combines <code>and</code> and <code>or</code>, and a simple login check.</p></div>
+  <div class="codeblock" data-run="python" data-name="Leap year and login"><pre><code class="language-python">year = 2024
+
+if (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0):
+    print(year, &quot;is a leap year&quot;)
+else:
+    print(year, &quot;is not a leap year&quot;)
+
+username = &quot;admin&quot;
+password = &quot;1234&quot;
+
+if username == &quot;admin&quot; and password == &quot;1234&quot;:
+    print(&quot;Login Successful&quot;)
+else:
+    print(&quot;Invalid Credentials&quot;)</code></pre></div>
+  <div class="codeblock" data-run="python" data-name="Largest of three numbers"><pre><code class="language-python">a = int(input(&quot;a: &quot;))
+b = int(input(&quot;b: &quot;))
+c = int(input(&quot;c: &quot;))
+
+largest = a
+if b &gt; largest:
+    largest = b
+if c &gt; largest:
+    largest = c
+
+print(&quot;Largest =&quot;, largest)</code></pre></div>
+</section>
+
+<section id="loops">
+  <h2>Loops</h2>
+  <div class="prose">
+    <p>Use a <code>for</code> loop when you know how many times to repeat, and a <code>while</code> loop when you repeat until a condition changes. <code>range(start, stop, step)</code> stops <em>before</em> <code>stop</code>.</p>
+  </div>
+  <div class="codeblock" data-run="python" data-name="for loops with range()"><pre><code class="language-python">for i in range(1, 6):
+    print(i)
+
+for i in range(2, 11, 2):     # even numbers
+    print(i)
+
+for i in range(10, 0, -1):    # count backwards
+    print(i)</code></pre></div>
+  <div class="codeblock" data-run="python" data-name="while loops and nested loops"><pre><code class="language-python">i = 1
+while i &lt;= 5:
+    print(i)
+    i += 1
+
+# Nested loops: small multiplication table
+for i in range(1, 4):
+    for j in range(1, 4):
+        print(i, &quot;x&quot;, j, &quot;=&quot;, i * j)
+    print(&quot;-----&quot;)</code></pre></div>
+  <div class="prose"><p><code>break</code> leaves the loop, <code>continue</code> skips to the next turn, and <code>pass</code> does nothing (a placeholder).</p></div>
+  <div class="codeblock" data-run="python" data-name="break, continue and pass"><pre><code class="language-python">for i in range(1, 6):
+    if i == 3:
+        break
+    print(&quot;break:&quot;, i)
+
+for i in range(1, 6):
+    if i == 3:
+        continue
+    print(&quot;continue:&quot;, i)
+
+for i in range(1, 6):
+    if i == 3:
+        pass  # placeholder
+    print(&quot;pass:&quot;, i)</code></pre></div>
+</section>
+
+<section id="functions">
+  <h2>Functions</h2>
+  <div class="prose">
+    <p>A function is a reusable block of code. You pass it arguments, it can return a value, parameters can have default values, and variables created inside it are local to it.</p>
+  </div>
+  <div class="codeblock" data-run="python" data-name="Module 6: functions and a prime check"><pre><code class="language-python">def add(a, b):
+    return a + b
+
+print(add(10, 20))
+
+def power(base, exp=2):
+    return base ** exp
+
+print(power(5))      # 25
+print(power(5, 3))   # 125
+
+def is_prime(n):
+    if n &lt; 2:
+        return False
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0:
+            return False
+    return True
+
+print(is_prime(29))  # True</code></pre></div>
+</section>
+
+<section id="data">
+  <h2>Lists, tuples, sets and dictionaries</h2>
+  <div class="prose">
+    <table class="data">
+      <tr><th>Type</th><th>What it is</th><th>Use it for</th></tr>
+      <tr><td>List <code>[ ]</code></td><td>Ordered and changeable</td><td>Sequences you append to, sort and slice</td></tr>
+      <tr><td>Tuple <code>( )</code></td><td>Ordered and fixed</td><td>Records that must not change, returning several values</td></tr>
+      <tr><td>Set <code>{ }</code></td><td>Unordered, unique items</td><td>Removing duplicates, membership tests, union and intersection</td></tr>
+      <tr><td>Dictionary <code>{k: v}</code></td><td>Key–value pairs</td><td>Fast lookup by key, counting</td></tr>
+    </table>
+  </div>
+  <div class="codeblock" data-run="python" data-name="Module 7: lists"><pre><code class="language-python">nums = [5, 2, 9, 1]
+nums.append(7)
+nums.sort()
+print(nums)          # [1, 2, 5, 7, 9]
+print(nums[0], nums[-1])
+print(nums[1:4])     # slicing
+
+squares = [x*x for x in range(1, 6)]
+print(squares)
+
+arr = [12, 5, 27, 9]
+mx = arr[0]
+for v in arr:
+    if v &gt; mx:
+        mx = v
+print(&quot;Max =&quot;, mx)</code></pre></div>
+  <div class="codeblock" data-run="python" data-name="Module 8: tuples"><pre><code class="language-python">point = (10, 20)
+x, y = point
+print(&quot;x =&quot;, x, &quot;y =&quot;, y)
+
+# Returning multiple values
+def min_max(lst):
+    return min(lst), max(lst)
+
+mn, mx = min_max([3, 9, 1, 6])
+print(mn, mx)</code></pre></div>
+  <div class="codeblock" data-run="python" data-name="Module 9: sets"><pre><code class="language-python">A = {1, 2, 3, 3}
+B = {3, 4, 5}
+
+print(A)           # {1, 2, 3}
+print(A | B)       # union
+print(A &amp; B)       # intersection
+print(A - B)       # difference
+
+lst = [1, 2, 2, 3, 3, 3]
+unique = list(set(lst))
+print(unique)</code></pre></div>
+  <div class="codeblock" data-run="python" data-name="Module 10: dictionaries and a frequency count"><pre><code class="language-python">student = {&quot;name&quot;: &quot;Ali&quot;, &quot;cgpa&quot;: 3.6, &quot;age&quot;: 20}
+print(student[&quot;name&quot;])
+print(student.get(&quot;dept&quot;, &quot;CS&quot;))  # safe lookup with default
+
+student[&quot;cgpa&quot;] = 3.7
+student[&quot;semester&quot;] = 3
+
+for k, v in student.items():
+    print(k, &quot;=&gt;&quot;, v)
+
+# Frequency count
+text = &quot;banana&quot;
+freq = {}
+for ch in text:
+    freq[ch] = freq.get(ch, 0) + 1
+print(freq)   # {&#x27;b&#x27;: 1, &#x27;a&#x27;: 3, &#x27;n&#x27;: 2}</code></pre></div>
+</section>
+
+<section id="strings">
+  <h2>Strings, characters and bits</h2>
+  <div class="prose">
+    <p>Ciphers work on characters as numbers. <code>ord()</code> turns a character into its code, <code>chr()</code> turns a number back into a character, and <code>format(n, "08b")</code> shows the 8 bits of a byte. You will use all three from Lab 02 onwards.</p>
+  </div>
+  <div class="codeblock" data-run="python" data-name="Module 11: string basics"><pre><code class="language-python">s = &quot;Pakistan&quot;
+print(s.upper())
+print(s.lower())
+print(s.replace(&quot;a&quot;, &quot;@&quot;))
+print(s.split(&quot;a&quot;))
+
+# Useful for the cipher labs that follow
+print(ord(&quot;A&quot;), chr(68))        # 65 D
+print(format(65, &quot;08b&quot;))        # 01000001
+print(bin(150), hex(255))</code></pre></div>
+  <div class="lab-tool">
+    <h3>Character inspector</h3>
+    <p class="hint">Type any text to see each character's code and bits, the same values <code>ord()</code> and <code>format(…, "08b")</code> give you.</p>
+    <div class="field"><label for="ci">Text</label><input type="text" id="ci" value="Hi!"></div>
+    <div class="table-scroll"><table class="data" id="ciT"></table></div>
+  </div>
+  <div class="prose">
+    <h3>Built-in functions you will use most</h3>
+    <table class="data">
+      <tr><th>Function</th><th>What it does</th></tr>
+      <tr><td><code>print()</code>, <code>input()</code></td><td>Show output, read a line typed by the user</td></tr>
+      <tr><td><code>len()</code>, <code>range()</code></td><td>Length of a sequence, a sequence of numbers</td></tr>
+      <tr><td><code>int()</code>, <code>float()</code>, <code>str()</code>, <code>bool()</code></td><td>Convert between types</td></tr>
+      <tr><td><code>ord()</code>, <code>chr()</code></td><td>Character to code point and back</td></tr>
+      <tr><td><code>bin()</code>, <code>hex()</code>, <code>format()</code></td><td>Write numbers in binary, hexadecimal or a chosen format</td></tr>
+      <tr><td><code>pow(b, e, m)</code></td><td>Fast modular exponentiation, used for Diffie–Hellman and RSA</td></tr>
+      <tr><td><code>divmod()</code>, <code>abs()</code>, <code>round()</code></td><td>Quotient and remainder, absolute value, rounding</td></tr>
+      <tr><td><code>min()</code>, <code>max()</code>, <code>sum()</code>, <code>sorted()</code></td><td>Smallest, largest, total, sorted copy</td></tr>
+      <tr><td><code>enumerate()</code>, <code>zip()</code></td><td>Index with value, pair items from two sequences</td></tr>
+      <tr><td><code>map()</code>, <code>filter()</code>, <code>any()</code>, <code>all()</code></td><td>Apply or test a function across items</td></tr>
+      <tr><td><code>type()</code>, <code>isinstance()</code></td><td>Check what kind of object something is</td></tr>
+      <tr><td><code>open()</code></td><td>Read or write a file</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="practice">
+  <h2>Practice</h2>
+  <div class="prose"><p>Use the playground below, or your own editor, for these short exercises. They prepare you for the cipher labs.</p></div>
+  <ol class="tasklist">
+    <li>Read marks from the user and print a grade: A for 85 and above, B for 70 to 84, C for 60 to 69, otherwise F.</li>
+    <li>Write <code>is_prime(n)</code> and use it to print every prime below 100.</li>
+    <li>Count how often each letter appears in a sentence, ignoring spaces and case. Print the letters from most to least common.</li>
+    <li>Write a function that shifts every letter of a word forward by 3, wrapping Z round to C. (This is the Caesar cipher in Lab 02.)</li>
+    <li>Print the 8-bit binary form of every character in your name.</li>
+  </ol>
+  <div class="codeblock" data-run="python" data-name="Playground: write anything"><pre><code class="language-python"># Write your own Python here, then press Run.
+word = &quot;HELLO&quot;
+shifted = &quot;&quot;
+for ch in word:
+    shifted += chr((ord(ch) - 65 + 3) % 26 + 65)
+print(word, &quot;-&gt;&quot;, shifted)</code></pre></div>
+  <div class="prose">
+    <h3>Further reading</h3>
+    <ul>
+      <li><a href="https://www.w3schools.com/python/">W3Schools Python tutorial</a></li>
+      <li><a href="https://www.tutorialspoint.com/python/index.htm">Tutorialspoint Python</a></li>
+      <li><a href="https://learnpython.org/">learnpython.org</a></li>
+      <li><a href="https://wesmckinney.com/book/python-builtin">Python for Data Analysis: built-in data structures</a></li>
+    </ul>
+  </div>
+</section>
+
+<nav class="pager" aria-label="Lab navigation"><a class="next" href="lab-02-caesar-polyalphabetic.html"><small>Next: Lab 02</small>Caesar and Polyalphabetic Ciphers</a></nav>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Muhammad Amjad Raza, Department of Computer Science &amp; IT, The University of Lahore.</span>
+    <span><a href="../labs/index.html">Information Security Labs</a> are free to use for learning and teaching.</span>
+  </div>
+</footer>
+<script src="../assets/vendor/prism.js"></script>
+<script src="../assets/js/site.js"></script>
+
+<script>
+(function () {
+  const inp = $("#ci"), t = $("#ciT");
+  function draw() {
+    const chars = [...inp.value].slice(0, 40);
+    t.innerHTML = "<tr><th>Character</th><th>ord()</th><th>8 bits</th><th>hex</th></tr>" +
+      chars.map(c => { const n = c.codePointAt(0); return `<tr><td class="mono">${c === " " ? "space" : Lab.esc(c)}</td><td class="mono">${n}</td><td class="mono c-cipher">${n.toString(2).padStart(8, "0")}</td><td class="mono">${n.toString(16).toUpperCase()}</td></tr>`; }).join("");
+  }
+  inp.addEventListener("input", draw); draw();
+})();
+</script>
+
+</body>
+</html>

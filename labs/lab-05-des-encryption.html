@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 05: DES Encryption | Information Security Labs</title>
+<meta name="description" content="Follow a 64-bit block through the initial permutation, 16 Feistel rounds and the final permutation.">
+<meta name="theme-color" content="#15202c">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;})();</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#d2ae5a" stroke-width="2.5"/><circle cx="16" cy="16" r="5" fill="#d2ae5a"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(0 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(30 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(60 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(90 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(120 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(150 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(180 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(210 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(240 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(270 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(300 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(330 16 16)"/></svg><span>Amjad Raza</span> <small>Information Security Labs</small></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../labs/index.html" aria-current="page">Security labs</a>
+      <a href="../index.html#research">Research</a>
+      <a href="../index.html#publications">Publications</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Switch theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+<div class="lab-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html#labs">All labs</a> / Modern cryptography</div>
+    <span class="lab-no">Lab 05</span>
+    <h1>DES Encryption</h1>
+    <p class="summary">Follow a 64-bit block through the initial permutation, 16 Feistel rounds and the final permutation.</p>
+    <dl class="facts">
+      <div><dt>Part</dt><dd>Modern cryptography</dd></div>
+      <div><dt>You will use</dt><dd>Python 3</dd></div>
+      <div><dt>Try it here</dt><dd>Round-by-round DES</dd></div>
+    </dl>
+  </div>
+</div>
+<div class="wrap lab-layout">
+  <nav class="toc" aria-label="On this page"><ol>
+<li><a href="#aim">Aim and theory</a></li>
+<li><a href="#explorer">Round-by-round DES</a></li>
+<li><a href="#code">Python: the lab program</a></li>
+<li><a href="#tasks">Outcomes, report and viva</a></li>
+  </ol></nav>
+  <div class="lab-main">
+<section id="aim">
+  <h2>Aim and theory</h2>
+  <div class="prose">
+    <p><b>Aim.</b> Implement the Data Encryption Standard (DES) encryption algorithm and understand symmetric, block-cipher cryptography.</p>
+    <p>DES is a <strong>symmetric block cipher</strong>: it encrypts data in 64-bit blocks with a secret key, and the same key decrypts. The key is written as 64 bits, but every eighth bit is a parity bit, so only 56 bits are secret.</p>
+    <p>DES uses a <strong>Feistel structure</strong> of 16 rounds. The block is split into a left half L and a right half R of 32 bits each, and every round does:</p>
+    <div class="formula">Lᵢ = Rᵢ₋₁
+Rᵢ = Lᵢ₋₁ ⊕ f(Rᵢ₋₁, Kᵢ)</div>
+    <p>The round function <i>f</i> expands R from 32 to 48 bits (expansion E), XORs it with the 48-bit round key Kᵢ, passes the result through eight S-boxes (6 bits in, 4 bits out each) and finally permutes the 32 bits (permutation P). The S-boxes are the only non-linear step and give DES its strength.</p>
+    <p>The whole cipher is: Initial Permutation (IP), 16 rounds, swap the halves, Final Permutation (FP = IP⁻¹). The 16 round keys come from the main key through PC-1, left rotations of two 28-bit halves C and D, and PC-2.</p>
+  </div>
+</section>
+
+<section id="explorer">
+  <h2>Round-by-round DES</h2>
+  <div class="lab-tool">
+    <h3>Encrypt one block</h3>
+    <p class="hint">Values are hexadecimal, 16 digits = 64 bits. The defaults are the classic textbook example, whose answer is <span class="mono">85E813540F0AB405</span>. Click any round to see inside it.</p>
+    <div class="row">
+      <div class="field"><label for="dPt">Plaintext (hex)</label><input type="text" id="dPt" value="0123456789ABCDEF" maxlength="16"></div>
+      <div class="field"><label for="dKey">Key (hex)</label><input type="text" id="dKey" value="133457799BBCDFF1" maxlength="16"></div>
+      <div class="field"><label for="dTxt">Or type up to 8 characters</label><input type="text" id="dTxt" maxlength="8" placeholder="e.g. Security"></div>
+    </div>
+    <div class="stats" id="dStats"></div>
+    <div class="table-scroll"><table class="data" id="dRounds"></table></div>
+    <h3 id="dDetailH" style="margin-top:1.5rem"></h3>
+    <div id="dDetail"></div>
+  </div>
+
+  <div class="lab-tool">
+    <h3>Key schedule</h3>
+    <p class="hint">PC-1 drops the 8 parity bits and splits the key into C₀ and D₀. Each round rotates both halves left by 1 or 2 places, and PC-2 picks 48 of the 56 bits as the round key.</p>
+    <div class="table-scroll"><table class="data" id="dKs"></table></div>
+  </div>
+
+  <div class="lab-tool">
+    <h3>Avalanche effect</h3>
+    <p class="hint">Click any plaintext bit to flip it. A good cipher changes about half of the 64 output bits, and the chart shows how the difference spreads round by round.</p>
+    <div id="avBits" style="display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:2px;font-family:var(--mono);max-width:560px;margin-bottom:1rem"></div>
+    <div class="stats" id="avStats"></div>
+    <div id="avChart"></div>
+  </div>
+</section>
+
+<section id="code">
+  <h2>Python: the lab program</h2>
+  <div class="prose">
+    <p><b>Task.</b> Write a Python program that encrypts a fixed 64-bit plaintext with a 64-bit key (56 effective bits), runs 16 rounds and prints the ciphertext in binary. The program offers a fixed key or a random key.</p>
+    <p>Algorithm: take a 64-bit plaintext, choose a 64-bit key, split the plaintext into two 32-bit halves, then run 16 Feistel rounds (make a round key, apply the round function, XOR, swap) and join the halves.</p>
+  </div>
+  <div class="note">
+    <p><b>This program is a simplified Feistel network.</b> It keeps the DES structure (two halves, 16 rounds, XOR and swap) but its round function is a single XOR, the round keys are the key shifted right by <i>i</i> bits, and there are no IP, S-boxes or FP. That makes it easy to follow, but its output is not real DES. Use the tool above to see real DES on the same values.</p>
+  </div>
+  <div class="note fix">
+    <p><b>Corrected sample output.</b> With the fixed key (enter 1 when asked), this program prints<br><span class="mono" style="word-break:break-all">1100001011110110000110011001011000111001001110000100001100101100</span><br>The printed manual shows a different value. Real DES of the same plaintext and key is <span class="mono">7EBF449323FAFAF8</span> in hex.</p>
+  </div>
+  <div class="codeblock" data-run="python" data-name="des_encryption.py"><pre><code class="language-python">import random
+def xor_bits(a, b):
+    return a ^ b
+def round_function(right, key):
+    return xor_bits(right, key)
+# ---------------- KEY OPTION ----------------
+# 1 = Fixed Key
+# 2 = Random Key Generation
+choice = input(&quot;Enter 1 for fixed key or 2 for random key: &quot;)
+if choice == &quot;1&quot;:
+    key = int(
+        &quot;0001001100110100010101110111100110011011101111001101111111110001&quot;, 2)
+else:
+    key = random.getrandbits(64)
+# 64-bit plaintext
+plaintext = int(
+    &quot;0001001000110100010101100111100010011010101111001101111011110001&quot;, 2)
+left = (plaintext &gt;&gt; 32) &amp; 0xFFFFFFFF
+right = plaintext &amp; 0xFFFFFFFF
+print(&quot;Plaintext (Binary):&quot;, format(plaintext, &#x27;064b&#x27;))
+print(&quot;Key (Binary):&quot;, format(key, &#x27;064b&#x27;))
+# 16 DES rounds
+for i in range(16):
+    round_key = (key &gt;&gt; i) &amp; 0xFFFFFFFF
+    temp = right
+    right = xor_bits(left, round_function(right, round_key))
+    left = temp
+ciphertext = (right &lt;&lt; 32) | left
+print(&quot;Encrypted Ciphertext (Binary):&quot;, format(ciphertext, &#x27;064b&#x27;))</code></pre></div>
+</section>
+
+<section id="tasks">
+  <h2>Outcomes, report and viva</h2>
+  <div class="prose">
+    <h3>Expected outcomes</h3>
+    <ul>
+      <li>Understanding of block cipher encryption</li>
+      <li>Familiarity with the Feistel structure</li>
+      <li>Insight into how multiple rounds improve security</li>
+    </ul>
+    <h3>Lab report requirements</h3>
+    <ol class="tasklist">
+      <li>Screenshot of the encryption output.</li>
+      <li>Python source code.</li>
+      <li>Observations on DES rounds and the XOR operation. Use the avalanche tool: how many rounds does it take before about half the bits differ?</li>
+    </ol>
+    <h3>Viva questions</h3>
+  </div>
+  <details class="viva"><summary>Why does DES use multiple rounds instead of a single transformation?</summary><div>One round only changes half of the block and is easy to reverse without the key. Repeating rounds with different subkeys spreads every input and key bit across the whole output (diffusion) and mixes them non-linearly (confusion). The avalanche chart shows that a single changed bit affects about half of the output only after several rounds.</div></details>
+  <details class="viva"><summary>What is the role of the Feistel structure in DES?</summary><div>It lets the round function f be any function, even one that cannot be inverted, while the whole round can still be undone: Lᵢ₋₁ = Rᵢ ⊕ f(Lᵢ, Kᵢ). So the same hardware or code encrypts and decrypts, only with the subkeys in reverse order.</div></details>
+  <details class="viva"><summary>Why is DES classified as a symmetric key algorithm?</summary><div>The same secret key is used to encrypt and to decrypt, so sender and receiver must both have it.</div></details>
+</section>
+
+<nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-04-vigenere-rail-fence.html"><small>Previous: Lab 04</small>Vigenère and Rail Fence Ciphers</a><a class="next" href="lab-06-des-decryption.html"><small>Next: Lab 06</small>DES Decryption</a></nav>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Muhammad Amjad Raza, Department of Computer Science &amp; IT, The University of Lahore.</span>
+    <span><a href="../labs/index.html">Information Security Labs</a> are free to use for learning and teaching.</span>
+  </div>
+</footer>
+<script src="../assets/vendor/prism.js"></script>
+<script src="../assets/js/site.js"></script>
+
+<script src="../assets/js/des.js"></script>
+<script>
+(function () {
+  let sel = 1;
+  const pt = $("#dPt"), key = $("#dKey"), txt = $("#dTxt");
+  function vals() { return [DES.clean(pt.value).padEnd(16, "0").slice(0, 16), DES.clean(key.value).padEnd(16, "0").slice(0, 16)]; }
+  function draw() {
+    const [p, k] = vals();
+    const res = DES.run(p, k, "enc");
+    $("#dStats").innerHTML = `<div class="stat"><b class="c-plain">${p}</b><span>Plaintext</span></div><div class="stat"><b class="c-key">${k}</b><span>Key</span></div><div class="stat"><b class="c-cipher">${res.outHex}</b><span>Ciphertext</span></div>`;
+    $("#dRounds").innerHTML = DESView.roundsTable(res, sel, "") + `<tr><td class="c-dim">After swap and FP</td><td></td><td colspan="2" class="mono c-cipher">${res.outHex}</td></tr>`;
+    $$("#dRounds tr[data-round]").forEach(tr => tr.addEventListener("click", () => { sel = +tr.dataset.round; draw(); }));
+    $("#dDetailH").textContent = `Inside round ${sel}`;
+    $("#dDetail").innerHTML = DESView.roundDetail(res.rounds[sel - 1]);
+    const ks = res.ks;
+    $("#dKs").innerHTML = `<tr><th>Round</th><th>Left shift</th><th>C (28 bits)</th><th>D (28 bits)</th><th>Kᵢ = PC-2(C D)</th></tr><tr><td class="c-dim">PC-1</td><td></td><td class="mono">${DESView.group(ks.C0, 7)}</td><td class="mono">${DESView.group(ks.D0, 7)}</td><td></td></tr>` +
+      ks.rounds.map((r, i) => `<tr><td>${i + 1}</td><td>${r.shift}</td><td class="mono">${DESView.group(r.C, 7)}</td><td class="mono">${DESView.group(r.D, 7)}</td><td class="mono c-key">${DES.bitsToHex(r.K)}</td></tr>`).join("");
+    drawAv();
+  }
+  let flip = new Set([63]);
+  function drawAv() {
+    const [p, k] = vals();
+    const bits = DES.hexToBits(p).split("");
+    const fb = bits.map((b, i) => (flip.has(i) ? (b === "0" ? "1" : "0") : b));
+    $("#avBits").innerHTML = fb.map((b, i) => `<button type="button" data-i="${i}" aria-label="Bit ${i + 1}" style="font:inherit;font-size:.8rem;padding:.2rem 0;border-radius:3px;cursor:pointer;border:1px solid ${flip.has(i) ? "var(--rose)" : "var(--ink-3)"};background:var(--ink);color:${flip.has(i) ? "var(--rose)" : "var(--paper-dim)"}">${b}</button>`).join("");
+    $$("#avBits button").forEach(b => b.addEventListener("click", () => { const i = +b.dataset.i; flip.has(i) ? flip.delete(i) : flip.add(i); drawAv(); }));
+    const a = DES.run(p, k), b = DES.run(DES.bitsToHex(fb.join("")), k);
+    const per = a.rounds.map((r, i) => DES.diffCount(r.L + r.R, b.rounds[i].L + b.rounds[i].R));
+    const total = DES.diffCount(a.output, b.output);
+    $("#avStats").innerHTML = `<div class="stat"><b>${flip.size}</b><span>Plaintext bits flipped</span></div><div class="stat"><b class="c-cipher">${DES.bitsToHex(b.output)}</b><span>New ciphertext</span></div><div class="stat"><b>${total} / 64</b><span>Ciphertext bits changed</span></div>`;
+    $("#avChart").innerHTML = '<label>Bits different after each round</label><div style="display:grid;grid-template-columns:repeat(16,1fr);gap:4px;align-items:end;height:120px">' +
+      per.map(n => `<div title="${n} bits" style="height:${(n / 64) * 100}%;min-height:2px;background:var(--rose);border-radius:2px 2px 0 0"></div>`).join("") +
+      '</div><div style="display:grid;grid-template-columns:repeat(16,1fr);gap:4px;text-align:center;font-size:.75rem;color:var(--paper-dim);margin-top:4px">' + per.map((n, i) => `<span>${i + 1}<br>${n}</span>`).join("") + "</div>";
+  }
+  [pt, key].forEach(el => el.addEventListener("input", () => { txt.value = ""; draw(); }));
+  txt.addEventListener("input", () => { pt.value = DES.textToHex(txt.value); draw(); });
+  draw();
+})();
+</script>
+
+</body>
+</html>

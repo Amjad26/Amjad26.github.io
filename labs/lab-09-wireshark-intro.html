@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 09: Wireshark: Getting Started | Information Security Labs</title>
+<meta name="description" content="Capture packets, filter for HTTP and read a GET request layer by layer.">
+<meta name="theme-color" content="#15202c">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;})();</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#d2ae5a" stroke-width="2.5"/><circle cx="16" cy="16" r="5" fill="#d2ae5a"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(0 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(30 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(60 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(90 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(120 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(150 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(180 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(210 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(240 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(270 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(300 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(330 16 16)"/></svg><span>Amjad Raza</span> <small>Information Security Labs</small></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../labs/index.html" aria-current="page">Security labs</a>
+      <a href="../index.html#research">Research</a>
+      <a href="../index.html#publications">Publications</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Switch theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+<div class="lab-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html#labs">All labs</a> / Network security</div>
+    <span class="lab-no">Lab 09</span>
+    <h1>Wireshark: Getting Started</h1>
+    <p class="summary">Capture packets, filter for HTTP and read a GET request layer by layer.</p>
+    <dl class="facts">
+      <div><dt>Part</dt><dd>Network security</dd></div>
+      <div><dt>You will use</dt><dd>Wireshark</dd></div>
+      <div><dt>Try it here</dt><dd>Practice capture</dd></div>
+    </dl>
+  </div>
+</div>
+<div class="wrap lab-layout">
+  <nav class="toc" aria-label="On this page"><ol>
+<li><a href="#objectives">Objectives and outcome</a></li>
+<li><a href="#sniffer">What a packet sniffer does</a></li>
+<li><a href="#practice">Practice capture</a></li>
+<li><a href="#testrun">Taking Wireshark for a test run</a></li>
+<li><a href="#tasks">Home tasks</a></li>
+  </ol></nav>
+  <div class="lab-main">
+<section id="objectives">
+  <h2>Objectives and outcome</h2>
+  <div class="prose">
+    <ul>
+      <li>Get familiar with Wireshark.</li>
+      <li>Make some simple packet captures and observations.</li>
+    </ul>
+    <p>By the end you will understand what a packet sniffer does and be able to dig into network protocols to see them "in action".</p>
+  </div>
+</section>
+
+<section id="sniffer">
+  <h2>What a packet sniffer does</h2>
+  <div class="prose">
+    <p>You understand network protocols much better when you watch the messages two programs exchange. The tool for this is a <strong>packet sniffer</strong>. It has two parts:</p>
+    <ul>
+      <li>The <b>packet capture library</b> receives a copy of every link-layer frame (for example every Ethernet frame) your computer sends or receives. Because every protocol's messages travel inside frames, capturing frames captures everything.</li>
+      <li>The <b>packet analyser</b> understands the structure of each protocol and displays every field. For an HTTP request, it finds the Ethernet frame, takes the IP datagram out of it, the TCP segment out of that, and finally the HTTP message.</li>
+    </ul>
+    <p>Wireshark is a free packet analyser that runs on Windows, macOS and Linux. Download it from <a href="https://www.wireshark.org/download.html">wireshark.org</a>; the capture library (libpcap or Npcap) is installed with it.</p>
+    <h3>The Wireshark window</h3>
+    <table class="data">
+      <tr><th>Part</th><th>What it shows</th></tr>
+      <tr><td>Command menus</td><td>File (save or open captures, exit) and Capture (start and stop capturing, choose interfaces).</td></tr>
+      <tr><td>Packet list</td><td>One line per captured packet: number, time, source and destination address, protocol and a short summary.</td></tr>
+      <tr><td>Packet details</td><td>The selected packet's fields, layer by layer (frame, Ethernet, IP, TCP or UDP, application). Click a layer to expand it.</td></tr>
+      <tr><td>Packet bytes</td><td>The whole frame in hexadecimal and ASCII.</td></tr>
+      <tr><td>Display filter</td><td>Type a protocol name or expression (for example <code>http</code>) to show only matching packets.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="practice">
+  <h2>Practice capture</h2>
+  <div class="lab-tool">
+    <h3>A capture of the test run</h3>
+    <p class="hint">This is a realistic capture of a browser loading the lab page, so you can practise before using Wireshark. Type a display filter and press Enter, then click a packet. Try <code>http</code>, <code>dns</code>, <code>tcp.port == 80</code> or <code>ip.addr == 128.119.245.12 &amp;&amp; tcp</code>.</p>
+    <div class="inline" style="margin-bottom:1rem">
+      <input type="text" id="wsFilter" placeholder="Apply a display filter" style="flex:1;min-width:220px" aria-label="Display filter">
+      <button class="btn small" type="button" id="wsApply">Apply</button>
+      <button class="btn ghost small" type="button" id="wsClear">Clear</button>
+      <span id="wsMsg" style="font-size:var(--step--1)"></span>
+    </div>
+    <div class="table-scroll" style="max-height:19rem;overflow:auto;border:1px solid var(--ink-3);border-radius:var(--r-sm)"><table class="data" id="wsList" style="margin:0"></table></div>
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;margin-top:1rem" class="ws-panes">
+      <div><label>Packet details</label><div id="wsTree" class="out" style="white-space:normal;word-break:normal;font-size:.82rem;max-height:24rem;overflow:auto"></div></div>
+      <div><label>Packet bytes</label><pre id="wsHex" class="out" style="font-size:.78rem;max-height:24rem;overflow:auto;white-space:pre;word-break:normal"></pre></div>
+    </div>
+    <style>@media (max-width:860px){.ws-panes{grid-template-columns:minmax(0,1fr) !important}} #wsList tr.pk{cursor:pointer} #wsList tr.pk.sel{background:var(--ink-3)} #wsTree details{margin-left:.2rem} #wsTree summary{cursor:pointer} #wsTree .f{padding-left:1.2rem;font-family:var(--mono);color:var(--paper-dim)}</style>
+  </div>
+  <div class="prose">
+    <p>Click the HTTP GET packet and open each layer. The GET message is inside a TCP segment, which is inside an IP datagram, which is inside an Ethernet frame. This nesting is called <strong>encapsulation</strong>.</p>
+  </div>
+</section>
+
+<section id="testrun">
+  <h2>Taking Wireshark for a test run</h2>
+  <div class="prose">
+    <p>A wired Ethernet connection is best for this first lab, but wireless also works.</p>
+  </div>
+  <ol class="tasklist">
+    <li>Open your web browser.</li>
+    <li>Start Wireshark. It is not capturing yet.</li>
+    <li>From the <b>Capture</b> menu choose <b>Interfaces</b> (in newer versions, the interface list is on the start screen). You will see your computer's network interfaces and how many packets each has seen.</li>
+    <li>Start capturing on the interface that is carrying traffic (the one whose packet count is rising).</li>
+    <li>Leave the capture running. The packet list fills up as packets arrive.</li>
+    <li>In the browser, open <a href="http://gaia.cs.umass.edu/wireshark-labs/INTRO-wireshark-file1.html">http://gaia.cs.umass.edu/wireshark-labs/INTRO-wireshark-file1.html</a>. Your browser exchanges HTTP messages with the server at gaia.cs.umass.edu, and Wireshark captures the frames that carry them.</li>
+    <li>When the page (a one-line congratulations message) has loaded, stop the capture from the <b>Capture</b> menu.</li>
+    <li>Type <code>http</code> (lower case) into the display filter and apply it. Only HTTP messages remain in the packet list.</li>
+    <li>Find the HTTP GET message sent from your computer to gaia.cs.umass.edu and select it. The details pane shows the Ethernet frame, IP datagram, TCP segment and HTTP message.</li>
+    <li>Exit Wireshark.</li>
+  </ol>
+</section>
+
+<section id="tasks">
+  <h2>Home tasks</h2>
+  <div class="prose"><p>Answer these from <em>your own</em> capture. You can practise first with the capture above, but your values will differ.</p></div>
+  <ol class="tasklist">
+    <li>List three different protocols that appear in the Protocol column of the unfiltered packet list from step 7.</li>
+    <li>How long did it take from when the HTTP GET message was sent until the HTTP OK reply was received? (The Time column shows seconds since the capture began. To show time of day instead, choose View → Time Display Format → Time of Day.)</li>
+    <li>What is the IP address of gaia.cs.umass.edu (also known as www-net.cs.umass.edu)? What is the IP address of your computer?</li>
+    <li>Print the two HTTP messages (GET and OK) from question 2. Choose File → Print, select "Selected packet only" and "As displayed", then OK.</li>
+  </ol>
+</section>
+
+<nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-08-rsa.html"><small>Previous: Lab 08</small>RSA Key Generation, Encryption and Decryption</a><a class="next" href="lab-10-wireshark-http.html"><small>Next: Lab 10</small>Wireshark: HTTP</a></nav>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Muhammad Amjad Raza, Department of Computer Science &amp; IT, The University of Lahore.</span>
+    <span><a href="../labs/index.html">Information Security Labs</a> are free to use for learning and teaching.</span>
+  </div>
+</footer>
+<script src="../assets/vendor/prism.js"></script>
+<script src="../assets/js/site.js"></script>
+
+<script>
+(function () {
+  // ---- tiny packet builder: real bytes, real header layouts ----
+  const ip2b = s => s.split(".").map(Number);
+  const mac2b = s => s.split(":").map(h => parseInt(h, 16));
+  const u16 = n => [(n >> 8) & 255, n & 255];
+  const u32 = n => [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255];
+  const str = s => [...new TextEncoder().encode(s)];
+  function csum(bytes) { let s = 0; for (let i = 0; i < bytes.length; i += 2) s += (bytes[i] << 8) + (bytes[i + 1] || 0); while (s >> 16) s = (s & 0xffff) + (s >> 16); return (~s) & 0xffff; }
+  const PC = { ip: "192.168.1.104", mac: "3c:52:82:1a:9f:4e" }, GW = { ip: "192.168.1.1", mac: "00:1e:58:b3:62:10" };
+  const GAIA = "128.119.245.12", DNS = "192.168.1.1";
+  let ipId = 0x3a10;
+  function ipv4(src, dst, proto, payload, ttl = 64) {
+    const total = 20 + payload.length;
+    const h = [0x45, 0, ...u16(total), ...u16(ipId++), 0x40, 0, ttl, proto, 0, 0, ...ip2b(src), ...ip2b(dst)];
+    const c = csum(h); h[10] = c >> 8; h[11] = c & 255;
+    return { bytes: h.concat(payload), hdr: { ver: 4, ihl: 20, total, id: ipId - 1, ttl, proto, csum: c, src, dst } };
+  }
+  function tcp(sp, dp, seq, ack, flags, payload = [], win = 64240) {
+    const fl = { FIN: 1, SYN: 2, RST: 4, PSH: 8, ACK: 16 };
+    let f = 0; flags.split(",").forEach(x => (f |= fl[x.trim()] || 0));
+    const h = [...u16(sp), ...u16(dp), ...u32(seq), ...u32(ack), 0x50, f, ...u16(win), 0, 0, 0, 0];
+    return { bytes: h.concat(payload), hdr: { sp, dp, seq, ack, flags, win, len: payload.length } };
+  }
+  function udp(sp, dp, payload) { return { bytes: [...u16(sp), ...u16(dp), ...u16(8 + payload.length), 0, 0].concat(payload), hdr: { sp, dp, len: 8 + payload.length } }; }
+  function eth(src, dst, type, payload) { return mac2b(dst).concat(mac2b(src), u16(type), payload); }
+  function dnsMsg(id, q, answer) {
+    const name = q.split(".").flatMap(l => [l.length, ...str(l)]).concat([0]);
+    let b = [...u16(id), answer ? 0x81 : 0x01, answer ? 0x80 : 0x00, 0, 1, 0, answer ? 1 : 0, 0, 0, 0, 0, ...name, 0, 1, 0, 1];
+    if (answer) b = b.concat([0xc0, 0x0c, 0, 1, 0, 1, ...u32(3600), 0, 4, ...ip2b(answer)]);
+    return b;
+  }
+  const BODY = "<html>\nCongratulations!  You've downloaded the first Wireshark lab file!\n</html>\n";
+  const GET = "GET /wireshark-labs/INTRO-wireshark-file1.html HTTP/1.1\r\nHost: gaia.cs.umass.edu\r\nConnection: keep-alive\r\nUpgrade-Insecure-Requests: 1\r\nUser-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36\r\nAccept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\r\nAccept-Encoding: gzip, deflate\r\nAccept-Language: en-US,en;q=0.9\r\n\r\n";
+  const OK = `HTTP/1.1 200 OK\r\nDate: Tue, 10 Feb 2026 09:14:27 GMT\r\nServer: Apache/2.4.6 (CentOS) OpenSSL/1.0.2k-fips PHP/7.4.33 mod_perl/2.0.11 Perl/v5.16.3\r\nLast-Modified: Tue, 10 Feb 2026 06:59:01 GMT\r\nETag: "51-64a5c3f4a1b2c"\r\nAccept-Ranges: bytes\r\nContent-Length: ${BODY.length}\r\nKeep-Alive: timeout=5, max=100\r\nConnection: Keep-Alive\r\nContent-Type: text/html; charset=UTF-8\r\n\r\n${BODY}`;
+  const FAV = "GET /favicon.ico HTTP/1.1\r\nHost: gaia.cs.umass.edu\r\nConnection: keep-alive\r\nUser-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36\r\nAccept: image/avif,image/webp,image/*,*/*;q=0.8\r\nReferer: http://gaia.cs.umass.edu/wireshark-labs/INTRO-wireshark-file1.html\r\n\r\n";
+  const NF = "HTTP/1.1 404 Not Found\r\nDate: Tue, 10 Feb 2026 09:14:27 GMT\r\nServer: Apache/2.4.6 (CentOS)\r\nContent-Length: 209\r\nContent-Type: text/html; charset=iso-8859-1\r\n\r\n";
+
+  const P = [];
+  function add(t, src, dst, proto, info, frame, layers) { P.push({ no: P.length + 1, t, src, dst, proto, info, frame, layers }); }
+  function ipPkt(t, fromPC, remote, l4name, l4, appName, info, ttl) {
+    const s = fromPC ? PC.ip : remote, d = fromPC ? remote : PC.ip;
+    const ip = ipv4(s, d, l4name === "UDP" ? 17 : 6, l4.bytes, ttl || (fromPC ? 64 : 47));
+    const frame = eth(fromPC ? PC.mac : GW.mac, fromPC ? GW.mac : PC.mac, 0x0800, ip.bytes);
+    add(t, s, d, appName || l4name, info, frame, { eth: { src: fromPC ? PC.mac : GW.mac, dst: fromPC ? GW.mac : PC.mac, type: "IPv4 (0x0800)" }, ip: ip.hdr, l4name, l4: l4.hdr, app: appName });
+  }
+  // ARP
+  (function () {
+    const arp = (op, smac, sip, tmac, tip) => [0, 1, 8, 0, 6, 4, 0, op, ...mac2b(smac), ...ip2b(sip), ...mac2b(tmac), ...ip2b(tip)];
+    add(0.000000, PC.mac.replace(/:/g, ":"), "Broadcast", "ARP", "Who has 192.168.1.1? Tell 192.168.1.104", eth(PC.mac, "ff:ff:ff:ff:ff:ff", 0x0806, arp(1, PC.mac, PC.ip, "00:00:00:00:00:00", GW.ip)), { eth: { src: PC.mac, dst: "ff:ff:ff:ff:ff:ff", type: "ARP (0x0806)" }, arp: { op: "request (1)", smac: PC.mac, sip: PC.ip, tmac: "00:00:00:00:00:00", tip: GW.ip } });
+    add(0.001382, GW.mac, PC.mac, "ARP", "192.168.1.1 is at 00:1e:58:b3:62:10", eth(GW.mac, PC.mac, 0x0806, arp(2, GW.mac, GW.ip, PC.mac, PC.ip)), { eth: { src: GW.mac, dst: PC.mac, type: "ARP (0x0806)" }, arp: { op: "reply (2)", smac: GW.mac, sip: GW.ip, tmac: PC.mac, tip: PC.ip } });
+  })();
+  ipPkt(0.412906, true, "203.0.113.50", "TCP", tcp(51544, 443, 2231780011, 918273645, "PSH,ACK", new Array(39).fill(23)), "TLSv1.3", "Application Data");
+  ipPkt(0.458113, false, "203.0.113.50", "TCP", tcp(443, 51544, 918273645, 2231780050, "ACK"), "TCP", "443 → 51544 [ACK] Seq=1 Ack=40 Win=501 Len=0");
+  ipPkt(1.203441, true, DNS, "UDP", udp(60211, 53, dnsMsg(0x4f2a, "gaia.cs.umass.edu")), "DNS", "Standard query 0x4f2a A gaia.cs.umass.edu");
+  ipPkt(1.239870, false, DNS, "UDP", udp(53, 60211, dnsMsg(0x4f2a, "gaia.cs.umass.edu", GAIA)), "DNS", "Standard query response 0x4f2a A gaia.cs.umass.edu A 128.119.245.12", 64);
+  ipPkt(1.241032, true, GAIA, "TCP", tcp(51612, 80, 1000, 0, "SYN"), "TCP", "51612 → 80 [SYN] Seq=0 Win=64240 Len=0");
+  ipPkt(1.462318, false, GAIA, "TCP", tcp(80, 51612, 5000, 1001, "SYN,ACK", [], 29200), "TCP", "80 → 51612 [SYN, ACK] Seq=0 Ack=1 Win=29200 Len=0");
+  ipPkt(1.462501, true, GAIA, "TCP", tcp(51612, 80, 1001, 5001, "ACK"), "TCP", "51612 → 80 [ACK] Seq=1 Ack=1 Win=64240 Len=0");
+  ipPkt(1.463119, true, GAIA, "TCP", tcp(51612, 80, 1001, 5001, "PSH,ACK", str(GET)), "HTTP", "GET /wireshark-labs/INTRO-wireshark-file1.html HTTP/1.1");
+  ipPkt(1.684772, false, GAIA, "TCP", tcp(80, 51612, 5001, 1001 + GET.length, "ACK", [], 237), "TCP", `80 → 51612 [ACK] Seq=1 Ack=${1 + GET.length} Win=237 Len=0`);
+  ipPkt(1.685940, false, GAIA, "TCP", tcp(80, 51612, 5001, 1001 + GET.length, "PSH,ACK", str(OK), 237), "HTTP", "HTTP/1.1 200 OK  (text/html)");
+  ipPkt(1.732215, true, GAIA, "TCP", tcp(51612, 80, 1001 + GET.length, 5001 + OK.length, "ACK"), "TCP", `51612 → 80 [ACK] Seq=${1 + GET.length} Ack=${1 + OK.length} Win=64240 Len=0`);
+  ipPkt(1.780402, true, GAIA, "TCP", tcp(51612, 80, 1001 + GET.length, 5001 + OK.length, "PSH,ACK", str(FAV)), "HTTP", "GET /favicon.ico HTTP/1.1");
+  ipPkt(2.001766, false, GAIA, "TCP", tcp(80, 51612, 5001 + OK.length, 1001 + GET.length + FAV.length, "PSH,ACK", str(NF), 245), "HTTP", "HTTP/1.1 404 Not Found  (text/html)");
+  ipPkt(2.047190, true, GAIA, "TCP", tcp(51612, 80, 1001 + GET.length + FAV.length, 5001 + OK.length + NF.length, "ACK"), "TCP", "51612 → 80 [ACK] Seq=… Ack=… Win=64240 Len=0");
+  (function () { // SSDP multicast, a typical background packet
+    const pl = str("M-SEARCH * HTTP/1.1\r\nHOST: 239.255.255.250:1900\r\nMAN: \"ssdp:discover\"\r\nMX: 1\r\nST: urn:dial-multicast:google-com:service:dial:1\r\n\r\n");
+    const u = udp(58123, 1900, pl); const ip = ipv4(PC.ip, "239.255.255.250", 17, u.bytes, 1);
+    add(2.512334, PC.ip, "239.255.255.250", "SSDP", "M-SEARCH * HTTP/1.1", eth(PC.mac, "01:00:5e:7f:ff:fa", 0x0800, ip.bytes), { eth: { src: PC.mac, dst: "01:00:5e:7f:ff:fa", type: "IPv4 (0x0800)" }, ip: ip.hdr, l4name: "UDP", l4: u.hdr, app: "SSDP" });
+  })();
+
+  // ---- display filter ----
+  function has(p, proto) {
+    const L = p.layers; proto = proto.toLowerCase();
+    if (proto === "eth") return true;
+    if (proto === "arp") return !!L.arp;
+    if (proto === "ip") return !!L.ip;
+    if (proto === "tcp") return L.l4name === "TCP";
+    if (proto === "udp") return L.l4name === "UDP";
+    if (proto === "http") return L.app === "HTTP";
+    if (proto === "dns") return L.app === "DNS";
+    if (proto === "tls") return L.app === "TLSv1.3";
+    if (proto === "ssdp") return L.app === "SSDP";
+    if (proto === "http.request") return L.app === "HTTP" && /^GET|^POST/.test(p.info);
+    if (proto === "http.response") return L.app === "HTTP" && /^HTTP\//.test(p.info);
+    throw new Error(`"${proto}" is not a field this practice capture knows. Try http, tcp, udp, dns, arp, ip.addr == …`);
+  }
+  function term(p, t) {
+    t = t.trim();
+    if (t.startsWith("!")) return !term(p, t.slice(1));
+    const m = t.match(/^([\w.]+)\s*(==|!=)\s*([\w.:]+)$/);
+    if (!m) { if (/^[\w.]+$/.test(t)) return has(p, t); throw new Error(`Cannot read "${t}".`); }
+    const [, f, op, v] = m; const L = p.layers;
+    let vals;
+    if (f === "ip.addr") vals = L.ip ? [L.ip.src, L.ip.dst] : [];
+    else if (f === "ip.src") vals = L.ip ? [L.ip.src] : [];
+    else if (f === "ip.dst") vals = L.ip ? [L.ip.dst] : [];
+    else if (/^(tcp|udp)\.port$/.test(f)) vals = L.l4 && L.l4name.toLowerCase() === f.split(".")[0] ? [String(L.l4.sp), String(L.l4.dp)] : [];
+    else if (/^(tcp|udp)\.srcport$/.test(f)) vals = L.l4 && L.l4name.toLowerCase() === f.split(".")[0] ? [String(L.l4.sp)] : [];
+    else if (/^(tcp|udp)\.dstport$/.test(f)) vals = L.l4 && L.l4name.toLowerCase() === f.split(".")[0] ? [String(L.l4.dp)] : [];
+    else if (f === "eth.addr") vals = [L.eth.src, L.eth.dst];
+    else throw new Error(`"${f}" is not supported in this practice capture.`);
+    const hit = vals.includes(v);
+    return op === "==" ? hit : (vals.length > 0 && !hit);
+  }
+  const match = (p, expr) => expr.split(/\|\||\bor\b/).some(a => a.split(/&&|\band\b/).every(t => term(p, t.replace(/\bnot\s+/, "!"))));
+
+  let shown = P, sel = null;
+  const colors = { HTTP: "rgba(108,193,178,.16)", TCP: "rgba(120,150,210,.12)", DNS: "rgba(169,155,230,.16)", ARP: "rgba(210,174,90,.18)", "TLSv1.3": "rgba(120,170,190,.10)", SSDP: "rgba(190,150,210,.12)" };
+  function list() {
+    $("#wsList").innerHTML = '<tr><th>No.</th><th>Time</th><th>Source</th><th>Destination</th><th>Protocol</th><th>Length</th><th>Info</th></tr>' +
+      shown.map(p => `<tr class="pk${sel === p ? " sel" : ""}" data-no="${p.no}" tabindex="0" style="background:${sel === p ? "" : colors[p.proto] || "transparent"}"><td class="mono">${p.no}</td><td class="mono">${p.t.toFixed(6)}</td><td class="mono">${p.src}</td><td class="mono">${p.dst}</td><td>${p.proto}</td><td class="mono">${p.frame.length}</td><td class="mono" style="white-space:nowrap">${Lab.esc(p.info)}</td></tr>`).join("");
+    $$("#wsList tr.pk").forEach(tr => {
+      const go = () => { sel = P[+tr.dataset.no - 1]; list(); detail(); };
+      tr.addEventListener("click", go); tr.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+    });
+  }
+  function apply() {
+    const e = $("#wsFilter").value.trim();
+    try { shown = e ? P.filter(p => match(p, e)) : P; $("#wsFilter").style.borderColor = e ? "var(--teal)" : ""; $("#wsMsg").innerHTML = e ? `<span class="c-ok">Displayed: ${shown.length} of ${P.length}</span>` : ""; }
+    catch (err) { $("#wsFilter").style.borderColor = "var(--rose)"; $("#wsMsg").innerHTML = `<span class="c-bad">${Lab.esc(err.message)}</span>`; return; }
+    list();
+  }
+  function detail() {
+    const p = sel; if (!p) return;
+    const L = p.layers;
+    const sec = (title, fields, open) => `<details${open ? " open" : ""}><summary>${title}</summary>${fields.map(f => `<div class="f">${Lab.esc(f)}</div>`).join("")}</details>`;
+    let h = sec(`Frame ${p.no}: ${p.frame.length} bytes on wire (${p.frame.length * 8} bits)`, [`Arrival time: ${p.t.toFixed(6)} seconds since the capture started`, `Frame length: ${p.frame.length} bytes`, `Protocols in frame: eth:${L.arp ? "arp" : "ip:" + L.l4name.toLowerCase() + (L.app && L.app !== L.l4name ? ":" + L.app.toLowerCase() : "")}`]);
+    h += sec(`Ethernet II, Src: ${L.eth.src}, Dst: ${L.eth.dst}`, [`Destination: ${L.eth.dst}`, `Source: ${L.eth.src}`, `Type: ${L.eth.type}`]);
+    if (L.arp) h += sec(`Address Resolution Protocol (${L.arp.op})`, [`Hardware type: Ethernet (1)`, `Protocol type: IPv4 (0x0800)`, `Opcode: ${L.arp.op}`, `Sender MAC address: ${L.arp.smac}`, `Sender IP address: ${L.arp.sip}`, `Target MAC address: ${L.arp.tmac}`, `Target IP address: ${L.arp.tip}`], true);
+    if (L.ip) h += sec(`Internet Protocol Version 4, Src: ${L.ip.src}, Dst: ${L.ip.dst}`, [`Version: 4`, `Header length: 20 bytes`, `Total length: ${L.ip.total}`, `Identification: 0x${L.ip.id.toString(16)} (${L.ip.id})`, `Flags: Don't fragment`, `Time to live: ${L.ip.ttl}`, `Protocol: ${L.ip.proto === 6 ? "TCP (6)" : "UDP (17)"}`, `Header checksum: 0x${L.ip.csum.toString(16).padStart(4, "0")}`, `Source address: ${L.ip.src}`, `Destination address: ${L.ip.dst}`]);
+    if (L.l4name === "TCP") h += sec(`Transmission Control Protocol, Src Port: ${L.l4.sp}, Dst Port: ${L.l4.dp}, Len: ${L.l4.len}`, [`Source port: ${L.l4.sp}`, `Destination port: ${L.l4.dp}`, `Sequence number (raw): ${L.l4.seq}`, `Acknowledgment number (raw): ${L.l4.ack}`, `Header length: 20 bytes`, `Flags: ${L.l4.flags}`, `Window: ${L.l4.win}`, `TCP segment data: ${L.l4.len} bytes`], !L.app || L.app === "TCP");
+    if (L.l4name === "UDP") h += sec(`User Datagram Protocol, Src Port: ${L.l4.sp}, Dst Port: ${L.l4.dp}`, [`Source port: ${L.l4.sp}`, `Destination port: ${L.l4.dp}`, `Length: ${L.l4.len}`]);
+    if (L.app === "HTTP" || L.app === "SSDP") {
+      const text = new TextDecoder().decode(new Uint8Array(p.frame.slice(14 + 20 + (L.l4name === "TCP" ? 20 : 8))));
+      const [headers, body] = text.split("\r\n\r\n");
+      const lines = headers.split("\r\n").map(l => l + "\\r\\n").concat(["\\r\\n"]);
+      if (body) lines.push("Line-based text data: text/html", ...body.split("\n").filter(Boolean));
+      h += sec(L.app === "HTTP" ? "Hypertext Transfer Protocol" : "Simple Service Discovery Protocol", lines, true);
+    }
+    if (L.app === "DNS") h += sec("Domain Name System" + (p.info.includes("response") ? " (response)" : " (query)"), [`Transaction ID: 0x4f2a`, `Questions: 1`, `Answer RRs: ${p.info.includes("response") ? 1 : 0}`, `Query: gaia.cs.umass.edu: type A, class IN`, ...(p.info.includes("response") ? ["Answer: gaia.cs.umass.edu: type A, class IN, addr 128.119.245.12"] : [])], true);
+    if (L.app === "TLSv1.3") h += sec("Transport Layer Security", ["TLSv1.3 Record Layer: Application Data Protocol: Application Data", "Encrypted Application Data (the content cannot be read)"], true);
+    $("#wsTree").innerHTML = h;
+    const b = p.frame; let hex = "";
+    for (let i = 0; i < b.length; i += 16) {
+      const row = b.slice(i, i + 16);
+      hex += i.toString(16).padStart(4, "0") + "  " + row.map(x => x.toString(16).padStart(2, "0")).join(" ").padEnd(48) + "  " + row.map(x => (x >= 32 && x < 127 ? String.fromCharCode(x) : ".")).join("") + "\n";
+    }
+    $("#wsHex").textContent = hex;
+  }
+  $("#wsApply").addEventListener("click", apply);
+  $("#wsFilter").addEventListener("keydown", e => { if (e.key === "Enter") apply(); });
+  $("#wsClear").addEventListener("click", () => { $("#wsFilter").value = ""; apply(); });
+  sel = P.find(p => p.info.startsWith("GET /wireshark"));
+  list(); detail();
+})();
+</script>
+
+</body>
+</html>

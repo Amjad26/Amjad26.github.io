@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 14: Audio Encryption | Information Security Labs</title>
+<meta name="description" content="Sample and quantise a voice signal, then encrypt it with XOR and with AES-CBC.">
+<meta name="theme-color" content="#15202c">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;})();</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#d2ae5a" stroke-width="2.5"/><circle cx="16" cy="16" r="5" fill="#d2ae5a"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(0 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(30 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(60 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(90 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(120 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(150 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(180 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(210 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(240 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(270 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(300 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(330 16 16)"/></svg><span>Amjad Raza</span> <small>Information Security Labs</small></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../labs/index.html" aria-current="page">Security labs</a>
+      <a href="../index.html#research">Research</a>
+      <a href="../index.html#publications">Publications</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Switch theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+<div class="lab-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html#labs">All labs</a> / Multimedia security</div>
+    <span class="lab-no">Lab 14</span>
+    <h1>Audio Encryption</h1>
+    <p class="summary">Sample and quantise a voice signal, then encrypt it with XOR and with AES-CBC.</p>
+    <dl class="facts">
+      <div><dt>Part</dt><dd>Multimedia security</dd></div>
+      <div><dt>You will use</dt><dd>Python 3, wave, NumPy, cryptography</dd></div>
+      <div><dt>Try it here</dt><dd>Waveform encryptor</dd></div>
+    </dl>
+  </div>
+</div>
+<div class="wrap lab-layout">
+  <nav class="toc" aria-label="On this page"><ol>
+<li><a href="#objectives">Objectives</a></li>
+<li><a href="#digital">Digital voice: sampling and quantisation</a></li>
+<li><a href="#encryption">Voice encryption</a></li>
+<li><a href="#tool">Waveform encryptor</a></li>
+<li><a href="#code">Python: the lab program</a></li>
+<li><a href="#tasks">Lab tasks</a></li>
+  </ol></nav>
+  <div class="lab-main">
+<section id="objectives">
+  <h2>Objectives</h2>
+  <div class="prose">
+    <p>After this lab you will be able to:</p>
+    <ul>
+      <li>Understand how a voice signal is represented digitally.</li>
+      <li>Explain voice encryption and decryption.</li>
+      <li>Implement voice encryption techniques.</li>
+      <li>Protect voice data with simple XOR encryption.</li>
+      <li>Protect voice data with AES encryption.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="digital">
+  <h2>Digital voice: sampling and quantisation</h2>
+  <div class="prose">
+    <p>A voice is an analogue signal. A computer stores it in two steps.</p>
+    <p><b>Sampling</b> measures the sound wave at regular instants. The <b>sampling rate</b> is how many samples are taken per second, in hertz (Hz): about 44,000 Hz for CD quality, 22,000 or 11,000 Hz is still good for music, and about 5,000 Hz is AM-radio quality. The <b>sample size</b> (bit depth) is how many bits store each sample: 8-bit sound has 256 possible values, 16-bit sound (CD quality) has 65,536. More bits sound better but make bigger files.</p>
+    <p><b>Quantisation</b> rounds each sampled amplitude to the nearest of a fixed set of levels. 8 bits give 2⁸ = 256 levels (less accurate, more distortion); 16 bits give 2¹⁶ = 65,536 levels. The rounding causes a small <b>quantisation error</b>: more bits mean smaller error, and too few bits make quiet speech sound noisy.</p>
+    <ul>
+      <li><b>Uniform quantisation</b>: equally spaced levels, simple, used in basic audio systems.</li>
+      <li><b>Non-uniform quantisation</b>: closer levels for quiet sounds, better for speech; used by μ-law and A-law coding.</li>
+    </ul>
+    <p>A standard <code>.wav</code> file stores the sample rate (for example 44,100 Hz), the bit depth (for example 16-bit) and the samples as numbers. Once voice is a stream of numbers, any encryption algorithm can be applied to it.</p>
+  </div>
+  <div class="lab-tool">
+    <h3>Sampling and quantisation</h3>
+    <p class="hint">The faint curve is the analogue signal. Dots are samples; the steps are the quantised values the file stores. The red bars are the quantisation error.</p>
+    <div class="row">
+      <div class="field"><label for="qRate">Samples per cycle: <output id="qRateO" class="mono c-key"></output></label><input type="range" id="qRate" min="3" max="48" value="16" style="width:100%"></div>
+      <div class="field"><label for="qBits">Bit depth: <output id="qBitsO" class="mono c-key"></output></label><input type="range" id="qBits" min="1" max="8" value="3" style="width:100%"></div>
+    </div>
+    <canvas id="qCv" width="900" height="260" style="width:100%;height:auto;background:var(--ink);border-radius:var(--r-sm)"></canvas>
+    <div class="stats" id="qStats"></div>
+  </div>
+</section>
+
+<section id="encryption">
+  <h2>Voice encryption</h2>
+  <div class="prose">
+    <p>Voice encryption scrambles digital voice data into unreadable ciphertext with an algorithm (such as DES or AES) and a secret key, so it can be sent safely. Decryption uses the matching key to turn it back into understandable speech.</p>
+    <div class="formula">Encryption:  plain voice  → cipher voice
+Decryption:  cipher voice → original voice</div>
+    <h3>XOR encryption</h3>
+    <p>Each audio sample is combined with a secret key by bitwise XOR, and the same key decrypts. It is easy to implement but not secure in real use: a single small key only flips the same few bits of every sample, so much of the sound's structure survives.</p>
+    <div class="table-scroll"><table class="data"><tr><th>XOR encryption</th><th>XOR decryption</th></tr><tr><td class="mono" style="white-space:pre">START
+Open input voice file
+Read audio samples
+Set secret key
+FOR each audio sample
+    Encrypted = Sample XOR Key
+    Store Encrypted
+END FOR
+Write encrypted voice file
+END</td><td class="mono" style="white-space:pre">START
+Open XOR-encrypted voice file
+Read encrypted samples
+Set secret key
+FOR each encrypted sample
+    Original = Encrypted XOR Key
+    Store Original
+END FOR
+Write decrypted voice file
+END</td></tr></table></div>
+    <h3>AES encryption</h3>
+    <p>AES (Advanced Encryption Standard) is a symmetric block cipher used throughout secure communication. It works on 128-bit blocks, supports 128, 192 or 256-bit keys, and resists all known practical attacks. In this lab AES runs in <b>CBC mode</b> (Cipher Block Chaining: each block is XORed with the previous ciphertext block before encryption, starting from a random Initialisation Vector, IV) with <b>PKCS7 padding</b> to fill the last block.</p>
+    <div class="table-scroll"><table class="data"><tr><th>AES encryption</th><th>AES decryption</th></tr><tr><td class="mono" style="white-space:pre">START
+Open input voice file
+Read samples, convert to bytes
+Generate AES key and IV
+Apply PKCS7 padding
+AES-CBC encrypt with key and IV
+Store IV + encrypted data
+END</td><td class="mono" style="white-space:pre">START
+Open AES-encrypted file
+Split off IV and encrypted data
+AES-CBC decrypt with key and IV
+Remove PKCS7 padding
+Convert bytes back to samples
+Write decrypted voice file
+END</td></tr></table></div>
+  </div>
+</section>
+
+<section id="tool">
+  <h2>Waveform encryptor</h2>
+  <div class="lab-tool">
+    <h3>Load a voice</h3>
+    <p class="hint">Use the built-in sample, open an audio file (WAV, MP3 and others), or record your own voice. Everything stays in your browser. Audio is mixed down to one channel.</p>
+    <div class="inline" style="margin-bottom:1rem">
+      <button class="btn ghost small" type="button" id="aSample">Built-in sample</button>
+      <label class="btn ghost small" style="margin:0;color:var(--paper)">Open audio file<input type="file" id="aFile" accept="audio/*" hidden></label>
+      <button class="btn ghost small" type="button" id="aRec">Record 3 seconds</button>
+      <span id="aMsg" class="c-dim" style="font-size:var(--step--1)"></span>
+    </div>
+    <div class="row">
+      <div class="field"><label for="aRate">Sampling rate</label><select id="aRate"><option value="8000">8,000 Hz</option><option value="22050" selected>22,050 Hz</option><option value="44100">44,100 Hz</option></select></div>
+      <div class="field"><label for="aDepth">Bit depth</label><select id="aDepth"><option value="16" selected>16-bit</option><option value="8">8-bit</option></select></div>
+      <div class="field"><label for="aN">Samples plotted (from where the voice starts): <output id="aNo" class="mono">500</output></label><input type="range" id="aN" min="100" max="4000" step="100" value="500" style="width:100%"></div>
+    </div>
+    <h3>Part 1: voice file analysis</h3>
+    <div class="stats" id="aStats"></div>
+    <div id="wOrig"></div>
+  </div>
+
+  <div class="lab-tool">
+    <h3>Parts 2 and 3: XOR</h3>
+    <div class="row">
+      <div class="field"><label for="xKey">XOR key</label><input type="number" id="xKey" value="123" min="0" max="65535"></div>
+      <div class="field"><label for="xDKey">Decryption key</label><input type="number" id="xDKey" value="123" min="0" max="65535"></div>
+    </div>
+    <div id="wXorE"></div>
+    <div id="wXorD"></div>
+  </div>
+
+  <div class="lab-tool">
+    <h3>Parts 4 and 5: AES-256-CBC</h3>
+    <p class="hint">A random 256-bit key and 128-bit IV are made each time you press Generate. Change any character of the decryption key to see what a wrong key does.</p>
+    <div class="row">
+      <div class="field" style="grid-column:1/-1"><label for="eKey">AES key (64 hex digits)</label><input type="text" id="eKey"></div>
+      <div class="field" style="grid-column:1/-1"><label for="eIV">IV (32 hex digits, stored at the start of the file)</label><input type="text" id="eIV"></div>
+      <div class="field" style="grid-column:1/-1"><label for="eDKey">Decryption key</label><input type="text" id="eDKey"></div>
+    </div>
+    <div class="inline" style="margin-bottom:1rem"><button class="btn small" type="button" id="eGen">Generate new key and IV</button></div>
+    <div class="stats" id="eStats"></div>
+    <div id="wAesE"></div>
+    <div id="wAesD"></div>
+  </div>
+</section>
+
+<section id="code">
+  <h2>Python: the lab program</h2>
+  <div class="prose">
+    <p>Required: Python 3 with <code>wave</code> (built in), <code>numpy</code>, <code>matplotlib</code> and <code>cryptography</code> (<code>pip install numpy matplotlib cryptography</code>), and the voice file <code>input_voice.wav</code> from your instructor. Run the five parts in order in one script or notebook. Voice analysis comes first, to make sure the data is correctly digitised before it is encrypted.</p>
+    <p>Sample output of Part 1 for the instructor's file: sample rate 44100 Hz, 2 channels, 16 bits, 1,619,016 samples, minimum −32768, maximum 20329.</p>
+  </div>
+  <div class="note fix"><p><b>Corrected program.</b> As printed, the parts would stop with errors: <code>matplotlib</code> is never imported, <code>params</code> and <code>samples_enc</code> are used before they exist, and Part 5 plots <code>aes_decrypted</code> but names its result <code>restored_samples</code>. The versions below fix these and check that AES decryption gives back exactly the original samples.</p></div>
+  <div class="codeblock" data-name="Part 1: voice file analysis"><pre><code class="language-python">import wave
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Open WAV file
+wav = wave.open(&#x27;input_voice.wav&#x27;, &#x27;rb&#x27;)
+
+# Read properties
+sample_rate = wav.getframerate()
+channels = wav.getnchannels()
+sample_width = wav.getsampwidth()  # bytes
+frames = wav.getnframes()
+
+# Read audio data
+audio_frames = wav.readframes(frames)
+samples = np.frombuffer(audio_frames, dtype=np.int16)
+params = wav.getparams()   # keep the file settings for saving later
+
+wav.close()
+
+# Print analysis
+print(&quot;Voice File Analysis&quot;)
+print(&quot;-------------------&quot;)
+print(&quot;Sample Rate:&quot;, sample_rate, &quot;Hz&quot;)
+print(&quot;Channels:&quot;, channels)
+print(&quot;Sample Width:&quot;, sample_width * 8, &quot;bits&quot;)
+print(&quot;Total Samples:&quot;, len(samples))
+print(&quot;Min Sample Value:&quot;, samples.min())
+print(&quot;Max Sample Value:&quot;, samples.max())
+
+N = 500  # first 500 samples for clarity
+# Original
+plt.figure()
+plt.plot(samples[:N])
+plt.title(&quot;Original Voice Signal&quot;)
+plt.xlabel(&quot;Sample Index&quot;)
+plt.ylabel(&quot;Amplitude&quot;)
+plt.grid(True)
+plt.show()</code></pre></div>
+  <div class="codeblock" data-name="Part 2: XOR encryption"><pre><code class="language-python"># Encrypt: XOR every 16-bit sample with the key
+key = 123
+xor_encrypted = samples ^ key
+
+# Save the encrypted audio
+wav_enc = wave.open(&#x27;xor_encrypted.wav&#x27;, &#x27;wb&#x27;)
+wav_enc.setparams(params)
+wav_enc.writeframes(xor_encrypted.tobytes())
+wav_enc.close()
+N=500
+# XOR Encrypted
+plt.figure()
+plt.plot(xor_encrypted[:N])
+plt.title(&quot;XOR Encrypted Voice Signal (Weak Encryption)&quot;)
+plt.xlabel(&quot;Sample Index&quot;)
+plt.ylabel(&quot;Amplitude&quot;)
+plt.grid(True)
+plt.show()</code></pre></div>
+  <div class="codeblock" data-name="Part 3: XOR decryption"><pre><code class="language-python"># Read the XOR-encrypted file back
+wav_in = wave.open(&#x27;xor_encrypted.wav&#x27;, &#x27;rb&#x27;)
+samples_enc = np.frombuffer(wav_in.readframes(wav_in.getnframes()), dtype=np.int16)
+wav_in.close()
+
+# Decrypt: XOR again with the same key
+xor_decrypted = (samples_enc.astype(np.uint16) ^ key).astype(np.int16)
+
+# Save decrypted voice
+wav_dec = wave.open(&#x27;xor_decrypted.wav&#x27;, &#x27;wb&#x27;)
+wav_dec.setparams(params)
+wav_dec.writeframes(xor_decrypted.tobytes())
+wav_dec.close()
+
+print(&quot;XOR decryption completed. Output saved as &#x27;xor_decrypted.wav&#x27;.&quot;)
+N=500
+# XOR Decrypted
+plt.figure()
+plt.plot(xor_decrypted[:N])
+plt.title(&quot;XOR Decrypted Voice Signal&quot;)
+plt.xlabel(&quot;Sample Index&quot;)
+plt.ylabel(&quot;Amplitude&quot;)
+plt.grid(True)
+plt.show()</code></pre></div>
+  <div class="codeblock" data-name="Part 4: AES encryption"><pre><code class="language-python">from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+from cryptography.hazmat.primitives import padding
+from cryptography.hazmat.backends import default_backend
+import os
+
+key = os.urandom(32)
+iv = os.urandom(16)
+
+padder = padding.PKCS7(128).padder()
+padded_data = padder.update(samples.tobytes()) + padder.finalize()
+
+cipher = Cipher(algorithms.AES(key), modes.CBC(iv), backend=default_backend())
+encryptor = cipher.encryptor()
+aes_encrypted = encryptor.update(padded_data) + encryptor.finalize()
+
+with open(&#x27;aes_encrypted.bin&#x27;, &#x27;wb&#x27;) as f:
+    f.write(iv + aes_encrypted)
+N=500
+# AES Encrypted (convert bytes to int16 for plotting)
+aes_plot = np.frombuffer(aes_encrypted[:N*2], dtype=np.int16)
+plt.figure()
+plt.plot(aes_plot)
+plt.title(&quot;AES Encrypted Voice Signal (Strong Encryption)&quot;)
+plt.xlabel(&quot;Sample Index&quot;)
+plt.ylabel(&quot;Amplitude&quot;)
+plt.grid(True)
+plt.show()</code></pre></div>
+  <div class="codeblock" data-name="Part 5: AES decryption"><pre><code class="language-python">with open(&#x27;aes_encrypted.bin&#x27;, &#x27;rb&#x27;) as f:
+    data = f.read()
+iv = data[:16]
+aes_data = data[16:]
+cipher = Cipher(algorithms.AES(key), modes.CBC(iv), backend=default_backend())
+decryptor = cipher.decryptor()
+decrypted_padded = decryptor.update(aes_data) + decryptor.finalize()
+
+unpadder = padding.PKCS7(128).unpadder()
+original_data = unpadder.update(decrypted_padded) + unpadder.finalize()
+
+aes_decrypted = np.frombuffer(original_data, dtype=np.int16)
+print(&quot;AES decryption matches the original:&quot;, np.array_equal(aes_decrypted, samples))
+N=500
+# AES Decrypted
+plt.figure()
+plt.plot(aes_decrypted[:N])
+plt.title(&quot;AES Decrypted Voice Signal&quot;)
+plt.xlabel(&quot;Sample Index&quot;)
+plt.ylabel(&quot;Amplitude&quot;)
+plt.grid(True)
+plt.show()</code></pre></div>
+</section>
+
+<section id="tasks">
+  <h2>Lab tasks</h2>
+  <ol class="tasklist">
+    <li>Encrypt the same voice file with XOR and with AES, using different keys. Report how changing the key affects the decrypted output and waveform. Explain why AES decryption fails completely with a wrong key, while XOR may still show partial patterns.</li>
+    <li>Resample the voice file at different sampling rates (for example 8 kHz, 22 kHz and 44 kHz) and bit depths (8-bit and 16-bit). Encrypt each version with AES, then compare how sampling rate and bit depth affect the encrypted file size, the waveform and the audio quality.</li>
+    <li>Write a short report on the security of XOR and AES for voice data. Discuss why XOR is weak and AES is strong, the role of key size and the IV, and give real-world examples of voice encryption (for example secure messaging apps and VoIP calls protected with SRTP).</li>
+  </ol>
+</section>
+
+<nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-13-steganography.html"><small>Previous: Lab 13</small>LSB Steganography</a></nav>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Muhammad Amjad Raza, Department of Computer Science &amp; IT, The University of Lahore.</span>
+    <span><a href="../labs/index.html">Information Security Labs</a> are free to use for learning and teaching.</span>
+  </div>
+</footer>
+<script src="../assets/vendor/prism.js"></script>
+<script src="../assets/js/site.js"></script>
+
+<script>
+(function () {
+  // ---------- quantisation demo ----------
+  function drawQ() {
+    const spc = +$("#qRate").value, bits = +$("#qBits").value, L = 2 ** bits;
+    $("#qRateO").textContent = spc; $("#qBitsO").textContent = `${bits} bits, ${L} levels`;
+    const cv = $("#qCv"), x = cv.getContext("2d"), W = cv.width, H = cv.height, pad = 20;
+    x.clearRect(0, 0, W, H);
+    const cs = getComputedStyle(document.documentElement), C = n => cs.getPropertyValue(n).trim();
+    const cycles = 2, f = t => 0.85 * Math.sin(2 * Math.PI * cycles * t) + 0.12 * Math.sin(2 * Math.PI * cycles * 3 * t);
+    const Y = v => H / 2 - v * (H / 2 - pad), X = t => pad + t * (W - 2 * pad);
+    x.strokeStyle = C("--ink-3"); x.lineWidth = 1;
+    for (let i = 0; i <= L && L <= 64; i++) { const v = -1 + (2 * i) / (L - 1 || 1); x.beginPath(); x.moveTo(pad, Y(v)); x.lineTo(W - pad, Y(v)); x.stroke(); }
+    x.globalAlpha = 0.5; x.strokeStyle = C("--teal"); x.lineWidth = 2; x.beginPath();
+    for (let i = 0; i <= 600; i++) { const t = i / 600; i ? x.lineTo(X(t), Y(f(t))) : x.moveTo(X(t), Y(f(t))); } x.stroke(); x.globalAlpha = 1;
+    const n = spc * cycles, q = v => -1 + Math.round(((v + 1) / 2) * (L - 1)) * (2 / (L - 1 || 1));
+    let err2 = 0, sig2 = 0;
+    x.strokeStyle = C("--brass"); x.lineWidth = 2.5; x.beginPath();
+    for (let i = 0; i <= n; i++) {
+      const t = i / n, v = f(t), qv = q(v); err2 += (v - qv) ** 2; sig2 += v * v;
+      const xn = X(Math.min(1, (i + 1) / n));
+      if (i === 0) x.moveTo(X(t), Y(qv)); else x.lineTo(X(t), Y(qv));
+      if (i < n) x.lineTo(xn, Y(qv));
+    }
+    x.stroke();
+    for (let i = 0; i <= n; i++) {
+      const t = i / n, v = f(t), qv = q(v);
+      x.strokeStyle = C("--rose"); x.lineWidth = 2; x.beginPath(); x.moveTo(X(t), Y(v)); x.lineTo(X(t), Y(qv)); x.stroke();
+      x.fillStyle = C("--teal"); x.beginPath(); x.arc(X(t), Y(v), 3.5, 0, Math.PI * 2); x.fill();
+    }
+    const sqnr = 10 * Math.log10(sig2 / (err2 || 1e-12));
+    $("#qStats").innerHTML = `<div class="stat"><b>${n + 1}</b><span>Samples shown</span></div><div class="stat"><b>${L}</b><span>Quantisation levels</span></div><div class="stat"><b>${sqnr.toFixed(1)} dB</b><span>Signal-to-quantisation-noise here</span></div><div class="stat"><b>${(6.02 * bits + 1.76).toFixed(1)} dB</b><span>Rule of thumb: 6.02 × bits + 1.76</span></div>`;
+  }
+  ["#qRate", "#qBits"].forEach(s => $(s).addEventListener("input", drawQ)); drawQ();
+  document.addEventListener("themechange", drawQ);
+
+  // ---------- audio ----------
+  let AC = null; const ctx = () => (AC ||= new (window.AudioContext || window.webkitAudioContext)());
+  let srcFloat = null, srcRate = 22050; // mono float32 source
+  let S = null; // current samples (Int16Array or Uint8Array) + info
+  let playing = null;
+
+  function synthVoice(rate = 22050, secs = 2.4) {
+    const n = Math.floor(rate * secs), out = new Float32Array(n);
+    const sylls = [[0.05, 0.38, 140, [700, 1220]], [0.45, 0.8, 165, [300, 2300]], [0.9, 1.3, 150, [500, 900]], [1.42, 1.86, 175, [650, 1700]], [1.95, 2.35, 130, [400, 2000]]];
+    let phase = 0;
+    for (let i = 0; i < n; i++) {
+      const t = i / rate; let v = 0;
+      for (const [a, b, f0, [F1, F2]] of sylls) {
+        if (t < a || t > b) continue;
+        const u = (t - a) / (b - a), env = Math.sin(Math.PI * u) ** 0.7;
+        const f = f0 * (1 + 0.08 * Math.sin(2 * Math.PI * 3 * t) - 0.12 * u);
+        phase += (2 * Math.PI * f) / rate;
+        for (let h = 1; h <= 18; h++) {
+          const fh = f * h; if (fh > rate / 2) break;
+          const g = Math.exp(-(((fh - F1) / 180) ** 2)) + 0.6 * Math.exp(-(((fh - F2) / 250) ** 2)) + 0.15 / h;
+          v += env * g * Math.sin(h * phase);
+        }
+      }
+      out[i] = v * 0.18 + (Math.random() - 0.5) * 0.004;
+    }
+    let m = 0; out.forEach(v => (m = Math.max(m, Math.abs(v)))); for (let i = 0; i < n; i++) out[i] = (out[i] / m) * 0.8;
+    return out;
+  }
+  async function resample(f32, from, to) {
+    if (from === to) return f32;
+    const len = Math.ceil(f32.length * to / from);
+    const oc = new OfflineAudioContext(1, len, to), b = oc.createBuffer(1, f32.length, from);
+    b.copyToChannel(f32, 0); const s = oc.createBufferSource(); s.buffer = b; s.connect(oc.destination); s.start();
+    return (await oc.startRendering()).getChannelData(0);
+  }
+  async function prepare() {
+    const rate = +$("#aRate").value, depth = +$("#aDepth").value;
+    const f = await resample(srcFloat, srcRate, rate);
+    let data;
+    if (depth === 16) { data = new Int16Array(f.length); for (let i = 0; i < f.length; i++) data[i] = Math.max(-32768, Math.min(32767, Math.round(f[i] * 32767))); }
+    else { data = new Uint8Array(f.length); for (let i = 0; i < f.length; i++) data[i] = Math.max(0, Math.min(255, Math.round(f[i] * 127 + 128))); }
+    S = { rate, depth, data };
+    render();
+  }
+  const toFloat = (d, depth) => { const o = new Float32Array(d.length); for (let i = 0; i < d.length; i++) o[i] = depth === 16 ? d[i] / 32768 : (d[i] - 128) / 128; return o; };
+  function play(d, depth, rate) {
+    if (playing) { try { playing.stop(); } catch {} playing = null; }
+    const c = ctx(), f = toFloat(d, depth), b = c.createBuffer(1, f.length, rate); b.copyToChannel(f, 0);
+    const s = c.createBufferSource(), g = c.createGain(); g.gain.value = 0.5; s.buffer = b; s.connect(g); g.connect(c.destination); s.start(); playing = s;
+  }
+  function wav(d, depth, rate) {
+    const bytes = depth === 16 ? new Uint8Array(d.buffer.slice(d.byteOffset, d.byteOffset + d.byteLength)) : d;
+    const h = new DataView(new ArrayBuffer(44)), w = (o, s) => [...s].forEach((c, i) => h.setUint8(o + i, c.charCodeAt(0)));
+    w(0, "RIFF"); h.setUint32(4, 36 + bytes.length, true); w(8, "WAVE"); w(12, "fmt "); h.setUint32(16, 16, true); h.setUint16(20, 1, true); h.setUint16(22, 1, true);
+    h.setUint32(24, rate, true); h.setUint32(28, rate * depth / 8, true); h.setUint16(32, depth / 8, true); h.setUint16(34, depth, true); w(36, "data"); h.setUint32(40, bytes.length, true);
+    return new Blob([h.buffer, bytes], { type: "audio/wav" });
+  }
+  function plot(el, title, d, depth, color, opts = {}) {
+    const off = Math.min(S.off || 0, Math.max(0, d.length - 2));
+    const N = Math.max(2, Math.min(+$("#aN").value, d.length - off));
+    const lo = depth === 16 ? -32768 : 0, hi = depth === 16 ? 32767 : 255;
+    let path = ""; for (let i = 0; i < N; i++) { const x = (i / (N - 1)) * 1000, y = 190 - ((d[off + i] - lo) / (hi - lo)) * 180; path += (i ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1); }
+    const id = Math.random().toString(36).slice(2);
+    el.innerHTML = `<div class="inline" style="justify-content:space-between;margin-top:1rem"><h4 style="margin:0">${title}</h4><span class="inline" style="gap:.4rem">${opts.note ? `<span style="font-size:var(--step--1)" class="${opts.noteClass || "c-dim"}">${opts.note}</span>` : ""}${opts.playable === false ? "" : `<button class="btn ghost small" type="button" data-play="${id}">Play</button><button class="btn ghost small" type="button" data-dl="${id}">Download WAV</button>`}</span></div>
+<svg viewBox="0 0 1000 200" preserveAspectRatio="none" style="width:100%;height:150px;background:var(--ink);border-radius:var(--r-sm);margin-top:.4rem" role="img" aria-label="${title} waveform"><line x1="0" x2="1000" y1="${190 - ((depth === 16 ? 0 : 128) - lo) / (hi - lo) * 180}" y2="${190 - ((depth === 16 ? 0 : 128) - lo) / (hi - lo) * 180}" stroke="var(--ink-3)"/><path d="${path}" fill="none" stroke="${color}" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg>
+<div class="inline" style="justify-content:space-between;font-size:.75rem;color:var(--paper-dim)"><span>sample ${off}</span><span>amplitude ${lo} to ${hi}</span><span>sample ${off + N - 1}</span></div>`;
+    const pb = el.querySelector(`[data-play="${id}"]`), db = el.querySelector(`[data-dl="${id}"]`);
+    if (pb) pb.onclick = () => play(d, depth, S.rate);
+    if (db) db.onclick = () => Lab.download(wav(d, depth, S.rate), (opts.file || "audio") + ".wav");
+  }
+  const hexToBytes = h => { h = h.replace(/[^0-9a-f]/gi, ""); if (h.length % 2) return null; return new Uint8Array(h.match(/../g)?.map(x => parseInt(x, 16)) || []); };
+  const bytesToHex = b => [...b].map(x => x.toString(16).padStart(2, "0")).join("");
+  let aesCt = null;
+  async function render() {
+    if (!S) return;
+    const { data: d, depth, rate } = S;
+    let mn = Infinity, mx = -Infinity; for (const v of d) { if (v < mn) mn = v; if (v > mx) mx = v; }
+    // plot from where the voice starts, not from the silence before it
+    const mid = depth === 16 ? 0 : 128, peak = Math.max(Math.abs(mx - mid), Math.abs(mn - mid));
+    S.off = 0; for (let i = 0; i < d.length; i++) if (Math.abs(d[i] - mid) > peak * 0.3) { S.off = i; break; }
+    $("#aStats").innerHTML = `<div class="stat"><b>${rate.toLocaleString()} Hz</b><span>Sample rate</span></div><div class="stat"><b>1</b><span>Channels</span></div><div class="stat"><b>${depth} bits</b><span>Sample width</span></div><div class="stat"><b>${d.length.toLocaleString()}</b><span>Total samples</span></div><div class="stat"><b>${mn}</b><span>Min sample</span></div><div class="stat"><b>${mx}</b><span>Max sample</span></div><div class="stat"><b>${(d.byteLength / 1024).toFixed(1)} KB</b><span>Audio data</span></div>`;
+    plot($("#wOrig"), "Original voice signal", d, depth, "var(--teal)", { file: "original" });
+    // XOR
+    const k = (+$("#xKey").value | 0) & (depth === 16 ? 0xffff : 0xff), dk = (+$("#xDKey").value | 0) & (depth === 16 ? 0xffff : 0xff);
+    const xe = depth === 16 ? new Int16Array(d.length) : new Uint8Array(d.length);
+    for (let i = 0; i < d.length; i++) xe[i] = depth === 16 ? ((d[i] & 0xffff) ^ k) << 16 >> 16 : d[i] ^ k;
+    const xd = depth === 16 ? new Int16Array(d.length) : new Uint8Array(d.length);
+    for (let i = 0; i < d.length; i++) xd[i] = depth === 16 ? ((xe[i] & 0xffff) ^ dk) << 16 >> 16 : xe[i] ^ dk;
+    let same = true; for (let i = 0; i < d.length; i++) if (xd[i] !== d[i]) { same = false; break; }
+    plot($("#wXorE"), "XOR encrypted (weak encryption)", xe, depth, "var(--brass)", { file: "xor_encrypted", note: `key ${k} = ${k.toString(2).padStart(depth, "0")}: only these bits of each sample flip` });
+    plot($("#wXorD"), "XOR decrypted", xd, depth, same ? "var(--teal)" : "var(--rose)", { file: "xor_decrypted", note: same ? "Identical to the original" : "Wrong key: not the original, but the shape is still there", noteClass: same ? "c-ok" : "c-bad" });
+    await renderAES();
+  }
+  async function renderAES() {
+    if (!S || !crypto.subtle) { $("#eStats").innerHTML = '<span class="c-bad">This browser does not allow cryptography on this page.</span>'; return; }
+    const { data: d, depth } = S;
+    const key = hexToBytes($("#eKey").value), iv = hexToBytes($("#eIV").value), dkey = hexToBytes($("#eDKey").value);
+    if (!key || key.length !== 32 || !iv || iv.length !== 16) { $("#eStats").innerHTML = '<span class="c-bad">The key must be 64 hex digits and the IV 32 hex digits.</span>'; return; }
+    const plain = new Uint8Array(d.buffer, d.byteOffset, d.byteLength);
+    const ck = await crypto.subtle.importKey("raw", key, "AES-CBC", false, ["encrypt"]);
+    aesCt = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-CBC", iv }, ck, plain)); // PKCS7 padding is automatic
+    const ctView = depth === 16 ? new Int16Array(aesCt.buffer, 0, Math.floor(aesCt.length / 2)) : aesCt;
+    $("#eStats").innerHTML = `<div class="stat"><b>${plain.length.toLocaleString()} B</b><span>Plain audio bytes</span></div><div class="stat"><b>${(aesCt.length - plain.length)} B</b><span>PKCS7 padding added</span></div><div class="stat"><b>${(16 + aesCt.length).toLocaleString()} B</b><span>File size: IV + ciphertext</span></div>`;
+    plot($("#wAesE"), "AES encrypted (strong encryption)", ctView, depth, "var(--brass)", { file: "aes_encrypted_as_audio", note: "ciphertext bytes read as samples" });
+    let ok = false, out = null;
+    try {
+      if (!dkey || dkey.length !== 32) throw new Error("key length");
+      const dk = await crypto.subtle.importKey("raw", dkey, "AES-CBC", false, ["decrypt"]);
+      const p = new Uint8Array(await crypto.subtle.decrypt({ name: "AES-CBC", iv }, dk, aesCt));
+      out = depth === 16 ? new Int16Array(p.buffer, 0, Math.floor(p.length / 2)) : p; ok = true;
+    } catch (e) { ok = false; }
+    if (ok) {
+      let same = out.length === d.length; for (let i = 0; same && i < d.length; i++) if (out[i] !== d[i]) same = false;
+      plot($("#wAesD"), "AES decrypted", out, depth, same ? "var(--teal)" : "var(--rose)", { file: "aes_decrypted", note: same ? "Identical to the original" : "Not the original", noteClass: same ? "c-ok" : "c-bad" });
+    } else {
+      $("#wAesD").innerHTML = `<h4 style="margin-top:1rem">AES decrypted</h4><div class="out c-bad" style="font-family:var(--sans)">Decryption failed. With a wrong key every block decrypts to random bytes, so the PKCS7 padding check fails and nothing usable comes out. Nothing of the original survives.</div>`;
+    }
+  }
+  function newKey() { const k = crypto.getRandomValues(new Uint8Array(32)), iv = crypto.getRandomValues(new Uint8Array(16)); $("#eKey").value = $("#eDKey").value = bytesToHex(k); $("#eIV").value = bytesToHex(iv); }
+  async function useSample() { srcRate = 22050; srcFloat = synthVoice(srcRate); $("#aMsg").textContent = "Built-in sample: a synthetic voice-like signal, 2.4 seconds."; await prepare(); }
+  $("#aSample").addEventListener("click", useSample);
+  $("#aFile").addEventListener("change", async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try {
+      const buf = await ctx().decodeAudioData(await f.arrayBuffer());
+      const n = Math.min(buf.length, buf.sampleRate * 20), mono = new Float32Array(n);
+      for (let c = 0; c < buf.numberOfChannels; c++) { const ch = buf.getChannelData(c); for (let i = 0; i < n; i++) mono[i] += ch[i] / buf.numberOfChannels; }
+      srcFloat = mono; srcRate = buf.sampleRate;
+      $("#aMsg").textContent = `${f.name}: ${buf.numberOfChannels} channel(s) at ${buf.sampleRate} Hz${buf.length > n ? ", first 20 seconds used" : ""}.`;
+      await prepare();
+    } catch { $("#aMsg").innerHTML = '<span class="c-bad">That file could not be read as audio.</span>'; }
+  });
+  $("#aRec").addEventListener("click", async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const rec = new MediaRecorder(stream), chunks = [];
+      rec.ondataavailable = e => chunks.push(e.data);
+      rec.onstop = async () => {
+        stream.getTracks().forEach(t => t.stop());
+        const buf = await ctx().decodeAudioData(await new Blob(chunks).arrayBuffer());
+        srcFloat = buf.getChannelData(0).slice(); srcRate = buf.sampleRate;
+        $("#aMsg").textContent = "Your recording."; await prepare();
+      };
+      rec.start(); $("#aMsg").textContent = "Recording… speak now."; setTimeout(() => rec.stop(), 3000);
+    } catch { $("#aMsg").innerHTML = '<span class="c-bad">The microphone could not be used. Check that this page may use it.</span>'; }
+  });
+  ["#aRate", "#aDepth"].forEach(s => $(s).addEventListener("change", prepare));
+  $("#aN").addEventListener("input", () => { $("#aNo").textContent = $("#aN").value; render(); });
+  ["#xKey", "#xDKey"].forEach(s => $(s).addEventListener("input", render));
+  ["#eKey", "#eIV"].forEach(s => $(s).addEventListener("change", () => { $("#eDKey").value = $("#eKey").value; renderAES(); }));
+  $("#eDKey").addEventListener("input", renderAES);
+  $("#eGen").addEventListener("click", () => { newKey(); renderAES(); });
+  newKey(); useSample();
+})();
+</script>
+
+</body>
+</html>

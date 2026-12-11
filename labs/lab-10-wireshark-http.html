@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 10: Wireshark: HTTP | Information Security Labs</title>
+<meta name="description" content="Basic and conditional GET, long documents, embedded objects and Basic authentication.">
+<meta name="theme-color" content="#15202c">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;})();</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#d2ae5a" stroke-width="2.5"/><circle cx="16" cy="16" r="5" fill="#d2ae5a"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(0 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(30 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(60 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(90 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(120 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(150 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(180 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(210 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(240 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(270 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(300 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(330 16 16)"/></svg><span>Amjad Raza</span> <small>Information Security Labs</small></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../labs/index.html" aria-current="page">Security labs</a>
+      <a href="../index.html#research">Research</a>
+      <a href="../index.html#publications">Publications</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Switch theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+<div class="lab-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html#labs">All labs</a> / Network security</div>
+    <span class="lab-no">Lab 10</span>
+    <h1>Wireshark: HTTP</h1>
+    <p class="summary">Basic and conditional GET, long documents, embedded objects and Basic authentication.</p>
+    <dl class="facts">
+      <div><dt>Part</dt><dd>Network security</dd></div>
+      <div><dt>You will use</dt><dd>Wireshark</dd></div>
+      <div><dt>Try it here</dt><dd>HTTP exchanges and Base64</dd></div>
+    </dl>
+  </div>
+</div>
+<div class="wrap lab-layout">
+  <nav class="toc" aria-label="On this page"><ol>
+<li><a href="#objectives">Objectives and outcome</a></li>
+<li><a href="#exchanges">HTTP exchanges</a></li>
+<li><a href="#basic">1. The basic GET and response</a></li>
+<li><a href="#conditional">2. The conditional GET</a></li>
+<li><a href="#long">3. Retrieving long documents</a></li>
+<li><a href="#embedded">4. HTML documents with embedded objects</a></li>
+<li><a href="#auth">5. HTTP authentication (home task)</a></li>
+  </ol></nav>
+  <div class="lab-main">
+<section id="objectives">
+  <h2>Objectives and outcome</h2>
+  <div class="prose">
+    <p>Use Wireshark to explore several parts of HTTP: the basic GET and response exchange, HTTP message formats, retrieving large HTML files, retrieving HTML files with embedded objects, and HTTP authentication and security. By the end you will understand HTTP much better.</p>
+    <div class="note"><p><b>Tip.</b> If you cannot capture on a live network, ask your instructor for the matching trace files (http-ethereal-trace-1 to -5) and open them with File → Open in Wireshark.</p></div>
+  </div>
+</section>
+
+<section id="exchanges">
+  <h2>HTTP exchanges</h2>
+  <div class="lab-tool">
+    <h3>See each exchange</h3>
+    <p class="hint">Pick one of the lab's five experiments. Click a message in the diagram to read its full header, exactly as Wireshark shows it. Your own values (browser, addresses, dates) will differ.</p>
+    <div class="seg" id="hxSeg" style="margin-bottom:1rem;flex-wrap:wrap">
+      <button type="button" data-value="basic" aria-pressed="true">Basic GET</button>
+      <button type="button" data-value="cond" aria-pressed="false">Conditional GET</button>
+      <button type="button" data-value="long" aria-pressed="false">Long document</button>
+      <button type="button" data-value="embed" aria-pressed="false">Embedded objects</button>
+      <button type="button" data-value="auth" aria-pressed="false">Authentication</button>
+    </div>
+    <p id="hxDesc" style="max-width:var(--measure)"></p>
+    <div id="hxDiagram" class="scroll-x"></div>
+    <label style="margin-top:1rem">Selected message</label>
+    <pre class="out" id="hxMsg" style="font-size:.85rem;white-space:pre-wrap;word-break:break-word"></pre>
+  </div>
+</section>
+
+<section id="basic">
+  <h2>1. The basic GET and response</h2>
+  <ol class="tasklist">
+    <li>Start your web browser.</li>
+    <li>Start Wireshark, but do not start capturing yet. Enter <code>http</code> in the display filter so only HTTP messages will be shown later.</li>
+    <li>Wait a bit more than a minute, then start the capture.</li>
+    <li>Open <a href="http://gaia.cs.umass.edu/wireshark-labs/HTTP-wireshark-file1.html">http://gaia.cs.umass.edu/wireshark-labs/HTTP-wireshark-file1.html</a>. The browser shows a one-line HTML file.</li>
+    <li>Stop the capture.</li>
+  </ol>
+  <div class="prose"><p>You should see two HTTP messages: the GET from your browser and the server's response. Ignore any request for <code>favicon.ico</code>: that is your browser asking for the small icon shown next to the address. Answer these from your capture, and print the GET and response marking where each answer appears.</p></div>
+  <ol class="tasklist">
+    <li>Is your browser running HTTP version 1.0 or 1.1? What version is the server running?</li>
+    <li>Which languages, if any, does your browser tell the server it accepts?</li>
+    <li>What is the IP address of your computer? Of the gaia.cs.umass.edu server?</li>
+    <li>What status code does the server return to your browser?</li>
+    <li>When was the HTML file last modified at the server?</li>
+    <li>How many bytes of content are returned to your browser?</li>
+    <li>In the raw bytes pane, do you see any headers that are not displayed in the packet list? If so, name one.</li>
+  </ol>
+  <div class="prose"><p>For question 5 you may find the file was modified less than a minute before you downloaded it. For this file the server sets the last-modified time to the current time, once per minute; that is why you waited before capturing.</p></div>
+</section>
+
+<section id="conditional">
+  <h2>2. The conditional GET</h2>
+  <div class="prose"><p>Browsers cache objects and use a conditional GET to check whether a cached copy is still current. First clear your browser's cache (in most browsers, Settings → Privacy → Clear browsing data → Cached images and files).</p></div>
+  <ul>
+    <li>Start the browser with an empty cache, and start Wireshark.</li>
+    <li>Open <a href="http://gaia.cs.umass.edu/wireshark-labs/HTTP-wireshark-file2.html">http://gaia.cs.umass.edu/wireshark-labs/HTTP-wireshark-file2.html</a> (a five-line HTML file).</li>
+    <li>Quickly open the same address again, or press refresh.</li>
+    <li>Stop the capture and filter for <code>http</code>.</li>
+  </ul>
+  <ol class="tasklist" start="8" style="counter-reset:t 7">
+    <li>Look at the first HTTP GET. Is there an <code>If-Modified-Since</code> line?</li>
+    <li>Look at the server's response. Did the server return the contents of the file? How can you tell?</li>
+    <li>Look at the second HTTP GET. Is there an <code>If-Modified-Since</code> line? If so, what follows it?</li>
+    <li>What status code and phrase does the server return to the second GET? Did it return the contents of the file? Explain.</li>
+  </ol>
+</section>
+
+<section id="long">
+  <h2>3. Retrieving long documents</h2>
+  <ul>
+    <li>Clear the cache, start Wireshark, and open <a href="http://gaia.cs.umass.edu/wireshark-labs/HTTP-wireshark-file3.html">http://gaia.cs.umass.edu/wireshark-labs/HTTP-wireshark-file3.html</a>, which shows the rather long US Bill of Rights.</li>
+    <li>Stop the capture and filter for <code>http</code>.</li>
+  </ul>
+  <div class="prose"><p>You will see the GET followed by a response spread over several TCP segments. The response is one HTTP message (status line, headers, blank line, body), but it is too large for one TCP segment, so TCP splits it. Wireshark marks each piece as "TCP segment of a reassembled PDU".</p></div>
+  <ol class="tasklist" start="12" style="counter-reset:t 11">
+    <li>How many HTTP GET messages did your browser send? Which packet number contains the GET for the Bill of Rights?</li>
+    <li>Which packet number contains the status code and phrase of the response?</li>
+    <li>What is the status code and phrase in the response?</li>
+    <li>How many data-carrying TCP segments were needed for the single HTTP response and the text of the Bill of Rights?</li>
+  </ol>
+</section>
+
+<section id="embedded">
+  <h2>4. HTML documents with embedded objects</h2>
+  <ul>
+    <li>Clear the cache, start Wireshark, and open <a href="http://gaia.cs.umass.edu/wireshark-labs/HTTP-wireshark-file4.html">http://gaia.cs.umass.edu/wireshark-labs/HTTP-wireshark-file4.html</a>. The page shows two images. They are not inside the HTML: the HTML holds their URLs, and the browser fetches each image from its own server.</li>
+    <li>Stop the capture and filter for <code>http</code>.</li>
+  </ul>
+  <ol class="tasklist" start="16" style="counter-reset:t 15">
+    <li>How many HTTP GET messages did your browser send? To which Internet addresses were they sent?</li>
+    <li>Can you tell whether the browser downloaded the two images one after the other or in parallel? Explain.</li>
+  </ol>
+</section>
+
+<section id="auth">
+  <h2>5. HTTP authentication (home task)</h2>
+  <div class="prose">
+    <p>Visit a password-protected page and look at the messages. The page <a href="http://gaia.cs.umass.edu/wireshark-labs/protected_pages/HTTP-wireshark-file5.html">HTTP-wireshark-file5.html</a> uses the user name <code>wireshark-students</code> and password <code>network</code>.</p>
+  </div>
+  <ul>
+    <li>Clear the cache and close the browser, then open it again. Start Wireshark.</li>
+    <li>Open the page and type the user name and password when asked.</li>
+    <li>Stop the capture and filter for <code>http</code>.</li>
+  </ul>
+  <ol class="tasklist" start="18" style="counter-reset:t 17">
+    <li>What is the server's response (status code and phrase) to the first GET?</li>
+    <li>When the browser sends the GET a second time, which new field does it include?</li>
+  </ol>
+  <div class="prose">
+    <p>The user name and password appear after <code>Authorization: Basic</code> as <code>d2lyZXNoYXJrLXN0dWRlbnRzOm5ldHdvcms=</code>. They look encrypted, but they are only <strong>Base64-encoded</strong>. Anyone who captures the packet can decode them. Try it below.</p>
+  </div>
+  <div class="lab-tool">
+    <h3>Base64 encoder and decoder</h3>
+    <p class="hint">Base64 takes the bytes 3 at a time (24 bits), splits them into four 6-bit groups, and writes each group as one of 64 characters. It is an encoding, not encryption: there is no key.</p>
+    <div class="row">
+      <div class="field"><label for="b64In">Base64</label><input type="text" id="b64In" value="d2lyZXNoYXJrLXN0dWRlbnRzOm5ldHdvcms="></div>
+      <div class="field"><label for="b64Txt">Text</label><input type="text" id="b64Txt"></div>
+    </div>
+    <label>How the first characters decode</label>
+    <div class="table-scroll"><table class="data" id="b64T"></table></div>
+  </div>
+  <div class="prose"><p>Because packet sniffers are easy to get, Basic authentication over plain HTTP is not secure. Sites protect passwords by sending them only over HTTPS, where TLS encrypts the whole HTTP message.</p></div>
+</section>
+
+<nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-09-wireshark-intro.html"><small>Previous: Lab 09</small>Wireshark: Getting Started</a><a class="next" href="lab-11-firewall.html"><small>Next: Lab 11</small>Configuring a Firewall</a></nav>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Muhammad Amjad Raza, Department of Computer Science &amp; IT, The University of Lahore.</span>
+    <span><a href="../labs/index.html">Information Security Labs</a> are free to use for learning and teaching.</span>
+  </div>
+</footer>
+<script src="../assets/vendor/prism.js"></script>
+<script src="../assets/js/site.js"></script>
+
+<script>
+(function () {
+  const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36";
+  const req = (path, host, extra = "") => `GET ${path} HTTP/1.1\nHost: ${host}\nConnection: keep-alive\nUser-Agent: ${UA}\nAccept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8\nAccept-Encoding: gzip, deflate\nAccept-Language: en-US,en;q=0.9\n${extra}`;
+  const res = (status, lines, body = "") => `HTTP/1.1 ${status}\nDate: Tue, 10 Feb 2026 09:31:05 GMT\nServer: Apache/2.4.6 (CentOS) OpenSSL/1.0.2k-fips PHP/7.4.33\n${lines}${body ? "\n" + body : ""}`;
+  const SC = {
+    basic: {
+      desc: "One GET, one response. The response carries the whole small file.",
+      parties: ["Your browser<br><span class='mono'>192.168.1.104</span>", "gaia.cs.umass.edu<br><span class='mono'>128.119.245.12</span>"],
+      msgs: [
+        [0, 1, "GET /wireshark-labs/HTTP-wireshark-file1.html", req("/wireshark-labs/HTTP-wireshark-file1.html", "gaia.cs.umass.edu")],
+        [1, 0, "HTTP/1.1 200 OK (text/html)", res("200 OK", `Last-Modified: Tue, 10 Feb 2026 09:31:01 GMT\nETag: "80-64a5c9e1"\nAccept-Ranges: bytes\nContent-Length: 128\nKeep-Alive: timeout=5, max=100\nConnection: Keep-Alive\nContent-Type: text/html; charset=UTF-8\n`, "<html>\nCongratulations.  You've downloaded the file\nhttp://gaia.cs.umass.edu/wireshark-labs/HTTP-wireshark-file1.html!\n</html>")],
+      ],
+    },
+    cond: {
+      desc: "The first request downloads the file and the browser caches it with its Last-Modified date. The second request asks the server to send the file only if it changed since then.",
+      parties: ["Your browser", "gaia.cs.umass.edu"],
+      msgs: [
+        [0, 1, "GET …file2.html", req("/wireshark-labs/HTTP-wireshark-file2.html", "gaia.cs.umass.edu")],
+        [1, 0, "HTTP/1.1 200 OK (text/html)", res("200 OK", `Last-Modified: Tue, 10 Feb 2026 05:59:01 GMT\nETag: "173-64a5c3f4a1b2c"\nAccept-Ranges: bytes\nContent-Length: 371\nContent-Type: text/html; charset=UTF-8\n`, "<html>\n\nCongratulations again!  Now you've downloaded the file lab2-2.html. <br>\nThis file's last modification date will not change.  <p>\n…\n</html>")],
+        [0, 1, "GET …file2.html (conditional)", req("/wireshark-labs/HTTP-wireshark-file2.html", "gaia.cs.umass.edu", `If-None-Match: "173-64a5c3f4a1b2c"\nIf-Modified-Since: Tue, 10 Feb 2026 05:59:01 GMT\n`)],
+        [1, 0, "HTTP/1.1 304 Not Modified", res("304 Not Modified", `Connection: Keep-Alive\nKeep-Alive: timeout=5, max=99\nETag: "173-64a5c3f4a1b2c"\n\n(no body: the browser uses its cached copy)`)],
+      ],
+    },
+    long: {
+      desc: "One GET, and one HTTP response that is too large for a single TCP segment. TCP carries it in several segments, which Wireshark reassembles.",
+      parties: ["Your browser", "gaia.cs.umass.edu"],
+      msgs: [
+        [0, 1, "GET …file3.html", req("/wireshark-labs/HTTP-wireshark-file3.html", "gaia.cs.umass.edu")],
+        [1, 0, "TCP segment 1 of the response (1448 bytes)", "[TCP segment of a reassembled PDU]\nThis segment holds the status line, the headers and the start of the body:\n\n" + res("200 OK", "Last-Modified: Tue, 10 Feb 2026 05:59:01 GMT\nContent-Length: 4500\nContent-Type: text/html; charset=UTF-8\n", "<html><head>\n<title>Historical Documents:THE BILL OF RIGHTS</title></head>\n…")],
+        [1, 0, "TCP segment 2 (1448 bytes)", "[TCP segment of a reassembled PDU]\nThe body continues: more of the text of the Bill of Rights."],
+        [1, 0, "TCP segment 3 (1448 bytes)", "[TCP segment of a reassembled PDU]\nThe body continues."],
+        [1, 0, "HTTP/1.1 200 OK (text/html), last segment", "This last segment completes the message.\nWireshark shows the reassembled response here:\n[4 Reassembled TCP Segments (4861 bytes): #… ]\nHTTP/1.1 200 OK\n…\nContent-Length: 4500"],
+      ],
+    },
+    embed: {
+      desc: "The base HTML file names two images on other servers. The browser asks each server for its image. Look at the timing to decide whether they were fetched one after the other or in parallel.",
+      parties: ["Your browser", "gaia.cs.umass.edu", "manic.cs.umass.edu"],
+      msgs: [
+        [0, 1, "GET …file4.html", req("/wireshark-labs/HTTP-wireshark-file4.html", "gaia.cs.umass.edu")],
+        [1, 0, "200 OK (text/html)", res("200 OK", "Content-Type: text/html; charset=UTF-8\nContent-Length: 1367\n", `<html><head><title>Lab2-4 file: Embedded URLs</title></head><body bgcolor="#FFFFFF">\n<p>This little HTML file is being served by gaia.cs.umass.edu.\nIt contains two embedded images. The image above, also served from the\ngaia.cs.umass.edu web site, is the logo of our publisher, Pearson.\n…\n<img src="http://gaia.cs.umass.edu/pearson.png">\n<img src="http://manic.cs.umass.edu/~kurose/cover_5th_ed.jpg">\n…</html>`)],
+        [0, 1, "GET /pearson.png", req("/pearson.png", "gaia.cs.umass.edu", "Referer: http://gaia.cs.umass.edu/wireshark-labs/HTTP-wireshark-file4.html\n")],
+        [1, 0, "200 OK (PNG)", res("200 OK", "Content-Type: image/png\nContent-Length: 3267\n", "(image bytes)")],
+        [0, 2, "GET /~kurose/cover_5th_ed.jpg", req("/~kurose/cover_5th_ed.jpg", "manic.cs.umass.edu", "Referer: http://gaia.cs.umass.edu/wireshark-labs/HTTP-wireshark-file4.html\n")],
+        [2, 0, "200 OK (JPEG)", res("200 OK", "Content-Type: image/jpeg\nContent-Length: 100968\n", "(image bytes)")],
+      ],
+    },
+    auth: {
+      desc: "The first request is refused with 401. The browser asks you for the user name and password, then repeats the request with an Authorization header.",
+      parties: ["Your browser", "gaia.cs.umass.edu"],
+      msgs: [
+        [0, 1, "GET …/protected_pages/HTTP-wireshark-file5.html", req("/wireshark-labs/protected_pages/HTTP-wireshark-file5.html", "gaia.cs.umass.edu")],
+        [1, 0, "HTTP/1.1 401 Unauthorized", res("401 Unauthorized", 'WWW-Authenticate: Basic realm="wireshark-students only"\nContent-Length: 381\nContent-Type: text/html; charset=iso-8859-1\n')],
+        [0, 1, "GET … with Authorization", req("/wireshark-labs/protected_pages/HTTP-wireshark-file5.html", "gaia.cs.umass.edu", "Authorization: Basic d2lyZXNoYXJrLXN0dWRlbnRzOm5ldHdvcms=\n")],
+        [1, 0, "HTTP/1.1 200 OK (text/html)", res("200 OK", "Content-Length: 390\nContent-Type: text/html; charset=UTF-8\n", "<html>\nThis page is password protected! If you're seeing this, you've downloaded the page correctly <br>\n…\n</html>")],
+      ],
+    },
+  };
+  let cur = "basic", selMsg = 0;
+  function draw() {
+    const s = SC[cur]; $("#hxDesc").textContent = s.desc;
+    const n = s.parties.length, W = 760, colX = i => 90 + i * ((W - 180) / (n - 1)), rowH = 46, H = 70 + s.msgs.length * rowH + 20;
+    let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:560px;font-family:var(--sans)" role="img" aria-label="Message sequence diagram">`;
+    s.parties.forEach((p, i) => {
+      const x = colX(i);
+      svg += `<foreignObject x="${x - 90}" y="0" width="180" height="50"><div xmlns="http://www.w3.org/1999/xhtml" style="text-align:center;font-size:13px;color:var(--paper);line-height:1.3">${p}</div></foreignObject>`;
+      svg += `<line x1="${x}" y1="52" x2="${x}" y2="${H - 5}" stroke="var(--line)" stroke-dasharray="4 4"/>`;
+    });
+    s.msgs.forEach((m, i) => {
+      const y = 78 + i * rowH, x1 = colX(m[0]), x2 = colX(m[1]), dir = x2 > x1 ? 1 : -1, on = i === selMsg;
+      const col = m[0] === 0 ? "var(--teal)" : "var(--brass)";
+      svg += `<g class="hxm" data-i="${i}" tabindex="0" role="button" style="cursor:pointer" aria-label="${m[2].replace(/"/g, "")}">
+<rect x="${Math.min(x1, x2)}" y="${y - 22}" width="${Math.abs(x2 - x1)}" height="32" fill="${on ? "var(--ink-3)" : "transparent"}" rx="4"/>
+<line x1="${x1}" y1="${y}" x2="${x2 - dir * 8}" y2="${y}" stroke="${col}" stroke-width="${on ? 2.5 : 1.5}"/>
+<path d="M${x2} ${y} l${-dir * 10} -5 v10z" fill="${col}"/>
+<text x="${(x1 + x2) / 2}" y="${y - 7}" text-anchor="middle" font-size="12.5" fill="${on ? "var(--strong)" : "var(--paper)"}">${Lab.esc(m[2])}</text></g>`;
+    });
+    svg += "</svg>";
+    $("#hxDiagram").innerHTML = svg;
+    $$("#hxDiagram .hxm").forEach(g => { const go = () => { selMsg = +g.dataset.i; draw(); }; g.addEventListener("click", go); g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }); });
+    $("#hxMsg").textContent = s.msgs[selMsg][3];
+  }
+  Lab.seg($("#hxSeg"), v => { cur = v; selMsg = 0; draw(); });
+  draw();
+
+  // Base64
+  const B = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+  const enc = t => btoa(String.fromCharCode(...new TextEncoder().encode(t)));
+  const dec = b => { try { return new TextDecoder().decode(Uint8Array.from(atob(b.trim()), c => c.charCodeAt(0))); } catch { return null; } };
+  function explain(b) {
+    const chars = [...b.replace(/=/g, "")].slice(0, 12);
+    const bits = chars.map(c => B.indexOf(c).toString(2).padStart(6, "0"));
+    const bytes = (bits.join("").match(/.{8}/g) || []);
+    $("#b64T").innerHTML = `<tr><th style="width:11rem">Each Base64 character is 6 bits</th><td><div class="tokens">${chars.map((c, i) => `<span class="tok"><span class="c-cipher">${Lab.esc(c)}</span><small>${bits[i]}</small></span>`).join("")}</div></td></tr>
+<tr><th>Regrouped as 8-bit bytes</th><td><div class="tokens">${bytes.map(x => { const n = parseInt(x, 2); return `<span class="tok"><small>${x}</small><span class="c-plain">${n >= 32 && n < 127 ? Lab.esc(String.fromCharCode(n)) : "·"}</span></span>`; }).join("")}</div></td></tr>`;
+  }
+  $("#b64In").addEventListener("input", () => { const d = dec($("#b64In").value); $("#b64Txt").value = d === null ? "" : d; $("#b64In").style.borderColor = d === null ? "var(--rose)" : ""; if (d !== null) explain($("#b64In").value); });
+  $("#b64Txt").addEventListener("input", () => { $("#b64In").value = enc($("#b64Txt").value); $("#b64In").style.borderColor = ""; explain($("#b64In").value); });
+  $("#b64Txt").value = dec($("#b64In").value); explain($("#b64In").value);
+})();
+</script>
+
+</body>
+</html>

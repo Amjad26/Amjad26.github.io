@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Information Security Labs | Amjad Raza</title>
+<meta name="description" content="Fourteen hands-on information security labs, from classical ciphers to DES, RSA, Wireshark, steganography and audio encryption. Each one runs in your browser.">
+<meta name="theme-color" content="#15202c">
+<meta name="claude:search" content="A course website of fourteen interactive information security labs. Students read the theory, use in-browser tools such as a Caesar wheel, Playfair key square, round-by-round DES, RSA key builder, packet capture viewer, firewall simulator and image and audio encryptors, and run the Python code. Dark slate design with brass accents, like a cipher machine.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;})();</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#d2ae5a" stroke-width="2.5"/><circle cx="16" cy="16" r="5" fill="#d2ae5a"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(0 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(30 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(60 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(90 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(120 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(150 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(180 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(210 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(240 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(270 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(300 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(330 16 16)"/></svg><span>Amjad Raza</span> <small>Information Security Labs</small></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../labs/index.html" aria-current="page">Security labs</a>
+      <a href="../index.html#research">Research</a>
+      <a href="../index.html#publications">Publications</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Switch theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <h1 class="hero-cipher" id="heroText" aria-label="Learn security by doing it.">Learn security by doing it.</h1>
+    <div class="rotor">
+      <label for="heroShift" style="margin:0">Try a Caesar key on the headline</label>
+      <input type="range" id="heroShift" min="0" max="25" value="7" aria-describedby="heroOut">
+      <output id="heroOut">key 7</output>
+    </div>
+    <p class="hero-lede">Fourteen hands-on labs for the <strong>Information Security Lab</strong> at The University of Lahore. Each lab pairs the theory and Python code from the lab manual with a tool that works right here in your browser, so you can encrypt, decrypt, step through rounds and see exactly what changes.</p>
+    <div class="hero-actions">
+      <a class="btn" href="lab-01-python-crash-course.html">Start with Lab 01</a>
+      <a class="btn ghost" href="#labs">See all 14 labs</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="labs">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>The labs</h2>
+      <p>Work through them in order. Each one builds on the ideas and the Python from the one before.</p>
+    </div>
+    <div class="part"><div class="part-name"><h3>Foundations</h3><p>The Python you need for every later lab.</p></div><ol class="lab-list"><li><a class="lab-link" href="lab-01-python-crash-course.html"><span class="num">01</span><span><span class="t">Python Crash Course</span><span class="d">Variables, decisions, loops, functions and data structures, with every example runnable here.</span></span><span class="tool">Run Python in the page</span></a></li></ol></div>
+<div class="part"><div class="part-name"><h3>Classical ciphers</h3><p>Substitution and transposition by hand and in code.</p></div><ol class="lab-list"><li><a class="lab-link" href="lab-02-caesar-polyalphabetic.html"><span class="num">02</span><span><span class="t">Caesar and Polyalphabetic Ciphers</span><span class="d">Shift letters by a key, break it by trying all 25 shifts, then see why many alphabets beat one.</span></span><span class="tool">Cipher wheel and brute force</span></a></li><li><a class="lab-link" href="lab-03-playfair.html"><span class="num">03</span><span><span class="t">Playfair Cipher</span><span class="d">Build the 5×5 key square and encrypt letter pairs by row, column and rectangle rules.</span></span><span class="tool">Key square stepper</span></a></li><li><a class="lab-link" href="lab-04-vigenere-rail-fence.html"><span class="num">04</span><span><span class="t">Vigenère and Rail Fence Ciphers</span><span class="d">Encrypt with a repeating keyword, then scramble positions on a zigzag fence.</span></span><span class="tool">Tabula recta and zigzag fence</span></a></li></ol></div>
+<div class="part"><div class="part-name"><h3>Modern cryptography</h3><p>Block ciphers, key exchange and public-key encryption.</p></div><ol class="lab-list"><li><a class="lab-link" href="lab-05-des-encryption.html"><span class="num">05</span><span><span class="t">DES Encryption</span><span class="d">Follow a 64-bit block through the initial permutation, 16 Feistel rounds and the final permutation.</span></span><span class="tool">Round-by-round DES</span></a></li><li><a class="lab-link" href="lab-06-des-decryption.html"><span class="num">06</span><span><span class="t">DES Decryption</span><span class="d">Run the same network with the round keys reversed and recover the plaintext.</span></span><span class="tool">Reverse-key DES</span></a></li><li><a class="lab-link" href="lab-07-diffie-hellman.html"><span class="num">07</span><span><span class="t">Diffie–Hellman Key Exchange</span><span class="d">Two people agree on a shared secret while an eavesdropper watches every message.</span></span><span class="tool">Alice, Bob and Eve</span></a></li><li><a class="lab-link" href="lab-08-rsa.html"><span class="num">08</span><span><span class="t">RSA Key Generation, Encryption and Decryption</span><span class="d">Choose primes, derive the key pair and encrypt student grades with a public key.</span></span><span class="tool">RSA key builder</span></a></li></ol></div>
+<div class="part"><div class="part-name"><h3>Network security</h3><p>Packets, protocols and firewall rules.</p></div><ol class="lab-list"><li><a class="lab-link" href="lab-09-wireshark-intro.html"><span class="num">09</span><span><span class="t">Wireshark: Getting Started</span><span class="d">Capture packets, filter for HTTP and read a GET request layer by layer.</span></span><span class="tool">Practice capture</span></a></li><li><a class="lab-link" href="lab-10-wireshark-http.html"><span class="num">10</span><span><span class="t">Wireshark: HTTP</span><span class="d">Basic and conditional GET, long documents, embedded objects and Basic authentication.</span></span><span class="tool">HTTP exchanges and Base64</span></a></li><li><a class="lab-link" href="lab-11-firewall.html"><span class="num">11</span><span><span class="t">Configuring a Firewall</span><span class="d">Write Drop, Deny and Permit rules, then ping across the firewall and watch the log.</span></span><span class="tool">Firewall simulator</span></a></li></ol></div>
+<div class="part"><div class="part-name"><h3>Multimedia security</h3><p>Protecting and hiding data in images and sound.</p></div><ol class="lab-list"><li><a class="lab-link" href="lab-12-image-encryption.html"><span class="num">12</span><span><span class="t">Image Encryption</span><span class="d">Scramble rows and columns for confusion, then XOR pixels for diffusion.</span></span><span class="tool">Image encryptor</span></a></li><li><a class="lab-link" href="lab-13-steganography.html"><span class="num">13</span><span><span class="t">LSB Steganography</span><span class="d">Hide a text message in the lowest bit of each pixel and measure the damage with PSNR.</span></span><span class="tool">Hide and reveal</span></a></li><li><a class="lab-link" href="lab-14-audio-encryption.html"><span class="num">14</span><span><span class="t">Audio Encryption</span><span class="d">Sample and quantise a voice signal, then encrypt it with XOR and with AES-CBC.</span></span><span class="tool">Waveform encryptor</span></a></li></ol></div>
+
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How each lab page works</h2>
+      <p>Every page follows the same four steps, so you always know where to find things.</p>
+    </div>
+    <ol class="steps">
+      <li><b>Read the idea</b><span>A short explanation of the algorithm or protocol, with the formulas you need.</span></li>
+      <li><b>Try it in the page</b><span>Change the key or the message and watch every step of the result update.</span></li>
+      <li><b>Run the Python</b><span>The code from the lab manual. Many blocks run in the page; edit them and run again.</span></li>
+      <li><b>Do the tasks</b><span>Lab tasks, report requirements and viva questions to prepare before your lab.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="instructor">
+  <div class="wrap about">
+    <div>
+      <h2>About this course</h2>
+      <p>These labs accompany the Information Security course in the Department of Computer Science &amp; Information Technology at The University of Lahore. They start with the Python you need, move through classical and modern cryptography, then use Wireshark and a firewall simulator to see security on a real network, and finish with protecting images and audio.</p>
+      <p>To do the labs on your own computer you need Python 3, a code editor such as VS Code, and Wireshark for Labs 09 and 10. Everything on this site also works on a phone or a lab PC with nothing installed.</p>
+    </div>
+    <dl>
+      <dt>Course</dt><dd>Information Security Lab</dd>
+      <dt>Course instructors</dt><dd>Dr. Nadeem Iqbal<br>Mr. Muhammad Amjad Raza</dd>
+      <dt>Lab instructor</dt><dd>Mr. Muhammad Amjad Raza</dd>
+      <dt>Semester</dt><dd>Spring 2026</dd>
+      <dt>Department</dt><dd>Computer Science &amp; Information Technology, The University of Lahore</dd>
+      <dt>GitHub</dt><dd><a href="https://github.com/Amjad26">github.com/Amjad26</a></dd>
+      <dt>Instructor profile</dt><dd><a href="../index.html">About Muhammad Amjad Raza</a></dd>
+    </dl>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Muhammad Amjad Raza, Department of Computer Science &amp; IT, The University of Lahore.</span>
+    <span><a href="../labs/index.html">Information Security Labs</a> are free to use for learning and teaching.</span>
+  </div>
+</footer>
+<script src="../assets/vendor/prism.js"></script>
+<script src="../assets/js/site.js"></script>
+
+<script>
+(function () {
+  const PLAIN = "Learn security by doing it.";
+  const KEY = 7;
+  const el = document.getElementById("heroText");
+  const range = document.getElementById("heroShift");
+  const out = document.getElementById("heroOut");
+  const shift = (ch, k) => {
+    const c = ch.charCodeAt(0);
+    if (c >= 65 && c <= 90) return String.fromCharCode((c - 65 + k + 26 * 4) % 26 + 65);
+    if (c >= 97 && c <= 122) return String.fromCharCode((c - 97 + k + 26 * 4) % 26 + 97);
+    return ch;
+  };
+  const CIPHER = [...PLAIN].map(c => shift(c, KEY)).join("");
+  function render(k) {
+    const shown = [...CIPHER].map(c => shift(c, -k));
+    el.innerHTML = shown.map((c, i) => {
+      const ok = c === PLAIN[i];
+      const letter = /[a-z]/i.test(c);
+      return `<span class="ch ${letter ? (ok ? "dec" : "enc") : "dec"}">${c === " " ? "&nbsp;" : c}</span>`;
+    }).join("");
+    out.textContent = "key " + k + (k === KEY ? " (correct)" : "");
+  }
+  range.addEventListener("input", () => render(+range.value));
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) { render(KEY); return; }
+  let k = 0; range.value = 0; render(0);
+  setTimeout(function tick() {
+    k++; range.value = k; render(k);
+    if (k < KEY) setTimeout(tick, 170);
+  }, 900);
+})();
+</script>
+
+</body>
+</html>

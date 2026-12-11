@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 02: Caesar and Polyalphabetic Ciphers | Information Security Labs</title>
+<meta name="description" content="Shift letters by a key, break it by trying all 25 shifts, then see why many alphabets beat one.">
+<meta name="theme-color" content="#15202c">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;})();</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#d2ae5a" stroke-width="2.5"/><circle cx="16" cy="16" r="5" fill="#d2ae5a"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(0 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(30 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(60 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(90 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(120 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(150 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(180 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(210 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(240 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(270 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(300 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(330 16 16)"/></svg><span>Amjad Raza</span> <small>Information Security Labs</small></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../labs/index.html" aria-current="page">Security labs</a>
+      <a href="../index.html#research">Research</a>
+      <a href="../index.html#publications">Publications</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Switch theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+<div class="lab-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html#labs">All labs</a> / Classical ciphers</div>
+    <span class="lab-no">Lab 02</span>
+    <h1>Caesar and Polyalphabetic Ciphers</h1>
+    <p class="summary">Shift letters by a key, break it by trying all 25 shifts, then see why many alphabets beat one.</p>
+    <dl class="facts">
+      <div><dt>Part</dt><dd>Classical ciphers</dd></div>
+      <div><dt>You will use</dt><dd>Python 3</dd></div>
+      <div><dt>Try it here</dt><dd>Cipher wheel and brute force</dd></div>
+    </dl>
+  </div>
+</div>
+<div class="wrap lab-layout">
+  <nav class="toc" aria-label="On this page"><ol>
+<li><a href="#caesar">Caesar cipher</a></li>
+<li><a href="#polyalphabetic">Polyalphabetic ciphers</a></li>
+<li><a href="#tasks">Tasks</a></li>
+  </ol></nav>
+  <div class="lab-main">
+<section id="caesar">
+  <h2>Caesar cipher</h2>
+  <div class="prose">
+    <p>The Caesar cipher is one of the oldest and simplest ways to encrypt a message. It is named after Julius Caesar, who reportedly used it for military messages. Each letter is replaced by the letter a fixed number of places further along the alphabet, so it is a <strong>substitution cipher</strong>. With a shift of 3, A becomes D, B becomes E, and after Z the alphabet wraps back to A.</p>
+    <dl class="kv">
+      <dt>Plaintext</dt><dd>The original readable message</dd>
+      <dt>Ciphertext</dt><dd>The encrypted message</dd>
+      <dt>Key</dt><dd>The shift, a whole number from 1 to 25</dd>
+      <dt>Encryption</dt><dd>Turning plaintext into ciphertext</dd>
+      <dt>Decryption</dt><dd>Turning ciphertext back into plaintext</dd>
+    </dl>
+    <p>Number the letters A = 0, B = 1, …, Z = 25. Then for a shift <i>n</i>:</p>
+    <div class="formula">E(x) = (x + n) mod 26
+D(x) = (x − n) mod 26</div>
+    <p>Example: HELLO with a shift of 3 gives KHOOR. To decrypt, shift each letter of KHOOR back by 3.</p>
+  </div>
+
+  <div class="lab-tool" id="caesarTool">
+    <h3>Encrypt and decrypt</h3>
+    <p class="hint">Move the key and watch the cipher alphabet slide under the plain alphabet. Letters in your message are outlined in the strip.</p>
+    <div class="row">
+      <div class="field"><label for="cText">Message</label><input type="text" id="cText" value="Hello World"></div>
+      <div class="field"><label>Mode</label><div class="seg" id="cMode"><button type="button" data-value="enc" aria-pressed="true">Encrypt</button><button type="button" data-value="dec" aria-pressed="false">Decrypt</button></div></div>
+    </div>
+    <div class="field inline"><label for="cKey" style="margin:0">Key (shift)</label><input type="range" id="cKey" min="0" max="25" value="3" style="width:260px"><output id="cKeyOut" class="mono c-key">3</output></div>
+    <div class="scroll-x" style="margin-bottom:1rem"><div class="strip" id="cStrip"></div></div>
+    <label>Result</label>
+    <div class="out big" id="cOut"></div>
+  </div>
+
+  <div class="lab-tool">
+    <h3>Break it by brute force</h3>
+    <p class="hint">There are only 25 possible keys, so an attacker can simply try them all. Paste any Caesar ciphertext. The row that looks most like English is marked, using letter frequencies.</p>
+    <div class="field"><label for="bfText">Ciphertext</label><input type="text" id="bfText" value="Wkh dqvzhu lv lq wkh odvw urz"></div>
+    <div class="table-scroll" style="max-height:26rem;overflow:auto"><table class="data" id="bfTable"></table></div>
+  </div>
+
+  <div class="lab-tool">
+    <h3>Why frequencies give it away</h3>
+    <p class="hint">A Caesar cipher only moves the frequency chart sideways. The tall bar for E in English text simply reappears under a different letter.</p>
+    <div class="field"><label for="fqText">Text</label><textarea id="fqText">Security is not a product but a process. Every secret message we send relies on a key that only the receiver knows, and the strength of the cipher depends on how hard it is to guess that key.</textarea></div>
+    <div class="field inline"><label for="fqKey" style="margin:0">Key</label><input type="range" id="fqKey" min="0" max="25" value="3" style="width:220px"><output id="fqKeyOut" class="mono c-key">3</output></div>
+    <div class="row" style="align-items:start">
+      <div><label>Plaintext letter counts</label><div id="fqP"></div></div>
+      <div><label>Ciphertext letter counts</label><div id="fqC"></div></div>
+    </div>
+  </div>
+
+  <div class="codeblock" data-run="python" data-name="caesar_cipher.py"><pre><code class="language-python">def caesar_cipher(text, shift, mode):
+    result = &quot;&quot;
+
+    for char in text:
+        # Check if character is an uppercase letter
+        if char.isupper():
+            if mode == &quot;encrypt&quot;:
+                result += chr((ord(char) + shift - 65) % 26 + 65)
+            else:
+                result += chr((ord(char) - shift - 65) % 26 + 65)
+
+        # Check if character is a lowercase letter
+        elif char.islower():
+            if mode == &quot;encrypt&quot;:
+                result += chr((ord(char) + shift - 97) % 26 + 97)
+            else:
+                result += chr((ord(char) - shift - 97) % 26 + 97)
+
+        # Non-alphabet characters remain unchanged
+        else:
+            result += char
+    return result
+
+# Example usage
+message = &quot;Hello World&quot;
+shift_value = 3
+
+encrypted_text = caesar_cipher(message, shift_value, &quot;encrypt&quot;)
+decrypted_text = caesar_cipher(encrypted_text, shift_value, &quot;decrypt&quot;)
+
+print(&quot;Original Message:&quot;, message)
+print(&quot;Encrypted Message:&quot;, encrypted_text)
+print(&quot;Decrypted Message:&quot;, decrypted_text)</code></pre></div>
+</section>
+
+<section id="polyalphabetic">
+  <h2>Polyalphabetic ciphers</h2>
+  <div class="prose">
+    <p>A polyalphabetic cipher uses several substitution alphabets instead of one. The key is a stream of sub-keys, and the sub-key used for each letter depends on that letter's position in the message. So the same plaintext letter can become different ciphertext letters: the relationship is <strong>one-to-many</strong>.</p>
+    <p>Examples of polyalphabetic ciphers are the Vigenère cipher (Lab 04), the Playfair cipher (Lab 03) and the Autokey cipher.</p>
+  </div>
+
+  <div class="lab-tool">
+    <h3>One alphabet versus many</h3>
+    <p class="hint">The same message is encrypted twice: once with a single Caesar shift, once with a repeating keyword where each key letter picks a different alphabet. The table lists which ciphertext letters each plaintext letter turned into.</p>
+    <div class="row">
+      <div class="field"><label for="pText">Message</label><input type="text" id="pText" value="MEET ME AT THE GATE"></div>
+      <div class="field"><label for="pShift">Caesar key</label><input type="number" id="pShift" value="3" min="0" max="25"></div>
+      <div class="field"><label for="pKey">Polyalphabetic keyword</label><input type="text" id="pKey" value="LOCK"></div>
+    </div>
+    <div class="row" style="align-items:start">
+      <div><label>Monoalphabetic (Caesar)</label><div class="out" id="pMono"></div></div>
+      <div><label>Polyalphabetic</label><div class="out" id="pPoly"></div></div>
+    </div>
+    <div class="table-scroll" style="margin-top:1rem"><table class="data" id="pMap"></table></div>
+  </div>
+
+  <div class="codeblock" data-run="python" data-name="polyalphabetic.py"><pre><code class="language-python"># A simple polyalphabetic cipher: each key letter picks a different
+# shifted alphabet, and the key repeats along the message.
+def poly_encrypt(text, key):
+    shifts = [ord(k) - 65 for k in key.upper()]
+    result, i = &quot;&quot;, 0
+    for ch in text.upper():
+        if ch.isalpha():
+            result += chr((ord(ch) - 65 + shifts[i % len(shifts)]) % 26 + 65)
+            i += 1
+        else:
+            result += ch
+    return result
+
+def poly_decrypt(text, key):
+    shifts = [ord(k) - 65 for k in key.upper()]
+    result, i = &quot;&quot;, 0
+    for ch in text.upper():
+        if ch.isalpha():
+            result += chr((ord(ch) - 65 - shifts[i % len(shifts)]) % 26 + 65)
+            i += 1
+        else:
+            result += ch
+    return result
+
+message = &quot;MEET ME AT THE GATE&quot;
+key = &quot;LOCK&quot;
+c = poly_encrypt(message, key)
+print(&quot;Plaintext :&quot;, message)
+print(&quot;Ciphertext:&quot;, c)
+print(&quot;Decrypted :&quot;, poly_decrypt(c, key))
+# Notice: the three E&#x27;s in MEET ME encrypt to different letters.</code></pre></div>
+
+  <div class="table-scroll">
+  <table class="data">
+    <tr><th>Monoalphabetic cipher</th><th>Polyalphabetic cipher</th></tr>
+    <tr><td>Each plaintext symbol always maps to the same ciphertext symbol.</td><td>Uses several substitution alphabets.</td></tr>
+    <tr><td>One-to-one relationship between plaintext and ciphertext characters.</td><td>One-to-many: a plaintext letter can map to <i>m</i> different ciphertext letters.</td></tr>
+    <tr><td>The key does not depend on the position of the character in the message.</td><td>The key depends on the position of the character in the message.</td></tr>
+    <tr><td>Includes additive (Caesar), multiplicative, affine and simple substitution ciphers.</td><td>Includes Autokey, Playfair, Vigenère, Hill, one-time pad, rotor and Enigma ciphers.</td></tr>
+    <tr><td>Weak: letter frequencies survive encryption.</td><td>Much stronger: frequencies are spread across many letters.</td></tr>
+  </table>
+  </div>
+</section>
+
+<section id="tasks">
+  <h2>Tasks</h2>
+  <ol class="tasklist">
+    <li>Run <code>caesar_cipher.py</code> with your own name and a key of your choice. Check that decryption gives back the original text, including spaces and capitals.</li>
+    <li>Change the program so the user types the message, the key and the mode.</li>
+    <li>Write a <code>brute_force(ciphertext)</code> function that prints all 25 possible decryptions. Use it on <code>Wkh dqvzhu lv lq wkh odvw urz</code>.</li>
+    <li>Count the letters in a long English paragraph and in its Caesar ciphertext. Explain in two or three sentences what you notice.</li>
+    <li>Encrypt <code>MEET ME AT THE GATE</code> with the polyalphabetic program. Which plaintext letters became more than one ciphertext letter, and why does that make frequency analysis harder?</li>
+  </ol>
+  <details class="viva"><summary>Why is the Caesar cipher easy to break?</summary><div>It has only 25 usable keys, so every key can be tried in a moment, and it keeps the frequency pattern of the language.</div></details>
+  <details class="viva"><summary>What does "mod 26" do in the formula?</summary><div>It wraps the alphabet, so shifting past Z continues from A instead of running off the end.</div></details>
+  <details class="viva"><summary>What makes a cipher polyalphabetic?</summary><div>The substitution alphabet changes with the position of the letter, so one plaintext letter can produce several different ciphertext letters.</div></details>
+</section>
+
+<nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-01-python-crash-course.html"><small>Previous: Lab 01</small>Python Crash Course</a><a class="next" href="lab-03-playfair.html"><small>Next: Lab 03</small>Playfair Cipher</a></nav>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Muhammad Amjad Raza, Department of Computer Science &amp; IT, The University of Lahore.</span>
+    <span><a href="../labs/index.html">Information Security Labs</a> are free to use for learning and teaching.</span>
+  </div>
+</footer>
+<script src="../assets/vendor/prism.js"></script>
+<script src="../assets/js/site.js"></script>
+
+<script>
+(function () {
+  const A = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  const shiftCh = (ch, k) => {
+    const c = ch.charCodeAt(0);
+    if (c >= 65 && c <= 90) return String.fromCharCode(Lab.mod(c - 65 + k, 26) + 65);
+    if (c >= 97 && c <= 122) return String.fromCharCode(Lab.mod(c - 97 + k, 26) + 97);
+    return ch;
+  };
+  const caesar = (t, k) => [...t].map(c => shiftCh(c, k)).join("");
+
+  // Encrypt / decrypt tool
+  let mode = "enc";
+  const cText = $("#cText"), cKey = $("#cKey");
+  mode = Lab.seg($("#cMode"), v => { mode = v; drawC(); });
+  function drawC() {
+    const k = +cKey.value; $("#cKeyOut").textContent = k;
+    const used = new Set([...cText.value.toUpperCase()].filter(c => A.includes(c)));
+    const out = caesar(cText.value, mode === "enc" ? k : -k);
+    const usedOut = mode === "enc" ? used : new Set([...out.toUpperCase()].filter(c => A.includes(c)));
+    let h = '<span class="lbl">Plain</span>' + [...A].map(c => `<span class="p${usedOut.has(c) ? " hl" : ""}">${c}</span>`).join("");
+    h += '<span class="lbl">Cipher</span>' + [...A].map(c => `<span class="c${usedOut.has(c) ? " hl" : ""}">${shiftCh(c, k)}</span>`).join("");
+    $("#cStrip").innerHTML = h;
+    $("#cOut").innerHTML = `<span class="${mode === "enc" ? "c-cipher" : "c-plain"}">${Lab.esc(out)}</span>`;
+  }
+  cText.addEventListener("input", drawC); cKey.addEventListener("input", drawC); drawC();
+
+  // English letter frequencies (%) for scoring
+  const EN = [8.2,1.5,2.8,4.3,12.7,2.2,2.0,6.1,7.0,0.15,0.77,4.0,2.4,6.7,7.5,1.9,0.095,6.0,6.3,9.1,2.8,0.98,2.4,0.15,2.0,0.074];
+  function chi(text) {
+    const f = Lab.freq(text); const n = f.reduce((a, b) => a + b, 0) || 1;
+    return f.reduce((s, c, i) => { const e = EN[i] / 100 * n; return s + (c - e) ** 2 / e; }, 0);
+  }
+  function drawBF() {
+    const t = $("#bfText").value;
+    const rows = [];
+    for (let k = 1; k < 26; k++) { const d = caesar(t, -k); rows.push({ k, d, s: chi(d) }); }
+    const best = rows.reduce((a, b) => (b.s < a.s ? b : a));
+    $("#bfTable").innerHTML = "<tr><th>Key</th><th>Decryption</th></tr>" + rows.map(r =>
+      `<tr${r === best ? ' style="background:var(--ink-3)"' : ""}><td class="mono c-key">${r.k}</td><td class="mono ${r === best ? "c-plain" : ""}">${Lab.esc(r.d)}${r === best ? '<span class="c-dim" style="font-family:var(--sans)">  (most English-like)</span>' : ""}</td></tr>`).join("");
+  }
+  $("#bfText").addEventListener("input", drawBF); drawBF();
+
+  function drawFq() {
+    const k = +$("#fqKey").value; $("#fqKeyOut").textContent = k;
+    const t = $("#fqText").value;
+    Lab.freqChart($("#fqP"), Lab.freq(t), "var(--teal)");
+    Lab.freqChart($("#fqC"), Lab.freq(caesar(t, k)), "var(--brass)");
+  }
+  $("#fqText").addEventListener("input", drawFq); $("#fqKey").addEventListener("input", drawFq); drawFq();
+
+  function poly(t, key) {
+    const ks = [...key.toUpperCase()].filter(c => A.includes(c)).map(c => c.charCodeAt(0) - 65);
+    if (!ks.length) return t.toUpperCase();
+    let i = 0;
+    return [...t.toUpperCase()].map(c => A.includes(c) ? shiftCh(c, ks[i++ % ks.length]) : c).join("");
+  }
+  function drawP() {
+    const t = $("#pText").value.toUpperCase();
+    const m = caesar(t, +$("#pShift").value || 0), p = poly(t, $("#pKey").value);
+    $("#pMono").innerHTML = `<span class="c-cipher">${Lab.esc(m)}</span>`;
+    $("#pPoly").innerHTML = `<span class="c-cipher">${Lab.esc(p)}</span>`;
+    const mm = {}, pm = {};
+    [...t].forEach((c, i) => { if (A.includes(c)) { (mm[c] ||= new Set()).add(m[i]); (pm[c] ||= new Set()).add(p[i]); } });
+    const letters = Object.keys(mm).sort();
+    $("#pMap").innerHTML = "<tr><th>Plain letter</th><th>Caesar gives</th><th>Polyalphabetic gives</th></tr>" + letters.map(c =>
+      `<tr><td class="mono c-plain">${c}</td><td class="mono c-cipher">${[...mm[c]].join(" ")}</td><td class="mono c-cipher">${[...pm[c]].join(" ")}${pm[c].size > 1 ? ' <span class="c-dim" style="font-family:var(--sans)">(' + pm[c].size + " different)</span>" : ""}</td></tr>`).join("");
+  }
+  ["#pText", "#pShift", "#pKey"].forEach(s => $(s).addEventListener("input", drawP)); drawP();
+})();
+</script>
+
+</body>
+</html>

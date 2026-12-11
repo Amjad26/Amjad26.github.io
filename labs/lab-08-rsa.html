@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 08: RSA Key Generation, Encryption and Decryption | Information Security Labs</title>
+<meta name="description" content="Choose primes, derive the key pair and encrypt student grades with a public key.">
+<meta name="theme-color" content="#15202c">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;})();</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#d2ae5a" stroke-width="2.5"/><circle cx="16" cy="16" r="5" fill="#d2ae5a"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(0 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(30 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(60 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(90 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(120 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(150 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(180 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(210 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(240 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(270 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(300 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(330 16 16)"/></svg><span>Amjad Raza</span> <small>Information Security Labs</small></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../labs/index.html" aria-current="page">Security labs</a>
+      <a href="../index.html#research">Research</a>
+      <a href="../index.html#publications">Publications</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Switch theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+<div class="lab-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html#labs">All labs</a> / Modern cryptography</div>
+    <span class="lab-no">Lab 08</span>
+    <h1>RSA Key Generation, Encryption and Decryption</h1>
+    <p class="summary">Choose primes, derive the key pair and encrypt student grades with a public key.</p>
+    <dl class="facts">
+      <div><dt>Part</dt><dd>Modern cryptography</dd></div>
+      <div><dt>You will use</dt><dd>Python 3, cryptography, NumPy</dd></div>
+      <div><dt>Try it here</dt><dd>RSA key builder</dd></div>
+    </dl>
+  </div>
+</div>
+<div class="wrap lab-layout">
+  <nav class="toc" aria-label="On this page"><ol>
+<li><a href="#theory">How RSA works</a></li>
+<li><a href="#builder">RSA key builder</a></li>
+<li><a href="#code">Python: privacy-preserving academic collaboration</a></li>
+<li><a href="#tasks">Tasks</a></li>
+  </ol></nav>
+  <div class="lab-main">
+<section id="theory">
+  <h2>How RSA works</h2>
+  <div class="prose">
+    <p>RSA (Rivest–Shamir–Adleman) is the cornerstone of public-key (asymmetric) cryptography. Its security rests on how hard it is to factor the product of two large primes. Each user has a <strong>public key</strong>, shared with everyone and used to encrypt, and a <strong>private key</strong>, kept secret and used to decrypt.</p>
+    <h3>1. Key generation</h3>
+    <ol>
+      <li>Choose two large prime numbers p and q.</li>
+      <li>Compute n = p × q. n is the modulus of both keys, and its length in bits (for example 2048) is the key length.</li>
+      <li>Compute Euler's totient φ(n) = (p − 1) × (q − 1).</li>
+      <li>Choose the public exponent e with 1 &lt; e &lt; φ(n) and gcd(e, φ(n)) = 1. The usual choice is e = 65537.</li>
+      <li>Compute the private exponent d, the modular inverse of e: d × e ≡ 1 (mod φ(n)).</li>
+    </ol>
+    <dl class="kv"><dt>Public key</dt><dd class="mono">(e, n)</dd><dt>Private key</dt><dd class="mono">(d, n)</dd></dl>
+    <h3>2. Encryption and 3. decryption</h3>
+    <p>The message is first turned into a number M smaller than n (real systems also add random padding such as OAEP). Then:</p>
+    <div class="formula">Encrypt with the public key:   C = Mᵉ mod n
+Decrypt with the private key:  M = Cᵈ mod n</div>
+    <p>Decryption works because d × e ≡ 1 (mod φ(n)), so raising to the power d undoes raising to the power e.</p>
+  </div>
+</section>
+
+<section id="builder">
+  <h2>RSA key builder</h2>
+  <div class="lab-tool">
+    <h3>Make a key pair</h3>
+    <p class="hint">Small primes make the maths visible. Try p = 61, q = 53, e = 17, the classic textbook example.</p>
+    <div class="row">
+      <div class="field"><label for="rP">Prime p</label><input type="text" id="rP" value="61"></div>
+      <div class="field"><label for="rQ">Prime q</label><input type="text" id="rQ" value="53"></div>
+      <div class="field"><label for="rE">Public exponent e</label><input type="text" id="rE" value="17"></div>
+      <div class="field"><button class="btn ghost small" type="button" id="rRand">Random primes</button></div>
+    </div>
+    <div id="rChecks" style="margin-bottom:1rem"></div>
+    <div class="stats" id="rStats"></div>
+    <details><summary style="cursor:pointer">How d is found: the extended Euclidean algorithm</summary><div class="table-scroll" style="margin-top:.75rem"><table class="data" id="rEuclid"></table></div></details>
+  </div>
+
+  <div class="lab-tool">
+    <h3>Encrypt and decrypt</h3>
+    <p class="hint">Each character is turned into its code (A = 65) and encrypted separately, which needs n &gt; 255. This is "textbook RSA", fine for learning but not safe in practice.</p>
+    <div class="field"><label for="rMsg">Message</label><input type="text" id="rMsg" value="Grade 15"></div>
+    <div class="table-scroll"><table class="data" id="rTable"></table></div>
+    <div class="row" style="align-items:start">
+      <div><label>Ciphertext numbers</label><div class="out c-cipher" id="rCt"></div></div>
+      <div><label>Decrypted with d</label><div class="out c-plain" id="rPt"></div></div>
+    </div>
+  </div>
+
+  <div class="lab-tool">
+    <h3>The lab task with a real 4096-bit key</h3>
+    <p class="hint">This uses your browser's built-in cryptography: a 4096-bit RSA key with OAEP padding and SHA-256, the same settings as the Python solution. Generating the key can take a few seconds.</p>
+    <div class="field"><label for="gGrades">G3 grades from the school</label><input type="text" id="gGrades" value="15, 12, 08, 19"></div>
+    <div class="inline" style="margin-bottom:1rem"><button class="btn small" type="button" id="gGo">Generate key, encrypt and decrypt</button><span id="gStatus" class="c-dim"></span></div>
+    <div id="gOut"></div>
+  </div>
+</section>
+
+<section id="code">
+  <h2>Python: privacy-preserving academic collaboration</h2>
+  <div class="prose">
+    <p>You are working with a school to predict student performance. The school holds sensitive data (G1, G2, G3 grades and family background) and privacy law stops it sending the raw data in plain text. You give the school your RSA <strong>public key</strong>; it encrypts each student's final grade (G3) and sends you the ciphertext; you decrypt on your own secure machine and train your regression model.</p>
+    <ol>
+      <li>Generate a 4096-bit RSA key, for stronger protection of sensitive demographic data.</li>
+      <li>Encrypt a list of student grades.</li>
+      <li>Decrypt them and put them in a NumPy array for the model.</li>
+    </ol>
+    <p>Expected output: 4 encrypted tokens are sent, the decrypted grades are <code>[15 12 8 19]</code> and the mean grade is <code>13.5</code>. On your own computer, install the libraries first with <code>pip install cryptography numpy</code>.</p>
+  </div>
+  <div class="note"><p>Running this in the page downloads the <code>cryptography</code> and <code>numpy</code> packages and generates a 4096-bit key inside the browser, which can take up to a minute on a slow machine.</p></div>
+  <div class="codeblock" data-run="python" data-packages="numpy,cryptography" data-name="rsa_grades.py"><pre><code class="language-python">import numpy as np
+from cryptography.hazmat.primitives.asymmetric import rsa, padding
+from cryptography.hazmat.primitives import hashes
+
+# 1. Researcher (You) generates a high-security key
+private_key = rsa.generate_private_key(public_exponent=65537, key_size=4096)
+public_key = private_key.public_key()
+
+# 2. School prepares sensitive G3 grades (e.g., from your Student dataset)
+raw_grades = [&quot;15&quot;, &quot;12&quot;, &quot;08&quot;, &quot;19&quot;]
+encrypted_grades = []
+
+# School encrypts each grade using YOUR public key
+for grade in raw_grades:
+    token = public_key.encrypt(
+        grade.encode(),
+        padding.OAEP(
+            mgf=padding.MGF1(algorithm=hashes.SHA256()),
+            algorithm=hashes.SHA256(),
+            label=None
+        )
+    )
+    encrypted_grades.append(token)
+
+print(f&quot;Sent to Researcher: {len(encrypted_grades)} encrypted tokens.&quot;)
+
+# 3. You (the Researcher) decrypt the data for analysis
+decrypted_grades = []
+for token in encrypted_grades:
+    clean_grade = private_key.decrypt(
+        token,
+        padding.OAEP(
+            mgf=padding.MGF1(algorithm=hashes.SHA256()),
+            algorithm=hashes.SHA256(),
+            label=None
+        )
+    )
+    decrypted_grades.append(int(clean_grade.decode()))
+
+# Convert to Numpy for your Regression Model
+final_array = np.array(decrypted_grades)
+print(f&quot;Decrypted Grades for ML Model: {final_array}&quot;)
+print(f&quot;Mean Grade: {np.mean(final_array)}&quot;)</code></pre></div>
+</section>
+
+<section id="tasks">
+  <h2>Tasks</h2>
+  <ol class="tasklist">
+    <li>By hand, build the key pair for p = 61, q = 53, e = 17. Check n, φ(n) and d with the key builder.</li>
+    <li>Encrypt M = 65 with your public key and decrypt the result. Show each step.</li>
+    <li>Run the Python solution. Then encrypt the same grade twice: why are the two tokens different even though the grade and key are the same?</li>
+    <li>Change <code>key_size</code> to 2048 and to 4096 and time the key generation. Which would you use for sensitive student data, and why?</li>
+    <li>Write your own textbook RSA in pure Python using <code>pow(m, e, n)</code> and <code>pow(e, -1, phi)</code> for the modular inverse.</li>
+  </ol>
+  <details class="viva"><summary>Why must p and q be kept secret?</summary><div>Anyone who knows p and q can compute φ(n) and then d. The public key only gives n, and factoring a large n is believed to be infeasible.</div></details>
+  <details class="viva"><summary>Why is textbook RSA (no padding) unsafe?</summary><div>It is deterministic, so the same message always gives the same ciphertext and an attacker can guess small messages such as grades by encrypting every possibility. OAEP adds randomness and structure to stop this.</div></details>
+  <details class="viva"><summary>Why is e = 65537 so common?</summary><div>It is prime, so it is usually coprime to φ(n), and in binary it is 10000000000000001, which makes encryption fast.</div></details>
+</section>
+
+<nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-07-diffie-hellman.html"><small>Previous: Lab 07</small>Diffie–Hellman Key Exchange</a><a class="next" href="lab-09-wireshark-intro.html"><small>Next: Lab 09</small>Wireshark: Getting Started</a></nav>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Muhammad Amjad Raza, Department of Computer Science &amp; IT, The University of Lahore.</span>
+    <span><a href="../labs/index.html">Information Security Labs</a> are free to use for learning and teaching.</span>
+  </div>
+</footer>
+<script src="../assets/vendor/prism.js"></script>
+<script src="../assets/js/site.js"></script>
+
+<script>
+(function () {
+  const big = s => { try { return BigInt(String(s).trim()); } catch { return null; } };
+  function isPrime(n) {
+    if (n < 2n) return false;
+    for (const sp of [2n, 3n, 5n, 7n, 11n, 13n]) { if (n === sp) return true; if (n % sp === 0n) return false; }
+    let d = n - 1n, r = 0n; while (d % 2n === 0n) { d /= 2n; r++; }
+    for (const a of [2n, 3n, 5n, 7n, 11n, 13n, 17n, 19n, 23n, 29n, 31n, 37n]) {
+      let x = Lab.powMod(a, d, n); if (x === 1n || x === n - 1n) continue;
+      let ok = false; for (let i = 1n; i < r; i++) { x = (x * x) % n; if (x === n - 1n) { ok = true; break; } }
+      if (!ok) return false;
+    }
+    return true;
+  }
+  function egcd(a, m) { // returns steps and inverse of a mod m
+    const steps = []; let [r0, r1] = [m, a], [t0, t1] = [0n, 1n];
+    while (r1 !== 0n) { const q = r0 / r1; steps.push({ r0, r1, q, rem: r0 - q * r1, t: t0 - q * t1 }); [r0, r1] = [r1, r0 - q * r1]; [t0, t1] = [t1, t0 - q * t1]; }
+    return { g: r0, inv: ((t0 % m) + m) % m, steps };
+  }
+  const gcd = (a, b) => { while (b) [a, b] = [b, a % b]; return a; };
+  let key = null;
+  function build() {
+    const p = big($("#rP").value), q = big($("#rQ").value), e = big($("#rE").value);
+    const checks = [];
+    const ok = (c, t) => checks.push(`<div class="${c ? "c-ok" : "c-bad"}" style="font-size:var(--step--1)">${c ? "✓" : "✗"} ${t}</div>`);
+    if (p === null || q === null || e === null) { $("#rChecks").innerHTML = '<span class="c-bad">Enter whole numbers.</span>'; key = null; return draw(); }
+    ok(isPrime(p), `p = ${p} is ${isPrime(p) ? "" : "not "}prime`);
+    ok(isPrime(q), `q = ${q} is ${isPrime(q) ? "" : "not "}prime`);
+    ok(p !== q, "p and q are different");
+    const n = p * q, phi = (p - 1n) * (q - 1n);
+    const g = gcd(e, phi);
+    ok(e > 1n && e < phi, "1 < e < φ(n)");
+    ok(g === 1n, `gcd(e, φ(n)) = ${g}`);
+    ok(n > 255n, "n > 255, so every character fits");
+    $("#rChecks").innerHTML = checks.join("");
+    const good = isPrime(p) && isPrime(q) && p !== q && e > 1n && e < phi && g === 1n;
+    if (!good) { key = null; $("#rStats").innerHTML = ""; $("#rEuclid").innerHTML = ""; return draw(); }
+    const eg = egcd(e, phi);
+    key = { p, q, n, phi, e, d: eg.inv };
+    $("#rStats").innerHTML = `<div class="stat"><b>${n}</b><span>n = p × q (${n.toString(2).length} bits)</span></div><div class="stat"><b>${phi}</b><span>φ(n) = (p−1)(q−1)</span></div><div class="stat"><b class="c-cipher">(${e}, ${n})</b><span>Public key (e, n)</span></div><div class="stat"><b class="c-key">(${eg.inv}, ${n})</b><span>Private key (d, n)</span></div><div class="stat"><b>${(e * eg.inv) % phi}</b><span>d × e mod φ(n)</span></div>`;
+    $("#rEuclid").innerHTML = "<tr><th>Divide</th><th>Quotient</th><th>Remainder</th><th>Coefficient t</th></tr>" + eg.steps.map(s => `<tr><td class="mono">${s.r0} ÷ ${s.r1}</td><td class="mono">${s.q}</td><td class="mono">${s.rem}</td><td class="mono">${s.t}</td></tr>`).join("") + `<tr><td colspan="4">The last non-zero remainder is the gcd. The coefficient on the row before the zero remainder, taken mod φ(n), is d = <b class="c-key">${eg.inv}</b>.</td></tr>`;
+    draw();
+  }
+  function draw() {
+    const msg = $("#rMsg").value;
+    if (!key) { $("#rTable").innerHTML = ""; $("#rCt").textContent = "Fix the key first."; $("#rPt").textContent = ""; return; }
+    const codes = [...msg].map(c => BigInt(c.codePointAt(0)));
+    const ct = codes.map(m => Lab.powMod(m, key.e, key.n));
+    const pt = ct.map(c => Lab.powMod(c, key.d, key.n));
+    $("#rTable").innerHTML = "<tr><th>Char</th><th>M</th><th>C = M^e mod n</th><th>C^d mod n</th></tr>" + codes.slice(0, 12).map((m, i) => `<tr><td class="mono c-plain">${Lab.esc(msg[i] === " " ? "space" : [...msg][i])}</td><td class="mono">${m}</td><td class="mono c-cipher">${ct[i]}</td><td class="mono c-plain">${pt[i]}</td></tr>`).join("") + (codes.length > 12 ? `<tr><td colspan="4" class="c-dim">… ${codes.length - 12} more</td></tr>` : "");
+    $("#rCt").textContent = ct.join(" ");
+    $("#rPt").textContent = pt.map(n => (n < 1114112n ? String.fromCodePoint(Number(n)) : "?")).join("");
+  }
+  $("#rRand").addEventListener("click", () => {
+    const rp = () => { let x; do { x = BigInt(100 + Math.floor(Math.random() * 900)); } while (!isPrime(x)); return x; };
+    let p = rp(), q; do { q = rp(); } while (q === p);
+    $("#rP").value = p; $("#rQ").value = q;
+    const phi = (p - 1n) * (q - 1n); let e = 65537n; if (e >= phi || gcd(e, phi) !== 1n) { e = 3n; while (gcd(e, phi) !== 1n) e += 2n; }
+    $("#rE").value = e; build();
+  });
+  ["#rP", "#rQ", "#rE"].forEach(s => $(s).addEventListener("input", build));
+  $("#rMsg").addEventListener("input", draw);
+  build();
+
+  // Real RSA-OAEP with WebCrypto
+  const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+  $("#gGo").addEventListener("click", async () => {
+    const btn = $("#gGo"); btn.disabled = true;
+    try {
+      if (!crypto.subtle) throw new Error("This browser does not allow cryptography on this page.");
+      $("#gStatus").textContent = "Generating a 4096-bit key pair…";
+      const t0 = performance.now();
+      const kp = await crypto.subtle.generateKey({ name: "RSA-OAEP", modulusLength: 4096, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" }, true, ["encrypt", "decrypt"]);
+      const t1 = performance.now();
+      const grades = $("#gGrades").value.split(",").map(s => s.trim()).filter(Boolean);
+      const enc = [];
+      for (const g of grades) enc.push(await crypto.subtle.encrypt({ name: "RSA-OAEP" }, kp.publicKey, new TextEncoder().encode(g)));
+      const dec = [];
+      for (const c of enc) dec.push(parseInt(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "RSA-OAEP" }, kp.privateKey, c)), 10));
+      const again = await crypto.subtle.encrypt({ name: "RSA-OAEP" }, kp.publicKey, new TextEncoder().encode(grades[0] || "0"));
+      const mean = dec.reduce((a, b) => a + b, 0) / (dec.length || 1);
+      $("#gStatus").textContent = `Key generated in ${((t1 - t0) / 1000).toFixed(1)} s.`;
+      $("#gOut").innerHTML = `<p>Sent to researcher: <b>${enc.length}</b> encrypted tokens, each ${new Uint8Array(enc[0]).length} bytes.</p>
+<div class="table-scroll"><table class="data"><tr><th>Grade</th><th>Encrypted token (first 48 characters, Base64)</th></tr>${grades.map((g, i) => `<tr><td class="mono c-plain">${Lab.esc(g)}</td><td class="mono c-cipher">${b64(enc[i]).slice(0, 48)}…</td></tr>`).join("")}
+<tr><td class="mono c-plain">${Lab.esc(grades[0] || "")} again</td><td class="mono c-cipher">${b64(again).slice(0, 48)}… <span class="c-dim" style="font-family:var(--sans)">(different, because OAEP adds randomness)</span></td></tr></table></div>
+<p>Decrypted grades for the model: <span class="mono c-plain">[${dec.join(" ")}]</span>. Mean grade: <span class="mono c-plain">${mean}</span></p>`;
+    } catch (err) { $("#gStatus").innerHTML = `<span class="c-bad">${Lab.esc(err.message || err)}</span>`; }
+    finally { btn.disabled = false; }
+  });
+})();
+</script>
+
+</body>
+</html>

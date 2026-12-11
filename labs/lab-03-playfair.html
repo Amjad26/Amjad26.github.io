@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 03: Playfair Cipher | Information Security Labs</title>
+<meta name="description" content="Build the 5×5 key square and encrypt letter pairs by row, column and rectangle rules.">
+<meta name="theme-color" content="#15202c">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;})();</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#d2ae5a" stroke-width="2.5"/><circle cx="16" cy="16" r="5" fill="#d2ae5a"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(0 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(30 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(60 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(90 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(120 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(150 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(180 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(210 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(240 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(270 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(300 16 16)"/><rect x="15" y="1" width="2" height="5" fill="#d2ae5a" transform="rotate(330 16 16)"/></svg><span>Amjad Raza</span> <small>Information Security Labs</small></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../labs/index.html" aria-current="page">Security labs</a>
+      <a href="../index.html#research">Research</a>
+      <a href="../index.html#publications">Publications</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Switch theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+<div class="lab-head">
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html#labs">All labs</a> / Classical ciphers</div>
+    <span class="lab-no">Lab 03</span>
+    <h1>Playfair Cipher</h1>
+    <p class="summary">Build the 5×5 key square and encrypt letter pairs by row, column and rectangle rules.</p>
+    <dl class="facts">
+      <div><dt>Part</dt><dd>Classical ciphers</dd></div>
+      <div><dt>You will use</dt><dd>Python 3</dd></div>
+      <div><dt>Try it here</dt><dd>Key square stepper</dd></div>
+    </dl>
+  </div>
+</div>
+<div class="wrap lab-layout">
+  <nav class="toc" aria-label="On this page"><ol>
+<li><a href="#objectives">Objectives</a></li>
+<li><a href="#theory">How Playfair works</a></li>
+<li><a href="#code">Python: encryption and decryption</a></li>
+<li><a href="#analysis">Frequency, entropy and brute force</a></li>
+<li><a href="#tasks">Tasks</a></li>
+  </ol></nav>
+  <div class="lab-main">
+<section id="objectives">
+  <h2>Objectives</h2>
+  <div class="prose">
+    <p>After this lab you will be able to:</p>
+    <ol>
+      <li>Explain how the Playfair cipher encrypts text.</li>
+      <li>Implement Playfair encryption and decryption in Python.</li>
+      <li>Perform frequency analysis on Playfair ciphertext.</li>
+      <li>Calculate the entropy of ciphertext to measure its randomness.</li>
+      <li>Analyse how long a brute-force attack on the key would take.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="theory">
+  <h2>How Playfair works</h2>
+  <div class="prose">
+    <p>Playfair is a manual symmetric cipher and one of the first <strong>digraph</strong> substitution ciphers: it encrypts letters two at a time. It uses a 5×5 square of letters built from a keyword.</p>
+    <h3>1. Build the key square</h3>
+    <ul>
+      <li>Write the keyword (for example PLAYFAIR) and remove repeated letters.</li>
+      <li>Treat J as I, so 25 letters fit the square.</li>
+      <li>Fill the square with the keyword first, then the rest of the alphabet without J.</li>
+    </ul>
+    <h3>2. Prepare the plaintext</h3>
+    <ul>
+      <li>Convert to capitals and remove anything that is not a letter.</li>
+      <li>Split into pairs. If a pair has the same letter twice (LL), insert X between them (LX L…).</li>
+      <li>If one letter is left at the end, add X.</li>
+    </ul>
+    <h3>3. Encrypt each pair</h3>
+    <table class="data">
+      <tr><th>Position in the square</th><th>Encrypt</th><th>Decrypt</th></tr>
+      <tr><td>Same row</td><td>Take the letter to the right of each (wrap round)</td><td>Take the letter to the left</td></tr>
+      <tr><td>Same column</td><td>Take the letter below each (wrap round)</td><td>Take the letter above</td></tr>
+      <tr><td>Rectangle</td><td>Take the letter in the same row at the other corner</td><td>Same as encrypt</td></tr>
+    </table>
+  </div>
+
+  <div class="lab-tool" id="pf">
+    <h3>Key square stepper</h3>
+    <p class="hint">Type a keyword and a message, then step through the pairs. The two input letters are outlined in the square and the output letters are filled in.</p>
+    <div class="row">
+      <div class="field"><label for="pfKey">Keyword</label><input type="text" id="pfKey" value="PLAYFAIR"></div>
+      <div class="field"><label for="pfText">Message</label><input type="text" id="pfText" value="HELLO WORLD"></div>
+      <div class="field"><label>Mode</label><div class="seg" id="pfMode"><button type="button" data-value="enc" aria-pressed="true">Encrypt</button><button type="button" data-value="dec" aria-pressed="false">Decrypt</button></div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:minmax(220px,280px) 1fr;gap:1.5rem;align-items:start" class="pf-grid">
+      <div id="pfSquare" style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font-family:var(--mono);font-size:1.15rem"></div>
+      <div>
+        <label>Prepared pairs</label>
+        <div class="tokens" id="pfPairs" style="margin-bottom:1rem"></div>
+        <div class="inline" style="margin-bottom:1rem">
+          <button class="btn ghost small" type="button" id="pfPrev">Previous pair</button>
+          <button class="btn small" type="button" id="pfNext">Next pair</button>
+          <span id="pfRule" class="c-dim"></span>
+        </div>
+        <label>Result</label>
+        <div class="out big" id="pfOut"></div>
+      </div>
+    </div>
+  </div>
+  <style>@media (max-width:640px){.pf-grid{grid-template-columns:minmax(0,1fr) !important}}</style>
+</section>
+
+<section id="code">
+  <h2>Python: encryption and decryption</h2>
+  <div class="prose">
+    <p><b>Exercise 1.</b> The <code>Cryptizia</code> module includes a ready-made Playfair demonstration you can run on your own computer after <code>pip install Cryptizia</code>:</p>
+  </div>
+  <div class="codeblock" data-name="Exercise 1"><pre><code class="language-python">from Cryptizia import PlayfairCipherExample
+PlayfairCipherExample()</code></pre></div>
+  <div class="prose"><p><b>Exercise 2.</b> Implement encryption. With keyword <code>PLAYFAIR</code> and plaintext <code>HELLO WORLD</code>, the prepared text is <code>HELXLOWORLDX</code> and the output is <code>KGYVRVVQGRCZ</code>.</p></div>
+  <div class="codeblock" data-run="python" data-name="playfair_encrypt.py"><pre><code class="language-python">&quot;&quot;&quot;
+Playfair Cipher Encryption
+Simple Implementation
+&quot;&quot;&quot;
+
+def create_key_matrix(keyword):
+    &quot;&quot;&quot;Create a 5x5 matrix using the keyword&quot;&quot;&quot;
+    keyword = keyword.upper().replace(&#x27;J&#x27;, &#x27;I&#x27;)
+    matrix = []
+    used = set()
+
+    # Add keyword letters
+    for char in keyword:
+        if char.isalpha() and char not in used:
+            matrix.append(char)
+            used.add(char)
+
+    # Add remaining alphabet letters (excluding J)
+    for char in &#x27;ABCDEFGHIKLMNOPQRSTUVWXYZ&#x27;:
+        if char not in used:
+            matrix.append(char)
+
+    # Convert to 5x5 matrix
+    key_matrix = [matrix[i:i+5] for i in range(0, 25, 5)]
+    return key_matrix
+
+def find_position(matrix, char):
+    &quot;&quot;&quot;Find row and column position of a character&quot;&quot;&quot;
+    for i, row in enumerate(matrix):
+        for j, letter in enumerate(row):
+            if letter == char:
+                return i, j
+    return None, None
+
+def prepare_plaintext(plaintext):
+    &quot;&quot;&quot;Prepare plaintext for encryption&quot;&quot;&quot;
+    plaintext = plaintext.upper().replace(&#x27;J&#x27;, &#x27;I&#x27;)
+    plaintext = &#x27;&#x27;.join(filter(str.isalpha, plaintext))
+
+    prepared = []
+    i = 0
+    while i &lt; len(plaintext):
+        prepared.append(plaintext[i])
+
+        if i + 1 &lt; len(plaintext):
+            if plaintext[i] == plaintext[i + 1]:
+                prepared.append(&#x27;X&#x27;)
+                i += 1
+            else:
+                prepared.append(plaintext[i + 1])
+                i += 2
+        else:
+            prepared.append(&#x27;X&#x27;)
+            i += 1
+
+    return &#x27;&#x27;.join(prepared)
+
+def encrypt_pair(matrix, char1, char2):
+    &quot;&quot;&quot;Encrypt a pair of characters&quot;&quot;&quot;
+    row1, col1 = find_position(matrix, char1)
+    row2, col2 = find_position(matrix, char2)
+
+    # Same row - move right
+    if row1 == row2:
+        return matrix[row1][(col1 + 1) % 5] + matrix[row2][(col2 + 1) % 5]
+
+    # Same column - move down
+    elif col1 == col2:
+        return matrix[(row1 + 1) % 5][col1] + matrix[(row2 + 1) % 5][col2]
+
+    # Rectangle - swap columns
+    else:
+        return matrix[row1][col2] + matrix[row2][col1]
+
+def playfair_encrypt(plaintext, keyword):
+    &quot;&quot;&quot;Encrypt plaintext using Playfair cipher&quot;&quot;&quot;
+    matrix = create_key_matrix(keyword)
+    prepared = prepare_plaintext(plaintext)
+
+    ciphertext = &quot;&quot;
+    for i in range(0, len(prepared), 2):
+        ciphertext += encrypt_pair(matrix, prepared[i], prepared[i + 1])
+
+    return ciphertext
+
+def display_matrix(matrix):
+    &quot;&quot;&quot;Display the key matrix&quot;&quot;&quot;
+    print(&quot;\nKey Matrix:&quot;)
+    print(&quot;-&quot; * 21)
+    for row in matrix:
+        print(&quot;| &quot; + &quot; | &quot;.join(row) + &quot; |&quot;)
+        print(&quot;-&quot; * 21)
+
+# Example Usage
+keyword = &quot;PLAYFAIR&quot;
+plaintext = &quot;HELLO WORLD&quot;
+
+print(&quot;=&quot; * 50)
+print(&quot;PLAYFAIR CIPHER ENCRYPTION&quot;)
+print(&quot;=&quot; * 50)
+
+# Create and display matrix
+matrix = create_key_matrix(keyword)
+display_matrix(matrix)
+
+# Prepare plaintext
+prepared = prepare_plaintext(plaintext)
+print(f&quot;\nKeyword: {keyword}&quot;)
+print(f&quot;Original Plaintext: {plaintext}&quot;)
+print(f&quot;Prepared Plaintext: {prepared}&quot;)
+
+# Encrypt
+ciphertext = playfair_encrypt(plaintext, keyword)
+print(f&quot;Ciphertext: {ciphertext}&quot;)
+
+# Show encryption pairs
+print(&quot;\nEncryption Process:&quot;)
+for i in range(0, len(prepared), 2):
+    pair = prepared[i:i+2]
+    encrypted = encrypt_pair(matrix, pair[0], pair[1])
+    print(f&quot;  {pair} → {encrypted}&quot;)</code></pre></div>
+  <div class="prose"><p><b>Exercise 3.</b> Implement decryption, which reverses the row and column rules. Decrypting <code>KGYVRVVQGRCZ</code> gives back <code>HELXLOWORLDX</code>. The X letters are the fillers added during encryption.</p></div>
+  <div class="note fix"><p><b>Corrected example.</b> The printed manual decrypts <code>DAHKNUDX YBQKN</code>, which has 13 letters. Playfair ciphertext always has an even number of letters, so that input makes the program stop with an <code>IndexError</code>. This page uses the ciphertext from Exercise 2 instead.</p></div>
+  <div class="codeblock" data-run="python" data-name="playfair_decrypt.py"><pre><code class="language-python">&quot;&quot;&quot;
+Playfair Cipher Decryption
+Simple Implementation
+&quot;&quot;&quot;
+def create_key_matrix(keyword):
+    &quot;&quot;&quot;Create a 5x5 matrix using the keyword&quot;&quot;&quot;
+    keyword = keyword.upper().replace(&#x27;J&#x27;, &#x27;I&#x27;)
+    matrix = []
+    used = set()
+
+    # Add keyword letters
+    for char in keyword:
+        if char.isalpha() and char not in used:
+            matrix.append(char)
+            used.add(char)
+
+    # Add remaining alphabet letters (excluding J)
+    for char in &#x27;ABCDEFGHIKLMNOPQRSTUVWXYZ&#x27;:
+        if char not in used:
+            matrix.append(char)
+
+    # Convert to 5x5 matrix
+    key_matrix = [matrix[i:i+5] for i in range(0, 25, 5)]
+    return key_matrix
+
+def find_position(matrix, char):
+    &quot;&quot;&quot;Find row and column position of a character&quot;&quot;&quot;
+    for i, row in enumerate(matrix):
+        for j, letter in enumerate(row):
+            if letter == char:
+                return i, j
+    return None, None
+
+def decrypt_pair(matrix, char1, char2):
+    &quot;&quot;&quot;Decrypt a pair of characters&quot;&quot;&quot;
+    row1, col1 = find_position(matrix, char1)
+    row2, col2 = find_position(matrix, char2)
+
+    # Same row - move left
+    if row1 == row2:
+        return matrix[row1][(col1 - 1) % 5] + matrix[row2][(col2 - 1) % 5]
+
+    # Same column - move up
+    elif col1 == col2:
+        return matrix[(row1 - 1) % 5][col1] + matrix[(row2 - 1) % 5][col2]
+
+    # Rectangle - swap columns (same as encryption)
+    else:
+        return matrix[row1][col2] + matrix[row2][col1]
+
+def playfair_decrypt(ciphertext, keyword):
+    &quot;&quot;&quot;Decrypt ciphertext using Playfair cipher&quot;&quot;&quot;
+    matrix = create_key_matrix(keyword)
+    ciphertext = ciphertext.upper().replace(&#x27;J&#x27;, &#x27;I&#x27;)
+    ciphertext = &#x27;&#x27;.join(filter(str.isalpha, ciphertext))
+
+    plaintext = &quot;&quot;
+    for i in range(0, len(ciphertext), 2):
+        plaintext += decrypt_pair(matrix, ciphertext[i], ciphertext[i + 1])
+
+    return plaintext
+
+def display_matrix(matrix):
+    &quot;&quot;&quot;Display the key matrix&quot;&quot;&quot;
+    print(&quot;\nKey Matrix:&quot;)
+    print(&quot;-&quot; * 21)
+    for row in matrix:
+        print(&quot;| &quot; + &quot; | &quot;.join(row) + &quot; |&quot;)
+        print(&quot;-&quot; * 21)
+
+# Example Usage
+keyword = &quot;PLAYFAIR&quot;
+ciphertext = &quot;KGYVRVVQGRCZ&quot;
+
+print(&quot;=&quot; * 50)
+print(&quot;PLAYFAIR CIPHER DECRYPTION&quot;)
+print(&quot;=&quot; * 50)
+
+# Create and display matrix
+matrix = create_key_matrix(keyword)
+display_matrix(matrix)
+
+# Prepare ciphertext
+prepared = ciphertext.upper().replace(&#x27;J&#x27;, &#x27;I&#x27;)
+prepared = &#x27;&#x27;.join(filter(str.isalpha, prepared))
+
+print(f&quot;\nKeyword: {keyword}&quot;)
+print(f&quot;Ciphertext: {ciphertext}&quot;)
+print(f&quot;Prepared Ciphertext: {prepared}&quot;)
+
+# Decrypt
+plaintext = playfair_decrypt(ciphertext, keyword)
+print(f&quot;Decrypted Plaintext: {plaintext}&quot;)
+
+# Show decryption pairs
+print(&quot;\nDecryption Process:&quot;)
+for i in range(0, len(prepared), 2):
+    pair = prepared[i:i+2]
+    decrypted = decrypt_pair(matrix, pair[0], pair[1])
+    print(f&quot;  {pair} → {decrypted}&quot;)
+
+print(&quot;\nNote: &#x27;X&#x27; characters may appear where they were inserted&quot;)
+print(&quot;during encryption to separate duplicate letters or pad odd length.&quot;)</code></pre></div>
+</section>
+
+<section id="analysis">
+  <h2>Frequency, entropy and brute force</h2>
+  <div class="prose">
+    <p><strong>Entropy</strong> measures how unpredictable the letters are, in bits per letter:</p>
+    <div class="formula">H = − Σ p(x) · log₂ p(x)</div>
+    <p>A perfectly random choice among 26 letters has H = log₂ 26 ≈ 4.70 bits. English text is usually around 4.1 to 4.2 bits per letter, because some letters are much more common than others.</p>
+  </div>
+  <div class="lab-tool">
+    <h3>Analyse the ciphertext</h3>
+    <p class="hint">Uses the keyword and message from the stepper above. Longer messages give more meaningful numbers, so try pasting a paragraph.</p>
+    <div class="field"><label for="anText">Plaintext for analysis</label><textarea id="anText">Information security protects data from unauthorised access. The Playfair cipher encrypts pairs of letters, so single letter frequencies are hidden, but common pairs such as TH and HE still leave patterns that an attacker can count.</textarea></div>
+    <div class="stats" id="anStats"></div>
+    <div class="row" style="align-items:start">
+      <div><label>Plaintext letter counts</label><div id="anP"></div></div>
+      <div><label>Ciphertext letter counts</label><div id="anC"></div></div>
+    </div>
+  </div>
+  <div class="prose">
+    <h3>How big is the key space?</h3>
+    <p>Any arrangement of the 25 letters is a valid key square, so there are 25! ≈ 1.55 × 10²⁵ squares. Many give the same cipher (for example rotating rows), which reduces the count to about 6 × 10²³, still far too many to try one by one. Playfair is broken in practice with digraph frequency analysis, not brute force.</p>
+  </div>
+  <div class="lab-tool">
+    <h3>Brute-force time</h3>
+    <div class="field inline"><label for="bfRate" style="margin:0">Keys tested per second</label>
+      <select id="bfRate" style="width:auto"><option value="1e6">1 million (a laptop)</option><option value="1e9" selected>1 billion (a GPU)</option><option value="1e12">1 trillion (a large cluster)</option></select></div>
+    <div class="out" id="bfOut" style="font-family:var(--sans);word-break:normal"></div>
+  </div>
+</section>
+
+<section id="tasks">
+  <h2>Tasks</h2>
+  <ol class="tasklist">
+    <li>Run both programs. Encrypt your full name with your own keyword and decrypt it again.</li>
+    <li>Write a function that counts how often each letter appears in the ciphertext and prints a frequency table.</li>
+    <li>Write a function that computes the entropy of a text using the formula above. Compare the entropy of a long plaintext with its Playfair ciphertext.</li>
+    <li>Count the most common two-letter pairs (digraphs) in the plaintext and the ciphertext. Explain why digraph counts help an attacker.</li>
+    <li>Calculate how many years it would take to try every key at 10⁹ keys per second. Show your working.</li>
+  </ol>
+  <details class="viva"><summary>Why is J merged with I?</summary><div>The square has 25 cells, so one letter must be dropped. J is rare in English and is usually replaced by I.</div></details>
+  <details class="viva"><summary>Why insert X between double letters?</summary><div>A pair of identical letters has no row, column or rectangle rule, so it cannot be encrypted. The filler breaks the pair up.</div></details>
+  <details class="viva"><summary>Is Playfair stronger than Caesar?</summary><div>Yes. It hides single letter frequencies and has a huge key space, but common digraphs still show through, so it can be broken with enough ciphertext.</div></details>
+</section>
+
+<nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-02-caesar-polyalphabetic.html"><small>Previous: Lab 02</small>Caesar and Polyalphabetic Ciphers</a><a class="next" href="lab-04-vigenere-rail-fence.html"><small>Next: Lab 04</small>Vigenère and Rail Fence Ciphers</a></nav>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Muhammad Amjad Raza, Department of Computer Science &amp; IT, The University of Lahore.</span>
+    <span><a href="../labs/index.html">Information Security Labs</a> are free to use for learning and teaching.</span>
+  </div>
+</footer>
+<script src="../assets/vendor/prism.js"></script>
+<script src="../assets/js/site.js"></script>
+
+<script>
+(function () {
+  const AL = "ABCDEFGHIKLMNOPQRSTUVWXYZ";
+  function square(kw) {
+    const s = []; const used = new Set();
+    for (const c of (kw.toUpperCase().replace(/J/g, "I") + AL)) if (AL.includes(c) && !used.has(c)) { used.add(c); s.push(c); }
+    return s;
+  }
+  function prepare(t) {
+    t = t.toUpperCase().replace(/J/g, "I").replace(/[^A-Z]/g, "");
+    const out = []; let i = 0;
+    while (i < t.length) {
+      const a = t[i], b = t[i + 1];
+      if (b === undefined) { out.push(a + "X"); i++; }
+      else if (a === b) { out.push(a + "X"); i++; }
+      else { out.push(a + b); i += 2; }
+    }
+    return out;
+  }
+  function pairOp(sq, a, b, dir) {
+    const pa = sq.indexOf(a), pb = sq.indexOf(b);
+    const ra = Math.floor(pa / 5), ca = pa % 5, rb = Math.floor(pb / 5), cb = pb % 5;
+    if (ra === rb) return { out: sq[ra * 5 + Lab.mod(ca + dir, 5)] + sq[rb * 5 + Lab.mod(cb + dir, 5)], rule: "Same row: move " + (dir > 0 ? "right" : "left"), ia: pa, ib: pb };
+    if (ca === cb) return { out: sq[Lab.mod(ra + dir, 5) * 5 + ca] + sq[Lab.mod(rb + dir, 5) * 5 + cb], rule: "Same column: move " + (dir > 0 ? "down" : "up"), ia: pa, ib: pb };
+    return { out: sq[ra * 5 + cb] + sq[rb * 5 + ca], rule: "Rectangle: swap the columns", ia: pa, ib: pb };
+  }
+  window.playfair = function (t, kw, dir) {
+    const sq = square(kw);
+    const pairs = dir > 0 ? prepare(t) : (t.toUpperCase().replace(/J/g, "I").replace(/[^A-Z]/g, "").match(/../g) || []);
+    return pairs.map(p => pairOp(sq, p[0], p[1], dir).out).join("");
+  };
+
+  let mode = "enc", step = 0;
+  mode = Lab.seg($("#pfMode"), v => { mode = v; step = 0; draw(); });
+  function draw() {
+    const sq = square($("#pfKey").value);
+    const dir = mode === "enc" ? 1 : -1;
+    let pairs, warn = "";
+    if (dir > 0) pairs = prepare($("#pfText").value);
+    else {
+      const t = $("#pfText").value.toUpperCase().replace(/J/g, "I").replace(/[^A-Z]/g, "");
+      pairs = t.match(/../g) || [];
+      if (t.length % 2) warn = " The last letter was ignored: ciphertext must have an even number of letters.";
+    }
+    const res = pairs.map(p => pairOp(sq, p[0], p[1], dir));
+    step = Math.max(0, Math.min(step, pairs.length - 1));
+    const cur = res[step];
+    const outIdx = cur ? [sq.indexOf(cur.out[0]), sq.indexOf(cur.out[1])] : [];
+    $("#pfSquare").innerHTML = sq.map((c, i) => {
+      const isIn = cur && (i === cur.ia || i === cur.ib), isOut = outIdx.includes(i);
+      return `<div style="aspect-ratio:1;display:grid;place-items:center;border-radius:6px;background:${isOut ? "var(--brass)" : "var(--ink)"};color:${isOut ? "var(--ink)" : isIn ? "var(--teal)" : "var(--paper)"};border:2px solid ${isIn ? "var(--teal)" : "var(--ink-3)"};font-weight:${isIn || isOut ? 700 : 400}">${c}</div>`;
+    }).join("");
+    $("#pfPairs").innerHTML = pairs.map((p, i) => `<span class="tok${i === step ? " active" : ""}"><span class="c-plain">${p}</span><small>${res[i].out}</small></span>`).join("");
+    if (cur) $("#pfRule").textContent = `${pairs[step]} → ${cur.out}. ${cur.rule}.` + warn;
+    else $("#pfRule").textContent = "Type a message to begin.";
+    $("#pfOut").innerHTML = res.map((r, i) => `<span class="${dir > 0 ? "c-cipher" : "c-plain"}" style="${i === step ? "text-decoration:underline" : ""}">${r.out}</span>`).join(" ");
+    analyse();
+  }
+  $("#pfPrev").addEventListener("click", () => { step--; draw(); });
+  $("#pfNext").addEventListener("click", () => { step++; draw(); });
+  ["#pfKey", "#pfText"].forEach(s => $(s).addEventListener("input", () => { step = 0; draw(); }));
+
+  function analyse() {
+    const p = $("#anText").value.toUpperCase().replace(/[^A-Z]/g, "");
+    const c = window.playfair(p, $("#pfKey").value, 1);
+    const hp = Lab.entropy(p), hc = Lab.entropy(c);
+    $("#anStats").innerHTML = `<div class="stat"><b>${p.length}</b><span>Plaintext letters</span></div><div class="stat"><b>${c.length}</b><span>Ciphertext letters</span></div><div class="stat"><b>${hp.toFixed(3)}</b><span>Plaintext entropy (bits)</span></div><div class="stat"><b>${hc.toFixed(3)}</b><span>Ciphertext entropy (bits)</span></div><div class="stat"><b>4.700</b><span>Maximum for 26 letters</span></div>`;
+    Lab.freqChart($("#anP"), Lab.freq(p), "var(--teal)");
+    Lab.freqChart($("#anC"), Lab.freq(c), "var(--brass)");
+  }
+  $("#anText").addEventListener("input", analyse);
+
+  function bf() {
+    const rate = +$("#bfRate").value;
+    // 25! as a float
+    let f = 1; for (let i = 2; i <= 25; i++) f *= i;
+    const secs = f / 2 / rate, years = secs / 31557600;
+    const fmt = x => x.toExponential(2).replace("e+", " × 10^");
+    $("#bfOut").innerHTML = `25! = ${fmt(f)} keys. On average an attacker finds the key after trying half of them:\n<span class="c-key">${fmt(secs)} seconds ≈ ${fmt(years)} years</span>  (the universe is about 1.4 × 10^10 years old)`;
+  }
+  $("#bfRate").addEventListener("change", bf); bf();
+  draw();
+})();
+</script>
+
+</body>
+</html>
