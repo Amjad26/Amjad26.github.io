@@ -387,3 +387,5 @@ pre.sol-text { background: var(--ink-2); border: 1px solid var(--line); border-r
 .upload-note { padding: .5rem 1rem; font-size: var(--step--1); color: var(--paper-dim); background: var(--ink-2); border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
 .upload-note b { color: var(--paper); }
 .upload-note .err { color: var(--rose); }
+.site-nav a { white-space: nowrap; }
+@media (max-width: 560px) { .site-nav { gap: .9rem; overflow-x: auto; scrollbar-width: none; font-size: .9rem; } .site-nav::-webkit-scrollbar { display: none; } }
