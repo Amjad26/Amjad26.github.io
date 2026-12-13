@@ -558,3 +558,40 @@ pre.sol-out.sheet { border-style: dashed; }
 .dsa-strip .ds-v.c { background: var(--cipher-bg); color: var(--cipher); border-color: var(--cipher); }
 .dsa-strip .ds-e { font-size: .8rem; color: var(--paper-dim); font-style: italic; }
 .fx-svg .t-node.k circle { fill: var(--key-bg); stroke: var(--key); stroke-width: 1.8; stroke-dasharray: 4 3; }
+/* SQL labs */
+.sqlres-wrap { overflow-x: auto; margin: .3rem 0 .4rem; }
+.sqlres { border-collapse: collapse; font-family: var(--mono); font-size: .8rem; min-width: 12rem; }
+.sqlres th { background: var(--ink-3); text-align: left; padding: .3rem .6rem; border: 1px solid var(--line); white-space: nowrap; }
+.sqlres td { padding: .28rem .6rem; border: 1px solid var(--line); white-space: nowrap; }
+.sqlres td.null { color: var(--paper-dim); font-style: italic; }
+.sqlres tr.keep td { background: var(--plain-bg); } .sqlres tr.drop td { opacity: .45; text-decoration: line-through; }
+.sqlres tr.new td { background: var(--plain-bg); } .sqlres tr.gone td { background: var(--cipher-bg); text-decoration: line-through; opacity: .7; }
+.sqlres td.chg { background: var(--key-bg); color: var(--key); font-weight: 700; }
+.sqlres tr.g0 td { background: rgba(14,138,124,.08); } .sqlres tr.g1 td { background: rgba(106,76,194,.08); } .sqlres tr.g2 td { background: rgba(207,95,40,.08); } .sqlres tr.g3 td { background: rgba(59,130,196,.08); }
+.sqlres.anim tbody tr { animation: fxIn .35s ease both; }
+.sql-stmt { margin: .8rem 0 .2rem; } .sql-stmt code { font-size: .78rem; }
+.sql-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .8rem 0 .4rem; }
+.sql-mini { margin: 0 0 .5rem; font-size: .8rem; white-space: pre-wrap; }
+details.sqlite-ver { margin: .4rem 0; } details.sqlite-ver summary { cursor: pointer; font-size: .85rem; color: var(--paper-dim); }
+.sqlplay { border: 1px solid var(--line); border-radius: 12px; padding: .8rem; background: var(--ink); margin-top: .6rem; }
+.sqlplay .sp-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .4rem; font-size: .85rem; margin-bottom: .4rem; } .sqlplay .sp-head span { color: var(--paper-dim); font-size: .78rem; }
+.sqlplay textarea { width: 100%; box-sizing: border-box; font-family: var(--mono); font-size: .82rem; padding: .6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--code-bg); color: var(--paper); resize: vertical; }
+.sqlplay .sp-btns { display: flex; gap: .5rem; margin: .5rem 0; }
+.obox .db-q { font: 600 13.5px var(--mono); fill: var(--key); }
+.obox .db-row rect { fill: var(--ink); stroke: var(--line); stroke-width: 1.4; transition: fill .3s, opacity .3s; }
+.obox .db-row text { font: 500 13px var(--mono); fill: var(--paper); dominant-baseline: middle; }
+.obox .db-row.cur rect { stroke-width: 2.6; } .obox .db-row.cur.ok rect, .obox .db-row.ok rect { fill: var(--plain-bg); stroke: var(--plain); }
+.obox .db-row.cur.no rect { fill: var(--cipher-bg); stroke: var(--cipher); } .obox .db-row.no { opacity: .35; }
+.erd { width: 100%; max-width: 640px; display: block; margin: .5rem auto; font-family: var(--mono); }
+.erd .ent rect { fill: var(--ink); stroke: var(--accent); stroke-width: 1.6; } .erd .ent text { font-size: 11.5px; fill: var(--paper); } .erd .et { font-weight: 700; text-anchor: middle; font-size: 13px !important; }
+.erd .rel { stroke: var(--paper-dim); stroke-width: 1.6; fill: none; } .erd .card { font: 700 12px var(--mono); fill: var(--cipher); } .erd .rl { font-size: 10.5px; fill: var(--key); text-anchor: middle; }
+.sqk { min-width: 0; } .sqk-t { font: 700 .78rem var(--mono); color: var(--paper-dim); margin: .2rem 0; }
+.sqk-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; justify-content: center; width: 100%; }
+.sqlres tr.cur td { outline: 2px solid var(--key); outline-offset: -2px; background: var(--key-bg); }
+.sqlres td.hit { background: var(--plain-bg); color: var(--plain); font-weight: 700; }
+.sql-mini mark { background: var(--key-bg); color: var(--key); border-radius: 3px; padding: 0 .15rem; }
+.chk { list-style: none; padding: 0; margin: .3rem 0; font-family: var(--mono); font-size: .82rem; } .chk li { padding: .15rem 0; } .chk .ok { color: var(--plain); } .chk .bad { color: var(--cipher); font-weight: 700; } .chk .na { color: var(--paper-dim); }
+.fx-svg .file-cap { fill: none; stroke-width: 1.6; stroke-dasharray: 5 3; } .fx-svg .file-cap.p { stroke: var(--plain); } .fx-svg .file-cap.c { stroke: var(--cipher); }
+.fx-svg .file-use.p { fill: var(--plain-bg); stroke: var(--plain); } .fx-svg .file-use.c { fill: var(--cipher-bg); stroke: var(--cipher); }
+.fx-svg .dot-chg { fill: var(--paper-dim); }
+.fx-svg .fx-box.dim { opacity: .4; }
