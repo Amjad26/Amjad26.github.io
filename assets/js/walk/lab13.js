@@ -3,6 +3,33 @@
   const { mount, cell, row, eq, t, bin8 } = StepLab;
   const COVER = [154, 152, 150, 149, 151, 153, 155, 158, 160, 161, 163, 162, 160, 158, 157, 156, 158, 160, 161, 163, 164, 166, 168, 169, 170, 171, 172, 174, 175, 175, 176, 178, 179, 180, 181, 183, 184, 185, 186, 188, 190, 191, 192, 193, 194, 196, 197, 198];
   const px = (v, cls = "", extra = "") => `<span class="v-cell ${cls}" style="width:2.8rem;height:2.8rem;font-size:.78rem;background:rgb(${v},${v},${v});color:#111;border-color:var(--line)">${v}${extra}</span>`;
+  // the message bit drops into the pixel's lowest bit
+  const lsbSvg = (p, bit) => {
+    const B = bin8(p), q = (p & ~1) | +bit;
+    let s = `<text x="10" y="92" class="fx-bt" style="text-anchor:start">pixel</text>`;
+    [...B].forEach((c, i) => {
+      const x = 60 + i * 36, last = i === 7;
+      s += `<g class="fx-box ${last ? "c" : ""}"><rect x="${x}" y="76" width="32" height="32" rx="6"/><text x="${x + 16}" y="92" class="fx-bv">${c}</text></g>`;
+    });
+    const lx = 60 + 7 * 36;
+    s += FX.inSvg(`<rect x="${lx}" y="76" width="32" height="32" rx="6" class="lsb-new"/><text x="${lx + 16}" y="92" class="fx-bv p">${bit}</text>`, 1.05);
+    s += `<g class="fx-box p"><rect x="${lx}" y="6" width="32" height="32" rx="6"/><text x="${lx + 16}" y="22" class="fx-bv p">${bit}</text></g><text x="${lx - 8}" y="22" class="fx-bt" style="text-anchor:end">message bit</text>`;
+    s += FX.tok(`M${lx + 16} 40 L${lx + 16} 90`, { delay: .2, dur: .8, r: 9, cls: "p" });
+    s += `<text x="${60 + 8 * 36 + 14}" y="92" class="fx-bt" style="text-anchor:start">${p}</text>` + FX.inSvg(`<text x="${60 + 8 * 36 + 14}" y="114" class="fx-bv ${p === q ? "" : "c"}" style="text-anchor:start">→ ${q}</text>`, 1.1);
+    return FX.svg(420, 124, s, 420);
+  };
+  // reading back: the lowest bit of each pixel drops into the byte
+  const readSvg = chunk => {
+    let s = "";
+    chunk.forEach((v, i) => {
+      const x = 8 + i * 50, b = v & 1;
+      s += `<g class="pxg"><rect x="${x}" y="6" width="44" height="44" rx="6" style="fill:rgb(${v},${v},${v})"/><text x="${x + 22}" y="28" style="fill:#111">${v}</text></g>`;
+      s += `<rect x="${x + 6}" y="86" width="32" height="30" rx="6" class="slot"/>`;
+      s += FX.inSvg(`<g class="fx-box p"><rect x="${x + 6}" y="86" width="32" height="30" rx="6"/><text x="${x + 22}" y="101" class="fx-bv p">${b}</text></g>`, .55 + i * .15);
+      s += FX.tok(`M${x + 22} 50 L${x + 22} 98`, { delay: .1 + i * .15, dur: .5, r: 6, cls: "p", label: String(b) });
+    });
+    return FX.svg(410, 122, s, 460);
+  };
   mount(document.getElementById("walk"), {
     stages: [{ id: "bits", label: "Message to bits" }, { id: "embed", label: "Embed" }, { id: "damage", label: "How much damage?" }, { id: "extract", label: "Extract" }],
     legend: [["p", "Message bit"], ["on", "Pixel being changed"], ["c", "Changed by one"]],
@@ -24,7 +51,7 @@
       for (let i = 0; i < show; i++) {
         const p = cover[i], q = stego[i];
         S.push({ stage: "embed", title: `Pixel ${i}: ${p} → ${q}`, text: `Replace the last bit of ${p} with message bit <b>${bits[i]}</b>. ${p === q ? "The bit was already right, so the pixel does not change." : `The value changes by ${q - p > 0 ? "+1" : "−1"}, far too little for an eye to notice.`}`,
-          view: `<div class="v-split"><div>${gridV(stego.map((x, j) => j <= i ? x : cover[j]), { cur: i, changed: true, upto: i + 1 })}</div><div>${eq(`${bin8(p).slice(0, 7)}${t("d", bin8(p)[7])}  (${p})<br>${bin8(p).slice(0, 7)}${t("p", bits[i])}  (${t(p === q ? "" : "c", q)})`)}</div></div>` });
+          view: `<div class="v-split"><div>${gridV(stego.map((x, j) => j <= i ? x : cover[j]), { cur: i, changed: true, upto: i + 1 })}</div><div style="flex:1;min-width:320px;max-width:440px">${lsbSvg(p, bits[i])}</div></div>` });
       }
       S.push({ stage: "embed", title: `Embed the remaining ${n - show} bits the same way`, text: "The last 8 bits are the zero byte that marks the end. The image is saved as PNG, which keeps every bit; JPEG would destroy the hidden message.",
         view: `<div class="v-center">${gridV(stego, { changed: true, upto: n })}</div>` });
@@ -37,7 +64,7 @@
       for (let b = 0; b < bytes.length; b++) {
         const chunk = stego.slice(b * 8, b * 8 + 8), got = chunk.map(x => x & 1).join(""), val = parseInt(got, 2);
         S.push({ stage: "extract", title: val ? `Read 8 lowest bits: ${got} = ${val} = “${String.fromCharCode(val)}”` : `Read 8 lowest bits: ${got} = 0, the end marker`, text: val ? "The receiver needs no key, only the method: take the last bit of each pixel, eight at a time." : `Stop reading. The hidden message is <b>${msg}</b>.`,
-          view: `<div class="v-center"><div class="v-row">${chunk.map(x => px(x, "on")).join("")}</div><div class="v-row">${[...got].map(c => cell(c, "p sm")).join("")}</div>${eq(val ? `${got} → ${val} → ${t("p", String.fromCharCode(val))}` : `${got} → end of message → ${t("p", msg)}`)}</div>` });
+          view: `<div class="v-center">${readSvg(chunk)}${eq(val ? `${got} → ${val} → ${t("p", String.fromCharCode(val))}` : `${got} → end of message → ${t("p", msg)}`)}</div>` });
       }
       return S;
     }

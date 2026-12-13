@@ -30,13 +30,39 @@
 <div class="v-row" style="gap:.5rem;margin-bottom:.6rem"><span class="v-cell wide ${live ? "c on" : ""}" style="font-size:.75rem">${live ? "● Capturing" : "■ Stopped"}</span><span class="v-cell wide" style="flex:1;justify-content:start;font-weight:400;font-size:.85rem;${filter ? "border-color:var(--plain);background:var(--plain-bg)" : ""}">${filter ? esc(filter) : '<span class="v-t d">Apply a display filter…</span>'}</span></div>
 <div style="overflow-x:auto"><table class="v-tbl" style="width:100%"><tr><th>No.</th><th>Time</th><th>Source</th><th>Destination</th><th>Protocol</th><th>Length</th><th>Info</th></tr>${list}</table></div>${tr}${by}${note ? `<p class="v-note">${note}</p>` : ""}</div>`;
   }
+  // network path: the packet travels between this computer, the router (also the DNS server here) and the web server
+  const NX = { [ME]: 70, [DNS]: 270, cloud: 470, [SRV]: 670 };
+  const LBL = ["DNS ?", "DNS A", "SYN", "SYN-ACK", "ACK", "GET", "200 OK"];
+  function netmap(i, held = 1) {
+    const y = 64;
+    let s = `<path d="M70 ${y} H670" class="wire2"/>`;
+    const node = (x, icon, name, ip) => `<g class="fx-box"><rect x="${x - 58}" y="${y - 30}" width="116" height="60" rx="12"/><text x="${x}" y="${y - 7}" class="fx-ic">${icon}</text><text x="${x}" y="${y + 15}" class="fx-bt">${name}</text></g><text x="${x}" y="${y + 48}" class="fx-ip">${ip}</text>`;
+    s += node(70, "💻", "this computer", ME) + node(270, "📡", "router + DNS", DNS) + `<g class="fx-box dim"><rect x="412" y="${y - 22}" width="116" height="44" rx="22"/><text x="470" y="${y + 1}" class="fx-bt">internet</text></g>` + node(670, "🖥️", "web server", SRV);
+    if (i >= 0) {
+      const p = P[i], x1 = NX[p.s], x2 = NX[p.d], cls = p.pr === "HTTP" ? "p" : p.pr === "DNS" ? "k" : "c";
+      s += FX.draw(`M${x1} ${y} H${x2}`, "sendpath", 0) + FX.tok(`M${x1} ${y - 2} H${x2}`, { delay: 0.1, dur: 1.3, r: 9, cls, label: LBL[i], stay: held });
+    }
+    return `<div class="v-center" style="width:100%">${FX.svg(740, 124, s, 760)}</div>`;
+  }
+  // encapsulation: each layer wraps the next; the current one is highlighted
+  const LAYERS = [["Frame", "555 bytes"], ["Ethernet", "MAC addresses"], ["IP", `${ME} → ${SRV}`], ["TCP", "port 4335 → 80"], ["HTTP", "GET /…"]];
+  function nest(cur) {
+    let s = "";
+    LAYERS.forEach(([n, d], i) => {
+      if (i > cur) return;
+      const x = 10 + i * 34, y = 8 + i * 22, w = 720 - i * 68, h = 186 - i * 44;
+      const on = i === cur;
+      s += FX.inSvg(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" class="nest l${i}${on ? " on" : ""}"/><text x="${x + 12}" y="${y + 15}" class="nest-t${on ? " on" : ""}">${n} · ${esc(d)}</text>`, on ? 0.05 : 0);
+    });
+    return `<div class="v-center" style="width:100%">${FX.svg(740, 200, s, 680)}</div>`;
+  }
   mount(document.getElementById("walk"), {
     stages: [{ id: "capture", label: "Capture" }, { id: "filter", label: "Filter" }, { id: "layers", label: "Read the layers" }],
     legend: [["p", "HTTP packet"], ["on", "Selected / current"]],
     tip: "This is an example capture: your addresses, ports and times will differ.",
     build() {
       const S = [], all = [...P.keys()];
-      S.push({ stage: "capture", title: "Start a capture on your network interface", text: "In Wireshark choose the interface you use for the internet (Wi-Fi or Ethernet) and press the blue shark fin. Then open the lab page in your browser.", view: win({ rows: [], live: true }) });
+      S.push({ stage: "capture", title: "Start a capture on your network interface", text: "In Wireshark choose the interface you use for the internet (Wi-Fi or Ethernet) and press the blue shark fin. Then open the lab page in your browser.", view: netmap(-1) + win({ rows: [], live: true }) });
       const why = [
         "Before it can connect, the browser asks the DNS server for the IP address of <b>gaia.cs.umass.edu</b>.",
         `The DNS server answers: the site is at <b>${SRV}</b>.`,
@@ -46,12 +72,12 @@
         "Now the browser sends the <b>HTTP GET</b> request for the page.",
         "The server replies <b>200 OK</b> with the HTML file.",
       ];
-      P.forEach((p, i) => S.push({ stage: "capture", title: `Packet ${i + 1}: ${p.pr}`, text: why[i], view: win({ rows: all.slice(0, i + 1), sel: i, live: true }) }));
+      P.forEach((p, i) => S.push({ stage: "capture", title: `Packet ${i + 1}: ${p.pr}`, text: why[i], view: netmap(i) + win({ rows: all.slice(0, i + 1), sel: i, live: true }) }));
       S.push({ stage: "capture", title: "Stop the capture", text: "Press the red square. A real capture has hundreds of other packets mixed in from other programs; here only the ones for this page are shown.", view: win({ rows: all }) });
       S.push({ stage: "filter", title: "Type http in the filter bar and press Enter", text: "A display filter hides every packet that does not match. Only the GET request and the 200 OK reply remain. Packet numbers stay the same.", view: win({ rows: [5, 6], filter: "http" }) });
       S.push({ stage: "filter", title: "The time between GET and 200 OK", text: `The reply arrived at ${P[6].t} s and the request left at ${P[5].t} s, so the server took about ${((+P[6].t - +P[5].t) * 1000).toFixed(0)} ms. This answers one of the lab questions.`, view: win({ rows: [5, 6], filter: "http", sel: 6 }) });
       const why2 = ["The <b>frame</b> is the whole packet as it crossed the wire.", "<b>Ethernet</b> (link layer) carries the packet to the next device, using MAC addresses.", "<b>IP</b> (network layer) carries it across the internet, from this computer's IP address to the server's.", "<b>TCP</b> (transport layer) delivers it to the right program: port 80 is the web server.", "<b>HTTP</b> (application layer) is the request itself: the method, the path and the headers."];
-      TREE.forEach((n, i) => S.push({ stage: "layers", title: `Expand: ${n[0].split(",")[0]}`, text: why2[i], view: win({ rows: [5, 6], filter: "http", sel: 5, tree: i }) }));
+      TREE.forEach((n, i) => S.push({ stage: "layers", title: `Expand: ${n[0].split(",")[0]}`, text: why2[i], view: nest(i) + win({ rows: [5, 6], filter: "http", sel: 5, tree: i }) }));
       S.push({ stage: "layers", title: "The raw bytes are plain text", text: "Click the HTTP line and Wireshark highlights its bytes. 47 45 54 is ASCII for “GET”. HTTP is not encrypted, so anyone on the network path can read it. HTTPS would show only scrambled TLS data here.", view: win({ rows: [5, 6], filter: "http", sel: 5, tree: 4, bytes: true }) });
       return S;
     }

@@ -13,15 +13,25 @@
     const box = (k, label, sub) => { const [x, y] = POS[k]; const cls = (k === from && phase >= 1) || (k === "fw" && phase === 2) ? "on" : (k === "fw" && phase >= 3 && verdict !== "Permit") ? "bad" : (k === "pc1" && phase >= 3 && verdict === "Permit") ? "on" : ""; return `<rect x="${x - 50}" y="${y - 24}" width="100" height="48" rx="10" class="node ${cls}"/><text x="${x}" y="${y - 6}">${label}</text><text x="${x}" y="${y + 11}" class="dim" style="font-size:10.5px">${sub}</text>`; };
     const wire = (a, b, cls = "") => { const [x1, y1] = POS[a], [x2, y2] = POS[b]; return `<path d="M${x1 + 50} ${y1}L${x2 - 50} ${y2}" class="wire ${cls}"/>`; };
     const onPath = from ? (phase >= 1 ? "on" : "") : "";
-    let s = `<svg class="v-svg" viewBox="0 0 680 220">`;
+    let s = `<svg class="v-svg fx-svg" viewBox="0 0 680 220" style="max-width:680px">`;
     s += wire("pc1", "fw", phase >= 3 && verdict === "Permit" ? "on" : "") + wire("fw", "sw", from && phase >= 2 ? (verdict !== "Permit" && phase >= 3 ? "bad" : "on") : "");
     ["pc2", "pc3", "pc4"].forEach(k => { s += wire("sw", k, k === from && phase >= 1 ? "on" : ""); });
     s += `<text x="145" y="80" class="dim" style="font-size:10px">internal port</text><text x="325" y="80" class="dim" style="font-size:10px">external port</text>`;
     s += box("pc1", "pc1", H.pc1) + box("fw", "Firewall", "10.1.1.1") + box("sw", "Switch", "") + box("pc2", "pc2", H.pc2) + box("pc3", "pc3", H.pc3) + box("pc4", "pc4", H.pc4);
-    if (from && phase === 1) { const [x, y] = POS[from]; s += `<circle cx="${x - 62}" cy="${y}" r="7" class="pk"/>`; }
-    if (from && phase === 2) s += `<circle cx="${POS.fw[0]}" cy="${POS.fw[1] - 34}" r="7" class="pk"/>`;
-    if (from && phase === 3) s += verdict === "Permit" ? `<circle cx="${POS.pc1[0]}" cy="${POS.pc1[1] - 34}" r="7" class="pk"/>` : `<text x="${POS.fw[0] + 64}" y="${POS.fw[1] - 34}" style="fill:var(--warn);font-size:18px;font-weight:700">✕</text>`;
-    if (from && phase === 4) { const [x, y] = POS[from]; s += `<circle cx="${x}" cy="${y - 34}" r="7" class="pk ${verdict === "Deny" ? "bad" : ""}"/>`; }
+    // animated packet: in from the outside host, checked at the firewall, then delivered, dropped or bounced back
+    if (from) {
+      const [hx, hy] = POS[from], [sx, sy] = POS.sw, [fx, fy] = POS.fw, [px, py] = POS.pc1;
+      const inbound = `M${hx - 50} ${hy} L${sx + 50} ${sy} L${sx - 50} ${sy} L${fx + 50} ${fy}`;
+      const back = `M${fx + 50} ${fy} L${sx - 50} ${sy} L${sx + 50} ${sy} L${hx - 50} ${hy}`;
+      if (phase === 1) s += FX.tok(inbound, { delay: 0.1, dur: 1.6, r: 7, cls: "p", label: "echo", stay: 1 });
+      if (phase === 2) s += `<g class="fx-flash"><circle cx="${fx}" cy="${fy - 34}" r="7" class="pk"/></g><circle cx="${fx}" cy="${fy - 34}" r="7" class="scanring"/>`;
+      if (phase === 3 && verdict === "Permit") s += FX.tok(`M${fx} ${fy - 34} L${fx - 50} ${fy} L${px + 50} ${py}`, { delay: 0.1, dur: 1, r: 7, cls: "p", stay: 1 });
+      if (phase === 3 && verdict !== "Permit") {
+        s += `<g class="fx-drop"><circle cx="${fx}" cy="${fy - 34}" r="7" class="pk"/></g>`;
+        s += FX.inSvg(`<text x="${fx}" y="${fy - 40}" style="fill:var(--warn);font-size:22px;font-weight:700">✕</text>`, 0.5);
+      }
+      if (phase === 4) s += FX.tok(verdict === "Deny" ? back : `M${px + 50} ${py} L${fx - 50} ${fy} L${fx + 50} ${fy} ` + back.slice(back.indexOf("L")), { delay: 0.1, dur: verdict === "Deny" ? 1.5 : 2, r: 7, cls: verdict === "Deny" ? "c" : "k", label: verdict === "Deny" ? "unreachable" : "reply", stay: 1 });
+    }
     return s + "</svg>";
   }
   function rules(hi, matched) {

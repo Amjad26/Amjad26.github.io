@@ -412,3 +412,74 @@ pre.sol-out.sheet { border-style: dashed; }
 .fx-svg .lad { fill: var(--ink); stroke: var(--line); }
 .fx-svg .lad.done { fill: var(--cipher-bg); stroke: color-mix(in srgb, var(--cipher) 50%, var(--line)); }
 .fx-svg .lad.cur { stroke: var(--cipher); stroke-width: 2; }
+.fx-svg .wh-ring { fill: none; stroke: var(--line); stroke-width: 1.4; }
+.fx-svg .wh-ring.in { fill: var(--ink); }
+.fx-svg .wh-l { font-size: 12.5px; font-weight: 700; fill: var(--paper-dim); }
+.fx-svg .wh-l.c { fill: var(--cipher); }
+.fx-svg .wh-l.hip { fill: var(--plain); font-size: 17px; }
+.fx-svg .wh-l.hic { font-size: 17px; }
+.fx-svg .wh-k { font-size: 22px; font-weight: 700; fill: var(--key); font-family: var(--display); }
+.fx-svg .wh-ray { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 3 4; opacity: .7; }
+.fx-svg .wh-band { stroke: var(--accent-soft); stroke-width: 26; stroke-linecap: round; }
+.fx-svg .wh-l.c { font-size: 12px; }
+.fx-svg .pf-arrow { fill: none; stroke: var(--accent); stroke-width: 2.4; }
+.fx-svg .pf-head { fill: var(--accent); }
+.fx-svg .pf-rect { fill: none; stroke: var(--key); stroke-width: 2.4; stroke-dasharray: 6 4; }
+.v-cell.sw { animation: swp .4s ease both; animation-delay: var(--d, 0s); }
+@keyframes swp { from { background: var(--ink); } to { background: var(--accent-soft); border-color: var(--accent); } }
+.fx-svg .rail { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 4 5; }
+.fx-svg .zig { fill: none; stroke: color-mix(in srgb, var(--key) 40%, transparent); stroke-width: 1.6; }
+.fx-box.dim2 { opacity: .5; }
+/* Diffie-Hellman paint diagram */
+.fx-svg .node { fill: var(--ink); stroke: var(--line); stroke-width: 1.5; }
+.fx-svg .node.eve { stroke-dasharray: 5 4; }
+.fx-svg .wire2 { stroke: var(--paper-dim); stroke-width: 3; stroke-linecap: round; }
+.fx-svg .tap { stroke: var(--paper-dim); stroke-width: 1.6; stroke-dasharray: 4 4; }
+.fx-svg .sendpath { fill: none; stroke: var(--accent); stroke-width: 2.4; opacity: .5; }
+.fx-svg .pot circle, .fx-svg .fx-tok.pkt circle, .fx-svg .fx-tok.mix circle { stroke: rgba(0,0,0,.18); stroke-width: 1.2; }
+.fx-svg .pot text { font: 700 11px var(--mono); text-anchor: middle; dominant-baseline: middle; fill: #fff; }
+.fx-svg .pot.pub circle, .fx-svg .fx-tok.pub circle { fill: #e2b13c; }
+.fx-svg .pot.ka circle, .fx-svg .fx-tok.ka circle { fill: #d9534f; }
+.fx-svg .pot.kb circle, .fx-svg .fx-tok.kb circle { fill: #3b7dd8; }
+.fx-svg .pot.pA circle, .fx-svg .fx-tok.pA circle { fill: #e9802b; }
+.fx-svg .pot.pB circle, .fx-svg .fx-tok.pB circle { fill: #36a46b; }
+.fx-svg .pot.sec circle, .fx-svg .fx-tok.sec circle { fill: #8a5a3c; }
+.fx-svg .pot.pub text { fill: #3d2f08; }
+.fx-svg .pot.mixsrc { animation: mixp 1s ease both; }
+@keyframes mixp { 50% { opacity: .45; } 100% { opacity: 1; } }
+.fx-svg .lockt { font: 600 10px var(--mono); text-anchor: middle; fill: var(--key); }
+.bitrow span.dim { opacity: .45; }
+.bitrow span.cur { width: 1.5rem; height: 1.8rem; font-size: .9rem; outline: 2px solid var(--accent); outline-offset: 1px; }
+.fx-svg .fx-ic { font-size: 18px; text-anchor: middle; dominant-baseline: middle; }
+.fx-svg .fx-ip { font: 500 10.5px var(--mono); text-anchor: middle; fill: var(--paper-dim); }
+.fx-svg .nest { fill: color-mix(in srgb, var(--accent) 5%, var(--ink)); stroke: var(--line); stroke-width: 1.4; }
+.fx-svg .nest.on { stroke: var(--accent); stroke-width: 2.4; fill: var(--accent-soft); }
+.fx-svg .nest-t { font: 600 11.5px var(--mono); fill: var(--paper-dim); }
+.fx-svg .nest-t.on { fill: var(--accent); font-weight: 700; }
+.fx-svg .scanring { fill: none; stroke: var(--accent); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: scan 1.2s ease-out infinite; }
+@keyframes scan { from { transform: scale(1); opacity: .9; } to { transform: scale(3); opacity: 0; } }
+.fx-svg .fx-drop { transform-box: fill-box; animation: drop .9s ease-in forwards; }
+@keyframes drop { to { transform: translateY(46px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .fx-svg .scanring, .fx-svg .fx-drop { animation: none; } }
+/* image / stego diagrams */
+.fx-svg .pxg rect { stroke: var(--line); stroke-width: 1; }
+.fx-svg .pxg text { font: 600 11px var(--mono); text-anchor: middle; dominant-baseline: middle; }
+.fx-svg .pxg.src rect { stroke: var(--accent); stroke-width: 3; }
+.fx-svg .pxg.used { opacity: .35; }
+.fx-svg .pxg.fly rect { stroke: var(--accent); stroke-width: 3; filter: drop-shadow(0 4px 6px rgba(0,0,0,.25)); }
+.fx-svg .slot { fill: none; stroke: var(--line); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.fx-svg .lsb-new { fill: var(--plain-bg); stroke: var(--plain); stroke-width: 2.4; }
+.xor-box { display: grid; gap: .35rem; font-family: var(--mono); padding: .7rem .9rem; border: 1px solid var(--line); border-radius: 12px; background: var(--ink); }
+.xor-box .xr { display: grid; grid-template-columns: 3.6rem auto 2.6rem; align-items: center; gap: .6rem; }
+.xor-box .bitrow span { width: 1.5rem; height: 1.7rem; font-size: .85rem; }
+.xor-box .xl { font-size: .75rem; color: var(--paper-dim); text-align: right; }
+.xor-box .xv { font-weight: 700; } .xor-box .xv.p { color: var(--plain); } .xor-box .xv.k { color: var(--key); } .xor-box .xv.c { color: var(--cipher); }
+.xor-box .xbar { height: 2px; background: var(--paper-dim); margin-left: 4.2rem; opacity: .5; }
+.xor-box .bitrow span.pop { opacity: 0; animation: xpop .35s ease forwards; }
+@keyframes xpop { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+.xor-box .xv.c { opacity: 0; animation: xpop .35s ease 1.2s forwards; }
+@media (prefers-reduced-motion: reduce) { .xor-box .bitrow span.pop, .xor-box .xv.c { animation: none; opacity: 1; } }
+.fx-svg .xor-c { fill: var(--ink); stroke: var(--paper-dim); stroke-width: 1.6; }
+.fx-svg .xor-c.on { stroke: var(--accent); stroke-width: 2.4; }
+.fx-svg .xor-t { font: 700 16px var(--mono); text-anchor: middle; dominant-baseline: middle; fill: var(--paper); }
+.fx-svg .wire.on { stroke: var(--accent); }

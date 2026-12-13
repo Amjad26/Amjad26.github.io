@@ -33,6 +33,34 @@
       return cell(i >= upto ? "" : c, cls).replace('class="v-cell', 'style="width:2.6rem;height:2.6rem" class="v-cell');
     }).join("")}</div>`;
   }
+  // animated key square: highlights the pair, draws the rule and moves tokens to the ciphertext letters
+  function keySquare(sq, pair, outp, rule, keyLen) {
+    const cs = 50, o = 22, cx = i => o + (i % 5) * cs + cs / 2, cy = i => o + Math.floor(i / 5) * cs + cs / 2;
+    const [a, b] = pair.map(ch => sq.indexOf(ch)), [ca, cb] = outp.map(ch => sq.indexOf(ch));
+    let s = "";
+    sq.forEach((ch, i) => {
+      const cls = i === a || i === b ? "p" : (i === ca || i === cb) ? "c" : i < keyLen ? "k" : "";
+      s += `<g class="fx-box ${cls}${cls === "c" ? " fx-flash" : ""}" ${cls === "c" ? FX.flashStyle(1.1) : ""}><rect x="${o + (i % 5) * cs + 3}" y="${o + Math.floor(i / 5) * cs + 3}" width="${cs - 6}" height="${cs - 6}" rx="8"/><text x="${cx(i)}" y="${cy(i)}" class="fx-bv ${cls}">${ch}</text></g>`;
+    });
+    const arrow = (from, to, d, delay) => FX.draw(d, "pf-arrow", delay, 'marker-end="url(#pfa)"') + FX.tok(d, { delay: delay + 0.1, dur: .7, r: 6, cls: "p", label: sq[from] });
+    const defs = `<defs><marker id="pfa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="pf-head"/></marker></defs>`;
+    const seg = (i, j, bend = 0) => {
+      const x1 = cx(i), y1 = cy(i), x2 = cx(j), y2 = cy(j);
+      if (bend) return `M${x1} ${y1} Q${(x1 + x2) / 2 + bend[0]} ${(y1 + y2) / 2 + bend[1]} ${x2} ${y2}`;
+      return `M${x1} ${y1} L${x2} ${y2}`;
+    };
+    if (rule === "row") {
+      [[a, ca], [b, cb]].forEach(([i, j], k) => s += arrow(i, j, j % 5 > i % 5 ? seg(i, j) : seg(i, j, [0, -46]), 0.2 + k * 0.5));
+    } else if (rule === "col") {
+      [[a, ca], [b, cb]].forEach(([i, j], k) => s += arrow(i, j, j > i ? seg(i, j) : seg(i, j, [46, 0]), 0.2 + k * 0.5));
+    } else {
+      const xs = [a % 5, b % 5].sort((p, q) => p - q), ys = [Math.floor(a / 5), Math.floor(b / 5)].sort((p, q) => p - q);
+      const x0 = o + xs[0] * cs + 2, y0 = o + ys[0] * cs + 2, w = (xs[1] - xs[0] + 1) * cs - 4, h = (ys[1] - ys[0] + 1) * cs - 4;
+      s += FX.draw(`M${x0} ${y0} H${x0 + w} V${y0 + h} H${x0} Z`, "pf-rect", 0);
+      [[a, ca], [b, cb]].forEach(([i, j], k) => s += arrow(i, j, seg(i, j), 0.5 + k * 0.5));
+    }
+    return FX.svg(o * 2 + cs * 5, o * 2 + cs * 5, defs + s, 300);
+  }
   const RULE = {
     row: ["Same row", "Both letters are in the same row, so each one is replaced by the letter to its <b>right</b> (wrapping round to the start of the row)."],
     col: ["Same column", "Both letters are in the same column, so each one is replaced by the letter <b>below</b> it (wrapping round to the top)."],
@@ -67,7 +95,7 @@
         const r = res[i];
         S.push({ stage: "enc", title: `Pair ${i + 1}: ${p[0]}${p[1]} → ${r.out.join("")} (${RULE[r.rule][0].toLowerCase()})`,
           text: RULE[r.rule][1],
-          view: `<div class="v-split"><div>${grid(sq, 25, [p[0], p[1]], r.out, kl)}</div><div>${pairRow(i, res.map(x => x.out))}</div></div>` });
+          view: `<div class="v-split"><div>${keySquare(sq, [p[0], p[1]], r.out, r.rule, kl)}</div><div>${pairRow(i, res.map(x => x.out))}</div></div>` });
       });
       const cipher = res.map(r => r.out.join("")).join("");
       S.push({ stage: "done", title: `Ciphertext: ${cipher}`,

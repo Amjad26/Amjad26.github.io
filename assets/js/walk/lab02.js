@@ -10,6 +10,32 @@
   };
   const caesar = (s, k) => [...s].map(c => shiftCh(c, k)).join("");
 
+  // cipher wheel: outer ring plain letters, inner ring turned by the key; a token carries the letter inward
+  function wheel(k, { from = k, hi = -1, delay = 0, tok = true } = {}) {
+    const R1 = 122, R2 = 90, C = 145, ang = i => (i / 26) * 2 * Math.PI - Math.PI / 2, deg = -360 / 26;
+    let s = "";
+    if (hi >= 0) {
+      const a = ang(hi);
+      s += `<path d="M${(C + Math.cos(a) * 136).toFixed(1)} ${(C + Math.sin(a) * 136).toFixed(1)} L${(C + Math.cos(a) * 76).toFixed(1)} ${(C + Math.sin(a) * 76).toFixed(1)}" class="wh-band"/>`;
+    }
+    s += `<circle cx="${C}" cy="${C}" r="140" class="wh-ring"/><circle cx="${C}" cy="${C}" r="106" class="wh-ring"/><circle cx="${C}" cy="${C}" r="72" class="wh-ring in"/>`;
+    for (let i = 0; i < 26; i++) {
+      const x = C + Math.cos(ang(i)) * R1, y = C + Math.sin(ang(i)) * R1;
+      s += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" class="wh-l ${i === hi ? "hip" : ""}">${A[i]}</text>`;
+    }
+    let inner = "";
+    for (let i = 0; i < 26; i++) {
+      const x = (C + Math.cos(ang(i)) * R2).toFixed(1), y = (C + Math.sin(ang(i)) * R2).toFixed(1);
+      inner += `<text x="${x}" y="${y}" class="wh-l c ${hi >= 0 && i === mod(hi + k, 26) ? "hic" : ""}" transform="rotate(${-deg * k} ${x} ${y})">${A[i]}</text>`;
+    }
+    s += `<g transform="rotate(${deg * k} ${C} ${C})">${from !== k ? `<animateTransform attributeName="transform" type="rotate" from="${deg * from} ${C} ${C}" to="${deg * k} ${C} ${C}" dur=".8s" begin="indefinite" data-delay="${delay}" fill="freeze"/>` : ""}${inner}</g>`;
+    s += `<text x="${C}" y="${C - 9}" class="fx-bt">shift</text><text x="${C}" y="${C + 12}" class="wh-k">${k}</text>`;
+    if (hi >= 0 && tok) {
+      const a = ang(hi);
+      s += FX.tok(`M${(C + Math.cos(a) * R1).toFixed(1)} ${(C + Math.sin(a) * R1).toFixed(1)} L${(C + Math.cos(a) * R2).toFixed(1)} ${(C + Math.sin(a) * R2).toFixed(1)}`, { delay: delay + (from !== k ? 0.85 : 0.15), dur: .55, r: 5, cls: "p" });
+    }
+    return FX.svg(290, 290, s, 290);
+  }
   function strip(k, hiP = -1) {
     const top = [...A].map((c, i) => cell(c, "sm " + (i === hiP ? "p on" : ""), i)).join("");
     const bot = [...A].map((c, i) => { const j = mod(i + k, 26); return cell(A[j], "sm " + (i === hiP ? "c on" : "dim")); }).join("");
@@ -39,13 +65,13 @@
       const out = caesar(msg, k), S = [];
       S.push({ stage: "setup", title: `Line up two alphabets, the second shifted by ${k}`,
         text: `A Caesar cipher replaces each letter with the one <b>${k}</b> places later, wrapping from Z back to A. Number the letters A = 0 to Z = 25: then <b>C = (P + k) mod 26</b>.`,
-        view: strip(k) });
+        view: `<div class="v-split">${wheel(k, { from: 0 })}<div>${strip(k)}</div></div>` });
       [...msg].forEach((ch, i) => {
         if (!isL(ch)) return;
         const P = ch.toUpperCase().charCodeAt(0) - 65, C = mod(P + k, 26);
         S.push({ stage: "caesar", title: `Letter ${i + 1}: ${ch} becomes ${out[i]}`,
           text: `${ch.toUpperCase()} is number ${P}. Add the key ${k} and wrap around 26 to get ${C}, which is ${A[C]}. Non-letters such as spaces are copied unchanged, and the case is kept.`,
-          view: msgRows(msg, out, i) + `<div style="height:1.2rem"></div>` + strip(k, P) + eq(`C = (${t("p", "P")} + ${t("k", "k")}) mod 26 = (${t("p", P)} + ${t("k", k)}) mod 26 = ${t("c", C)} → ${t("c", A[C])}`) });
+          view: `<div class="v-split"><div>${wheel(k, { hi: P })}</div><div>${msgRows(msg, out, i)}${eq(`C = (${t("p", "P")} + ${t("k", "k")}) mod 26 = (${t("p", P)} + ${t("k", k)}) mod 26 = ${t("c", C)} → ${t("c", A[C])}`)}</div></div>` });
       });
       const table = `<table class="v-tbl"><tr><th>Try key</th><th>Decrypted text</th></tr>${[...Array(26).keys()].slice(1).map(s => `<tr class="${s === k ? "on" : ""}"><td>${s}</td><td style="text-align:left">${esc(caesar(out, -s))}</td></tr>`).join("")}</table>`;
       S.push({ stage: "brute", title: "An attacker simply tries all 25 keys",
@@ -61,14 +87,16 @@
       S.push({ stage: "poly", title: `Polyalphabetic: repeat the keyword “${kw.toLowerCase()}” under the message`,
         text: `Now every letter has its own shift, taken from the keyword letter under it (L = 11, E = 4, M = 12…). The keyword only moves on when a letter is used.`,
         view: row("Message", [...pmsg].map(c => cell(c, c === " " ? "gap" : "p")).join("")) + keyRow(-1) });
+      let prevShift = keyAt.find(x => x) ? keyAt.find(x => x).s : 0;
       [...pmsg].forEach((ch, i) => {
         if (!isL(ch)) return;
         const P = ch.toUpperCase().charCodeAt(0) - 65, s = keyAt[i].s, C = mod(P + s, 26);
+        const from = prevShift; prevShift = s;
         S.push({ stage: "poly", title: `${ch} with key letter ${keyAt[i].ch} gives ${pout[i]}`,
-          text: `The shift for this letter is ${keyAt[i].ch} = ${s}. The same plaintext letter can now turn into different ciphertext letters, which hides letter frequencies.`,
-          view: row("Message", [...pmsg].map((c, j) => cell(c, c === " " ? "gap" : (j === i ? "p on" : j < i ? "p" : ""))).join("")) + keyRow(i) +
+          text: `The wheel turns to the shift for this letter, ${keyAt[i].ch} = ${s}. With a new alphabet for each letter, the same plaintext letter can turn into different ciphertext letters, which hides letter frequencies.`,
+          view: `<div class="v-split"><div>${wheel(s, { from, hi: P })}</div><div>` + row("Message", [...pmsg].map((c, j) => cell(c, c === " " ? "gap" : (j === i ? "p on" : j < i ? "p" : ""))).join("")) + keyRow(i) +
             row("Cipher", [...pmsg].map((c, j) => c === " " ? cell(" ", "gap") : j <= i ? cell(pout[j], "c" + (j === i ? " on" : "")) : cell("", "blank")).join("")) +
-            eq(`C = (${t("p", P)} + ${t("k", s)}) mod 26 = ${t("c", C)} → ${t("c", A[C])}`) });
+            eq(`C = (${t("p", P)} + ${t("k", s)}) mod 26 = ${t("c", C)} → ${t("c", A[C])}`) + `</div></div>` });
       });
       S.push({ stage: "done", title: "Both ciphertexts",
         text: `Caesar uses one shift for the whole message, so 25 guesses break it. The polyalphabetic cipher changes the shift with every letter of the keyword. To decrypt either one, subtract the key instead of adding it.`,

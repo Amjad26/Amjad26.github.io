@@ -10,12 +10,21 @@
 <path d="M100 42V${h}M540 42V${h}" class="wire" stroke-dasharray="4 4"/>`;
     msgs.forEach((m, i) => {
       const y = 70 + i * 46, right = m.dir === ">", on = i === cur, x1 = right ? 104 : 536, x2 = right ? 532 : 108;
-      s += `<path d="M${x1} ${y}H${x2}" class="wire ${on ? "on" : ""}" ${m.bad ? 'style="stroke:var(--warn)"' : ""}/><path d="M${x2 + (right ? -8 : 8)} ${y - 5}L${x2} ${y}L${x2 + (right ? -8 : 8)} ${y + 5}" class="wire ${on ? "on" : ""}" ${m.bad ? 'style="stroke:var(--warn)"' : ""}/>`;
-      s += `<text x="320" y="${y - 12}" style="${on ? "font-weight:700" : ""}" class="${on ? "" : "dim"}">${esc(m.label)}</text>`;
+      const bad = m.bad ? 'style="stroke:var(--warn)"' : "", head = `<path d="M${x2 + (right ? -8 : 8)} ${y - 5}L${x2} ${y}L${x2 + (right ? -8 : 8)} ${y + 5}" class="wire ${on ? "on" : ""}" ${bad}/>`;
+      if (on) {
+        // the current message draws across and a packet rides along it
+        s += FX.draw(`M${x1} ${y}H${x2}`, "wire on", 0.05, bad) + FX.inSvg(head, 0.7);
+        s += FX.tok(`M${x1} ${y}H${x2}`, { delay: 0.05, dur: 0.8, r: 7, cls: m.bad ? "c" : right ? "p" : "k" });
+        s += FX.inSvg(`<text x="320" y="${y - 12}" style="font-weight:700">${esc(m.label)}</text>`, 0.2);
+      } else {
+        s += `<path d="M${x1} ${y}H${x2}" class="wire" ${bad}/>${head}<text x="320" y="${y - 12}" class="dim">${esc(m.label)}</text>`;
+      }
     });
     s += "</svg>";
-    return `<div class="v-split" style="align-items:flex-start">${s}${head ? `<pre class="v-code" style="min-width:18rem;max-width:30rem;white-space:pre-wrap"><div style="white-space:pre-wrap">${head}</div></pre>` : ""}</div>`;
+    return `<div class="v-split" style="align-items:flex-start">${s}${head ? `<pre class="v-code fx-in" style="min-width:18rem;max-width:30rem;white-space:pre-wrap;animation-delay:.75s"><div style="white-space:pre-wrap">${head}</div></pre>` : ""}</div>`;
   }
+  // staggered pop-in for a row of cells
+  const stag = (html, i, base = 0) => html.replace(/class="v-cell/, `style="animation-delay:${(base + i * 0.07).toFixed(2)}s" class="fx-in v-cell`);
   mount(document.getElementById("walk"), {
     stages: [{ id: "basic", label: "Basic GET" }, { id: "cond", label: "Conditional GET" }, { id: "long", label: "Long document" }, { id: "embed", label: "Embedded objects" }, { id: "auth", label: "Authentication" }, { id: "b64", label: "Base64" }],
     legend: [["on", "Current message"], ["p", "Text before encoding"], ["c", "Base64 output"]],
@@ -45,8 +54,8 @@
       const bytes = [...cred].map(c => c.charCodeAt(0)), bits = bytes.map(bin8).join("");
       S.push({ stage: "b64", title: "Base64 step 1: text to bytes", text: "Each character is one byte (its ASCII code), written here in binary.", view: `<div style="overflow-x:auto">${row("Text", bytes.slice(0, 9).map(b => cell(String.fromCharCode(b), "p")).join(""))}${row("Binary", bytes.slice(0, 9).map(b => `<span class="v-cell wide sm" style="font-size:.66rem">${bin8(b)}</span>`).join(""))}</div>` });
       const groups = bits.match(/.{1,6}/g);
-      S.push({ stage: "b64", title: "Step 2: regroup the bits into 6-bit chunks", text: "Three bytes (24 bits) become four 6-bit groups. Each group is a number from 0 to 63.", view: `<div style="overflow-x:auto">${row("6 bits", groups.slice(0, 12).map(g => `<span class="v-cell wide sm" style="font-size:.66rem">${g.padEnd(6, "0")}</span>`).join(""))}${row("Number", groups.slice(0, 12).map(g => cell(parseInt(g.padEnd(6, "0"), 2), "sm wide")).join(""))}</div>` });
-      S.push({ stage: "b64", title: "Step 3: look up each number in the Base64 alphabet", text: "0–25 are A–Z, 26–51 are a–z, 52–61 are 0–9, then + and /. An = sign pads the end when the input is not a multiple of three bytes.", view: `<div style="overflow-x:auto">${row("Number", groups.slice(0, 12).map(g => cell(parseInt(g.padEnd(6, "0"), 2), "sm wide")).join(""))}${row("Base64", groups.slice(0, 12).map(g => cell(B64[parseInt(g.padEnd(6, "0"), 2)], "c sm")).join(""))}</div>` });
+      S.push({ stage: "b64", title: "Step 2: regroup the bits into 6-bit chunks", text: "Three bytes (24 bits) become four 6-bit groups. Each group is a number from 0 to 63.", view: `<div style="overflow-x:auto">${row("8 bits", bytes.slice(0, 9).map(b => `<span class="v-cell wide sm dimc" style="font-size:.66rem">${bin8(b)}</span>`).join(""))}${row("6 bits", groups.slice(0, 12).map((g, i) => stag(`<span class="v-cell wide sm" style="font-size:.66rem">${g.padEnd(6, "0")}</span>`, i, .1)).join(""))}${row("Number", groups.slice(0, 12).map((g, i) => stag(cell(parseInt(g.padEnd(6, "0"), 2), "sm wide"), i, .9)).join(""))}</div>` });
+      S.push({ stage: "b64", title: "Step 3: look up each number in the Base64 alphabet", text: "0–25 are A–Z, 26–51 are a–z, 52–61 are 0–9, then + and /. An = sign pads the end when the input is not a multiple of three bytes.", view: `<div style="overflow-x:auto">${row("Number", groups.slice(0, 12).map(g => cell(parseInt(g.padEnd(6, "0"), 2), "sm wide")).join(""))}${row("Base64", groups.slice(0, 12).map((g, i) => stag(cell(B64[parseInt(g.padEnd(6, "0"), 2)], "c sm"), i, .2)).join(""))}</div>` });
       S.push({ stage: "b64", title: `Result: ${enc}`, text: "Base64 is an <b>encoding</b>, not encryption: anyone who captures the packet can decode it instantly (try any online Base64 decoder). Basic authentication is only safe over HTTPS.", view: `<div class="v-center">${eq(`${t("p", cred)}  →  ${t("c", enc)}`)}${eq(`${t("c", enc)}  →  ${t("p", atob(enc))}  (decoded by anyone)`)}</div>` });
       return S;
     }

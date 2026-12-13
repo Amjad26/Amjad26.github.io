@@ -8,6 +8,26 @@
   const grid = (vals, hi = [], cls = "") => `<div class="v-grid" style="grid-template-columns:repeat(4,3.1rem)">${vals.map((v, i) => px(v, (hi.includes(i) ? "on " : "") + cls)).join("")}</div>`;
   const hist = vals => { const b = Array(8).fill(0); vals.forEach(v => b[v >> 5]++); const m = Math.max(...b); return `<div style="display:flex;gap:3px;align-items:flex-end;height:60px;margin-top:.5rem">${b.map(x => `<span style="width:14px;height:${(x / m) * 56 + 2}px;background:var(--accent);border-radius:2px"></span>`).join("")}</div>`; };
   const fig = (title, inner) => `<div class="v-center"><span class="v-lbl" style="width:auto;text-align:center;padding:0">${title}</span>${inner}</div>`;
+  // SVG of both grids: the pixels of the current group fly from their old place to their new one
+  const CS = 46, LX = 10, RX = 330, GY = 26;
+  const pxRect = (x, y, v, cls = "") => `<g class="pxg ${cls}"><rect x="${x + 2}" y="${y + 2}" width="${CS - 4}" height="${CS - 4}" rx="6" style="fill:rgb(${v},${v},${v})"/><text x="${x + CS / 2}" y="${y + CS / 2}" style="fill:${v > 140 ? "#111" : "#fff"}">${v}</text></g>`;
+  const at = (gx, i) => [gx + (i % 4) * CS, GY + Math.floor(i / 4) * CS];
+  function flySvg(P, Q, p, upto, cur) {
+    let s = `<text x="${LX + 2 * CS}" y="12" class="fx-bt">Plain</text><text x="${RX + 2 * CS}" y="12" class="fx-bt">Permuted</text>`;
+    P.forEach((v, j) => { const [x, y] = at(LX, j); s += pxRect(x, y, v, cur.some(i => p[i] === j) ? "src" : Q.slice(0, upto - 4).some((_, i) => p[i] === j) ? "used" : ""); });
+    for (let i = 0; i < 16; i++) { const [x, y] = at(RX, i); s += `<rect x="${x + 2}" y="${y + 2}" width="${CS - 4}" height="${CS - 4}" rx="6" class="slot"/>`; if (i < upto && !cur.includes(i)) s += pxRect(x, y, Q[i]); }
+    cur.forEach((i, k) => {
+      const [x1, y1] = at(LX, p[i]), [x2, y2] = at(RX, i), d = `M0 0 C${(x2 - x1) * .35} ${-40 - k * 8} ${(x2 - x1) * .65} ${y2 - y1 - 40 - k * 8} ${x2 - x1} ${y2 - y1}`;
+      s += `<g transform="translate(${x1} ${y1})"><g opacity="0">${pxRect(0, 0, Q[i], "fly")}<animate attributeName="opacity" from="0" to="1" dur=".1s" begin="indefinite" data-delay="${k * .35}" fill="freeze"/><animateMotion path="${d}" dur="1s" begin="indefinite" data-delay="${k * .35}" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .25 1"/></g></g>`;
+    });
+    return FX.svg(RX + 4 * CS + 10, GY + 4 * CS + 6, s, 560);
+  }
+  // XOR shown bit by bit: result bits light up one after another
+  const xorRows = (a, b) => {
+    const A = bin8(a), B = bin8(b), C = bin8(a ^ b);
+    const r = (lbl, bits, cls, anim) => `<div class="xr"><span class="xl">${lbl}</span><div class="bitrow">${[...bits].map((c, i) => `<span class="${c === "1" ? "one" : ""} ${anim ? "pop" : ""}" style="${anim ? `animation-delay:${(.15 + i * .12).toFixed(2)}s` : ""}">${c}</span>`).join("")}</div><span class="xv ${cls}">${parseInt(bits, 2)}</span></div>`;
+    return `<div class="xor-box">${r("pixel", A, "p")}${r("⊕ key", B, "k")}<div class="xbar"></div>${r("=", C, "c", 1)}</div>`;
+  };
   mount(document.getElementById("walk"), {
     stages: [{ id: "plain", label: "The image" }, { id: "perm", label: "Confusion: permute" }, { id: "xor", label: "Diffusion: XOR" }, { id: "dec", label: "Decrypt" }, { id: "wrong", label: "Wrong key" }],
     legend: [["on", "Pixel being processed"], ["k", "Keystream byte"], ["c", "Encrypted value"]],
@@ -26,12 +46,12 @@
         const upto = (g + 1) * 4, cur = [...Array(4).keys()].map(k => g * 4 + k);
         const part = Q.map((x, i) => i < upto ? x : 0);
         S.push({ stage: "perm", title: `Move pixels ${g * 4} to ${upto - 1} to their new positions`, text: `Position ${cur[0]} takes the pixel from position ${p[cur[0]]} (value ${Q[cur[0]]}), and so on. Values do not change, only places: this is <b>confusion</b>.`,
-          view: `<div class="v-split">${fig("Plain", grid(P, cur.map(i => p[i])))}<span class="v-arrow">→</span>${fig("Permuted", `<div class="v-grid" style="grid-template-columns:repeat(4,3.1rem)">${part.map((x, i) => i < upto ? px(x, cur.includes(i) ? "on" : "") : cell("", "blank").replace('class="v-cell blank"', 'class="v-cell blank" style="width:3.1rem;height:3.1rem"')).join("")}</div>`)}</div>` });
+          view: `<div class="v-center" style="width:100%">${flySvg(P, Q, p, upto, cur)}</div>` });
       }
       S.push({ stage: "perm", title: "Permutation alone is not enough", text: "The histogram is unchanged, because the same 16 values are still there. An attacker can still count them. The next stage changes the values themselves.", view: `<div class="v-split">${fig("Permuted", grid(Q))}${fig("Same histogram", hist(Q))}</div>` });
       S.push({ stage: "xor", title: "The key also produces a keystream: one byte per pixel", text: "A second stream of pseudo-random numbers from the same key, 0 to 255 each.", view: `<div class="v-center"><div class="v-row" style="flex-wrap:wrap;justify-content:center">${ks.map((k, i) => cell(k, "k sm wide", i)).join("")}</div></div>` });
       for (let i = 0; i < 3; i++) S.push({ stage: "xor", title: `Pixel ${i}: ${Q[i]} ⊕ ${ks[i]} = ${C[i]}`, text: "XOR compares the bits: 1 where they differ, 0 where they are the same. XORing again with the same byte gives the original back.",
-        view: `<div class="v-split">${fig("Permuted", grid(Q, [i]))}<div>${eq(`${t("p", bin8(Q[i]))}  (${Q[i]})<br>${t("k", bin8(ks[i]))}  (${ks[i]})<br>${t("c", bin8(C[i]))}  (${C[i]})`)}</div>${fig("Cipher", `<div class="v-grid" style="grid-template-columns:repeat(4,3.1rem)">${C.map((x, j) => j <= i ? px(x, j === i ? "on" : "") : `<span class="v-cell blank" style="width:3.1rem;height:3.1rem"></span>`).join("")}</div>`)}</div>` });
+        view: `<div class="v-split">${fig("Permuted", grid(Q, [i]))}<div>${xorRows(Q[i], ks[i])}</div>${fig("Cipher", `<div class="v-grid" style="grid-template-columns:repeat(4,3.1rem)">${C.map((x, j) => j <= i ? px(x, j === i ? "on" : "") : `<span class="v-cell blank" style="width:3.1rem;height:3.1rem"></span>`).join("")}</div>`)}</div>` });
       S.push({ stage: "xor", title: "XOR every pixel: the cipher image", text: "The values are now spread over the whole range and the histogram is flat-looking: this is <b>diffusion</b>. Without the key, the image looks like noise.", view: `<div class="v-split">${fig("Cipher image", grid(C))}${fig("Histogram", hist(C))}</div>` });
       S.push({ stage: "dec", title: "Decrypt step 1: XOR with the same keystream", text: "Because (x ⊕ k) ⊕ k = x, XORing the cipher with the same keystream gives back the permuted image.", view: `<div class="v-split">${fig("Cipher", grid(C))}<span class="v-arrow">⊕ keystream →</span>${fig("Permuted", grid(Q))}</div>` });
       S.push({ stage: "dec", title: "Decrypt step 2: undo the permutation", text: "Each pixel goes back to the position it came from. The original image is recovered exactly, as the manual's “Recovered exactly: True” shows.", view: `<div class="v-split">${fig("Permuted", grid(Q))}<span class="v-arrow">→</span>${fig("Recovered", grid(P))}</div>` });
