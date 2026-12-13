@@ -644,3 +644,38 @@ pre.sol-out.term { background: #0f1c22; color: #d9f2ec; border-color: #0f1c22; w
 @keyframes dhblink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .dba-hero .dh-cur { animation: none; } }
 @media (max-width: 560px) { .dba-hero pre { font-size: .66rem; height: 260px; } }
+/* Operating Systems labs: terminals and the practice shell */
+.os-term { margin: .3rem 0 .8rem; border-radius: 10px; overflow: hidden; border: 1px solid #1b1f24; max-width: 100%; }
+.os-term-t { margin: 0; padding: .25rem .7rem; background: #2d3138; color: #d6dbe1; font-size: .78rem; font-weight: 700; }
+.os-term pre { margin: 0; padding: .6rem .8rem; background: #15181d; color: #e6e9ee; font-family: var(--mono); font-size: .82rem; line-height: 1.45; overflow-x: auto; white-space: pre; }
+.os-term .tp { color: #7fd17f; font-weight: 700; } .os-term .tc { color: #fff; } .os-term .ti { color: #ffd479; }
+.os-terms { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: .6rem; }
+.ossh { border-radius: 12px; overflow: hidden; border: 1px solid #1b1f24; background: #15181d; margin: .5rem 0 1rem; }
+.ossh-bar { display: flex; justify-content: space-between; align-items: center; padding: .3rem .7rem; background: #2d3138; color: #d6dbe1; font-size: .8rem; font-weight: 700; }
+.ossh-bar button { font: inherit; font-weight: 600; background: #444b55; color: #fff; border: 0; border-radius: 6px; padding: .15rem .6rem; cursor: pointer; }
+.ossh-bar button:focus-visible, .ossh input:focus-visible { outline: 2px solid #7fd17f; outline-offset: 1px; }
+.ossh-out { margin: 0; padding: .6rem .8rem 0; height: 320px; overflow: auto; color: #e6e9ee; font-family: var(--mono); font-size: .82rem; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+.ossh-out .ossh-cmd { color: #fff; } .ossh-out .ossh-typed { color: #ffd479; }
+.ossh-in { display: flex; align-items: baseline; padding: .2rem .8rem .6rem; font-family: var(--mono); font-size: .82rem; }
+.ossh-p { color: #7fd17f; font-weight: 700; white-space: pre; }
+.ossh input { flex: 1; min-width: 0; background: transparent; border: 0; color: #fff; font: inherit; caret-color: #7fd17f; padding: 0; }
+@media (max-width: 560px) { .ossh-out { height: 260px; font-size: .74rem; } .ossh-in { font-size: .74rem; } }
+.os-h-alg { font-weight: 800; font-size: 22px; fill: var(--paper); }
+.os-h-lab { font-size: 12px; fill: var(--paper-dim); font-weight: 700; }
+.os-h-card { fill: var(--ink-2); stroke: var(--line); stroke-width: 1.5; } .os-h-card.done { opacity: .5; }
+.os-h-p { font-weight: 800; font-size: 14px; fill: var(--paper); } .os-h-s { font-size: 11.5px; fill: var(--paper-dim); font-family: var(--mono); }
+.os-h-track { fill: var(--line); }
+.os-h-bt { fill: #fff; font-weight: 800; font-size: 13px; text-anchor: middle; }
+.os-h-bar.now rect { stroke: var(--paper); stroke-width: 2; }
+.os-h-tick { font-size: 11px; fill: var(--paper-dim); text-anchor: middle; font-family: var(--mono); }
+.os-h-msg { font-size: 14px; fill: var(--accent); font-weight: 700; }
+.osk-dim { color: #8a939e; } .osk-hi { background: rgba(255, 212, 121, .2); color: #fff; }
+.osk-t { margin: .3rem 0; } .osk-tt { margin: 0 0 .2rem; font-weight: 700; font-size: .85rem; }
+.osk-note { border: 1px solid var(--line); border-radius: 10px; padding: .45rem .75rem; margin: .35rem 0; background: var(--ink-2); font-size: .92rem; }
+.osk-note.ok { border-color: var(--accent); } .osk-note.bad { border-color: #d0533f; }
+.osk-row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: flex-start; } .osk-row > * { flex: 1 1 240px; min-width: 0; }
+.fx-svg .osv-t { font-size: 12px; fill: var(--paper); text-anchor: middle; dominant-baseline: middle; font-family: var(--mono); }
+.fx-svg .osv-s { font-size: 10.5px; fill: var(--paper-dim); text-anchor: middle; dominant-baseline: middle; font-family: var(--mono); }
+.fx-svg .osv-b { font-weight: 800; }
+.fx-svg .osv-l { stroke: var(--paper-dim); stroke-width: 1.5; fill: none; }
+.fx-svg .osv-l.on { stroke: var(--accent); stroke-width: 2.5; }
