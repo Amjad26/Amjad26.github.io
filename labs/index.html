@@ -13,18 +13,20 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Amjad Raza">
 <meta property="og:title" content="Information Security Lab Manual: 14 Interactive Labs with Python Solutions">
-<meta property="og:description" content="Information Security Lab Manual (CS13402, The University of Lahore): 14 labs on Caesar, Playfair, Vigenere, DES, RSA, Diffie-Hellman, Wireshark, firewalls, image encryption, steganography and audio encryption, with Python solutions that run in your browser.">
+<meta property="og:description" content="Information Security Lab Manual 14 labs on Caesar, Playfair, Vigenere, DES, RSA, Diffie-Hellman, Wireshark, firewalls, image encryption, steganography and audio encryption, with Python solutions that run in your browser.">
 <meta property="og:url" content="https://amjad26.github.io/labs/">
 <meta property="og:image" content="https://amjad26.github.io/assets/img/amjad-raza.jpg">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Information Security Lab", "alternateName": "Information Security Lab Manual", "courseCode": "CS13402", "description": "Information Security Lab Manual (CS13402, The University of Lahore): 14 labs on Caesar, Playfair, Vigenere, DES, RSA, Diffie-Hellman, Wireshark, firewalls, image encryption, steganography and audio encryption, with Python solutions that run in your browser.", "url": "https://amjad26.github.io/labs/", "provider": {"@type": "CollegeOrUniversity", "name": "The University of Lahore", "url": "https://uol.edu.pk/"}, "author": {"@type": "Person", "name": "Muhammad Amjad Raza", "url": "https://amjad26.github.io/", "jobTitle": "Lecturer in Computer Science", "affiliation": {"@type": "CollegeOrUniversity", "name": "The University of Lahore", "url": "https://uol.edu.pk/"}}, "inLanguage": "en", "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Blended", "courseWorkload": "PT28H"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "category": "Free"}, "hasPart": [{"@type": "LearningResource", "name": "Lab 01: Python Crash Course", "url": "https://amjad26.github.io/labs/lab-01-python-crash-course.html"}, {"@type": "LearningResource", "name": "Lab 02: Caesar and Polyalphabetic Ciphers", "url": "https://amjad26.github.io/labs/lab-02-caesar-polyalphabetic.html"}, {"@type": "LearningResource", "name": "Lab 03: Playfair Cipher", "url": "https://amjad26.github.io/labs/lab-03-playfair.html"}, {"@type": "LearningResource", "name": "Lab 04: Vigenère and Rail Fence Ciphers", "url": "https://amjad26.github.io/labs/lab-04-vigenere-rail-fence.html"}, {"@type": "LearningResource", "name": "Lab 05: DES Encryption", "url": "https://amjad26.github.io/labs/lab-05-des-encryption.html"}, {"@type": "LearningResource", "name": "Lab 06: DES Decryption", "url": "https://amjad26.github.io/labs/lab-06-des-decryption.html"}, {"@type": "LearningResource", "name": "Lab 07: Diffie–Hellman Key Exchange", "url": "https://amjad26.github.io/labs/lab-07-diffie-hellman.html"}, {"@type": "LearningResource", "name": "Lab 08: RSA Key Generation, Encryption and Decryption", "url": "https://amjad26.github.io/labs/lab-08-rsa.html"}, {"@type": "LearningResource", "name": "Lab 09: Wireshark: Getting Started", "url": "https://amjad26.github.io/labs/lab-09-wireshark-intro.html"}, {"@type": "LearningResource", "name": "Lab 10: Wireshark: HTTP", "url": "https://amjad26.github.io/labs/lab-10-wireshark-http.html"}, {"@type": "LearningResource", "name": "Lab 11: Configuring a Firewall", "url": "https://amjad26.github.io/labs/lab-11-firewall.html"}, {"@type": "LearningResource", "name": "Lab 12: Image Encryption", "url": "https://amjad26.github.io/labs/lab-12-image-encryption.html"}, {"@type": "LearningResource", "name": "Lab 13: LSB Steganography", "url": "https://amjad26.github.io/labs/lab-13-steganography.html"}, {"@type": "LearningResource", "name": "Lab 14: Audio Encryption", "url": "https://amjad26.github.io/labs/lab-14-audio-encryption.html"}]}</script>
-<meta name="claude:search" content="A course website of fourteen interactive information security labs. Students read the theory, use in-browser tools such as a Caesar wheel, Playfair key square, round-by-round DES, RSA key builder, packet capture viewer, firewall simulator and image and audio encryptors, and run the Python code. Dark slate design with brass accents, like a cipher machine.">
+<meta name="claude:search" content="A course website of fourteen interactive information security labs. Students read the theory, use in-browser tools such as a Caesar wheel, Playfair key square, round-by-round DES, RSA key builder, packet capture viewer, firewall simulator and image and audio encryptors, and run the Python code. Each lab page opens with a step-by-step walkthrough player. Clean white design with a teal accent and an animated cipher wheel.">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
-<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;})();</script>
+<link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/labs.css">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
 </head>
-<body>
+<body class="labs">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
@@ -42,57 +44,261 @@
   </div>
 </header>
 <main id="main">
-<section class="hero">
+<section class="lhero">
+  <canvas class="bytes" id="bytes" aria-hidden="true"></canvas>
   <div class="wrap">
-    <h1 class="hero-cipher" id="heroText" aria-label="Learn security by doing it.">Learn security by doing it.</h1>
-    <div class="rotor">
-      <label for="heroShift" style="margin:0">Try a Caesar key on the headline</label>
-      <input type="range" id="heroShift" min="0" max="25" value="7" aria-describedby="heroOut">
-      <output id="heroOut">key 7</output>
+    <div>
+      <span class="lbadge">
+        <svg class="flag" viewBox="0 0 26 18" aria-hidden="true"><rect width="26" height="18" rx="3" fill="var(--accent)"/><rect x="8.5" y="8" width="9" height="7" rx="1.5" fill="#fff"/><path d="M10.5 8V6.2a2.5 2.5 0 0 1 5 0V8" fill="none" stroke="#fff" stroke-width="1.6"/></svg>
+        <span class="mono-label"><b>Information Security Lab Manual</b> · 14 interactive labs</span>
+      </span>
+      <h1>Security, <span class="l2">step by step.</span></h1>
+      <p class="lede">Go inside every cipher, key exchange and packet. Press Next and watch each letter, bit and byte change, then run the lab manual's Python right in your browser.</p>
+      <p class="lede2">Built for the Information Security Lab at The University of Lahore. Open to everyone.</p>
+      <div class="actions">
+        <a class="btn" href="#labs">Explore the labs →</a>
+        <a class="btn ghost" href="lab-02-caesar-polyalphabetic.html#walkthrough">Try a cipher live</a>
+      </div>
+      <ul class="pills"><li>Free</li><li>Interactive</li><li>Runs in your browser</li></ul>
     </div>
-    <p class="hero-lede">The <strong>Information Security Lab Manual</strong> as fourteen hands-on labs, for the Information Security Lab. Each lab gives the aim, theory, procedure, Python solution and viva questions from the manual, with a tool that works right here in your browser, so you can encrypt, decrypt, step through rounds and see exactly what changes.</p>
-    <div class="hero-actions">
-      <a class="btn" href="lab-01-python-crash-course.html">Start with Lab 01</a>
-      <a class="btn ghost" href="#labs">See all 14 labs</a>
+    <div class="cbox">
+      <svg viewBox="0 0 560 470" role="img" aria-labelledby="cboxT">
+        <title id="cboxT">A message goes through a cipher wheel: plaintext letters on the left become ciphertext letters on the right. The slider below changes the key.</title>
+        <g id="cbDots"></g>
+        <!-- wireframe box -->
+        <path class="edge" d="M150 120 L330 70 L470 130 L290 185 Z"/>
+        <path class="edge" d="M150 120 L150 360 M290 185 L290 420 M470 130 L470 365"/>
+        <path class="edge" d="M150 360 L290 420 L470 365"/>
+        <path class="edge soft" d="M330 70 L330 310 L150 360 M330 310 L470 365"/>
+        <text class="lbl" x="310" y="58" text-anchor="middle">KEY</text><text class="keytag" id="cbKeyTag" x="310" y="440" text-anchor="middle">key 3</text>
+        <text class="lbl" x="118" y="245" text-anchor="middle" transform="rotate(-90 118 245)">PLAINTEXT</text>
+        <text class="lbl" x="488" y="250" text-anchor="middle" transform="rotate(90 488 250)">CIPHERTEXT</text>
+        <!-- wheel -->
+        <g transform="translate(310 250)">
+          <circle class="ring" r="116"/>
+          <circle class="ring inner" r="80"/>
+          <g id="cbOuter"></g>
+          <g id="cbInner" style="transition: transform .6s cubic-bezier(.3,.7,.2,1)"></g>
+          <path class="shackle" d="M-14 -6 v-12 a14 14 0 0 1 28 0 v12"/>
+          <rect class="lock" x="-22" y="-8" width="44" height="34" rx="6"/>
+          <circle r="4" cy="6" fill="var(--paper)"/>
+          
+        </g>
+        <!-- message tiles -->
+        <g id="cbPlain"></g><g id="cbCipher"></g>
+        <path id="cbPath" d="M60 250 C140 250 180 200 230 215 S 390 300 470 250 L520 250" fill="none" stroke="none"/>
+        <circle class="pkt" r="5"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#cbPath"/></animateMotion></circle>
+      </svg>
+      <div class="cbox-ctl"><label for="cbKey">Turn the key</label><input type="range" id="cbKey" min="1" max="25" value="3"><output id="cbOut" for="cbKey">key 3</output></div>
     </div>
   </div>
 </section>
 
-<section class="section" id="labs">
+<section class="lsec" id="labs">
   <div class="wrap">
-    <div class="section-head">
+    <div class="lsec-head">
       <h2>The labs</h2>
-      <p>Work through them in order. Each one builds on the ideas and the Python from the one before.</p>
+      <p>Fourteen labs in five parts. Each one has a step-by-step walkthrough, interactive tools, and the aim, theory, procedure, Python solution and viva questions from the lab manual.</p>
     </div>
-    <div class="part"><div class="part-name"><h3>Foundations</h3><p>The Python you need for every later lab.</p></div><ol class="lab-list"><li><a class="lab-link" href="lab-01-python-crash-course.html"><span class="num">01</span><span><span class="t">Python Crash Course</span><span class="d">Variables, decisions, loops, functions and data structures, with every example runnable here.</span></span><span class="tool">Run Python in the page</span></a></li></ol></div>
-<div class="part"><div class="part-name"><h3>Classical ciphers</h3><p>Substitution and transposition by hand and in code.</p></div><ol class="lab-list"><li><a class="lab-link" href="lab-02-caesar-polyalphabetic.html"><span class="num">02</span><span><span class="t">Caesar and Polyalphabetic Ciphers</span><span class="d">Shift letters by a key, break it by trying all 25 shifts, then see why many alphabets beat one.</span></span><span class="tool">Cipher wheel and brute force</span></a></li><li><a class="lab-link" href="lab-03-playfair.html"><span class="num">03</span><span><span class="t">Playfair Cipher</span><span class="d">Build the 5×5 key square and encrypt letter pairs by row, column and rectangle rules.</span></span><span class="tool">Key square stepper</span></a></li><li><a class="lab-link" href="lab-04-vigenere-rail-fence.html"><span class="num">04</span><span><span class="t">Vigenère and Rail Fence Ciphers</span><span class="d">Encrypt with a repeating keyword, then scramble positions on a zigzag fence.</span></span><span class="tool">Tabula recta and zigzag fence</span></a></li></ol></div>
-<div class="part"><div class="part-name"><h3>Modern cryptography</h3><p>Block ciphers, key exchange and public-key encryption.</p></div><ol class="lab-list"><li><a class="lab-link" href="lab-05-des-encryption.html"><span class="num">05</span><span><span class="t">DES Encryption</span><span class="d">Follow a 64-bit block through the initial permutation, 16 Feistel rounds and the final permutation.</span></span><span class="tool">Round-by-round DES</span></a></li><li><a class="lab-link" href="lab-06-des-decryption.html"><span class="num">06</span><span><span class="t">DES Decryption</span><span class="d">Run the same network with the round keys reversed and recover the plaintext.</span></span><span class="tool">Reverse-key DES</span></a></li><li><a class="lab-link" href="lab-07-diffie-hellman.html"><span class="num">07</span><span><span class="t">Diffie–Hellman Key Exchange</span><span class="d">Two people agree on a shared secret while an eavesdropper watches every message.</span></span><span class="tool">Alice, Bob and Eve</span></a></li><li><a class="lab-link" href="lab-08-rsa.html"><span class="num">08</span><span><span class="t">RSA Key Generation, Encryption and Decryption</span><span class="d">Choose primes, derive the key pair and encrypt student grades with a public key.</span></span><span class="tool">RSA key builder</span></a></li></ol></div>
-<div class="part"><div class="part-name"><h3>Network security</h3><p>Packets, protocols and firewall rules.</p></div><ol class="lab-list"><li><a class="lab-link" href="lab-09-wireshark-intro.html"><span class="num">09</span><span><span class="t">Wireshark: Getting Started</span><span class="d">Capture packets, filter for HTTP and read a GET request layer by layer.</span></span><span class="tool">Practice capture</span></a></li><li><a class="lab-link" href="lab-10-wireshark-http.html"><span class="num">10</span><span><span class="t">Wireshark: HTTP</span><span class="d">Basic and conditional GET, long documents, embedded objects and Basic authentication.</span></span><span class="tool">HTTP exchanges and Base64</span></a></li><li><a class="lab-link" href="lab-11-firewall.html"><span class="num">11</span><span><span class="t">Configuring a Firewall</span><span class="d">Write Drop, Deny and Permit rules, then ping across the firewall and watch the log.</span></span><span class="tool">Firewall simulator</span></a></li></ol></div>
-<div class="part"><div class="part-name"><h3>Multimedia security</h3><p>Protecting and hiding data in images and sound.</p></div><ol class="lab-list"><li><a class="lab-link" href="lab-12-image-encryption.html"><span class="num">12</span><span><span class="t">Image Encryption</span><span class="d">Scramble rows and columns for confusion, then XOR pixels for diffusion.</span></span><span class="tool">Image encryptor</span></a></li><li><a class="lab-link" href="lab-13-steganography.html"><span class="num">13</span><span><span class="t">LSB Steganography</span><span class="d">Hide a text message in the lowest bit of each pixel and measure the damage with PSNR.</span></span><span class="tool">Hide and reveal</span></a></li><li><a class="lab-link" href="lab-14-audio-encryption.html"><span class="num">14</span><span><span class="t">Audio Encryption</span><span class="d">Sample and quantise a voice signal, then encrypt it with XOR and with AES-CBC.</span></span><span class="tool">Waveform encryptor</span></a></li></ol></div>
+    <div class="part-row"><h3>Foundations</h3><p>The Python you need for every later lab.</p></div>
+<div class="lcards"><article class="lcard solo">
+  <div class="lcard-top"><span class="mono-label">Lab 01</span><span class="level">Beginner</span></div>
+  <a class="art" href="lab-01-python-crash-course.html" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 480 196" role="img" aria-hidden="true"><rect x="120" y="22" width="240" height="152" rx="10" class="a-box"/><path d="M120 46H360" class="a-line"/><circle cx="138" cy="34" r="4" class="s-c" fill="none" stroke-width="2"/><circle cx="152" cy="34" r="4" class="s-k" fill="none" stroke-width="2"/><circle cx="166" cy="34" r="4" class="s-p" fill="none" stroke-width="2"/><text x="140" y="70" style="text-anchor:start" class="a-k">for m in marks:</text><text x="140" y="94" style="text-anchor:start" class="a-p">  total += m</text><text x="140" y="118" style="text-anchor:start" class="a-p">avg = total / 3</text><text x="140" y="142" style="text-anchor:start" class="a-c">print(avg)</text><rect x="300" y="140" width="46" height="24" rx="6" class="f-pb s-p" stroke-width="1.5"/><text x="323" y="152" class="a-p">▶ Run</text></svg></a>
+  <h3><a href="lab-01-python-crash-course.html">Python Crash Course</a></h3>
+  <p class="tag">Every later lab starts here.</p>
+  <p class="blurb">Variables, decisions, loops, functions and data structures, with every example runnable here.</p>
+  <div class="cols">
+    <div><span class="mono-label">You will learn</span><ul><li>Variables, types and input</li><li>Decisions and loops</li><li>Functions, lists and dictionaries</li></ul></div>
+    <div><span class="mono-label">Key ideas</span><div class="chips"><span>print · input</span><span>if · for · while</span><span>def</span><span>list · dict</span></div></div>
+  </div>
+  <div class="lcard-foot"><span class="mono-label">You will use <b>Python 3</b></span><a class="btn" href="lab-01-python-crash-course.html">Launch lab →</a></div>
+</article>
+</div>
+<div class="part-row"><h3>Classical ciphers</h3><p>Substitution and transposition by hand and in code.</p></div>
+<div class="lcards"><article class="lcard">
+  <div class="lcard-top"><span class="mono-label">Lab 02</span><span class="level">Beginner</span></div>
+  <a class="art" href="lab-02-caesar-polyalphabetic.html" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 480 196" role="img" aria-hidden="true"><rect x="135" y="46" width="30" height="30" rx="6" class="f-pb s-p"/><text x="150.0" y="61.0" class="a-p">H</text><rect x="135" y="120" width="30" height="30" rx="6" class="f-cb s-c"/><text x="150.0" y="135.0" class="a-c">K</text><path d="M150 80 V114" class="a-line"/><path d="M145 108 L150 115 L155 108" class="a-line"/><rect x="179" y="46" width="30" height="30" rx="6" class="f-pb s-p"/><text x="194.0" y="61.0" class="a-p">E</text><rect x="179" y="120" width="30" height="30" rx="6" class="f-cb s-c"/><text x="194.0" y="135.0" class="a-c">H</text><path d="M194 80 V114" class="a-line"/><path d="M189 108 L194 115 L199 108" class="a-line"/><rect x="223" y="46" width="30" height="30" rx="6" class="f-pb s-p"/><text x="238.0" y="61.0" class="a-p">L</text><rect x="223" y="120" width="30" height="30" rx="6" class="f-cb s-c"/><text x="238.0" y="135.0" class="a-c">O</text><path d="M238 80 V114" class="a-line"/><path d="M233 108 L238 115 L243 108" class="a-line"/><rect x="267" y="46" width="30" height="30" rx="6" class="f-pb s-p"/><text x="282.0" y="61.0" class="a-p">L</text><rect x="267" y="120" width="30" height="30" rx="6" class="f-cb s-c"/><text x="282.0" y="135.0" class="a-c">O</text><path d="M282 80 V114" class="a-line"/><path d="M277 108 L282 115 L287 108" class="a-line"/><rect x="311" y="46" width="30" height="30" rx="6" class="f-pb s-p"/><text x="326.0" y="61.0" class="a-p">O</text><rect x="311" y="120" width="30" height="30" rx="6" class="f-cb s-c"/><text x="326.0" y="135.0" class="a-c">R</text><path d="M326 80 V114" class="a-line"/><path d="M321 108 L326 115 L331 108" class="a-line"/><text x="390" y="98" class="a-k">+3</text></svg></a>
+  <h3><a href="lab-02-caesar-polyalphabetic.html">Caesar and Polyalphabetic Ciphers</a></h3>
+  <p class="tag">One shift, then many.</p>
+  <p class="blurb">Shift letters by a key, break it by trying all 25 shifts, then see why many alphabets beat one.</p>
+  <div class="cols">
+    <div><span class="mono-label">You will learn</span><ul><li>How a shift cipher works</li><li>Breaking it by trying every key</li><li>Why many alphabets beat one</li></ul></div>
+    <div><span class="mono-label">Key ideas</span><div class="chips"><span>C = (P + k) mod 26</span><span>brute force</span><span>keyword shifts</span></div></div>
+  </div>
+  <div class="lcard-foot"><span class="mono-label">You will use <b>Python 3</b></span><a class="btn" href="lab-02-caesar-polyalphabetic.html">Launch lab →</a></div>
+</article>
+<article class="lcard">
+  <div class="lcard-top"><span class="mono-label">Lab 03</span><span class="level">Beginner</span></div>
+  <a class="art" href="lab-03-playfair.html" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 480 196" role="img" aria-hidden="true"><rect x="165" y="18" width="27" height="27" rx="5" class="a-box"/><text x="178.5" y="31.5" class="">M</text><rect x="196" y="18" width="27" height="27" rx="5" class="a-box"/><text x="209.5" y="31.5" class="">O</text><rect x="227" y="18" width="27" height="27" rx="5" class="a-box"/><text x="240.5" y="31.5" class="">N</text><rect x="258" y="18" width="27" height="27" rx="5" class="f-pb s-p"/><text x="271.5" y="31.5" class="a-p">A</text><rect x="289" y="18" width="27" height="27" rx="5" class="f-pb s-p"/><text x="302.5" y="31.5" class="a-p">R</text><rect x="165" y="50" width="27" height="27" rx="5" class="f-pb s-p"/><text x="178.5" y="63.5" class="a-p">C</text><rect x="196" y="50" width="27" height="27" rx="5" class="a-box"/><text x="209.5" y="63.5" class="">H</text><rect x="227" y="50" width="27" height="27" rx="5" class="a-box"/><text x="240.5" y="63.5" class="">Y</text><rect x="258" y="50" width="27" height="27" rx="5" class="f-cb s-c"/><text x="271.5" y="63.5" class="a-c">B</text><rect x="289" y="50" width="27" height="27" rx="5" class="a-box"/><text x="302.5" y="63.5" class="">D</text><rect x="165" y="82" width="27" height="27" rx="5" class="f-cb s-c"/><text x="178.5" y="95.5" class="a-c">E</text><rect x="196" y="82" width="27" height="27" rx="5" class="a-box"/><text x="209.5" y="95.5" class="">F</text><rect x="227" y="82" width="27" height="27" rx="5" class="a-box"/><text x="240.5" y="95.5" class="">G</text><rect x="258" y="82" width="27" height="27" rx="5" class="f-pb s-p"/><text x="271.5" y="95.5" class="a-p">I</text><rect x="289" y="82" width="27" height="27" rx="5" class="a-box"/><text x="302.5" y="95.5" class="">K</text><rect x="165" y="114" width="27" height="27" rx="5" class="a-box"/><text x="178.5" y="127.5" class="">L</text><rect x="196" y="114" width="27" height="27" rx="5" class="a-box"/><text x="209.5" y="127.5" class="">P</text><rect x="227" y="114" width="27" height="27" rx="5" class="a-box"/><text x="240.5" y="127.5" class="">Q</text><rect x="258" y="114" width="27" height="27" rx="5" class="a-box"/><text x="271.5" y="127.5" class="">S</text><rect x="289" y="114" width="27" height="27" rx="5" class="a-box"/><text x="302.5" y="127.5" class="">T</text><rect x="165" y="146" width="27" height="27" rx="5" class="a-box"/><text x="178.5" y="159.5" class="">U</text><rect x="196" y="146" width="27" height="27" rx="5" class="a-box"/><text x="209.5" y="159.5" class="">V</text><rect x="227" y="146" width="27" height="27" rx="5" class="a-box"/><text x="240.5" y="159.5" class="">W</text><rect x="258" y="146" width="27" height="27" rx="5" class="a-box"/><text x="271.5" y="159.5" class="">X</text><rect x="289" y="146" width="27" height="27" rx="5" class="a-box"/><text x="302.5" y="159.5" class="">Z</text><rect x="163" y="48" width="122" height="62" rx="6" fill="none" class="s-a" stroke-width="2" stroke-dasharray="4 3"/></svg></a>
+  <h3><a href="lab-03-playfair.html">Playfair Cipher</a></h3>
+  <p class="tag">Two letters at a time.</p>
+  <p class="blurb">Build the 5×5 key square and encrypt letter pairs by row, column and rectangle rules.</p>
+  <div class="cols">
+    <div><span class="mono-label">You will learn</span><ul><li>Building the 5 × 5 key square</li><li>Row, column and rectangle rules</li><li>Padding pairs with X</li></ul></div>
+    <div><span class="mono-label">Key ideas</span><div class="chips"><span>digraphs</span><span>I = J</span><span>entropy</span></div></div>
+  </div>
+  <div class="lcard-foot"><span class="mono-label">You will use <b>Python 3</b></span><a class="btn" href="lab-03-playfair.html">Launch lab →</a></div>
+</article>
+<article class="lcard">
+  <div class="lcard-top"><span class="mono-label">Lab 04</span><span class="level">Beginner</span></div>
+  <a class="art" href="lab-04-vigenere-rail-fence.html" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 480 196" role="img" aria-hidden="true"><polyline points="52,52 80,104 108,156 136,104 164,52 192,104 220,156 248,104 276,52 304,104 332,156 360,104 388,52 416,104 444,156" class="a-line s-k" stroke-width="1.5" fill="none" stroke-opacity=".5"/><rect x="40" y="40" width="24" height="24" rx="5" class="f-cb s-c"/><text x="52.0" y="52.0" class="a-c">W</text><rect x="68" y="92" width="24" height="24" rx="5" class="f-pb s-p"/><text x="80.0" y="104.0" class="a-p">E</text><rect x="96" y="144" width="24" height="24" rx="5" class="f-pb s-p"/><text x="108.0" y="156.0" class="a-p">A</text><rect x="124" y="92" width="24" height="24" rx="5" class="f-pb s-p"/><text x="136.0" y="104.0" class="a-p">R</text><rect x="152" y="40" width="24" height="24" rx="5" class="f-cb s-c"/><text x="164.0" y="52.0" class="a-c">E</text><rect x="180" y="92" width="24" height="24" rx="5" class="f-pb s-p"/><text x="192.0" y="104.0" class="a-p">D</text><rect x="208" y="144" width="24" height="24" rx="5" class="f-pb s-p"/><text x="220.0" y="156.0" class="a-p">I</text><rect x="236" y="92" width="24" height="24" rx="5" class="f-pb s-p"/><text x="248.0" y="104.0" class="a-p">S</text><rect x="264" y="40" width="24" height="24" rx="5" class="f-cb s-c"/><text x="276.0" y="52.0" class="a-c">C</text><rect x="292" y="92" width="24" height="24" rx="5" class="f-pb s-p"/><text x="304.0" y="104.0" class="a-p">O</text><rect x="320" y="144" width="24" height="24" rx="5" class="f-pb s-p"/><text x="332.0" y="156.0" class="a-p">V</text><rect x="348" y="92" width="24" height="24" rx="5" class="f-pb s-p"/><text x="360.0" y="104.0" class="a-p">E</text><rect x="376" y="40" width="24" height="24" rx="5" class="f-cb s-c"/><text x="388.0" y="52.0" class="a-c">R</text><rect x="404" y="92" width="24" height="24" rx="5" class="f-pb s-p"/><text x="416.0" y="104.0" class="a-p">E</text><rect x="432" y="144" width="24" height="24" rx="5" class="f-pb s-p"/><text x="444.0" y="156.0" class="a-p">D</text></svg></a>
+  <h3><a href="lab-04-vigenere-rail-fence.html">Vigenère and Rail Fence Ciphers</a></h3>
+  <p class="tag">A keyword, then a zigzag.</p>
+  <p class="blurb">Encrypt with a repeating keyword, then scramble positions on a zigzag fence.</p>
+  <div class="cols">
+    <div><span class="mono-label">You will learn</span><ul><li>Vigenère with a repeating key</li><li>Reading the tabula recta</li><li>Rail fence transposition</li></ul></div>
+    <div><span class="mono-label">Key ideas</span><div class="chips"><span>(P + K) mod 26</span><span>tabula recta</span><span>zigzag rails</span></div></div>
+  </div>
+  <div class="lcard-foot"><span class="mono-label">You will use <b>Python 3</b></span><a class="btn" href="lab-04-vigenere-rail-fence.html">Launch lab →</a></div>
+</article>
+</div>
+<div class="part-row"><h3>Modern cryptography</h3><p>Block ciphers, key exchange and public-key encryption.</p></div>
+<div class="lcards"><article class="lcard">
+  <div class="lcard-top"><span class="mono-label">Lab 05</span><span class="level">Intermediate</span></div>
+  <a class="art" href="lab-05-des-encryption.html" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 480 196" role="img" aria-hidden="true"><rect x="130" y="24" width="70" height="26" rx="6" class="a-box"/><text x="165.0" y="37.0" class="">L</text><rect x="280" y="24" width="70" height="26" rx="6" class="a-box"/><text x="315.0" y="37.0" class="">R</text><rect x="222" y="54" width="36" height="22" rx="5" class="f-kb s-k" stroke-width="1.5"/><text x="240" y="65" class="a-k">f</text><text x="395" y="65" class="a-k">K1</text><path d="M372 65H262" class="a-line s-k" stroke-opacity=".6"/><path d="M315 50 L165 80" class="a-line"/><path d="M165 50 L315 80" class="a-line s-c"/><rect x="130" y="80" width="70" height="26" rx="6" class="a-box"/><text x="165.0" y="93.0" class="">L</text><rect x="280" y="80" width="70" height="26" rx="6" class="a-box"/><text x="315.0" y="93.0" class="">R</text><rect x="222" y="110" width="36" height="22" rx="5" class="f-kb s-k" stroke-width="1.5"/><text x="240" y="121" class="a-k">f</text><text x="395" y="121" class="a-k">K2</text><path d="M372 121H262" class="a-line s-k" stroke-opacity=".6"/><path d="M315 106 L165 136" class="a-line"/><path d="M165 106 L315 136" class="a-line s-c"/><rect x="130" y="136" width="70" height="26" rx="6" class="a-box"/><text x="165.0" y="149.0" class="">L</text><rect x="280" y="136" width="70" height="26" rx="6" class="a-box"/><text x="315.0" y="149.0" class="">R</text><rect x="222" y="166" width="36" height="22" rx="5" class="f-kb s-k" stroke-width="1.5"/><text x="240" y="177" class="a-k">f</text><text x="395" y="177" class="a-k">K3</text><path d="M372 177H262" class="a-line s-k" stroke-opacity=".6"/><text x="80" y="98" class="t-dim">enc</text></svg></a>
+  <h3><a href="lab-05-des-encryption.html">DES Encryption</a></h3>
+  <p class="tag">Sixteen rounds, one block.</p>
+  <p class="blurb">Follow a 64-bit block through the initial permutation, 16 Feistel rounds and the final permutation.</p>
+  <div class="cols">
+    <div><span class="mono-label">You will learn</span><ul><li>Key schedule and round keys</li><li>Expansion, XOR and S-boxes</li><li>The Feistel structure</li></ul></div>
+    <div><span class="mono-label">Key ideas</span><div class="chips"><span>IP · FP</span><span>E · P tables</span><span>S-boxes</span><span>⊕</span></div></div>
+  </div>
+  <div class="lcard-foot"><span class="mono-label">You will use <b>Python 3</b></span><a class="btn" href="lab-05-des-encryption.html">Launch lab →</a></div>
+</article>
+<article class="lcard">
+  <div class="lcard-top"><span class="mono-label">Lab 06</span><span class="level">Intermediate</span></div>
+  <a class="art" href="lab-06-des-decryption.html" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 480 196" role="img" aria-hidden="true"><rect x="130" y="24" width="70" height="26" rx="6" class="a-box"/><text x="165.0" y="37.0" class="">L</text><rect x="280" y="24" width="70" height="26" rx="6" class="a-box"/><text x="315.0" y="37.0" class="">R</text><rect x="222" y="54" width="36" height="22" rx="5" class="f-kb s-k" stroke-width="1.5"/><text x="240" y="65" class="a-k">f</text><text x="395" y="65" class="a-k">K16</text><path d="M372 65H262" class="a-line s-k" stroke-opacity=".6"/><path d="M315 50 L165 80" class="a-line"/><path d="M165 50 L315 80" class="a-line s-c"/><rect x="130" y="80" width="70" height="26" rx="6" class="a-box"/><text x="165.0" y="93.0" class="">L</text><rect x="280" y="80" width="70" height="26" rx="6" class="a-box"/><text x="315.0" y="93.0" class="">R</text><rect x="222" y="110" width="36" height="22" rx="5" class="f-kb s-k" stroke-width="1.5"/><text x="240" y="121" class="a-k">f</text><text x="395" y="121" class="a-k">K15</text><path d="M372 121H262" class="a-line s-k" stroke-opacity=".6"/><path d="M315 106 L165 136" class="a-line"/><path d="M165 106 L315 136" class="a-line s-c"/><rect x="130" y="136" width="70" height="26" rx="6" class="a-box"/><text x="165.0" y="149.0" class="">L</text><rect x="280" y="136" width="70" height="26" rx="6" class="a-box"/><text x="315.0" y="149.0" class="">R</text><rect x="222" y="166" width="36" height="22" rx="5" class="f-kb s-k" stroke-width="1.5"/><text x="240" y="177" class="a-k">f</text><text x="395" y="177" class="a-k">K14</text><path d="M372 177H262" class="a-line s-k" stroke-opacity=".6"/><text x="80" y="98" class="t-dim">dec</text></svg></a>
+  <h3><a href="lab-06-des-decryption.html">DES Decryption</a></h3>
+  <p class="tag">Same network, keys reversed.</p>
+  <p class="blurb">Run the same network with the round keys reversed and recover the plaintext.</p>
+  <div class="cols">
+    <div><span class="mono-label">You will learn</span><ul><li>Why Feistel decrypts itself</li><li>Using K16 down to K1</li><li>Checking the round trip</li></ul></div>
+    <div><span class="mono-label">Key ideas</span><div class="chips"><span>K16 … K1</span><span>L = R</span><span>R = L ⊕ f</span></div></div>
+  </div>
+  <div class="lcard-foot"><span class="mono-label">You will use <b>Python 3</b></span><a class="btn" href="lab-06-des-decryption.html">Launch lab →</a></div>
+</article>
+<article class="lcard">
+  <div class="lcard-top"><span class="mono-label">Lab 07</span><span class="level">Intermediate</span></div>
+  <a class="art" href="lab-07-diffie-hellman.html" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 480 196" role="img" aria-hidden="true"><circle cx="120" cy="110" r="30" class="a-box"/><text x="120" y="110">Alice</text><circle cx="360" cy="110" r="30" class="a-box"/><text x="360" y="110">Bob</text><circle cx="240" cy="40" r="22" class="a-box" stroke-dasharray="4 3"/><text x="240" y="40" class="t-dim">Eve</text><path d="M152 104 H328" class="a-line s-p"/><path d="M152 118 H328" class="a-line s-p"/><text x="240" y="96" class="a-p">A = 8</text><text x="240" y="132" class="a-p">B = 19</text><path d="M240 64 V92" class="a-line" stroke-dasharray="3 3"/><rect x="100" y="152" width="40" height="24" rx="6" class="f-cb s-c" stroke-width="1.5"/><text x="120" y="164" class="a-c">s=2</text><rect x="340" y="152" width="40" height="24" rx="6" class="f-cb s-c" stroke-width="1.5"/><text x="360" y="164" class="a-c">s=2</text></svg></a>
+  <h3><a href="lab-07-diffie-hellman.html">Diffie–Hellman Key Exchange</a></h3>
+  <p class="tag">A shared secret nobody sent.</p>
+  <p class="blurb">Two people agree on a shared secret while an eavesdropper watches every message.</p>
+  <div class="cols">
+    <div><span class="mono-label">You will learn</span><ul><li>Public and private values</li><li>Computing g^a mod p</li><li>Why Eve cannot find the key</li></ul></div>
+    <div><span class="mono-label">Key ideas</span><div class="chips"><span>g^a mod p</span><span>(g^a)^b = (g^b)^a</span><span>discrete log</span></div></div>
+  </div>
+  <div class="lcard-foot"><span class="mono-label">You will use <b>Python 3</b></span><a class="btn" href="lab-07-diffie-hellman.html">Launch lab →</a></div>
+</article>
+<article class="lcard">
+  <div class="lcard-top"><span class="mono-label">Lab 08</span><span class="level">Intermediate</span></div>
+  <a class="art" href="lab-08-rsa.html" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 480 196" role="img" aria-hidden="true"><circle cx="110" cy="70" r="18" fill="none" class="s-p" stroke-width="3"/><path d="M128 70 H180 M166 70 V82 M176 70 V80" class="s-p" stroke-width="3" fill="none"/><text x="140" y="104" class="a-p">public (17, 3233)</text><circle cx="110" cy="140" r="18" fill="none" class="s-k" stroke-width="3"/><path d="M128 140 H180 M166 140 V152 M176 140 V150" class="s-k" stroke-width="3" fill="none"/><text x="140" y="174" class="a-k">private (2753, 3233)</text><rect x="300" y="92" width="58" height="46" rx="8" class="a-box"/><path d="M312 92 v-12 a17 17 0 0 1 34 0 v12" fill="none" class="a-line" stroke-width="3"/><text x="329" y="115" class="a-c">2790</text></svg></a>
+  <h3><a href="lab-08-rsa.html">RSA Key Generation, Encryption and Decryption</a></h3>
+  <p class="tag">One key locks, the other unlocks.</p>
+  <p class="blurb">Choose primes, derive the key pair and encrypt student grades with a public key.</p>
+  <div class="cols">
+    <div><span class="mono-label">You will learn</span><ul><li>Choosing primes and n</li><li>Finding d with Euclid</li><li>Square-and-multiply</li></ul></div>
+    <div><span class="mono-label">Key ideas</span><div class="chips"><span>n = p × q</span><span>φ(n)</span><span>e·d ≡ 1</span><span>m^e mod n</span></div></div>
+  </div>
+  <div class="lcard-foot"><span class="mono-label">You will use <b>Python 3, cryptography, NumPy</b></span><a class="btn" href="lab-08-rsa.html">Launch lab →</a></div>
+</article>
+</div>
+<div class="part-row"><h3>Network security</h3><p>Packets, protocols and firewall rules.</p></div>
+<div class="lcards"><article class="lcard">
+  <div class="lcard-top"><span class="mono-label">Lab 09</span><span class="level">Beginner</span></div>
+  <a class="art" href="lab-09-wireshark-intro.html" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 480 196" role="img" aria-hidden="true"><rect x="80" y="18" width="320" height="160" rx="8" class="a-box"/><text x="104" y="38" class="t-dim">1</text><text x="150" y="38" class="">DNS</text><text x="200" y="38" style="text-anchor:start">Standard query</text><text x="104" y="66" class="t-dim">2</text><text x="150" y="66" class="">TCP</text><text x="200" y="66" style="text-anchor:start">SYN</text><text x="104" y="94" class="t-dim">3</text><text x="150" y="94" class="">TCP</text><text x="200" y="94" style="text-anchor:start">SYN, ACK</text><rect x="88" y="110" width="304" height="24" rx="4" class="f-pb"/><text x="104" y="122" class="t-dim">4</text><text x="150" y="122" class="a-p">HTTP</text><text x="200" y="122" style="text-anchor:start">GET /file1.html</text><text x="104" y="150" class="t-dim">5</text><text x="150" y="150" class="a-p">HTTP</text><text x="200" y="150" style="text-anchor:start">200 OK</text></svg></a>
+  <h3><a href="lab-09-wireshark-intro.html">Wireshark: Getting Started</a></h3>
+  <p class="tag">See every packet on the wire.</p>
+  <p class="blurb">Capture packets, filter for HTTP and read a GET request layer by layer.</p>
+  <div class="cols">
+    <div><span class="mono-label">You will learn</span><ul><li>Capturing on an interface</li><li>Display filters such as http</li><li>Reading a packet layer by layer</li></ul></div>
+    <div><span class="mono-label">Key ideas</span><div class="chips"><span>Ethernet</span><span>IP</span><span>TCP</span><span>HTTP</span></div></div>
+  </div>
+  <div class="lcard-foot"><span class="mono-label">You will use <b>Wireshark</b></span><a class="btn" href="lab-09-wireshark-intro.html">Launch lab →</a></div>
+</article>
+<article class="lcard">
+  <div class="lcard-top"><span class="mono-label">Lab 10</span><span class="level">Intermediate</span></div>
+  <a class="art" href="lab-10-wireshark-http.html" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 480 196" role="img" aria-hidden="true"><rect x="80" y="18" width="70" height="26" rx="6" class="a-box"/><text x="115" y="31">client</text><rect x="330" y="18" width="70" height="26" rx="6" class="a-box"/><text x="365" y="31">server</text><path d="M115 44V182M365 44V182" class="a-line" stroke-dasharray="3 3"/><path d="M118 62 H358" class="a-line s-p" stroke-width="1.8"/><path d="M352 57 L360 62 L352 67" class="a-line s-p" stroke-width="1.8" fill="none"/><text x="240" y="53" class="a-p" style="font-size:11px">GET /file.html</text><path d="M362 94 H122" class="a-line s-c" stroke-width="1.8"/><path d="M128 89 L120 94 L128 99" class="a-line s-c" stroke-width="1.8" fill="none"/><text x="240" y="85" class="a-c" style="font-size:11px">200 OK</text><path d="M118 126 H358" class="a-line s-p" stroke-width="1.8"/><path d="M352 121 L360 126 L352 131" class="a-line s-p" stroke-width="1.8" fill="none"/><text x="240" y="117" class="a-p" style="font-size:11px">GET + If-Modified-Since</text><path d="M362 158 H122" class="a-line s-c" stroke-width="1.8"/><path d="M128 153 L120 158 L128 163" class="a-line s-c" stroke-width="1.8" fill="none"/><text x="240" y="149" class="a-c" style="font-size:11px">304 Not Modified</text></svg></a>
+  <h3><a href="lab-10-wireshark-http.html">Wireshark: HTTP</a></h3>
+  <p class="tag">Read the web&#x27;s conversations.</p>
+  <p class="blurb">Basic and conditional GET, long documents, embedded objects and Basic authentication.</p>
+  <div class="cols">
+    <div><span class="mono-label">You will learn</span><ul><li>GET and status codes</li><li>Conditional GET and 304</li><li>Basic authentication in Base64</li></ul></div>
+    <div><span class="mono-label">Key ideas</span><div class="chips"><span>GET · 200 · 304</span><span>If-Modified-Since</span><span>Base64</span></div></div>
+  </div>
+  <div class="lcard-foot"><span class="mono-label">You will use <b>Wireshark</b></span><a class="btn" href="lab-10-wireshark-http.html">Launch lab →</a></div>
+</article>
+<article class="lcard">
+  <div class="lcard-top"><span class="mono-label">Lab 11</span><span class="level">Intermediate</span></div>
+  <a class="art" href="lab-11-firewall.html" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 480 196" role="img" aria-hidden="true"><rect x="218" y="20" width="20" height="24" rx="2" class="f-cb s-c" stroke-width="1"/><rect x="240" y="20" width="20" height="24" rx="2" class="f-cb s-c" stroke-width="1"/><rect x="262" y="20" width="20" height="24" rx="2" class="f-cb s-c" stroke-width="1"/><rect x="207" y="46" width="20" height="24" rx="2" class="f-cb s-c" stroke-width="1"/><rect x="229" y="46" width="20" height="24" rx="2" class="f-cb s-c" stroke-width="1"/><rect x="251" y="46" width="20" height="24" rx="2" class="f-cb s-c" stroke-width="1"/><rect x="218" y="72" width="20" height="24" rx="2" class="f-cb s-c" stroke-width="1"/><rect x="240" y="72" width="20" height="24" rx="2" class="f-cb s-c" stroke-width="1"/><rect x="262" y="72" width="20" height="24" rx="2" class="f-cb s-c" stroke-width="1"/><rect x="207" y="98" width="20" height="24" rx="2" class="f-cb s-c" stroke-width="1"/><rect x="229" y="98" width="20" height="24" rx="2" class="f-cb s-c" stroke-width="1"/><rect x="251" y="98" width="20" height="24" rx="2" class="f-cb s-c" stroke-width="1"/><rect x="218" y="124" width="20" height="24" rx="2" class="f-cb s-c" stroke-width="1"/><rect x="240" y="124" width="20" height="24" rx="2" class="f-cb s-c" stroke-width="1"/><rect x="262" y="124" width="20" height="24" rx="2" class="f-cb s-c" stroke-width="1"/><rect x="207" y="150" width="20" height="24" rx="2" class="f-cb s-c" stroke-width="1"/><rect x="229" y="150" width="20" height="24" rx="2" class="f-cb s-c" stroke-width="1"/><rect x="251" y="150" width="20" height="24" rx="2" class="f-cb s-c" stroke-width="1"/><circle cx="120" cy="60" r="8" class="a-p"/><path d="M130 60 H210" class="a-line s-p"/><text x="170" y="48" class="a-p">permit</text><path d="M290 60 H360" class="a-line s-p"/><circle cx="370" cy="60" r="8" class="a-p"/><circle cx="120" cy="136" r="8" class="a-c"/><path d="M130 136 H205" class="a-line s-c" stroke-dasharray="4 3"/><text x="212" y="136" class="a-c" style="font-size:18px">✕</text><text x="165" y="124" class="a-c">drop</text></svg></a>
+  <h3><a href="lab-11-firewall.html">Configuring a Firewall</a></h3>
+  <p class="tag">Decide what gets through.</p>
+  <p class="blurb">Write Drop, Deny and Permit rules, then ping across the firewall and watch the log.</p>
+  <div class="cols">
+    <div><span class="mono-label">You will learn</span><ul><li>Writing Drop, Deny and Permit rules</li><li>First matching rule wins</li><li>Testing with ping</li></ul></div>
+    <div><span class="mono-label">Key ideas</span><div class="chips"><span>ICMP</span><span>rule order</span><span>drop vs deny</span></div></div>
+  </div>
+  <div class="lcard-foot"><span class="mono-label">You will use <b>Network simulator</b></span><a class="btn" href="lab-11-firewall.html">Launch lab →</a></div>
+</article>
+</div>
+<div class="part-row"><h3>Multimedia security</h3><p>Protecting and hiding data in images and sound.</p></div>
+<div class="lcards"><article class="lcard">
+  <div class="lcard-top"><span class="mono-label">Lab 12</span><span class="level">Advanced</span></div>
+  <a class="art" href="lab-12-image-encryption.html" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 480 196" role="img" aria-hidden="true"><rect x="90" y="32" width="20" height="20" fill="rgb(40,40,40)" rx="2"/><rect x="258" y="32" width="20" height="20" fill="rgb(102,102,102)" rx="2"/><rect x="112" y="32" width="20" height="20" fill="rgb(58,58,58)" rx="2"/><rect x="280" y="32" width="20" height="20" fill="rgb(58,58,58)" rx="2"/><rect x="134" y="32" width="20" height="20" fill="rgb(76,76,76)" rx="2"/><rect x="302" y="32" width="20" height="20" fill="rgb(121,121,121)" rx="2"/><rect x="156" y="32" width="20" height="20" fill="rgb(94,94,94)" rx="2"/><rect x="324" y="32" width="20" height="20" fill="rgb(186,186,186)" rx="2"/><rect x="178" y="32" width="20" height="20" fill="rgb(112,112,112)" rx="2"/><rect x="346" y="32" width="20" height="20" fill="rgb(32,32,32)" rx="2"/><rect x="200" y="32" width="20" height="20" fill="rgb(130,130,130)" rx="2"/><rect x="368" y="32" width="20" height="20" fill="rgb(38,38,38)" rx="2"/><rect x="90" y="54" width="20" height="20" fill="rgb(58,58,58)" rx="2"/><rect x="258" y="54" width="20" height="20" fill="rgb(230,230,230)" rx="2"/><rect x="112" y="54" width="20" height="20" fill="rgb(76,76,76)" rx="2"/><rect x="280" y="54" width="20" height="20" fill="rgb(157,157,157)" rx="2"/><rect x="134" y="54" width="20" height="20" fill="rgb(94,94,94)" rx="2"/><rect x="302" y="54" width="20" height="20" fill="rgb(44,44,44)" rx="2"/><rect x="156" y="54" width="20" height="20" fill="rgb(112,112,112)" rx="2"/><rect x="324" y="54" width="20" height="20" fill="rgb(113,113,113)" rx="2"/><rect x="178" y="54" width="20" height="20" fill="rgb(130,130,130)" rx="2"/><rect x="346" y="54" width="20" height="20" fill="rgb(169,169,169)" rx="2"/><rect x="200" y="54" width="20" height="20" fill="rgb(148,148,148)" rx="2"/><rect x="368" y="54" width="20" height="20" fill="rgb(34,34,34)" rx="2"/><rect x="90" y="76" width="20" height="20" fill="rgb(76,76,76)" rx="2"/><rect x="258" y="76" width="20" height="20" fill="rgb(149,149,149)" rx="2"/><rect x="112" y="76" width="20" height="20" fill="rgb(94,94,94)" rx="2"/><rect x="280" y="76" width="20" height="20" fill="rgb(74,74,74)" rx="2"/><rect x="134" y="76" width="20" height="20" fill="rgb(112,112,112)" rx="2"/><rect x="302" y="76" width="20" height="20" fill="rgb(29,29,29)" rx="2"/><rect x="156" y="76" width="20" height="20" fill="rgb(130,130,130)" rx="2"/><rect x="324" y="76" width="20" height="20" fill="rgb(42,42,42)" rx="2"/><rect x="178" y="76" width="20" height="20" fill="rgb(148,148,148)" rx="2"/><rect x="346" y="76" width="20" height="20" fill="rgb(131,131,131)" rx="2"/><rect x="200" y="76" width="20" height="20" fill="rgb(166,166,166)" rx="2"/><rect x="368" y="76" width="20" height="20" fill="rgb(127,127,127)" rx="2"/><rect x="90" y="98" width="20" height="20" fill="rgb(94,94,94)" rx="2"/><rect x="258" y="98" width="20" height="20" fill="rgb(37,37,37)" rx="2"/><rect x="112" y="98" width="20" height="20" fill="rgb(112,112,112)" rx="2"/><rect x="280" y="98" width="20" height="20" fill="rgb(81,81,81)" rx="2"/><rect x="134" y="98" width="20" height="20" fill="rgb(130,130,130)" rx="2"/><rect x="302" y="98" width="20" height="20" fill="rgb(43,43,43)" rx="2"/><rect x="156" y="98" width="20" height="20" fill="rgb(148,148,148)" rx="2"/><rect x="324" y="98" width="20" height="20" fill="rgb(161,161,161)" rx="2"/><rect x="178" y="98" width="20" height="20" fill="rgb(166,166,166)" rx="2"/><rect x="346" y="98" width="20" height="20" fill="rgb(128,128,128)" rx="2"/><rect x="200" y="98" width="20" height="20" fill="rgb(184,184,184)" rx="2"/><rect x="368" y="98" width="20" height="20" fill="rgb(35,35,35)" rx="2"/><rect x="90" y="120" width="20" height="20" fill="rgb(112,112,112)" rx="2"/><rect x="258" y="120" width="20" height="20" fill="rgb(231,231,231)" rx="2"/><rect x="112" y="120" width="20" height="20" fill="rgb(130,130,130)" rx="2"/><rect x="280" y="120" width="20" height="20" fill="rgb(164,164,164)" rx="2"/><rect x="134" y="120" width="20" height="20" fill="rgb(148,148,148)" rx="2"/><rect x="302" y="120" width="20" height="20" fill="rgb(51,51,51)" rx="2"/><rect x="156" y="120" width="20" height="20" fill="rgb(166,166,166)" rx="2"/><rect x="324" y="120" width="20" height="20" fill="rgb(77,77,77)" rx="2"/><rect x="178" y="120" width="20" height="20" fill="rgb(184,184,184)" rx="2"/><rect x="346" y="120" width="20" height="20" fill="rgb(181,181,181)" rx="2"/><rect x="200" y="120" width="20" height="20" fill="rgb(202,202,202)" rx="2"/><rect x="368" y="120" width="20" height="20" fill="rgb(180,180,180)" rx="2"/><rect x="90" y="142" width="20" height="20" fill="rgb(130,130,130)" rx="2"/><rect x="258" y="142" width="20" height="20" fill="rgb(169,169,169)" rx="2"/><rect x="112" y="142" width="20" height="20" fill="rgb(148,148,148)" rx="2"/><rect x="280" y="142" width="20" height="20" fill="rgb(35,35,35)" rx="2"/><rect x="134" y="142" width="20" height="20" fill="rgb(166,166,166)" rx="2"/><rect x="302" y="142" width="20" height="20" fill="rgb(167,167,167)" rx="2"/><rect x="156" y="142" width="20" height="20" fill="rgb(184,184,184)" rx="2"/><rect x="324" y="142" width="20" height="20" fill="rgb(169,169,169)" rx="2"/><rect x="178" y="142" width="20" height="20" fill="rgb(202,202,202)" rx="2"/><rect x="346" y="142" width="20" height="20" fill="rgb(121,121,121)" rx="2"/><rect x="200" y="142" width="20" height="20" fill="rgb(220,220,220)" rx="2"/><rect x="368" y="142" width="20" height="20" fill="rgb(32,32,32)" rx="2"/><text x="240" y="98" class="a-k" style="font-size:20px">→</text><text x="240" y="122" class="a-k" style="font-size:11px">key</text></svg></a>
+  <h3><a href="lab-12-image-encryption.html">Image Encryption</a></h3>
+  <p class="tag">Scramble the pixels, then the values.</p>
+  <p class="blurb">Scramble rows and columns for confusion, then XOR pixels for diffusion.</p>
+  <div class="cols">
+    <div><span class="mono-label">You will learn</span><ul><li>Confusion by permutation</li><li>Diffusion with an XOR keystream</li><li>Histograms and correlation</li></ul></div>
+    <div><span class="mono-label">Key ideas</span><div class="chips"><span>permutation</span><span>pixel ⊕ key</span><span>histogram</span></div></div>
+  </div>
+  <div class="lcard-foot"><span class="mono-label">You will use <b>Python 3, OpenCV, NumPy</b></span><a class="btn" href="lab-12-image-encryption.html">Launch lab →</a></div>
+</article>
+<article class="lcard">
+  <div class="lcard-top"><span class="mono-label">Lab 13</span><span class="level">Intermediate</span></div>
+  <a class="art" href="lab-13-steganography.html" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 480 196" role="img" aria-hidden="true"><rect x="70" y="34" width="48" height="40" rx="6" fill="rgb(154,154,154)"/><text x="94" y="54" style="fill:#111">154</text><text x="94" y="94" class="t-dim" style="font-size:11px">10011010</text><text x="94" y="118" style="font-size:11px">10011010</text><rect x="109" y="110" width="9" height="16" rx="2" class="f-pb s-p" stroke-width="1" fill-opacity=".9"/><text x="113.5" y="118" class="a-p" style="font-size:11px">0</text><rect x="128" y="34" width="48" height="40" rx="6" fill="rgb(152,152,152)"/><text x="152" y="54" style="fill:#111">152</text><text x="152" y="94" class="t-dim" style="font-size:11px">10011000</text><text x="152" y="118" style="font-size:11px">10011001</text><rect x="167" y="110" width="9" height="16" rx="2" class="f-pb s-p" stroke-width="1" fill-opacity=".9"/><text x="171.5" y="118" class="a-p" style="font-size:11px">1</text><rect x="186" y="34" width="48" height="40" rx="6" fill="rgb(150,150,150)"/><text x="210" y="54" style="fill:#111">150</text><text x="210" y="94" class="t-dim" style="font-size:11px">10010110</text><text x="210" y="118" style="font-size:11px">10010111</text><rect x="225" y="110" width="9" height="16" rx="2" class="f-pb s-p" stroke-width="1" fill-opacity=".9"/><text x="229.5" y="118" class="a-p" style="font-size:11px">1</text><rect x="244" y="34" width="48" height="40" rx="6" fill="rgb(149,149,149)"/><text x="268" y="54" style="fill:#111">149</text><text x="268" y="94" class="t-dim" style="font-size:11px">10010101</text><text x="268" y="118" style="font-size:11px">10010100</text><rect x="283" y="110" width="9" height="16" rx="2" class="f-pb s-p" stroke-width="1" fill-opacity=".9"/><text x="287.5" y="118" class="a-p" style="font-size:11px">0</text><rect x="302" y="34" width="48" height="40" rx="6" fill="rgb(151,151,151)"/><text x="326" y="54" style="fill:#111">151</text><text x="326" y="94" class="t-dim" style="font-size:11px">10010111</text><text x="326" y="118" style="font-size:11px">10010111</text><rect x="341" y="110" width="9" height="16" rx="2" class="f-pb s-p" stroke-width="1" fill-opacity=".9"/><text x="345.5" y="118" class="a-p" style="font-size:11px">1</text><rect x="360" y="34" width="48" height="40" rx="6" fill="rgb(153,153,153)"/><text x="384" y="54" style="fill:#111">153</text><text x="384" y="94" class="t-dim" style="font-size:11px">10011001</text><text x="384" y="118" style="font-size:11px">10011000</text><rect x="399" y="110" width="9" height="16" rx="2" class="f-pb s-p" stroke-width="1" fill-opacity=".9"/><text x="403.5" y="118" class="a-p" style="font-size:11px">0</text><text x="240" y="160" class="a-p">hidden bits: 011010</text></svg></a>
+  <h3><a href="lab-13-steganography.html">LSB Steganography</a></h3>
+  <p class="tag">A message hidden in plain sight.</p>
+  <p class="blurb">Hide a text message in the lowest bit of each pixel and measure the damage with PSNR.</p>
+  <div class="cols">
+    <div><span class="mono-label">You will learn</span><ul><li>Text to bits</li><li>Replacing the least significant bit</li><li>Measuring damage with PSNR</li></ul></div>
+    <div><span class="mono-label">Key ideas</span><div class="chips"><span>LSB</span><span>± 1 change</span><span>PSNR = 10 log₁₀(255²/MSE)</span></div></div>
+  </div>
+  <div class="lcard-foot"><span class="mono-label">You will use <b>Python 3, OpenCV</b></span><a class="btn" href="lab-13-steganography.html">Launch lab →</a></div>
+</article>
+<article class="lcard">
+  <div class="lcard-top"><span class="mono-label">Lab 14</span><span class="level">Advanced</span></div>
+  <a class="art" href="lab-14-audio-encryption.html" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 480 196" role="img" aria-hidden="true"><polyline points="40,60.0 44,58.890200921550225 48,57.67435481506234 52,56.38386529155805 56,55.056721534701694 60,53.73670596036258 64,52.472269248332914 68,51.31508765238571 72,50.31833377058764 76,49.53470834085859 80,49.014296302940224 84,48.80232448331002 88,48.93690996325079 92,49.44689668062486 96,50.34988238810336 100,51.65053818289415 104,53.33931805872892 108,55.39164615360413 112,57.767654666074144 116,60.412526138297004 120,63.25747056571235 124,66.22134144832687 128,69.21286652292252 132,72.13343976135505 136,74.88039266144926 140,77.35063632458346 144,79.44454272339888 148,81.06991523891864 152,82.14588614780085 156,82.60657319088669 160,82.40432928041494 164,81.51242908749904 168,79.92705359978966 172,77.66845826894289 176,74.7812412148079 180,71.33366390204279 184,67.41601623567945 188,63.138059379289174 192,58.6256208733285 196,54.016455852170466 200,49.45552339600978 204,45.08985651842091 208,41.06322642859146 212,37.51081528862527 216,34.554115874065985 220,32.29627094862341 224,30.818049865106342 228,30.174635465624466 232,30.39336179470501 236,31.47250389051594 240,33.38117675715917 244,36.06035357699612 248,39.42496548349659 252,43.36699901440623 256,47.759464866043196 260,52.46107475787427 264,57.32143379877806 268,62.1865350642381 272,66.904332057367 276,71.33016377151091 280,75.33181614047317 284,78.7940222110297 288,81.62223040609382 292,83.74550437453541 296,85.11845743464394 300,85.72216757413734 304,85.56406330617662 308,84.67681431431734 312,83.11630175159718 316,80.95877947556953 320,78.29736785717475 324,75.23804489109261 328,71.89531434166416 332,68.38773718142963 336,64.83351064079024 340,61.34626921468459 344,58.031264761188865 348,54.98205948683736 352,52.27783749821233 356,49.98140922927374 360,48.13795003206978 364,46.77448114684979 368,45.900069667318476 372,45.506695356599685 376,45.57070740597359 380,46.05477436031428 384,46.91021607245483 388,48.079598003719 392,49.49946547218645 396,51.103098297130536 400,52.82317418287247 404,54.59424140782187 408,56.354917058896206 412,58.04974520093876 416,59.63066897308787 420,61.0580906461064 424,62.30151320179824 428,63.33977515447009 432,64.16090640711921 436,64.76164636384358 440,65.14667592133328" fill="none" class="s-p" stroke-width="2"/><polyline points="40,126.37416060877835 44,142.2999197153895 48,133.2376686605001 52,145.4038420070021 56,146.5374558136188 60,117.40750068047028 64,114.68473556085345 68,157.54839226901592 72,127.4864087450564 76,126.1852099744282 80,165.77353144654407 84,138.4537023911673 88,157.4959954662682 92,138.7703668523654 96,147.2315433082964 100,121.83205404922325 104,147.01275423082978 108,159.13835597145143 112,141.20542293993168 116,152.54509652247748 120,148.9133967192188 124,117.32963478780385 128,153.4279728069145 132,144.7371783124285 136,129.66591829481703 140,115.612611076427 144,159.00741632290516 148,138.58295261060428 152,151.37884405142177 156,159.69826561328506 160,151.13473314778253 164,161.89713071436148 168,134.53809700803868 172,155.64725609123187 176,137.12029491463954 180,162.6505095286351 184,159.70106633757817 188,119.06762410600561 192,121.07038073043478 196,125.28332094412315 200,164.20496722270656 204,136.6804170646263 208,146.5857111250738 212,129.65336231812628 216,140.3766351591111 220,134.06504545993494 224,132.24734541604937 228,144.42385358507892 232,144.38109323445033 236,161.0184920840843 240,149.46307110501826 244,162.30517126240088 248,158.5328294526313 252,165.5314615331784 256,148.90622419245096 260,122.48118034249563 264,158.75315172204594 268,164.1609132600712 272,161.0441911946363 276,143.59359018066482 280,151.11848504905836 284,124.9784991511311 288,157.24361237421442 292,143.8236823222668 296,128.81778802328267 300,117.29995001155193 304,158.40500939797937 308,165.46991277592224 312,118.60294084170587 316,155.6309567053901 320,135.34401502198727 324,121.8397994715461 328,129.28234483459124 332,153.97717813842192 336,159.38388528066648 340,116.29788317873626 344,145.95569148365405 348,116.33689266179388 352,151.35890482732285 356,131.2096155929884 360,159.80707597686262 364,164.99305935585366 368,140.2818594296983 372,165.92246515954037 376,130.10284278076963 380,118.00247664468142 384,145.18766605742323 388,115.63164363311652 392,124.26401253427781 396,135.21267905208353 400,145.74429039430174 404,122.12234753270536 408,116.20666288550262 412,159.12450976424157 416,130.31918703563676 420,163.85029017323967 424,160.6263013542353 428,133.6450404494335 432,137.94130090798706 436,141.0437951988133 440,147.4822133561618" fill="none" class="s-c" stroke-width="1.5"/><text x="455" y="60" class="a-p" style="text-anchor:end;font-size:11px">voice</text><text x="455" y="176" class="a-c" style="text-anchor:end;font-size:11px">AES-CBC</text></svg></a>
+  <h3><a href="lab-14-audio-encryption.html">Audio Encryption</a></h3>
+  <p class="tag">Turn a voice into noise and back.</p>
+  <p class="blurb">Sample and quantise a voice signal, then encrypt it with XOR and with AES-CBC.</p>
+  <div class="cols">
+    <div><span class="mono-label">You will learn</span><ul><li>Sampling and quantisation</li><li>XOR encryption of samples</li><li>AES in CBC mode</li></ul></div>
+    <div><span class="mono-label">Key ideas</span><div class="chips"><span>16-bit PCM</span><span>byte ⊕ key</span><span>AES-CBC</span><span>IV</span></div></div>
+  </div>
+  <div class="lcard-foot"><span class="mono-label">You will use <b>Python 3, wave, NumPy, cryptography</b></span><a class="btn" href="lab-14-audio-encryption.html">Launch lab →</a></div>
+</article>
+</div>
 
   </div>
 </section>
 
-<section class="section" id="how">
+<section class="lsec" id="how">
   <div class="wrap">
-    <div class="section-head">
-      <h2>How each lab page works</h2>
-      <p>Every page follows the same four steps, so you always know where to find things.</p>
-    </div>
-    <ol class="steps">
-      <li><b>Read the idea</b><span>A short explanation of the algorithm or protocol, with the formulas you need.</span></li>
-      <li><b>Try it in the page</b><span>Change the key or the message and watch every step of the result update.</span></li>
+    <div class="lsec-head"><h2>How each lab page works</h2></div>
+    <ol class="how">
+      <li><b>Step through it</b><span>Prev, Next, Play or the arrow keys walk through the algorithm one calculation at a time, with the manual's own example.</span></li>
+      <li><b>Try your own example</b><span>Change the message, key, primes or rules and the walkthrough rebuilds every step.</span></li>
       <li><b>Run the solution</b><span>The manual's program runs in the page. Edit it, or try the image and audio labs on your own picture or recording.</span></li>
       <li><b>Prepare the viva</b><span>Follow the procedure, read the conclusion and answer the viva questions before your lab.</span></li>
     </ol>
   </div>
 </section>
 
-<section class="section" id="instructor">
-  <div class="wrap about">
+<section class="lsec" id="instructor">
+  <div class="wrap about-grid">
     <div>
       <h2>About this course</h2>
-      <p>These labs accompany the Information Security course in the Department of Computer Science &amp; Information Technology at The University of Lahore. They start with the Python you need, move through classical and modern cryptography, then use Wireshark and a firewall simulator to see security on a real network, and finish with protecting images and audio.</p>
+      <p>These labs accompany the Information Security course in the Department of Computer Science &amp. They start with the Python you need, move through classical and modern cryptography, then use Wireshark and a firewall simulator to see security on a real network, and finish with protecting images and audio.</p>
       <p>To do the labs on your own computer you need Python 3, a code editor such as VS Code, and Wireshark for Labs 09 and 10. Everything on this site also works on a phone or a lab PC with nothing installed.</p>
     </div>
     <dl>
@@ -104,7 +310,7 @@
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <span>Muhammad Amjad Raza, Department of Computer Science &amp; IT, The University of Lahore.</span>
+    <span>Muhammad Amjad Raza, Department of Computer Science.</span>
     <span><a href="../labs/">Information Security Labs</a> are free to use for learning and teaching.</span>
   </div>
 </footer>
@@ -113,35 +319,59 @@
 
 <script>
 (function () {
-  const PLAIN = "Learn security by doing it.";
-  const KEY = 7;
-  const el = document.getElementById("heroText");
-  const range = document.getElementById("heroShift");
-  const out = document.getElementById("heroOut");
-  const shift = (ch, k) => {
-    const c = ch.charCodeAt(0);
-    if (c >= 65 && c <= 90) return String.fromCharCode((c - 65 + k + 26 * 4) % 26 + 65);
-    if (c >= 97 && c <= 122) return String.fromCharCode((c - 97 + k + 26 * 4) % 26 + 97);
-    return ch;
-  };
-  const CIPHER = [...PLAIN].map(c => shift(c, KEY)).join("");
-  function render(k) {
-    const shown = [...CIPHER].map(c => shift(c, -k));
-    el.innerHTML = shown.map((c, i) => {
-      const ok = c === PLAIN[i];
-      const letter = /[a-z]/i.test(c);
-      return `<span class="ch ${letter ? (ok ? "dec" : "enc") : "dec"}">${c === " " ? "&nbsp;" : c}</span>`;
-    }).join("");
-    out.textContent = "key " + k + (k === KEY ? " (correct)" : "");
+  const A = "ABCDEFGHIJKLMNOPQRSTUVWXYZ", NS = "http://www.w3.org/2000/svg", MSG = "HELLO";
+  const el = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+  const outer = document.getElementById("cbOuter"), inner = document.getElementById("cbInner");
+  for (let i = 0; i < 26; i++) {
+    const a = (i / 26) * 2 * Math.PI - Math.PI / 2;
+    outer.appendChild(el("text", { class: "wl", x: (Math.cos(a) * 100).toFixed(1), y: (Math.sin(a) * 100).toFixed(1) }, A[i]));
+    inner.appendChild(el("text", { class: "wl in", x: (Math.cos(a) * 66).toFixed(1), y: (Math.sin(a) * 66).toFixed(1) }, A[i]));
   }
-  range.addEventListener("input", () => render(+range.value));
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduce) { render(KEY); return; }
-  let k = 0; range.value = 0; render(0);
-  setTimeout(function tick() {
-    k++; range.value = k; render(k);
-    if (k < KEY) setTimeout(tick, 170);
-  }, 900);
+  const plain = document.getElementById("cbPlain"), cipher = document.getElementById("cbCipher");
+  [...MSG].forEach((ch, i) => {
+    const y = 150 + i * 50;
+    plain.appendChild(el("rect", { class: "tile", x: 22, y: y - 17, width: 34, height: 34, rx: 7 }));
+    plain.appendChild(el("text", { class: "letter p", x: 39, y }, ch));
+    cipher.appendChild(el("rect", { class: "tile", x: 504, y: y - 17, width: 34, height: 34, rx: 7 }));
+    cipher.appendChild(el("text", { class: "letter c", x: 521, y, "data-i": i }, ""));
+  });
+  const dots = document.getElementById("cbDots");
+  for (let i = 0; i < 26; i++) dots.appendChild(el("circle", { class: "dot", r: 2.2, cx: 150 + ((i * 97) % 320), cy: 120 + ((i * 53) % 290) }));
+  const range = document.getElementById("cbKey"), out = document.getElementById("cbOut"), tag = document.getElementById("cbKeyTag");
+  function setKey(k) {
+    inner.style.transform = `rotate(${-k * 360 / 26}deg)`;
+    out.textContent = tag.textContent = "key " + k;
+    cipher.querySelectorAll("text").forEach(t => t.textContent = A[(A.indexOf(MSG[+t.dataset.i]) + k) % 26]);
+  }
+  range.addEventListener("input", () => setKey(+range.value));
+  setKey(3);
+
+  // faint drifting bytes behind the hero
+  const c = document.getElementById("bytes"), x = c.getContext("2d"), reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W, H, B = [], run = true;
+  function size() {
+    const r = c.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+    W = r.width; H = r.height; c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0);
+    B = Array.from({ length: Math.round(Math.min(60, W * H / 22000)) }, () => ({ x: Math.random() * W, y: Math.random() * H, v: .15 + Math.random() * .3, s: (Math.random() * 256 | 0).toString(16).toUpperCase().padStart(2, "0"), t: Math.random() * 400 }));
+  }
+  addEventListener("resize", size); size();
+  new IntersectionObserver(e => run = e[0].isIntersecting).observe(c);
+  function draw() {
+    if (run) {
+      x.clearRect(0, 0, W, H);
+      const col = getComputedStyle(document.body).getPropertyValue("--paper-dim").trim();
+      x.font = "12px JBMono, monospace"; x.fillStyle = col;
+      for (const b of B) {
+        b.y -= b.v; b.t++;
+        if (b.y < -10) { b.y = H + 10; b.x = Math.random() * W; }
+        if (b.t % 240 === 0) b.s = (Math.random() * 256 | 0).toString(16).toUpperCase().padStart(2, "0");
+        x.globalAlpha = .18 + .12 * Math.sin(b.t / 50); x.fillText(b.s, b.x, b.y);
+      }
+      x.globalAlpha = 1;
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  draw();
 })();
 </script>
 

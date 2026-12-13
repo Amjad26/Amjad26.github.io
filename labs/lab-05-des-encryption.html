@@ -21,9 +21,11 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
-<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;})();</script>
+<link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/labs.css">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
 </head>
-<body>
+<body class="labs">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
@@ -43,18 +45,13 @@
 <main id="main">
 <div class="lab-head">
   <div class="wrap">
-    <div class="crumbs"><a href="./#labs">All labs</a> / Modern cryptography</div>
-    <span class="lab-no">Lab 05</span>
+    <span class="eyebrow"><a href="./">Information security</a> · Interactive lab · Modern cryptography · Lab 05</span>
     <h1>DES Encryption</h1>
     <p class="summary">Follow a 64-bit block through the initial permutation, 16 Feistel rounds and the final permutation.</p>
-    <dl class="facts">
-      <div><dt>Part</dt><dd>Modern cryptography</dd></div>
-      <div><dt>You will use</dt><dd>Python 3</dd></div>
-      <div><dt>Try it here</dt><dd>Round-by-round DES</dd></div>
-    </dl>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#aim">Aim</a><a href="#background">Theory</a><a href="#how">Explore</a><a href="#procedure">Procedure</a><a href="#solution">Solution</a><a href="#viva">Viva</a></nav>
   </div>
 </div>
-<div class="wrap lab-layout">
+<section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section><div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
 <li><a href="#aim">Aim and objectives</a></li>
 <li><a href="#background">Theory</a></li>
@@ -202,6 +199,10 @@ print(&quot;Ciphertext (bin):&quot;, to_bits(ciphertext))</code></pre></div>
   draw();
 })();
 </script>
+
+<script src="../assets/js/steps.js"></script>
+<script src="../assets/js/walk/des_walk.js"></script>
+<script src="../assets/js/walk/lab05.js"></script>
 
 </body>
 </html>
