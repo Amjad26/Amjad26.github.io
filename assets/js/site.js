@@ -388,3 +388,16 @@
     document.addEventListener("click", e => { if (!m.contains(e.target)) { m.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); } });
   });
 })();
+
+/* Home pill menu: highlight the section on screen, and lift the bar once the page scrolls */
+(function () {
+  const nav = document.querySelector(".pnav");
+  if (!nav) return;
+  const links = [...nav.querySelectorAll(".lk[href^='#']")];
+  addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 30), { passive: true });
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(l => l.classList.toggle("active", l.getAttribute("href") === "#" + e.target.id));
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  links.forEach(l => { const t = document.querySelector(l.getAttribute("href")); if (t) io.observe(t); });
+})();
