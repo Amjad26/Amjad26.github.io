@@ -1,14 +1,14 @@
 # Muhammad Amjad Raza
 
-Personal academic site of Muhammad Amjad Raza, Lecturer in Computer Science at The University of Lahore: research, publications, experience and contact.
+Personal academic site of Muhammad Amjad Raza, Lecturer in Computer Science and machine learning researcher: research, publications, experience and contact.
 
 Live site: https://amjad26.github.io
 
 ## Information Security Labs
 
-The `/labs/` section is the interactive companion to the **Information Security Lab**, Department of Computer Science & IT, The University of Lahore: https://amjad26.github.io/labs/
+`/labs/`: https://amjad26.github.io/labs/
 
-Fourteen labs, each with theory, an in-browser tool, the Python code from the lab manual and the lab tasks:
+Fourteen labs, each with a step-by-step walkthrough, in-browser tools, and the aim, theory, procedure, Python solution and viva questions from the lab manual:
 
 1. Python Crash Course
 2. Caesar and Polyalphabetic Ciphers
@@ -25,5 +25,24 @@ Fourteen labs, each with theory, an in-browser tool, the Python code from the la
 13. LSB Steganography
 14. Audio Encryption
 
-The site is plain HTML, CSS and JavaScript with no build step. Python code blocks run in the browser with [Pyodide](https://pyodide.org). Fonts (Atkinson Hyperlegible, JetBrains Mono) and Prism are included in `assets/`.
+## Object Oriented Programming Labs
 
+`/oop/`: https://amjad26.github.io/oop/
+
+Thirteen C++ labs, each with a step-by-step code trace and every lab task with a tested solution and its output:
+
+1. Functions and Structures
+2. Recursion, Structures and Classes
+3. Classes, Encapsulation and const
+4. Constructors and Destructors
+5. Copy Constructors and Object Relationships
+6. Single and Multilevel Inheritance
+7. Multiple, Hierarchical and Hybrid Inheritance
+8. Friend Functions, Friend Classes and Virtual Inheritance
+9. Polymorphism: Operator Overloading
+10. Runtime Polymorphism
+11. Abstract Classes and Templates
+12. Exception Handling
+13. File Handling
+
+The site is plain HTML, CSS and JavaScript with no build step. Python code blocks run in the browser with [Pyodide](https://pyodide.org). Fonts (Atkinson Hyperlegible, Space Grotesk, JetBrains Mono) and Prism are included in `assets/`.

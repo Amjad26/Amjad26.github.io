@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OOP Lab 06: Single and Multilevel Inheritance in C++ | Object Oriented Programming Lab Manual</title>
+<meta name="description" content="Derive classes from a base class, call base constructors and see the order of constructors and destructors. Lab 06 of the Object Oriented Programming lab manual: 6 C++ tasks with tested solutions and output, and a step-by-step walkthrough.">
+<meta name="theme-color" content="#15202c">
+<meta name="keywords" content="Single and Multilevel Inheritance in C++, Single and Multilevel Inheritance C++ lab tasks, Object Oriented Programming lab manual, OOP lab manual, OOP lab tasks with solutions, C++ lab tasks with solutions, object oriented programming in C++, OOP Lab 6, : public Base, protected, multilevel">
+<meta name="author" content="Muhammad Amjad Raza">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://amjad26.github.io/oop/lab-06-single-multilevel-inheritance.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Amjad Raza">
+<meta property="og:title" content="OOP Lab 06: Single and Multilevel Inheritance in C++ | Object Oriented Programming Lab Manual">
+<meta property="og:description" content="Derive classes from a base class, call base constructors and see the order of constructors and destructors. Lab 06 of the Object Oriented Programming lab manual: 6 C++ tasks with tested solutions and output, and a step-by-step walkthrough.">
+<meta property="og:url" content="https://amjad26.github.io/oop/lab-06-single-multilevel-inheritance.html">
+<meta property="og:image" content="https://amjad26.github.io/assets/img/amjad-raza.jpg">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "OOP Lab 06: Single and Multilevel Inheritance in C++ | Object Oriented Programming Lab Manual", "description": "Derive classes from a base class, call base constructors and see the order of constructors and destructors. Lab 06 of the Object Oriented Programming lab manual: 6 C++ tasks with tested solutions and output, and a step-by-step walkthrough.", "url": "https://amjad26.github.io/oop/lab-06-single-multilevel-inheritance.html", "learningResourceType": "Lab manual", "educationalLevel": "Undergraduate", "inLanguage": "en", "programmingLanguage": "C++", "author": {"@type": "Person", "name": "Muhammad Amjad Raza", "url": "https://amjad26.github.io/", "jobTitle": "Lecturer in Computer Science"}, "isPartOf": {"@type": "Course", "name": "Object Oriented Programming Lab", "url": "https://amjad26.github.io/oop/"}}</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/labs.css">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+</head>
+<body class="labs">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><svg class="logo" width="30" height="30" viewBox="0 0 512 509" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M129.5 491.5C126.8 488.9 126.2 484.4 128.2 481.8C128.9 481.0 135.6 475.1 143.0 468.8C158.0 456.0 161.6 452.0 165.8 443.4C170.2 434.6 171.3 428.9 171.4 416.3L171.5 405.0L113.0 405.0C80.8 405.0 51.6 404.6 48.1 404.0C34.8 402.1 23.7 394.0 18.2 382.2L15.5 376.5L15.5 235.5C15.5 101.0 15.6 94.3 17.3 90.0C21.7 79.3 31.2 70.7 41.9 67.6C46.0 66.4 52.0 66.0 65.2 66.0L83.0 66.0L83.0 52.2C83.0 32.1 86.1 25.1 98.1 18.5L103.5 15.5L189.4 15.2C286.6 14.9 282.0 14.6 290.8 22.5C298.6 29.6 300.4 34.6 300.8 51.8L301.2 66.0L383.0 66.0C460.3 66.0 465.2 66.1 470.9 67.9C478.6 70.3 485.8 75.6 490.3 82.2C497.5 92.8 497.1 83.1 496.8 237.6L496.5 376.5L493.3 383.0C491.6 386.6 488.6 391.0 486.7 392.9L483.2 396.2L484.8 399.9C485.7 402.0 486.4 406.5 486.4 410.5C486.5 419.7 483.5 426.5 476.9 432.4C471.0 437.7 464.8 440.0 456.4 440.0C445.9 440.0 440.4 436.3 425.2 419.2L412.5 404.8L376.5 404.9L340.5 404.9L340.2 412.1C340.0 416.1 340.4 422.4 341.0 426.2C343.6 443.4 349.0 451.6 368.3 468.2C376.1 474.9 383.1 481.0 383.8 481.9C385.8 484.3 385.2 488.9 382.5 491.5L380.1 494.0L256.0 494.0L131.9 494.0L129.5 491.5ZM356.0 478.5C356.0 478.2 352.4 474.6 348.0 470.4C331.7 454.8 325.0 438.5 325.0 414.3C325.0 409.1 324.6 405.0 324.0 404.8C323.5 404.6 292.4 404.6 255.0 404.8L187.0 405.0L187.0 414.3C187.0 438.4 180.4 454.6 164.2 470.1C159.7 474.5 156.0 478.3 156.0 478.5C156.0 478.8 201.0 479.0 256.0 479.0C311.0 479.0 356.0 478.8 356.0 478.5ZM464.8 423.0C471.2 419.1 473.4 409.6 469.5 403.4C468.7 402.2 453.9 388.8 436.5 373.5L405.0 345.8L398.6 352.1L392.3 358.5L419.5 389.5C434.5 406.6 448.2 421.5 450.0 422.8C454.2 425.6 460.3 425.7 464.8 423.0ZM398.0 388.5C398.0 387.7 379.8 367.0 379.1 367.0C378.9 367.0 375.8 368.2 372.2 369.6C350.2 378.4 324.6 376.2 303.5 363.8C299.7 361.5 293.0 356.1 288.6 351.8L280.8 344.0L165.0 344.0L49.1 344.0L47.1 341.4C45.0 338.7 45.0 338.6 45.0 219.8L45.0 100.9L47.5 98.5C49.9 96.0 50.2 96.0 66.5 96.0L83.0 96.0L83.0 88.5L83.0 81.0L66.4 81.0C56.2 81.0 48.1 81.5 45.6 82.2C40.2 83.8 32.8 91.2 31.2 96.6C29.7 101.9 29.4 367.5 31.0 372.9C32.6 378.7 36.9 383.8 42.3 386.5L47.4 389.0L222.7 389.0C319.1 389.0 398.0 388.8 398.0 388.5ZM477.8 379.5C479.1 377.7 480.5 374.8 481.0 372.9C482.6 367.5 482.3 101.8 480.8 96.6C479.2 91.2 471.8 83.8 466.4 82.2C463.3 81.3 442.3 81.0 381.6 81.0L301.0 81.0L301.0 88.5L301.0 96.0L381.5 96.0L462.1 96.0L464.5 98.5L467.0 100.9L467.0 219.8C467.0 338.3 467.0 338.7 464.9 341.3L462.9 344.0L444.7 344.2L426.5 344.5L449.5 364.6C474.4 386.5 473.4 386.0 477.8 379.5ZM238.6 372.9C235.3 370.3 235.0 365.0 238.0 362.0C239.8 360.2 241.3 360.0 256.0 360.0C270.7 360.0 272.2 360.2 274.0 362.0C275.2 363.2 276.0 365.3 276.0 367.2C276.0 374.1 273.5 375.0 255.7 375.0C242.6 375.0 241.0 374.8 238.6 372.9ZM356.5 358.5C377.4 354.1 395.6 338.2 402.7 317.8C406.2 308.1 407.0 292.4 404.6 283.0C399.6 263.6 387.3 248.6 369.7 240.5C360.6 236.3 354.1 235.0 343.2 235.0C326.2 235.0 312.3 240.8 299.9 253.0C281.0 271.6 275.9 299.3 286.8 323.1C299.0 349.7 328.0 364.5 356.5 358.5ZM336.0 345.3C328.0 344.1 314.2 337.2 309.7 332.2C305.0 327.0 307.9 319.0 314.5 319.0C316.9 319.0 319.1 320.1 322.6 323.0C330.3 329.3 340.3 331.9 349.6 330.0C356.6 328.5 360.1 326.9 365.7 322.4C370.5 318.5 375.0 318.0 378.0 321.0C381.0 324.0 380.6 328.4 376.8 332.5C367.7 342.2 350.4 347.6 336.0 345.3ZM272.0 328.2C272.0 327.8 271.1 325.0 270.1 321.9C266.9 312.9 265.7 303.4 266.3 292.5C268.3 258.8 291.7 230.4 324.5 221.9C334.7 219.3 351.5 219.1 361.5 221.5C389.8 228.3 411.7 249.9 419.0 278.5C422.6 292.4 421.5 312.7 416.5 324.6C415.7 326.6 415.0 328.4 415.0 328.6C415.0 328.8 423.3 329.0 433.5 329.0L452.0 329.0L452.0 220.0L452.0 111.0L376.5 111.0L301.1 111.0L300.8 161.3C300.5 218.0 300.9 215.0 292.5 223.9C289.3 227.4 286.1 229.6 282.4 231.0C277.1 233.0 274.9 233.0 191.6 233.0C94.3 233.0 100.4 233.5 91.4 224.6C82.8 216.0 83.0 217.2 83.0 160.3L83.0 111.0L71.5 111.0L60.0 111.0L60.0 220.0L60.0 329.0L166.0 329.0C224.3 329.0 272.0 328.6 272.0 328.2ZM85.5 300.5C82.4 297.5 82.2 292.8 85.0 290.0C87.0 288.0 88.3 288.0 163.4 288.0L239.9 288.0L241.9 290.6C245.3 294.9 244.5 299.2 239.9 301.5C237.5 302.8 226.0 303.0 162.5 303.0L87.9 303.0L85.5 300.5ZM88.0 268.7C83.9 267.3 82.1 263.5 83.6 259.3C85.4 254.1 86.2 254.0 130.2 254.2C170.7 254.5 171.0 254.5 173.1 256.7C176.0 259.6 176.0 264.4 173.1 267.3C171.0 269.5 170.7 269.5 131.2 269.7C102.5 269.8 90.5 269.6 88.0 268.7ZM277.9 216.2C279.8 215.3 282.3 213.2 283.4 211.7C285.5 208.9 285.5 208.2 285.5 125.2C285.5 33.6 285.7 37.1 279.6 32.7L276.5 30.5L194.0 30.2C139.5 30.0 110.3 30.2 108.0 30.9C106.0 31.5 103.1 33.3 101.5 35.0L98.5 38.1L98.2 123.2C98.0 207.0 98.0 208.3 100.0 211.5C104.2 218.3 99.6 218.0 191.5 218.0C268.6 218.0 274.7 217.9 277.9 216.2ZM319.0 205.0C317.9 203.9 316.8 202.0 316.5 200.8C316.2 199.5 316.0 183.1 316.2 164.4C316.5 132.4 316.6 130.1 318.4 128.1C321.0 125.2 327.0 125.2 329.6 128.1C331.4 130.1 331.5 132.4 331.8 161.1L332.1 192.0L381.1 192.0L430.1 192.0L432.5 194.5C433.9 195.8 435.0 198.1 435.0 199.5C435.0 200.9 433.9 203.2 432.5 204.5L430.1 207.0L375.5 207.0C322.6 207.0 320.9 206.9 319.0 205.0ZM146.5 200.5C144.3 198.3 144.0 197.3 144.0 190.1L144.0 182.1L139.0 177.0L133.9 172.0L126.1 172.0C116.6 172.0 113.0 170.0 113.0 164.6C113.0 159.4 116.3 157.0 123.8 157.0L130.0 157.0L130.0 151.0L130.0 145.0L123.7 145.0C118.4 145.0 117.0 144.6 115.2 142.7C112.3 139.6 112.3 135.0 115.3 132.2C117.2 130.4 118.8 130.0 123.8 130.0L130.0 130.0L130.0 124.0L130.0 118.0L123.7 118.0C118.4 118.0 117.0 117.6 115.2 115.7C112.3 112.6 112.4 108.5 115.5 105.5C117.5 103.4 118.9 103.0 124.0 103.0L130.0 103.0L130.0 97.0L130.0 91.0L123.5 91.0C118.3 91.0 116.6 90.6 115.0 89.0C112.5 86.5 112.4 81.9 114.9 78.9C116.6 76.8 117.8 76.5 125.6 76.1L134.3 75.8L139.2 70.9L144.0 66.1L144.0 58.0C144.0 50.7 144.3 49.7 146.5 47.5C147.8 46.1 150.1 45.0 151.5 45.0C152.9 45.0 155.2 46.1 156.5 47.5C158.7 49.6 159.0 50.8 159.0 56.5L159.0 63.1L164.8 62.8L170.5 62.5L170.8 55.8C171.1 49.9 171.4 48.8 173.8 47.0C175.7 45.4 177.3 45.0 179.5 45.4C184.3 46.4 186.0 49.3 186.0 56.7L186.0 63.1L191.8 62.8L197.5 62.5L197.8 55.8C198.1 49.9 198.4 48.8 200.7 47.0C203.6 44.7 204.9 44.6 208.3 46.1C211.6 47.6 213.0 51.0 213.0 57.6L213.0 63.1L218.8 62.8L224.5 62.5L224.8 55.8C225.1 49.9 225.4 48.8 227.7 47.0C231.2 44.3 233.6 44.5 237.1 47.9C239.8 50.7 240.0 51.3 240.0 58.8L240.0 66.7L244.6 71.4L249.3 76.0L257.2 76.0C264.7 76.0 265.3 76.2 268.2 79.0C270.6 81.5 271.1 82.6 270.5 84.8C269.3 89.7 267.3 90.9 260.1 91.2L253.5 91.5L253.2 97.2L252.9 103.0L258.4 103.0C265.2 103.0 268.5 104.4 270.0 107.9C271.3 111.2 270.0 115.4 267.1 116.9C266.0 117.5 262.4 118.0 259.1 118.0L253.0 118.0L253.0 124.0L253.0 130.0L259.1 130.0C266.3 130.0 268.3 130.9 269.9 134.9C270.9 137.3 270.9 138.3 269.6 140.8C267.7 144.5 266.4 145.0 258.9 145.0L253.0 145.0L253.0 151.0L253.0 157.0L259.1 157.0C266.3 157.0 268.3 157.9 269.9 161.9C270.9 164.2 270.9 165.3 269.9 167.2C267.8 171.2 265.9 171.9 257.3 172.0L249.1 172.0L244.6 176.8C240.1 181.5 240.0 181.5 240.0 188.8C240.0 193.2 239.4 197.2 238.5 198.9C236.1 203.6 231.7 204.3 227.5 200.7C225.1 198.7 224.8 197.6 224.7 192.0L224.5 185.5L218.8 185.2L213.0 184.9L213.0 190.5C213.0 201.4 207.3 206.2 200.7 201.0C198.4 199.2 198.1 198.1 197.8 192.2L197.5 185.5L191.8 185.2L186.0 184.9L186.0 191.5C186.0 197.2 185.7 198.4 183.5 200.5C180.6 203.5 177.1 203.7 173.7 201.0C171.4 199.2 171.1 198.1 170.8 192.2L170.5 185.5L165.0 185.5L159.5 185.5L159.0 192.3C158.6 198.0 158.1 199.5 156.1 201.1C152.9 203.7 149.4 203.5 146.5 200.5ZM346.3 176.2C343.4 175.8 341.0 172.3 341.0 168.6C341.0 166.3 342.9 163.8 350.2 156.4C358.3 148.1 359.8 147.0 362.9 147.0C365.7 147.0 367.3 147.9 370.7 151.2L375.0 155.4L382.8 147.7C388.9 141.6 391.3 139.9 393.6 139.8C396.6 139.7 402.0 142.5 402.0 144.1C402.0 146.3 404.8 144.5 411.1 138.5C416.2 133.6 418.5 132.0 420.7 132.0C426.8 132.0 430.3 137.5 427.6 142.8C426.8 144.3 421.9 149.7 416.7 154.8C405.7 165.5 403.6 166.2 397.5 160.8L393.9 157.7L386.2 165.3C379.6 171.9 378.0 173.0 375.0 173.0C372.3 173.0 370.7 172.1 367.5 169.0L363.4 164.9L357.8 170.3C352.1 175.8 350.2 176.8 346.3 176.2ZM231.6 168.1C237.8 164.3 238.0 163.0 238.0 124.0C238.0 84.9 237.9 83.9 231.5 80.0C228.4 78.1 226.6 78.0 191.9 78.0C141.4 78.0 145.6 74.3 145.3 119.5C144.9 160.0 145.1 161.3 150.0 166.2L153.8 170.0L191.1 170.0C225.9 170.0 228.7 169.9 231.6 168.1ZM162.9 153.1C160.5 151.2 160.5 151.0 160.2 127.4C159.8 101.4 160.1 97.9 163.1 94.9C164.9 93.1 166.6 93.0 191.5 93.0L218.1 93.0L220.5 95.5L223.0 97.9L223.0 123.8C223.0 148.5 222.9 149.9 220.9 152.4L218.9 155.0L192.0 155.0C167.1 155.0 165.1 154.9 162.9 153.1ZM208.0 124.0L208.0 108.0L192.0 108.0L176.0 108.0L176.0 124.0L176.0 140.0L192.0 140.0L208.0 140.0L208.0 124.0Z"/></svg><span>Amjad Raza</span> <small>Object Oriented Programming Labs</small></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../#research">Research</a>
+      <a href="../labs/">Security labs</a>
+      <a href="../oop/" aria-current="page">OOP labs</a>
+      <a href="../#collab">Teaching</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Switch theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+<div class="lab-head">
+  <div class="wrap">
+    <span class="eyebrow"><a href="./">Object oriented programming</a> · Interactive lab · Inheritance · Lab 06</span>
+    <h1>Single and Multilevel Inheritance</h1>
+    <p class="summary">Derive classes from a base class, call base constructors and see the order of constructors and destructors.</p>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (6)</a></nav>
+  </div>
+</div>
+<section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
+<div class="wrap lab-layout">
+  <nav class="toc" aria-label="On this page"><ol>
+<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#task-1">Task 1</a></li>
+<li><a href="#task-2">Task 2</a></li>
+<li><a href="#task-3">Task 3</a></li>
+<li><a href="#task-4">Task 4</a></li>
+<li><a href="#task-5">Task 5</a></li>
+<li><a href="#task-6">Task 6: Hospital records</a></li>
+  </ol></nav>
+  <div class="lab-main oop-main">
+<section id="overview">
+  <h2>What this lab covers</h2>
+  <p><b>Inheritance</b> lets a derived class reuse the members of a base class and add its own. In single inheritance a class has one parent; in multilevel inheritance the chain continues (Staff → KitchenStaff → HeadChef).</p><p>When a derived object is created, the base constructor runs first, then the derived one. Destructors run in the reverse order. A derived constructor passes values to the base constructor in its initializer list.</p>
+  <div class="chips" style="margin-top:1rem"><span>: public Base</span><span>protected</span><span>multilevel</span></div>
+  <p class="sol-note" style="margin-top:1.25rem">Each task shows the exercise from the lab sheet. Try it yourself first, then open <b>Show the solution</b> for a tested C++ program and its output. Every solution was compiled with g++ (C++17) and run with the sample input shown.</p>
+</section>
+<section id="task-1" class="task">
+  <h2>Task 1</h2>
+  <div class="stmt"><p>Develop a Teacher base class with attributes name, subject, and salary. Derive a class HeadTeacher with additional attributes like responsibilityAllowance and department. Include parameterized constructors in both classes and create a function in child class to calculate total earnings(salary + responsibility allowance) with the allowance for head teachers and then display.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="lab06_task1.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Teacher {
+protected:
+    string name, subject;
+    double salary;
+public:
+    Teacher(string n, string s, double sal) : name(n), subject(s), salary(sal) {}
+};
+
+class HeadTeacher : public Teacher {          // single inheritance
+    double responsibilityAllowance;
+    string department;
+public:
+    HeadTeacher(string n, string s, double sal, double allowance, string dept)
+        : Teacher(n, s, sal), responsibilityAllowance(allowance), department(dept) {}
+
+    void displayEarnings() {
+        cout &lt;&lt; &quot;Name: &quot; &lt;&lt; name &lt;&lt; endl;
+        cout &lt;&lt; &quot;Subject: &quot; &lt;&lt; subject &lt;&lt; &quot;, Department: &quot; &lt;&lt; department &lt;&lt; endl;
+        cout &lt;&lt; &quot;Salary: &quot; &lt;&lt; salary &lt;&lt; &quot;, Allowance: &quot; &lt;&lt; responsibilityAllowance &lt;&lt; endl;
+        cout &lt;&lt; &quot;Total earnings: &quot; &lt;&lt; salary + responsibilityAllowance &lt;&lt; endl;
+    }
+};
+
+int main() {
+    HeadTeacher ht(&quot;Mrs. Farah&quot;, &quot;Mathematics&quot;, 120000, 25000, &quot;Science&quot;);
+    ht.displayEarnings();
+    return 0;
+}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Name: Mrs. Farah
+Subject: Mathematics, Department: Science
+Salary: 120000, Allowance: 25000
+Total earnings: 145000</pre></details>
+</section>
+<section id="task-2" class="task">
+  <h2>Task 2</h2>
+  <div class="stmt"><p>Ahmed is trying to manage his personal finances better and needs a program to help him track different categories of expenses. Create a base class Expense with attributes like amount, date(string), and description (e.g Lunch with Friends). Then, derive a FoodExpense class, adding attributes mealType (like breakfast, lunch, dinner) and location (whether it was eaten at home or a restaurant). Ahmed would like to initialize his expense entries with a parameterized constructor and have a method that displays expense details. This system should help him track his food expenses easily and differentiate between categories.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="lab06_task2.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Expense {
+protected:
+    double amount;
+    string date, description;
+public:
+    Expense(double a, string d, string desc) : amount(a), date(d), description(desc) {}
+    void display() {
+        cout &lt;&lt; date &lt;&lt; &quot; | &quot; &lt;&lt; description &lt;&lt; &quot; | Rs. &quot; &lt;&lt; amount &lt;&lt; endl;
+    }
+};
+
+class FoodExpense : public Expense {
+    string mealType, location;
+public:
+    FoodExpense(double a, string d, string desc, string meal, string loc)
+        : Expense(a, d, desc), mealType(meal), location(loc) {}
+    void display() {
+        Expense::display();                  // reuse the base class display
+        cout &lt;&lt; &quot;   Meal: &quot; &lt;&lt; mealType &lt;&lt; &quot;, Eaten at: &quot; &lt;&lt; location &lt;&lt; endl;
+    }
+};
+
+int main() {
+    FoodExpense e1(1800, &quot;02-03-2025&quot;, &quot;Lunch with friends&quot;, &quot;Lunch&quot;, &quot;Restaurant&quot;);
+    FoodExpense e2(350, &quot;03-03-2025&quot;, &quot;Breakfast&quot;, &quot;Breakfast&quot;, &quot;Home&quot;);
+    cout &lt;&lt; &quot;Ahmed&#x27;s food expenses&quot; &lt;&lt; endl;
+    e1.display();
+    e2.display();
+    return 0;
+}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Ahmed&#x27;s food expenses
+02-03-2025 | Lunch with friends | Rs. 1800
+   Meal: Lunch, Eaten at: Restaurant
+03-03-2025 | Breakfast | Rs. 350
+   Meal: Breakfast, Eaten at: Home</pre></details>
+</section>
+<section id="task-3" class="task">
+  <h2>Task 3</h2>
+  <div class="stmt"><p>Create a Staff base class with attributes name and role, derive a KitchenStaff class with additional attributes shift(Morning, Evening) and section(Grilled, Bread), and then further derive a HeadChef class with specialty(Italian, Chinese) and yearsOfExperience. Use constructors to initialize the classes and use functions to display the details in each class.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="lab06_task3.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Staff {
+protected:
+    string name, role;
+public:
+    Staff(string n, string r) : name(n), role(r) {}
+    void displayStaff() { cout &lt;&lt; &quot;Name: &quot; &lt;&lt; name &lt;&lt; &quot;, Role: &quot; &lt;&lt; role &lt;&lt; endl; }
+};
+
+class KitchenStaff : public Staff {
+protected:
+    string shift, section;
+public:
+    KitchenStaff(string n, string r, string sh, string sec) : Staff(n, r), shift(sh), section(sec) {}
+    void displayKitchen() {
+        displayStaff();
+        cout &lt;&lt; &quot;Shift: &quot; &lt;&lt; shift &lt;&lt; &quot;, Section: &quot; &lt;&lt; section &lt;&lt; endl;
+    }
+};
+
+class HeadChef : public KitchenStaff {         // multilevel: Staff -&gt; KitchenStaff -&gt; HeadChef
+    string specialty;
+    int yearsOfExperience;
+public:
+    HeadChef(string n, string r, string sh, string sec, string sp, int yrs)
+        : KitchenStaff(n, r, sh, sec), specialty(sp), yearsOfExperience(yrs) {}
+    void displayChef() {
+        displayKitchen();
+        cout &lt;&lt; &quot;Specialty: &quot; &lt;&lt; specialty &lt;&lt; &quot;, Experience: &quot; &lt;&lt; yearsOfExperience &lt;&lt; &quot; years&quot; &lt;&lt; endl;
+    }
+};
+
+int main() {
+    HeadChef chef(&quot;Chef Rizwan&quot;, &quot;Head Chef&quot;, &quot;Evening&quot;, &quot;Grilled&quot;, &quot;Italian&quot;, 12);
+    chef.displayChef();
+    return 0;
+}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Name: Chef Rizwan, Role: Head Chef
+Shift: Evening, Section: Grilled
+Specialty: Italian, Experience: 12 years</pre></details>
+</section>
+<section id="task-4" class="task">
+  <h2>Task 4</h2>
+  <div class="stmt"><p>Noman is planning a complex trip involving flights, train rides, and hotel stays, and he needs a program to manage his travel itinerary. Create a base class Trip with attributes such as destination and travelDate(string). Derive a Transport class that adds transportType (flight or train) and ticketNumber. Further derive a Flight class that includes attributes seatNumber, airlineName, and baggageWeight. Implement parameterized constructors for each class. In the Flight class, add a method to calculate baggage fees if Noman’s baggage weight exceeds the allowed 35 kg. If the ExcessBaggageWeight is above 0 kg, apply a charge of Rs.20 per kg. This itinerary manager will allow Noman to keep track of each leg of his journey in an organized way.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="lab06_task4.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Trip {
+protected:
+    string destination, travelDate;
+public:
+    Trip(string d, string t) : destination(d), travelDate(t) {}
+};
+
+class Transport : public Trip {
+protected:
+    string transportType, ticketNumber;
+public:
+    Transport(string d, string t, string type, string ticket)
+        : Trip(d, t), transportType(type), ticketNumber(ticket) {}
+};
+
+class Flight : public Transport {
+    string seatNumber, airlineName;
+    double baggageWeight;
+public:
+    Flight(string d, string t, string ticket, string seat, string airline, double bag)
+        : Transport(d, t, &quot;Flight&quot;, ticket), seatNumber(seat), airlineName(airline), baggageWeight(bag) {}
+
+    double baggageFee() {
+        double excess = baggageWeight - 35;      // 35 kg allowed
+        return excess &gt; 0 ? excess * 20 : 0;     // Rs. 20 per extra kg
+    }
+
+    void display() {
+        cout &lt;&lt; &quot;Destination: &quot; &lt;&lt; destination &lt;&lt; &quot; on &quot; &lt;&lt; travelDate &lt;&lt; endl;
+        cout &lt;&lt; transportType &lt;&lt; &quot; &quot; &lt;&lt; airlineName &lt;&lt; &quot;, ticket &quot; &lt;&lt; ticketNumber &lt;&lt; &quot;, seat &quot; &lt;&lt; seatNumber &lt;&lt; endl;
+        cout &lt;&lt; &quot;Baggage: &quot; &lt;&lt; baggageWeight &lt;&lt; &quot; kg, extra fee: Rs. &quot; &lt;&lt; baggageFee() &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Flight f(&quot;Karachi&quot;, &quot;15-04-2025&quot;, &quot;PK302-7781&quot;, &quot;14C&quot;, &quot;PIA&quot;, 42);
+    f.display();
+    return 0;
+}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Destination: Karachi on 15-04-2025
+Flight PIA, ticket PK302-7781, seat 14C
+Baggage: 42 kg, extra fee: Rs. 140</pre></details>
+</section>
+<section id="task-5" class="task">
+  <h2>Task 5</h2>
+  <div class="stmt"><p>Kashif owns a vehicle rental service and needs a system to manage different types of vehicles and rental costs. Create a base class Vehicle with attributes such as vehicleID, model, and baseRate. Derive a Car class that includes additional attributes carType (e.g., SUV, Sedan) and seatingCapacity. Further derive a LuxuryCar class that includes luxuryTax and chauffeurAvailability. Use parameterized constructors to initialize the attributes and add a method to calculate the total rental cost, including luxury tax and chauffeur charges if applicable. This rental management system will help Kashif calculate accurate rental costs and keep track of each vehicle type in his fleet.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="lab06_task5.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Vehicle {
+protected:
+    string vehicleID, model;
+    double baseRate;                             // per day
+public:
+    Vehicle(string id, string m, double rate) : vehicleID(id), model(m), baseRate(rate) {}
+};
+
+class Car : public Vehicle {
+protected:
+    string carType;
+    int seatingCapacity;
+public:
+    Car(string id, string m, double rate, string type, int seats)
+        : Vehicle(id, m, rate), carType(type), seatingCapacity(seats) {}
+};
+
+class LuxuryCar : public Car {
+    double luxuryTax;                            // percent of the base cost
+    bool chauffeurAvailability;
+public:
+    LuxuryCar(string id, string m, double rate, string type, int seats, double tax, bool chauffeur)
+        : Car(id, m, rate, type, seats), luxuryTax(tax), chauffeurAvailability(chauffeur) {}
+
+    double totalCost(int days) {
+        double base = baseRate * days;
+        double tax = base * luxuryTax / 100;
+        double chauffeur = chauffeurAvailability ? 3000.0 * days : 0;   // Rs. 3000 per day
+        return base + tax + chauffeur;
+    }
+
+    void display(int days) {
+        cout &lt;&lt; vehicleID &lt;&lt; &quot; &quot; &lt;&lt; model &lt;&lt; &quot; (&quot; &lt;&lt; carType &lt;&lt; &quot;, &quot; &lt;&lt; seatingCapacity &lt;&lt; &quot; seats)&quot; &lt;&lt; endl;
+        cout &lt;&lt; &quot;Rental for &quot; &lt;&lt; days &lt;&lt; &quot; days: Rs. &quot; &lt;&lt; totalCost(days) &lt;&lt; endl;
+    }
+};
+
+int main() {
+    LuxuryCar lc(&quot;LX-09&quot;, &quot;Mercedes E-Class&quot;, 20000, &quot;Sedan&quot;, 5, 15, true);
+    lc.display(3);
+    return 0;
+}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">LX-09 Mercedes E-Class (Sedan, 5 seats)
+Rental for 3 days: Rs. 78000</pre></details>
+</section>
+<section id="task-6" class="task">
+  <h2>Task 6: Hospital records</h2>
+  <div class="stmt"><p>Dr. Ahmed manages a hospital and needs a system to keep track of patients and staff members. Each person in the hospital should have general information recorded, while additional details are needed for specific roles such as patients, doctors, and staff. The system should initialize both general details and role-specific information, and it should free resources when a person leaves the hospital.</p>
+<p class="tlabel"><b>Create a base class &quot;Person&quot; with the following private attributes:</b></p>
+<ul>
+<li>name (string): The name of the person (e.g., &quot;Asad&quot;).</li>
+<li>age (int): The age of the person.</li>
+<li>id (int): A unique ID for the person.</li>
+</ul>
+<p class="tlabel"><b>Implement the following in the Person class:</b></p>
+<ul>
+<li>Default constructor: Initializes name to &quot;Unknown&quot;, age to 0, and id to 0.</li>
+<li>Parameterized constructor: Allows setting name, age, and id attributes (pass values directly in code).</li>
+<li>For Default or Parameterized Constructor: Displays the message &quot;Person Record Created!&quot; when a constructor invoked.</li>
+<li>Destructor: Displays the message &quot;Person Record Deleted!&quot; when an object is destroyed.</li>
+</ul>
+<p class="tlabel"><b>Create a derived class &quot;Patient&quot; that inherits from &quot;Person&quot; with an additional attribute:</b></p>
+<ul>
+<li>disease (string): The illness or condition the patient is being treated for (e.g., &quot;Flu&quot;).</li>
+</ul>
+<p class="tlabel"><b>Implement the following in the Patient class:</b></p>
+<ul>
+<li>Default constructor: Initializes disease to &quot;Not Diagnosed&quot; and uses the Person class&#x27;s default constructor.</li>
+<li>Parameterized constructor: Accepts name, age, id, and disease, using the Person’s parameterized constructor.</li>
+<li>For Default or Parameterized Constructor: Displays the message &quot;Patient Record Created!&quot; when a constructor invoked.</li>
+<li>Destructor: Displays the message &quot;Patient Record Deleted!&quot;</li>
+</ul>
+<p class="tlabel"><b>Create a derived class &quot;Doctor&quot; that inherits from &quot;Person&quot; and has an additional attribute:</b></p>
+<ul>
+<li>specialization (string): The doctor’s area of specialization (e.g., &quot;Cardiology&quot;).</li>
+</ul>
+<p class="tlabel"><b>Implement the following in the Doctor class:</b></p>
+<ul>
+<li>Default constructor: Sets specialization to &quot;General&quot; and uses the Person class&#x27;s default constructor.</li>
+<li>Parameterized constructor: Accepts name, age, id, and specialization, using the Person’s parameterized constructor.</li>
+<li>For Default or Parameterized Constructor: Displays the message &quot;Doctor Record Created!&quot; when a constructor invoked.</li>
+<li>Destructor: Displays the message &quot;Doctor Record Deleted!&quot;</li>
+</ul>
+<p class="tlabel"><b>Create a derived class &quot;Staff&quot; that also inherits from &quot;Person&quot; with a unique attribute:</b></p>
+<ul>
+<li>department (string): The department the staff member works in (e.g., &quot;Administration&quot;).</li>
+</ul>
+<p class="tlabel"><b>Implement the following in the Staff class:</b></p>
+<ul>
+<li>Default constructor: Sets department to &quot;Unknown&quot; and uses the Person class&#x27;s default constructor.</li>
+<li>Parameterized constructor: Accepts name, age, id, and department, using the Person’s parameterized constructor.</li>
+<li>For Default or Parameterized Constructor: Displays the message &quot;Staff Record Created!&quot; when a constructor invoked.</li>
+<li>Destructor: Displays the message &quot;Staff Record Deleted!&quot;</li>
+</ul>
+<p class="tlabel"><b>In the main() function:</b></p>
+<ul>
+<li>Step 1: Create an instance of Patient using the default constructor and display the initialized values.</li>
+<li>Step 2: Create another instance of Patient using the parameterized constructor with values (e.g., &quot;Mr. Awais&quot;, 30, 101, &quot;Flu&quot;) and display them.</li>
+<li>Step 3: Create an instance of Doctor using the parameterized constructor with values (e.g., &quot;Dr. Sana&quot;, 45, 202, &quot;Cardiology&quot;) and display them.</li>
+</ul>
+<p>Write a void CreateStaff() function outside main() function that takes parameters (name, age, id, department) and creates an object using the parameterized constructor of the Staff class, displaying the details. Call this function from main() function with values (e.g., &quot;Mr. Azhan&quot;, 28, 303, &quot;Administration&quot;).</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="lab06_task6.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Person {
+private:
+    string name;
+    int age, id;
+public:
+    Person() : name(&quot;Unknown&quot;), age(0), id(0) { cout &lt;&lt; &quot;Person Record Created!&quot; &lt;&lt; endl; }
+    Person(string n, int a, int i) : name(n), age(a), id(i) { cout &lt;&lt; &quot;Person Record Created!&quot; &lt;&lt; endl; }
+    ~Person() { cout &lt;&lt; &quot;Person Record Deleted!&quot; &lt;&lt; endl; }
+    void display() { cout &lt;&lt; &quot;Name: &quot; &lt;&lt; name &lt;&lt; &quot;, Age: &quot; &lt;&lt; age &lt;&lt; &quot;, ID: &quot; &lt;&lt; id &lt;&lt; endl; }
+};
+
+class Patient : public Person {
+    string disease;
+public:
+    Patient() : Person(), disease(&quot;Not Diagnosed&quot;) { cout &lt;&lt; &quot;Patient Record Created!&quot; &lt;&lt; endl; }
+    Patient(string n, int a, int i, string d) : Person(n, a, i), disease(d) { cout &lt;&lt; &quot;Patient Record Created!&quot; &lt;&lt; endl; }
+    ~Patient() { cout &lt;&lt; &quot;Patient Record Deleted!&quot; &lt;&lt; endl; }
+    void display() { Person::display(); cout &lt;&lt; &quot;Disease: &quot; &lt;&lt; disease &lt;&lt; endl; }
+};
+
+class Doctor : public Person {
+    string specialization;
+public:
+    Doctor() : Person(), specialization(&quot;General&quot;) { cout &lt;&lt; &quot;Doctor Record Created!&quot; &lt;&lt; endl; }
+    Doctor(string n, int a, int i, string s) : Person(n, a, i), specialization(s) { cout &lt;&lt; &quot;Doctor Record Created!&quot; &lt;&lt; endl; }
+    ~Doctor() { cout &lt;&lt; &quot;Doctor Record Deleted!&quot; &lt;&lt; endl; }
+    void display() { Person::display(); cout &lt;&lt; &quot;Specialization: &quot; &lt;&lt; specialization &lt;&lt; endl; }
+};
+
+class Staff : public Person {
+    string department;
+public:
+    Staff() : Person(), department(&quot;Unknown&quot;) { cout &lt;&lt; &quot;Staff Record Created!&quot; &lt;&lt; endl; }
+    Staff(string n, int a, int i, string d) : Person(n, a, i), department(d) { cout &lt;&lt; &quot;Staff Record Created!&quot; &lt;&lt; endl; }
+    ~Staff() { cout &lt;&lt; &quot;Staff Record Deleted!&quot; &lt;&lt; endl; }
+    void display() { Person::display(); cout &lt;&lt; &quot;Department: &quot; &lt;&lt; department &lt;&lt; endl; }
+};
+
+void CreateStaff(string name, int age, int id, string department) {
+    Staff s(name, age, id, department);
+    s.display();
+}   // s is destroyed here
+
+int main() {
+    cout &lt;&lt; &quot;--- Step 1 ---&quot; &lt;&lt; endl;
+    Patient p1;
+    p1.display();
+
+    cout &lt;&lt; &quot;\n--- Step 2 ---&quot; &lt;&lt; endl;
+    Patient p2(&quot;Mr. Awais&quot;, 30, 101, &quot;Flu&quot;);
+    p2.display();
+
+    cout &lt;&lt; &quot;\n--- Step 3 ---&quot; &lt;&lt; endl;
+    Doctor d(&quot;Dr. Sana&quot;, 45, 202, &quot;Cardiology&quot;);
+    d.display();
+
+    cout &lt;&lt; &quot;\n--- Staff ---&quot; &lt;&lt; endl;
+    CreateStaff(&quot;Mr. Azhan&quot;, 28, 303, &quot;Administration&quot;);
+
+    cout &lt;&lt; &quot;\n--- End of main: remaining objects are destroyed ---&quot; &lt;&lt; endl;
+    return 0;
+}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">--- Step 1 ---
+Person Record Created!
+Patient Record Created!
+Name: Unknown, Age: 0, ID: 0
+Disease: Not Diagnosed
+
+--- Step 2 ---
+Person Record Created!
+Patient Record Created!
+Name: Mr. Awais, Age: 30, ID: 101
+Disease: Flu
+
+--- Step 3 ---
+Person Record Created!
+Doctor Record Created!
+Name: Dr. Sana, Age: 45, ID: 202
+Specialization: Cardiology
+
+--- Staff ---
+Person Record Created!
+Staff Record Created!
+Name: Mr. Azhan, Age: 28, ID: 303
+Department: Administration
+Staff Record Deleted!
+Person Record Deleted!
+
+--- End of main: remaining objects are destroyed ---
+Doctor Record Deleted!
+Person Record Deleted!
+Patient Record Deleted!
+Person Record Deleted!
+Patient Record Deleted!
+Person Record Deleted!</pre></details>
+</section>
+
+<nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-05-copy-constructors-relationships.html"><small>Previous: Lab 05</small>Copy Constructors and Object Relationships</a><a class="next" href="lab-07-multiple-hybrid-inheritance.html"><small>Next: Lab 07</small>Multiple, Hierarchical and Hybrid Inheritance</a></nav>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© Muhammad Amjad Raza</span>
+    <span><a href="../labs/">Information Security Labs</a> and <a href="../oop/">Object Oriented Programming Labs</a> are free to use for learning and teaching.</span>
+  </div>
+</footer>
+<script src="../assets/vendor/prism.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/vendor/prism-cpp.js"></script>
+<script src="../assets/js/steps.js"></script>
+<script src="../assets/js/walk/trace.js"></script>
+<script src="../assets/js/walk/oop06.js"></script>
+
+</body>
+</html>
