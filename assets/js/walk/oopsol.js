@@ -47,7 +47,7 @@
     btn.addEventListener("click", async () => {
       btn.disabled = true; btn.textContent = "Loading the recording…";
       try {
-        const t = await (await fetch(`../assets/data/oop/${box.dataset.trace}.json`)).json();
+        const t = await (await fetch(`../assets/data/${box.dataset.dir || "oop"}/${box.dataset.trace}.json`)).json();
         const code = box.parentElement.querySelector(`.codeblock[data-trace="${box.dataset.trace}"] pre code`).textContent.replace(/\n$/, "").split("\n");
         const S = steps(t, code);
         let fnStages = [...new Set(S.map(s => s.stage))];
