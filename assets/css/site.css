@@ -389,3 +389,33 @@ pre.sol-text { background: var(--ink-2); border: 1px solid var(--line); border-r
 .upload-note .err { color: var(--rose); }
 .site-nav a { white-space: nowrap; }
 @media (max-width: 560px) { .site-nav { gap: .9rem; overflow-x: auto; scrollbar-width: none; font-size: .9rem; } .site-nav::-webkit-scrollbar { display: none; } }
+
+/* Labs menu */
+.labsmenu { position: relative; }
+.lm-btn { font: inherit; font-size: var(--step--1); display: inline-flex; align-items: center; gap: .3rem; background: transparent; border: 1px solid var(--line); color: var(--paper); border-radius: 999px; padding: .35rem .8rem; cursor: pointer; }
+.lm-btn:hover, .labsmenu.open .lm-btn, .labsmenu:focus-within .lm-btn { border-color: var(--accent); color: var(--accent); }
+.lm-btn svg { transition: transform .2s; }
+.labsmenu.open .lm-btn svg { transform: rotate(180deg); }
+.lm-panel { position: absolute; right: 0; top: calc(100% + .55rem); width: min(340px, 92vw); background: var(--ink-2); border: 1px solid var(--line); border-radius: 14px; padding: .6rem; box-shadow: 0 18px 40px -12px rgba(0, 0, 0, .35); z-index: 60; opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .15s, transform .15s, visibility .15s; }
+.lm-panel::before { content: ""; position: absolute; left: 0; right: 0; top: -.6rem; height: .6rem; }  /* keeps hover alive across the gap */
+.labsmenu:hover .lm-panel, .labsmenu:focus-within .lm-panel, .labsmenu.open .lm-panel { opacity: 1; visibility: visible; transform: none; }
+.labsmenu.closed .lm-panel { opacity: 0; visibility: hidden; }
+.lm-title { display: block; font-family: var(--mono); font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--paper-dim); padding: .3rem .5rem .45rem; }
+.lm-panel a { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: .7rem; align-items: center; padding: .55rem .5rem; border-radius: 10px; text-decoration: none; color: var(--paper); }
+.lm-panel a:hover, .lm-panel a:focus-visible { background: var(--ink-3); }
+.lm-panel a[aria-current="page"] { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.lm-panel b { display: block; font-size: .92rem; }
+.lm-panel small { display: block; color: var(--paper-dim); font-size: .78rem; line-height: 1.35; margin-top: .1rem; }
+.lm-ic { width: 2.2rem; height: 2.2rem; border-radius: 9px; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+.lm-ic svg { width: 1.15rem; height: 1.15rem; }
+.lm-more { margin: .3rem .5rem .2rem; padding-top: .5rem; border-top: 1px solid var(--line); font-size: .76rem; color: var(--paper-dim); }
+.site-header .labsmenu { margin-left: .25rem; }
+/* on the home page the menu is the gradient button in the pill */
+.pnav .cta-menu .lm-btn { background: linear-gradient(120deg, var(--a), var(--b)); color: #fff; border: 0; padding: 8px 16px; font-weight: 700; font-size: 14px; margin-left: 4px; }
+.pnav .cta-menu .lm-panel { background: var(--bg2); border-color: var(--bd); top: calc(100% + .8rem); }
+.pnav .cta-menu .lm-ic { background: color-mix(in srgb, var(--a) 16%, transparent); color: var(--a); }
+@media (max-width: 640px) { .site-header .labsmenu { margin-left: auto; } .site-header .theme-toggle { margin-left: .4rem; } }
+@media (max-width: 640px) {
+  .lm-panel, .pnav .cta-menu .lm-panel { position: fixed; left: .75rem; right: .75rem; width: auto; top: var(--lm-top, 4.5rem); }
+  .lm-panel::before { display: none; }
+}

@@ -339,7 +339,7 @@ pre.sol-out.sheet { border-style: dashed; }
 /* trace walkthroughs */
 .tr-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; width: 100%; }
 @media (max-width: 860px) { .tr-grid { grid-template-columns: minmax(0, 1fr); } }
-.tr-grid .v-code { min-width: 0; overflow-x: auto; font-size: .82rem; }
+.tr-grid .v-code { min-width: 0; overflow: auto; font-size: .82rem; max-height: 30rem; position: relative; }
 .tr-side { display: flex; flex-direction: column; gap: .8rem; min-width: 0; }
 .tr-panel h4 { margin: 0 0 .45rem; font-family: var(--mono); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--paper-dim); font-weight: 700; }
 .tr-row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: flex-start; }
@@ -362,3 +362,7 @@ pre.sol-out.sheet { border-style: dashed; }
 .tr-con .new { color: #5fe0c8; }
 .tr-con .err { color: #ff8a7a; }
 .ptrv { color: var(--key); font-weight: 700; }
+.sol-anim { margin: .8rem 0 .2rem; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; }
+.sol-anim .sol-note { margin: 0; }
+.sol-anim > div { width: 100%; }
+.sol-anim .sl-view { min-height: 14rem; justify-content: flex-start; }

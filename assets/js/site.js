@@ -370,3 +370,21 @@
     },
   };
 })();
+
+/* Labs menu: opens on hover and keyboard focus (CSS), and on tap/click for touch screens */
+(function () {
+  document.querySelectorAll(".labsmenu").forEach(m => {
+    const btn = m.querySelector(".lm-btn");
+    const place = () => m.style.setProperty("--lm-top", Math.round(btn.getBoundingClientRect().bottom + 8) + "px");
+    addEventListener("scroll", () => { if (m.classList.contains("open")) place(); }, { passive: true });
+    const open = () => { place(); m.classList.add("open"); m.classList.remove("closed"); btn.setAttribute("aria-expanded", "true"); };
+    const close = () => { m.classList.remove("open"); m.classList.add("closed"); btn.setAttribute("aria-expanded", "false"); };
+    btn.addEventListener("click", e => { e.stopPropagation(); m.classList.contains("open") ? close() : open(); });
+    m.addEventListener("mouseenter", () => { place(); m.classList.remove("closed"); btn.setAttribute("aria-expanded", "true"); });
+    m.addEventListener("mouseleave", () => { if (!m.classList.contains("open")) btn.setAttribute("aria-expanded", "false"); });
+    m.addEventListener("focusin", e => { place(); if (!m.contains(e.relatedTarget)) m.classList.remove("closed"); });
+    m.addEventListener("focusout", e => { if (!m.contains(e.relatedTarget)) { m.classList.remove("open", "closed"); btn.setAttribute("aria-expanded", "false"); } });
+    m.addEventListener("keydown", e => { if (e.key === "Escape") { close(); btn.focus(); } });
+    document.addEventListener("click", e => { if (!m.contains(e.target)) { m.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); } });
+  });
+})();

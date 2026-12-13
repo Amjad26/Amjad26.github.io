@@ -54,6 +54,8 @@ ${fieldsHTML ? `<details class="sl-custom"><summary>Try your own example</summar
       i = Math.max(0, Math.min(steps.length - 1, n));
       const st = steps[i];
       view.innerHTML = st.view;
+      const onLine = view.querySelector(".v-code div.on");          // keep the current line in sight in long programs
+      if (onLine) { const pre = onLine.parentElement; if (pre.scrollHeight > pre.clientHeight) pre.scrollTop = Math.max(0, onLine.offsetTop - pre.clientHeight / 2); }
       stageName.textContent = stageLabel(st.stage);
       h.textContent = st.title;
       p.innerHTML = st.text || "";
