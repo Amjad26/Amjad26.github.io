@@ -9,6 +9,15 @@
 (function () {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
+  // start the SVG animations of a freshly drawn view (they wait with begin="indefinite")
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function startFx(root) {
+    root.querySelectorAll('animate[begin="indefinite"], animateMotion[begin="indefinite"], animateTransform[begin="indefinite"]').forEach(a => {
+      if (reduceMotion) { a.setAttribute("dur", "0.001s"); a.beginElementAt(0); return; }
+      try { a.beginElementAt(+(a.dataset.delay || 0)); } catch (e) { }
+    });
+  }
+
   function mount(el, cfg) {
     if (!el) return;
     const fieldsHTML = (cfg.fields || []).map(f => {
@@ -54,6 +63,7 @@ ${fieldsHTML ? `<details class="sl-custom"><summary>Try your own example</summar
       i = Math.max(0, Math.min(steps.length - 1, n));
       const st = steps[i];
       view.innerHTML = st.view;
+      startFx(view);
       const onLine = view.querySelector(".v-code div.on");          // keep the current line in sight in long programs
       if (onLine) { const pre = onLine.parentElement; if (pre.scrollHeight > pre.clientHeight) pre.scrollTop = Math.max(0, onLine.offsetTop - pre.clientHeight / 2); }
       stageName.textContent = stageLabel(st.stage);
@@ -104,5 +114,5 @@ ${fieldsHTML ? `<details class="sl-custom"><summary>Try your own example</summar
   const powMod = (b, e, m) => { b = BigInt(b) % BigInt(m); e = BigInt(e); m = BigInt(m); let r = 1n; while (e > 0n) { if (e & 1n) r = r * b % m; b = b * b % m; e >>= 1n; } return Number(r); };
   const hex2 = n => n.toString(16).toUpperCase().padStart(2, "0");
   const bin8 = n => n.toString(2).padStart(8, "0");
-  window.StepLab = { mount, esc, cell, row, eq, t, mod, powMod, hex2, bin8 };
+  window.StepLab = { startFx, mount, esc, cell, row, eq, t, mod, powMod, hex2, bin8 };
 })();
