@@ -1,0 +1,1 @@
+{"stmts":[{"sql":"SELECT ssn FROM enrollments WHERE cnum = '380'\nINTERSECT\nSELECT ssn FROM enrollments WHERE cnum = '355';","ran":"SELECT ssn FROM enrollments WHERE cnum = '380' INTERSECT SELECT ssn FROM enrollments WHERE cnum = '355'","cols":["SSN"],"rows":[["101"]],"more":false,"types":["CHAR(3)"]}],"setup":"PRAGMA foreign_keys = ON;"}

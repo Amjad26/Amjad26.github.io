@@ -39,7 +39,7 @@
   async function play(btn) {
     const host = btn.closest(".sol").querySelector(`.sql-host[data-host="${btn.dataset.key}"]`);
     const r = await load(btn.dataset.dir, btn.dataset.key);
-    const start = r.stmts.map(s => s.ran.replace(/;?\s*$/, ";")).join("\n");
+    const start = r.play || r.stmts.map(s => s.ran.replace(/;?\s*$/, ";")).join("\n");
     host.innerHTML = `<div class="sqlplay"><div class="sp-head"><b>SQL playground</b><span>SQLite in your browser · sample database: ${esc(btn.dataset.db)}</span></div><textarea spellcheck="false" rows="${Math.min(14, start.split("\n").length + 2)}">${esc(start)}</textarea><div class="sp-btns"><button type="button" class="btn sp-run">Run</button><button type="button" class="btn ghost sp-reset">Reset database</button></div><div class="sp-out" aria-live="polite"><p class="sol-note">Edit the SQL and press Run (Ctrl+Enter). Changes stay until you reset.</p></div></div>`;
     const ta = host.querySelector("textarea"), out = host.querySelector(".sp-out");
     let db = null;

@@ -1,0 +1,1 @@
+{"stmts":[{"sql":"select snum, sname from eng\nintersect\nselect snum, sname from mgt;","ran":"SELECT snum, sname FROM eng INTERSECT SELECT snum, sname FROM mgt","cols":["SNUM","SNAME"],"rows":[["102","Benish"]],"more":false,"types":["CHAR(3)","VARCHAR2(10)"]}],"setup":"PRAGMA foreign_keys = ON;"}

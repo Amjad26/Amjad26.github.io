@@ -595,3 +595,52 @@ details.sqlite-ver { margin: .4rem 0; } details.sqlite-ver summary { cursor: poi
 .fx-svg .file-use.p { fill: var(--plain-bg); stroke: var(--plain); } .fx-svg .file-use.c { fill: var(--cipher-bg); stroke: var(--cipher); }
 .fx-svg .dot-chg { fill: var(--paper-dim); }
 .fx-svg .fx-box.dim { opacity: .4; }
+
+/* Database Administration (Oracle) labs: crow's foot ER diagrams, relational algebra, SQL*Plus transcripts */
+.er2-fig { margin: .8rem 0 1rem; }
+.er2-cap { font-weight: 700; margin: 0 0 .35rem; }
+.er2 { width: 100%; display: block; font-family: var(--mono); overflow: visible; }
+.er2 .ent rect { fill: var(--ink-2); stroke: var(--accent); stroke-width: 1.5; }
+.er2 .ent .hd { stroke: var(--accent); stroke-width: 1; }
+.er2 .ent text { font-size: 11.5px; fill: var(--paper); }
+.er2 .ent .et { font-weight: 700; text-anchor: middle; font-size: 12.5px; fill: var(--accent); }
+.er2 .ent .k { font-weight: 700; fill: var(--cipher); font-size: 10px; }
+.er2 .ent .u { text-decoration: underline; }
+.er2 .lines path { stroke: var(--paper-dim); stroke-width: 1.5; fill: none; }
+.er2 .lines circle.o { fill: var(--ink); stroke: var(--paper-dim); stroke-width: 1.5; }
+.er2 .lines .lb { fill: var(--ink); stroke: none; }
+.er2 .rl { font-size: 10.5px; fill: var(--key); text-anchor: middle; font-style: italic; }
+.er2-fig figcaption { font-size: .86rem; color: var(--paper-dim); margin-top: .3rem; }
+.ra-block { border: 1px solid var(--line); border-radius: 10px; padding: .55rem 1rem; margin: .4rem 0 .7rem; background: var(--key-bg); }
+.ra-block .ra-lab { margin: 0 0 .2rem; font-size: .8rem; font-weight: 700; color: var(--key); }
+.ra-block .ra { margin: .15rem 0; font-family: var(--mono); font-size: .92rem; }
+.ra-block .ra sub { font-size: .72rem; color: var(--key); }
+.sol-answer { margin: .2rem 0 .8rem; }
+.sol-answer table.ans { border-collapse: collapse; font-size: .9rem; margin: .4rem 0; }
+.sol-answer table.ans th, .sol-answer table.ans td { border: 1px solid var(--line); padding: .3rem .6rem; text-align: left; vertical-align: top; }
+.sol-answer table.ans th { background: var(--code-bg); }
+.sol-answer .rel-s { font-family: var(--mono); }
+.sol-answer .rel-s u { text-decoration-thickness: 2px; }
+pre.sol-out.term { background: #0f1c22; color: #d9f2ec; border-color: #0f1c22; white-space: pre; }
+:root[data-theme="dark"] pre.sol-out.term { background: #060b0d; }
+.dbk-term { margin: .3rem 0 .6rem; border-radius: 10px; overflow: hidden; border: 1px solid #0f1c22; max-width: 100%; }
+.dbk-term-t { margin: 0; padding: .25rem .7rem; background: #22343c; color: #cfe7e1; font-size: .78rem; font-weight: 700; }
+.dbk-term pre { margin: 0; padding: .6rem .8rem; background: #0f1c22; color: #d9f2ec; font-family: var(--mono); font-size: .82rem; line-height: 1.45; overflow-x: auto; white-space: pre; }
+.dbk-term .in { color: #ffd479; font-weight: 700; }
+.dbk-term .hi { background: rgba(255, 212, 121, .18); color: #fff; }
+.dbk-term .dim { color: #7f9a95; }
+.dbk-rel { display: inline-block; font-family: var(--mono); font-size: .88rem; padding: .3rem .55rem; margin: .2rem .3rem .2rem 0; border: 1px solid var(--line); border-radius: 8px; background: var(--ink-2); }
+.dbk-rel u { text-decoration-thickness: 2px; color: var(--accent); }
+.dbk-rel.new { border-color: var(--accent); box-shadow: 0 0 0 2px var(--key-bg); }
+.dbk-rel.gone { opacity: .45; text-decoration: line-through; }
+.dbk-box { border: 1px solid var(--line); border-radius: 10px; padding: .5rem .8rem; margin: .3rem 0; background: var(--ink-2); }
+.dbk-box.ok { border-color: var(--accent); }
+.dbk-box.bad { border-color: #d0533f; }
+.dbk-box .dep { font-family: var(--mono); }
+.dba-hero { border-radius: 12px; overflow: hidden; border: 1px solid #0f1c22; background: #0f1c22; }
+.dba-hero pre { margin: 0; padding: .8rem 1rem; height: 300px; overflow: hidden; color: #d9f2ec; font-family: var(--mono); font-size: .8rem; line-height: 1.5; white-space: pre; }
+.dba-hero .in { color: #ffd479; font-weight: 700; } .dba-hero .dim { color: #7f9a95; } .dba-hero .hi { color: #fff; background: rgba(255, 212, 121, .18); }
+.dba-hero .dh-cur { color: #ffd479; animation: dhblink 1s steps(1) infinite; }
+@keyframes dhblink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .dba-hero .dh-cur { animation: none; } }
+@media (max-width: 560px) { .dba-hero pre { font-size: .66rem; height: 260px; } }

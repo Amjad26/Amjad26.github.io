@@ -1,0 +1,1 @@
+{"stmts":[{"sql":"SELECT ssn FROM students\nMINUS\nSELECT ssn FROM enrollments;","ran":"SELECT ssn FROM students EXCEPT SELECT ssn FROM enrollments","cols":["SSN"],"rows":[["104"],["105"]],"more":false,"types":["CHAR(3)"]}],"setup":"PRAGMA foreign_keys = ON;"}

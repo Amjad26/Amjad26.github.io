@@ -1,0 +1,1 @@
+{"stmts":[{"sql":"select snum from students\nminus\nselect snum from enrollments;","ran":"SELECT snum FROM students EXCEPT SELECT snum FROM enrollments","cols":["SNUM"],"rows":[["106"]],"more":false,"types":["CHAR(3)"]}],"setup":"PRAGMA foreign_keys = ON;"}

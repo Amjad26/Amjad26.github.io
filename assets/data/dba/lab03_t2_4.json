@@ -1,0 +1,1 @@
+{"stmts":[{"sql":"SELECT city FROM s\nINTERSECT\nSELECT city FROM p;","ran":"SELECT city FROM s INTERSECT SELECT city FROM p","cols":["CITY"],"rows":[["Karachi"],["Lahore"]],"more":false,"types":["VARCHAR2(10)"]}],"setup":"PRAGMA foreign_keys = ON;"}

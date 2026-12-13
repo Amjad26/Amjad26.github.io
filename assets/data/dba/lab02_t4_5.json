@@ -1,0 +1,1 @@
+{"stmts":[{"sql":"SELECT emp_code FROM employees\nMINUS\nSELECT emp_code FROM benefits;","ran":"SELECT emp_code FROM employees EXCEPT SELECT emp_code FROM benefits","cols":["EMP_CODE"],"rows":[["14"]],"more":false,"types":["NUMBER(3)"]}],"setup":"PRAGMA foreign_keys = ON;"}

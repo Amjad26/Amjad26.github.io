@@ -1,0 +1,1 @@
+{"stmts":[{"sql":"select snum, sname from eng\nminus\nselect snum, sname from mgt;","ran":"SELECT snum, sname FROM eng EXCEPT SELECT snum, sname FROM mgt","cols":["SNUM","SNAME"],"rows":[["101","Ali"],["103","Fahad"]],"more":false,"types":["CHAR(3)","VARCHAR2(10)"]}],"setup":"PRAGMA foreign_keys = ON;"}

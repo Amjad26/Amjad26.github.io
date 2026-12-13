@@ -1,0 +1,1 @@
+{"stmts":[{"sql":"select snum from enrollments where cnum = 'IS300'\nintersect\nselect snum from enrollments where cnum = 'IS385';","ran":"SELECT snum FROM enrollments WHERE cnum = 'IS300' INTERSECT SELECT snum FROM enrollments WHERE cnum = 'IS385'","cols":["SNUM"],"rows":[["103"]],"more":false,"types":["CHAR(3)"]}],"setup":"PRAGMA foreign_keys = ON;"}

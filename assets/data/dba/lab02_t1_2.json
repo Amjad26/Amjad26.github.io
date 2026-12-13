@@ -1,0 +1,1 @@
+{"stmts":[{"sql":"SELECT * FROM business\nINTERSECT\nSELECT * FROM engineering;","ran":"SELECT * FROM business INTERSECT SELECT * FROM engineering","cols":["SSN","SNAME","PHONE","STATUS"],"rows":[["333","Fatima","042-333-3333","Freshman"]],"more":false,"types":["CHAR(3)","VARCHAR2(10)","CHAR(12)","VARCHAR2(10)"]}],"setup":"PRAGMA foreign_keys = ON;"}
