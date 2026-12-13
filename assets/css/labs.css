@@ -515,3 +515,46 @@ pre.sol-out.sheet { border-style: dashed; }
 .bytes-row i:nth-child(2) { animation-delay: .08s } .bytes-row i:nth-child(3) { animation-delay: .16s } .bytes-row i:nth-child(4) { animation-delay: .24s } .bytes-row i:nth-child(5) { animation-delay: .32s } .bytes-row i:nth-child(6) { animation-delay: .4s } .bytes-row i:nth-child(7) { animation-delay: .48s } .bytes-row i:nth-child(8) { animation-delay: .56s }
 @media (prefers-reduced-motion: reduce) { .bytes-row i { animation: none; opacity: 1; } }
 .fx-svg .fx-doc { fill: var(--plain-bg); stroke: var(--plain); stroke-width: 1.5; }
+/* DSA hub hero */
+.obox .ds-bar rect { fill: var(--plain-bg); stroke: var(--plain); stroke-width: 1.5; transition: y .25s ease, height .25s ease, fill .2s; }
+.obox .ds-bar text { font: 600 13px var(--mono); text-anchor: middle; fill: var(--paper-dim); }
+.obox .ds-bar.ds-cmp rect { fill: var(--key-bg); stroke: var(--key); stroke-width: 2.4; }
+.obox .ds-bar.ds-swap rect { fill: var(--cipher-bg); stroke: var(--cipher); stroke-width: 2.4; }
+.obox .ds-bar.ds-done rect { fill: var(--accent-soft); stroke: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .obox .ds-bar rect { transition: none; } }
+/* DSA walkthrough drawings */
+.fx-svg .bar rect { fill: var(--plain-bg); stroke: var(--plain); stroke-width: 1.5; }
+.fx-svg .bar.k rect { fill: var(--key-bg); stroke: var(--key); stroke-width: 2.4; }
+.fx-svg .bar.c rect { fill: var(--cipher-bg); stroke: var(--cipher); stroke-width: 2.4; }
+.fx-svg .bar.done rect { fill: var(--accent-soft); stroke: var(--accent); }
+.fx-svg .bar.dim rect { opacity: .35; }
+.fx-svg .bar .bv { font: 700 11.5px var(--mono); text-anchor: middle; fill: var(--paper); }
+.fx-svg .ptr-l { font: 700 11px var(--mono); text-anchor: middle; fill: var(--key); }
+.fx-svg .ptr-l.p { fill: var(--plain); } .fx-svg .ptr-l.c { fill: var(--cipher); }
+.fx-svg .fx-box.empty rect { stroke-dasharray: 4 3; fill: none; }
+.fx-svg .fx-box .sep { stroke: var(--line); stroke-width: 1.2; }
+.fx-svg .fx-box .dot { fill: var(--key); }
+.fx-svg .ln-arrow { fill: none; stroke: var(--key); stroke-width: 1.8; }
+.fx-svg .ln-arrow.back { stroke: var(--cipher); }
+.fx-svg .t-edge { stroke: var(--paper-dim); stroke-width: 1.6; opacity: .7; }
+.fx-svg .t-node circle { fill: var(--ink); stroke: var(--paper-dim); stroke-width: 1.6; }
+.fx-svg .t-node text { font: 700 12px var(--mono); text-anchor: middle; dominant-baseline: middle; fill: var(--paper); }
+.fx-svg .t-node.on circle { fill: var(--key-bg); stroke: var(--key); stroke-width: 2.6; }
+.fx-svg .t-node.p circle, .fx-svg .t-node.fresh circle { fill: var(--plain-bg); stroke: var(--plain); stroke-width: 2.4; }
+.fx-svg .t-node.c circle { fill: var(--cipher-bg); stroke: var(--cipher); stroke-width: 2.4; }
+.fx-svg .t-node.done circle { fill: var(--accent-soft); stroke: var(--accent); }
+.fx-svg .t-node.dim { opacity: .4; }
+.fx-svg .t-ord { font: 700 10px var(--mono) !important; fill: var(--cipher) !important; }
+.fx-svg .t-note { font: 600 9.5px var(--mono) !important; fill: var(--paper-dim) !important; }
+.fx-svg .g-edge { stroke: var(--line); stroke-width: 2; }
+.fx-svg .g-edge.on { stroke: var(--accent); stroke-width: 3.2; }
+.fx-svg .g-head { fill: var(--paper-dim); }
+.fx-svg .g-w { font: 700 11px var(--mono); fill: var(--key); }
+.dsa-strip { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; font-family: var(--mono); margin: .2rem 0; }
+.dsa-strip .ds-t { font-size: .72rem; color: var(--paper-dim); min-width: 5.5rem; }
+.dsa-strip .ds-v { padding: .15rem .5rem; border-radius: 6px; border: 1px solid var(--line); font-weight: 700; font-size: .85rem; }
+.dsa-strip .ds-v.p { background: var(--plain-bg); color: var(--plain); border-color: var(--plain); }
+.dsa-strip .ds-v.k { background: var(--key-bg); color: var(--key); border-color: var(--key); }
+.dsa-strip .ds-v.c { background: var(--cipher-bg); color: var(--cipher); border-color: var(--cipher); }
+.dsa-strip .ds-e { font-size: .8rem; color: var(--paper-dim); font-style: italic; }
+.fx-svg .t-node.k circle { fill: var(--key-bg); stroke: var(--key); stroke-width: 1.8; stroke-dasharray: 4 3; }

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Structures and Algorithms Lab Manual: 16 Java Labs with Solutions</title>
+<meta name="description" content="Data Structures and Algorithms lab manual in Java: 16 labs and 57 programs with tested solutions and line-by-line replays, from time complexity, searching and sorting to linked lists, stacks, queues, binary search trees, AVL trees and graphs, each with an animated walkthrough.">
+<meta name="theme-color" content="#15202c">
+<meta name="keywords" content="Data Structures and Algorithms lab manual, DSA lab manual, data structures lab manual Java, DSA lab tasks with solutions, data structures in Java, sorting algorithms Java, linked list Java, stack and queue Java, binary search tree Java, AVL tree Java, BFS DFS Java, time complexity examples">
+<meta name="author" content="Muhammad Amjad Raza">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://amjad26.github.io/dsa/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Amjad Raza">
+<meta property="og:title" content="Data Structures and Algorithms Lab Manual: 16 Java Labs with Solutions">
+<meta property="og:description" content="Data Structures and Algorithms lab manual in Java: 16 labs and 57 programs with tested solutions and line-by-line replays, from time complexity, searching and sorting to linked lists, stacks, queues, binary search trees, AVL trees and graphs, each with an animated walkthrough.">
+<meta property="og:url" content="https://amjad26.github.io/dsa/">
+<meta property="og:image" content="https://amjad26.github.io/assets/img/amjad-raza.jpg">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Data Structures and Algorithms Lab", "alternateName": "DSA Lab Manual", "description": "Data Structures and Algorithms lab manual in Java: 16 labs and 57 programs with tested solutions and line-by-line replays, from time complexity, searching and sorting to linked lists, stacks, queues, binary search trees, AVL trees and graphs, each with an animated walkthrough.", "url": "https://amjad26.github.io/dsa/", "provider": {"@type": "Person", "name": "Muhammad Amjad Raza", "url": "https://amjad26.github.io/", "jobTitle": "Lecturer in Computer Science"}, "author": {"@type": "Person", "name": "Muhammad Amjad Raza", "url": "https://amjad26.github.io/", "jobTitle": "Lecturer in Computer Science"}, "inLanguage": "en", "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Blended", "courseWorkload": "PT32H"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "category": "Free"}, "hasPart": [{"@type": "LearningResource", "name": "Lab 01: Setting Up the Java Development Environment", "url": "https://amjad26.github.io/dsa/lab-01-java-setup.html"}, {"@type": "LearningResource", "name": "Lab 02: Java Overview", "url": "https://amjad26.github.io/dsa/lab-02-java-overview.html"}, {"@type": "LearningResource", "name": "Lab 03: Time Complexity and Asymptotic Notation", "url": "https://amjad26.github.io/dsa/lab-03-time-complexity.html"}, {"@type": "LearningResource", "name": "Lab 04: Arrays: Addressing, Searching and Sorting", "url": "https://amjad26.github.io/dsa/lab-04-array-addressing-sorting.html"}, {"@type": "LearningResource", "name": "Lab 05: Array Sorting", "url": "https://amjad26.github.io/dsa/lab-05-sorting.html"}, {"@type": "LearningResource", "name": "Lab 06: Array: Maximum and Minimum", "url": "https://amjad26.github.io/dsa/lab-06-maximum-minimum.html"}, {"@type": "LearningResource", "name": "Lab 07: 2D Arrays: Matrix Multiplication", "url": "https://amjad26.github.io/dsa/lab-07-matrix-multiplication.html"}, {"@type": "LearningResource", "name": "Lab 08: Linked List Implementation", "url": "https://amjad26.github.io/dsa/lab-08-linked-lists.html"}, {"@type": "LearningResource", "name": "Lab 09: Stacks and Queues Using Arrays", "url": "https://amjad26.github.io/dsa/lab-09-array-stacks-queues.html"}, {"@type": "LearningResource", "name": "Lab 10: Stacks and Queues Using Linked Lists", "url": "https://amjad26.github.io/dsa/lab-10-linked-stacks-queues.html"}, {"@type": "LearningResource", "name": "Lab 11: Stack Applications", "url": "https://amjad26.github.io/dsa/lab-11-stack-applications.html"}, {"@type": "LearningResource", "name": "Lab 12: Recurrences", "url": "https://amjad26.github.io/dsa/lab-12-recurrences.html"}, {"@type": "LearningResource", "name": "Lab 13: Binary Trees", "url": "https://amjad26.github.io/dsa/lab-13-binary-trees.html"}, {"@type": "LearningResource", "name": "Lab 14: Binary Search Trees", "url": "https://amjad26.github.io/dsa/lab-14-binary-search-trees.html"}, {"@type": "LearningResource", "name": "Lab 15: AVL Trees", "url": "https://amjad26.github.io/dsa/lab-15-avl-trees.html"}, {"@type": "LearningResource", "name": "Lab 16: Graphs", "url": "https://amjad26.github.io/dsa/lab-16-graphs.html"}]}</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/labs.css">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+</head>
+<body class="labs">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><svg class="logo" width="30" height="30" viewBox="0 0 512 509" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M129.5 491.5C126.8 488.9 126.2 484.4 128.2 481.8C128.9 481.0 135.6 475.1 143.0 468.8C158.0 456.0 161.6 452.0 165.8 443.4C170.2 434.6 171.3 428.9 171.4 416.3L171.5 405.0L113.0 405.0C80.8 405.0 51.6 404.6 48.1 404.0C34.8 402.1 23.7 394.0 18.2 382.2L15.5 376.5L15.5 235.5C15.5 101.0 15.6 94.3 17.3 90.0C21.7 79.3 31.2 70.7 41.9 67.6C46.0 66.4 52.0 66.0 65.2 66.0L83.0 66.0L83.0 52.2C83.0 32.1 86.1 25.1 98.1 18.5L103.5 15.5L189.4 15.2C286.6 14.9 282.0 14.6 290.8 22.5C298.6 29.6 300.4 34.6 300.8 51.8L301.2 66.0L383.0 66.0C460.3 66.0 465.2 66.1 470.9 67.9C478.6 70.3 485.8 75.6 490.3 82.2C497.5 92.8 497.1 83.1 496.8 237.6L496.5 376.5L493.3 383.0C491.6 386.6 488.6 391.0 486.7 392.9L483.2 396.2L484.8 399.9C485.7 402.0 486.4 406.5 486.4 410.5C486.5 419.7 483.5 426.5 476.9 432.4C471.0 437.7 464.8 440.0 456.4 440.0C445.9 440.0 440.4 436.3 425.2 419.2L412.5 404.8L376.5 404.9L340.5 404.9L340.2 412.1C340.0 416.1 340.4 422.4 341.0 426.2C343.6 443.4 349.0 451.6 368.3 468.2C376.1 474.9 383.1 481.0 383.8 481.9C385.8 484.3 385.2 488.9 382.5 491.5L380.1 494.0L256.0 494.0L131.9 494.0L129.5 491.5ZM356.0 478.5C356.0 478.2 352.4 474.6 348.0 470.4C331.7 454.8 325.0 438.5 325.0 414.3C325.0 409.1 324.6 405.0 324.0 404.8C323.5 404.6 292.4 404.6 255.0 404.8L187.0 405.0L187.0 414.3C187.0 438.4 180.4 454.6 164.2 470.1C159.7 474.5 156.0 478.3 156.0 478.5C156.0 478.8 201.0 479.0 256.0 479.0C311.0 479.0 356.0 478.8 356.0 478.5ZM464.8 423.0C471.2 419.1 473.4 409.6 469.5 403.4C468.7 402.2 453.9 388.8 436.5 373.5L405.0 345.8L398.6 352.1L392.3 358.5L419.5 389.5C434.5 406.6 448.2 421.5 450.0 422.8C454.2 425.6 460.3 425.7 464.8 423.0ZM398.0 388.5C398.0 387.7 379.8 367.0 379.1 367.0C378.9 367.0 375.8 368.2 372.2 369.6C350.2 378.4 324.6 376.2 303.5 363.8C299.7 361.5 293.0 356.1 288.6 351.8L280.8 344.0L165.0 344.0L49.1 344.0L47.1 341.4C45.0 338.7 45.0 338.6 45.0 219.8L45.0 100.9L47.5 98.5C49.9 96.0 50.2 96.0 66.5 96.0L83.0 96.0L83.0 88.5L83.0 81.0L66.4 81.0C56.2 81.0 48.1 81.5 45.6 82.2C40.2 83.8 32.8 91.2 31.2 96.6C29.7 101.9 29.4 367.5 31.0 372.9C32.6 378.7 36.9 383.8 42.3 386.5L47.4 389.0L222.7 389.0C319.1 389.0 398.0 388.8 398.0 388.5ZM477.8 379.5C479.1 377.7 480.5 374.8 481.0 372.9C482.6 367.5 482.3 101.8 480.8 96.6C479.2 91.2 471.8 83.8 466.4 82.2C463.3 81.3 442.3 81.0 381.6 81.0L301.0 81.0L301.0 88.5L301.0 96.0L381.5 96.0L462.1 96.0L464.5 98.5L467.0 100.9L467.0 219.8C467.0 338.3 467.0 338.7 464.9 341.3L462.9 344.0L444.7 344.2L426.5 344.5L449.5 364.6C474.4 386.5 473.4 386.0 477.8 379.5ZM238.6 372.9C235.3 370.3 235.0 365.0 238.0 362.0C239.8 360.2 241.3 360.0 256.0 360.0C270.7 360.0 272.2 360.2 274.0 362.0C275.2 363.2 276.0 365.3 276.0 367.2C276.0 374.1 273.5 375.0 255.7 375.0C242.6 375.0 241.0 374.8 238.6 372.9ZM356.5 358.5C377.4 354.1 395.6 338.2 402.7 317.8C406.2 308.1 407.0 292.4 404.6 283.0C399.6 263.6 387.3 248.6 369.7 240.5C360.6 236.3 354.1 235.0 343.2 235.0C326.2 235.0 312.3 240.8 299.9 253.0C281.0 271.6 275.9 299.3 286.8 323.1C299.0 349.7 328.0 364.5 356.5 358.5ZM336.0 345.3C328.0 344.1 314.2 337.2 309.7 332.2C305.0 327.0 307.9 319.0 314.5 319.0C316.9 319.0 319.1 320.1 322.6 323.0C330.3 329.3 340.3 331.9 349.6 330.0C356.6 328.5 360.1 326.9 365.7 322.4C370.5 318.5 375.0 318.0 378.0 321.0C381.0 324.0 380.6 328.4 376.8 332.5C367.7 342.2 350.4 347.6 336.0 345.3ZM272.0 328.2C272.0 327.8 271.1 325.0 270.1 321.9C266.9 312.9 265.7 303.4 266.3 292.5C268.3 258.8 291.7 230.4 324.5 221.9C334.7 219.3 351.5 219.1 361.5 221.5C389.8 228.3 411.7 249.9 419.0 278.5C422.6 292.4 421.5 312.7 416.5 324.6C415.7 326.6 415.0 328.4 415.0 328.6C415.0 328.8 423.3 329.0 433.5 329.0L452.0 329.0L452.0 220.0L452.0 111.0L376.5 111.0L301.1 111.0L300.8 161.3C300.5 218.0 300.9 215.0 292.5 223.9C289.3 227.4 286.1 229.6 282.4 231.0C277.1 233.0 274.9 233.0 191.6 233.0C94.3 233.0 100.4 233.5 91.4 224.6C82.8 216.0 83.0 217.2 83.0 160.3L83.0 111.0L71.5 111.0L60.0 111.0L60.0 220.0L60.0 329.0L166.0 329.0C224.3 329.0 272.0 328.6 272.0 328.2ZM85.5 300.5C82.4 297.5 82.2 292.8 85.0 290.0C87.0 288.0 88.3 288.0 163.4 288.0L239.9 288.0L241.9 290.6C245.3 294.9 244.5 299.2 239.9 301.5C237.5 302.8 226.0 303.0 162.5 303.0L87.9 303.0L85.5 300.5ZM88.0 268.7C83.9 267.3 82.1 263.5 83.6 259.3C85.4 254.1 86.2 254.0 130.2 254.2C170.7 254.5 171.0 254.5 173.1 256.7C176.0 259.6 176.0 264.4 173.1 267.3C171.0 269.5 170.7 269.5 131.2 269.7C102.5 269.8 90.5 269.6 88.0 268.7ZM277.9 216.2C279.8 215.3 282.3 213.2 283.4 211.7C285.5 208.9 285.5 208.2 285.5 125.2C285.5 33.6 285.7 37.1 279.6 32.7L276.5 30.5L194.0 30.2C139.5 30.0 110.3 30.2 108.0 30.9C106.0 31.5 103.1 33.3 101.5 35.0L98.5 38.1L98.2 123.2C98.0 207.0 98.0 208.3 100.0 211.5C104.2 218.3 99.6 218.0 191.5 218.0C268.6 218.0 274.7 217.9 277.9 216.2ZM319.0 205.0C317.9 203.9 316.8 202.0 316.5 200.8C316.2 199.5 316.0 183.1 316.2 164.4C316.5 132.4 316.6 130.1 318.4 128.1C321.0 125.2 327.0 125.2 329.6 128.1C331.4 130.1 331.5 132.4 331.8 161.1L332.1 192.0L381.1 192.0L430.1 192.0L432.5 194.5C433.9 195.8 435.0 198.1 435.0 199.5C435.0 200.9 433.9 203.2 432.5 204.5L430.1 207.0L375.5 207.0C322.6 207.0 320.9 206.9 319.0 205.0ZM146.5 200.5C144.3 198.3 144.0 197.3 144.0 190.1L144.0 182.1L139.0 177.0L133.9 172.0L126.1 172.0C116.6 172.0 113.0 170.0 113.0 164.6C113.0 159.4 116.3 157.0 123.8 157.0L130.0 157.0L130.0 151.0L130.0 145.0L123.7 145.0C118.4 145.0 117.0 144.6 115.2 142.7C112.3 139.6 112.3 135.0 115.3 132.2C117.2 130.4 118.8 130.0 123.8 130.0L130.0 130.0L130.0 124.0L130.0 118.0L123.7 118.0C118.4 118.0 117.0 117.6 115.2 115.7C112.3 112.6 112.4 108.5 115.5 105.5C117.5 103.4 118.9 103.0 124.0 103.0L130.0 103.0L130.0 97.0L130.0 91.0L123.5 91.0C118.3 91.0 116.6 90.6 115.0 89.0C112.5 86.5 112.4 81.9 114.9 78.9C116.6 76.8 117.8 76.5 125.6 76.1L134.3 75.8L139.2 70.9L144.0 66.1L144.0 58.0C144.0 50.7 144.3 49.7 146.5 47.5C147.8 46.1 150.1 45.0 151.5 45.0C152.9 45.0 155.2 46.1 156.5 47.5C158.7 49.6 159.0 50.8 159.0 56.5L159.0 63.1L164.8 62.8L170.5 62.5L170.8 55.8C171.1 49.9 171.4 48.8 173.8 47.0C175.7 45.4 177.3 45.0 179.5 45.4C184.3 46.4 186.0 49.3 186.0 56.7L186.0 63.1L191.8 62.8L197.5 62.5L197.8 55.8C198.1 49.9 198.4 48.8 200.7 47.0C203.6 44.7 204.9 44.6 208.3 46.1C211.6 47.6 213.0 51.0 213.0 57.6L213.0 63.1L218.8 62.8L224.5 62.5L224.8 55.8C225.1 49.9 225.4 48.8 227.7 47.0C231.2 44.3 233.6 44.5 237.1 47.9C239.8 50.7 240.0 51.3 240.0 58.8L240.0 66.7L244.6 71.4L249.3 76.0L257.2 76.0C264.7 76.0 265.3 76.2 268.2 79.0C270.6 81.5 271.1 82.6 270.5 84.8C269.3 89.7 267.3 90.9 260.1 91.2L253.5 91.5L253.2 97.2L252.9 103.0L258.4 103.0C265.2 103.0 268.5 104.4 270.0 107.9C271.3 111.2 270.0 115.4 267.1 116.9C266.0 117.5 262.4 118.0 259.1 118.0L253.0 118.0L253.0 124.0L253.0 130.0L259.1 130.0C266.3 130.0 268.3 130.9 269.9 134.9C270.9 137.3 270.9 138.3 269.6 140.8C267.7 144.5 266.4 145.0 258.9 145.0L253.0 145.0L253.0 151.0L253.0 157.0L259.1 157.0C266.3 157.0 268.3 157.9 269.9 161.9C270.9 164.2 270.9 165.3 269.9 167.2C267.8 171.2 265.9 171.9 257.3 172.0L249.1 172.0L244.6 176.8C240.1 181.5 240.0 181.5 240.0 188.8C240.0 193.2 239.4 197.2 238.5 198.9C236.1 203.6 231.7 204.3 227.5 200.7C225.1 198.7 224.8 197.6 224.7 192.0L224.5 185.5L218.8 185.2L213.0 184.9L213.0 190.5C213.0 201.4 207.3 206.2 200.7 201.0C198.4 199.2 198.1 198.1 197.8 192.2L197.5 185.5L191.8 185.2L186.0 184.9L186.0 191.5C186.0 197.2 185.7 198.4 183.5 200.5C180.6 203.5 177.1 203.7 173.7 201.0C171.4 199.2 171.1 198.1 170.8 192.2L170.5 185.5L165.0 185.5L159.5 185.5L159.0 192.3C158.6 198.0 158.1 199.5 156.1 201.1C152.9 203.7 149.4 203.5 146.5 200.5ZM346.3 176.2C343.4 175.8 341.0 172.3 341.0 168.6C341.0 166.3 342.9 163.8 350.2 156.4C358.3 148.1 359.8 147.0 362.9 147.0C365.7 147.0 367.3 147.9 370.7 151.2L375.0 155.4L382.8 147.7C388.9 141.6 391.3 139.9 393.6 139.8C396.6 139.7 402.0 142.5 402.0 144.1C402.0 146.3 404.8 144.5 411.1 138.5C416.2 133.6 418.5 132.0 420.7 132.0C426.8 132.0 430.3 137.5 427.6 142.8C426.8 144.3 421.9 149.7 416.7 154.8C405.7 165.5 403.6 166.2 397.5 160.8L393.9 157.7L386.2 165.3C379.6 171.9 378.0 173.0 375.0 173.0C372.3 173.0 370.7 172.1 367.5 169.0L363.4 164.9L357.8 170.3C352.1 175.8 350.2 176.8 346.3 176.2ZM231.6 168.1C237.8 164.3 238.0 163.0 238.0 124.0C238.0 84.9 237.9 83.9 231.5 80.0C228.4 78.1 226.6 78.0 191.9 78.0C141.4 78.0 145.6 74.3 145.3 119.5C144.9 160.0 145.1 161.3 150.0 166.2L153.8 170.0L191.1 170.0C225.9 170.0 228.7 169.9 231.6 168.1ZM162.9 153.1C160.5 151.2 160.5 151.0 160.2 127.4C159.8 101.4 160.1 97.9 163.1 94.9C164.9 93.1 166.6 93.0 191.5 93.0L218.1 93.0L220.5 95.5L223.0 97.9L223.0 123.8C223.0 148.5 222.9 149.9 220.9 152.4L218.9 155.0L192.0 155.0C167.1 155.0 165.1 154.9 162.9 153.1ZM208.0 124.0L208.0 108.0L192.0 108.0L176.0 108.0L176.0 124.0L176.0 140.0L192.0 140.0L208.0 140.0L208.0 124.0Z"/></svg><span>Amjad Raza</span> <small>Data Structures and Algorithms Labs</small></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../#research">Research</a>
+      <a href="../#experience">Experience</a>
+      <a href="../#collab">Teaching</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+    <div class="labsmenu "><button type="button" class="lm-btn" aria-expanded="false" aria-haspopup="true"><svg class="lm-grid" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" opacity=".55"/></svg>Labs<svg class="lm-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="lm-panel" role="menu"><div class="lm-head"><span class="lm-title">Interactive lab manuals</span><span class="lm-count">4 subjects</span></div><a class="lm-item" role="menuitem" href="../dsa/" aria-current="page"><span class="lm-ic" style="--c1:#2f6fd6;--c2:#7b5cd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="13" width="3.5" height="7" rx="1"/><rect x="10.25" y="8" width="3.5" height="12" rx="1"/><rect x="16.5" y="4" width="3.5" height="16" rx="1"/></svg></span><span class="lm-txt"><b>Data Structures and Algorithms Labs</b><small>Sorting, linked lists, stacks, queues, trees and graphs in Java, animated step by step.</small><span class="lm-chips"><i>16 labs</i><i>Java</i><i>57 solutions</i></span></span><span class="lm-go" aria-hidden="true">→</span></a><a class="lm-item" role="menuitem" href="../pf/"><span class="lm-ic" style="--c1:#d97a1e;--c2:#e0b13c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m15 15 3 3-3 3"/></svg></span><span class="lm-txt"><b>Programming Fundamentals Labs</b><small>Your first C++ programs: variables, if-else, switch, loops, arrays, functions, files and pointers.</small><span class="lm-chips"><i>11 labs</i><i>C++</i><i>75 solutions</i></span></span><span class="lm-go" aria-hidden="true">→</span></a><a class="lm-item" role="menuitem" href="../oop/"><span class="lm-ic" style="--c1:#0e8a7c;--c2:#3b82c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7 3.5 12 8 17M16 7l4.5 5-4.5 5M13.5 5l-3 14"/></svg></span><span class="lm-txt"><b>Object Oriented Programming Labs</b><small>Classes, inheritance, polymorphism, templates and files, traced line by line.</small><span class="lm-chips"><i>13 labs</i><i>C++</i><i>98 solutions</i></span></span><span class="lm-go" aria-hidden="true">→</span></a><a class="lm-item" role="menuitem" href="../labs/"><span class="lm-ic" style="--c1:#6a4cc2;--c2:#c2559a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="lm-txt"><b>Information Security Labs</b><small>Ciphers, DES, RSA, Diffie–Hellman, Wireshark, firewalls and media encryption.</small><span class="lm-chips"><i>14 labs</i><i>Python</i><i>runs in browser</i></span></span><span class="lm-go" aria-hidden="true">→</span></a><p class="lm-more"><span aria-hidden="true">✦</span> More computer science lab manuals are on the way.</p></div></div>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Switch theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+<section class="lhero">
+  <canvas class="bytes" id="bytes" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <span class="lbadge">
+        <svg class="flag" viewBox="0 0 26 18" aria-hidden="true"><rect width="26" height="18" rx="3" fill="var(--accent)"/><path d="M6 13V9M10 13V6M14 13V8M18 13V4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="mono-label"><b>Data Structures and Algorithms Lab Manual</b> · 16 Java labs</span>
+      </span>
+      <h1>Watch the data <span class="l2">move.</span></h1>
+      <p class="lede">Every sort, stack, list, tree and graph in the lab manual, animated step by step. Change the input and watch the algorithm adapt, then compare your code with a tested Java solution and replay it line by line.</p>
+      <p class="lede2">57 programs, from time complexity to AVL trees and graphs. Open to everyone.</p>
+      <div class="actions">
+        <a class="btn" href="#labs">Explore the labs →</a>
+        <a class="btn ghost" href="lab-05-sorting.html#walkthrough">Watch a sort</a>
+      </div>
+      <ul class="pills"><li>Free</li><li>Java</li><li>Tested solutions</li></ul>
+    </div>
+    <div class="cbox obox">
+      <svg viewBox="0 0 560 450" role="img" aria-labelledby="dsT">
+        <title id="dsT">Bubble sort running on a row of bars: the two bars being compared are highlighted and swapped when out of order; sorted bars turn green.</title>
+        <g id="dsBars"></g>
+        <text x="280" y="412" class="ocon" id="dsMsg">compare a[0] and a[1]</text>
+      </svg>
+      <div class="cbox-ctl"><button type="button" class="btn ghost small" id="dsPlay" aria-pressed="true">Pause</button><button type="button" class="btn ghost small" id="dsNew">New numbers</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="lsec" id="labs">
+  <div class="wrap">
+    <div class="lsec-head">
+      <h2>The labs</h2>
+      <p>Sixteen labs in five parts. Each one opens with an animated walkthrough of its main data structure or algorithm, explains the ideas, and gives every program from the lab manual with a tested solution.</p>
+    </div>
+    <div class="part-row"><h3>Getting started</h3><p>Set up Java, practise the language and measure how fast code runs.</p></div>
+<div class="lcards"><article class="lcard">
+  <div class="lcard-top"><span class="mono-label">Lab 01</span><span class="level">Beginner</span></div>
+  <a class="art" href="lab-01-java-setup.html" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 480 196" role="img" aria-hidden="true"><rect x="30" y="70" width="110" height="50" rx="8" class="a-box"/><text x="85.0" y="85" class="" style="font-weight:700">Hello.java</text><path d="M144 95L186 95" class="a-line" stroke-width="1.6"/><path d="M177.9 98.9L186 95L177.9 91.1" class="a-line" stroke-width="1.6" fill="none"/><rect x="190" y="70" width="100" height="50" rx="8" class="f-kb s-k"/><text x="240.0" y="85" class="a-k" style="font-weight:700">javac</text><path d="M294 95L336 95" class="a-line" stroke-width="1.6"/><path d="M327.9 98.9L336 95L327.9 91.1" class="a-line" stroke-width="1.6" fill="none"/><rect x="340" y="70" width="110" height="50" rx="8" class="f-pb s-p"/><text x="395.0" y="85" class="a-p" style="font-weight:700">Hello.class</text><text x="395" y="150" class="t-dim" style="font-size:11px">java Hello</text></svg></a>
+  <h3><a href="lab-01-java-setup.html">Setting Up the Java Development Environment</a></h3>
+  <p class="tag">javac, java and PATH</p>
+  <p class="blurb">Install the JDK, set the PATH and CLASSPATH variables, and compile and run your first Java program from the command line.</p>
+  <div class="cols">
+    <div><span class="mono-label">You will learn</span><ul><li>Install the JDK</li><li>Set PATH and CLASSPATH</li><li>Compile and run from the command line</li></ul></div>
+    <div><span class="mono-label">Key ideas</span><div class="chips"><span>JDK</span><span>javac</span><span>java</span><span>PATH</span><span>CLASSPATH</span></div></div>
+  </div>
+  <div class="lcard-foot"><span class="mono-label"><b>1</b> task with solutions</span><a class="btn" href="lab-01-java-setup.html">Launch lab →</a></div>
+</article>
+<article class="lcard">
+  <div class="lcard-top"><span class="mono-label">Lab 02</span><span class="level">Beginner</span></div>
+  <a class="art" href="lab-02-java-overview.html" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 480 196" role="img" aria-hidden="true"><path d="M240 30L150 76" class="a-line" stroke-width="1.6"/><path d="M240 30L330 76" class="a-line" stroke-width="1.6"/><path d="M150 90L100 136" class="a-line" stroke-width="1.6"/><path d="M150 90L200 136" class="a-line" stroke-width="1.6"/><path d="M330 90L290 136" class="a-line" stroke-width="1.6"/><path d="M330 90L380 136" class="a-line" stroke-width="1.6"/><rect x="214" y="16" width="52" height="28" rx="14" class="f-pb s-p" stroke-width="1.5"/><text x="240" y="30" class="a-p">f(5)</text><rect x="124" y="76" width="52" height="28" rx="14" class="a-box" stroke-width="1.5"/><text x="150" y="90" class="">f(4)</text><rect x="304" y="76" width="52" height="28" rx="14" class="a-box" stroke-width="1.5"/><text x="330" y="90" class="">f(3)</text><rect x="74" y="136" width="52" height="28" rx="14" class="a-box" stroke-width="1.5"/><text x="100" y="150" class="">f(3)</text><rect x="174" y="136" width="52" height="28" rx="14" class="a-box" stroke-width="1.5"/><text x="200" y="150" class="">f(2)</text><rect x="264" y="136" width="52" height="28" rx="14" class="a-box" stroke-width="1.5"/><text x="290" y="150" class="">f(2)</text><rect x="354" y="136" width="52" height="28" rx="14" class="a-box" stroke-width="1.5"/><text x="380" y="150" class="">f(1)</text></svg></a>
+  <h3><a href="lab-02-java-overview.html">Java Overview</a></h3>
+  <p class="tag">Java warm-up</p>
+  <p class="blurb">Practise the Java you need for data structures: loops and recursion, strings, arrays, matrices, tokenizers and files.</p>
+  <div class="cols">
+    <div><span class="mono-label">You will learn</span><ul><li>Iterative and recursive methods</li><li>Strings and string arrays</li><li>Matrices, tokenizers and files</li></ul></div>
+    <div><span class="mono-label">Key ideas</span><div class="chips"><span>recursion</span><span>String</span><span>StringTokenizer</span><span>File</span></div></div>
+  </div>
+  <div class="lcard-foot"><span class="mono-label"><b>7</b> tasks with solutions</span><a class="btn" href="lab-02-java-overview.html">Launch lab →</a></div>
+</article>
+<article class="lcard">
+  <div class="lcard-top"><span class="mono-label">Lab 03</span><span class="level">Intermediate</span></div>
+  <a class="art" href="lab-03-time-complexity.html" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 480 196" role="img" aria-hidden="true"><path d="M60 170H440M60 170V20" class="a-line"/><path d="M60 168 C 200 160 300 150 440 140" class="a-line s-p" stroke-width="2"/><path d="M60 168 C 160 160 260 110 330 20" class="a-line s-c" stroke-width="2"/><path d="M60 168 C 160 150 300 145 440 135" class="a-line s-k" stroke-width="2" stroke-dasharray="4 3"/><text x="440" y="126" class="a-p" style="text-anchor:end;font-size:11px">n</text><text x="340" y="22" class="a-c" style="text-anchor:start;font-size:11px">n²</text><text x="440" y="160" class="a-k" style="text-anchor:end;font-size:11px">log n</text></svg></a>
+  <h3><a href="lab-03-time-complexity.html">Time Complexity and Asymptotic Notation</a></h3>
+  <p class="tag">How fast does it grow?</p>
+  <p class="blurb">Count the instructions a loop executes, write T(n), and prove Θ bounds by finding the constants c1, c2 and n0.</p>
+  <div class="cols">
+    <div><span class="mono-label">You will learn</span><ul><li>Count executed instructions</li><li>Write T(n) for loops</li><li>Prove Θ bounds</li></ul></div>
+    <div><span class="mono-label">Key ideas</span><div class="chips"><span>T(n)</span><span>O(log n)</span><span>Θ(n²)</span><span>c1, c2, n0</span></div></div>
+  </div>
+  <div class="lcard-foot"><span class="mono-label"><b>7</b> tasks with solutions</span><a class="btn" href="lab-03-time-complexity.html">Launch lab →</a></div>
+</article>
+</div>
+<div class="part-row"><h3>Arrays, searching and sorting</h3><p>Address arrays in memory, search them and sort them nine ways.</p></div>
+<div class="lcards"><article class="lcard">
+  <div class="lcard-top"><span class="mono-label">Lab 04</span><span class="level">Intermediate</span></div>
+  <a class="art" href="lab-04-array-addressing-sorting.html" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 480 196" role="img" aria-hidden="true"><rect x="40" y="30" width="40" height="34" rx="6" class="a-box" stroke-width="1.5"/><text x="60.0" y="47" class="">0</text><rect x="86" y="30" width="40" height="34" rx="6" class="a-box" stroke-width="1.5"/><text x="106.0" y="47" class="">1</text><rect x="132" y="30" width="40" height="34" rx="6" class="a-box" stroke-width="1.5"/><text x="152.0" y="47" class="">2</text><rect x="40" y="70" width="40" height="34" rx="6" class="f-pb s-p" stroke-width="1.5"/><text x="60.0" y="87" class="a-p">3</text><rect x="86" y="70" width="40" height="34" rx="6" class="f-pb s-p" stroke-width="1.5"/><text x="106.0" y="87" class="a-p">4</text><rect x="132" y="70" width="40" height="34" rx="6" class="f-pb s-p" stroke-width="1.5"/><text x="152.0" y="87" class="a-p">5</text><rect x="40" y="110" width="40" height="34" rx="6" class="a-box" stroke-width="1.5"/><text x="60.0" y="127" class="">6</text><rect x="86" y="110" width="40" height="34" rx="6" class="a-box" stroke-width="1.5"/><text x="106.0" y="127" class="">7</text><rect x="132" y="110" width="40" height="34" rx="6" class="a-box" stroke-width="1.5"/><text x="152.0" y="127" class="">8</text><path d="M200 85L236 85" class="a-line" stroke-width="1.6"/><path d="M227.9 88.9L236 85L227.9 81.1" class="a-line" stroke-width="1.6" fill="none"/><rect x="240" y="68" width="30" height="34" rx="6" class="a-box" stroke-width="1.5"/><text x="255.0" y="85" class="">0</text><rect x="276" y="68" width="30" height="34" rx="6" class="a-box" stroke-width="1.5"/><text x="291.0" y="85" class="">1</text><rect x="312" y="68" width="30" height="34" rx="6" class="a-box" stroke-width="1.5"/><text x="327.0" y="85" class="">2</text><rect x="348" y="68" width="30" height="34" rx="6" class="f-pb s-p" stroke-width="1.5"/><text x="363.0" y="85" class="a-p">3</text><rect x="384" y="68" width="30" height="34" rx="6" class="f-pb s-p" stroke-width="1.5"/><text x="399.0" y="85" class="a-p">4</text><rect x="420" y="68" width="30" height="34" rx="6" class="f-pb s-p" stroke-width="1.5"/><text x="435.0" y="85" class="a-p">5</text><text x="335" y="128" class="t-dim" style="font-size:11px">row major in memory</text></svg></a>
+  <h3><a href="lab-04-array-addressing-sorting.html">Arrays: Addressing, Searching and Sorting</a></h3>
+  <p class="tag">Where is arr[i]?</p>
+  <p class="blurb">Calculate where array elements sit in memory, trace bubble sort, reverse selection and quick sort, and search with linear and binary search.</p>
+  <div class="cols">
+    <div><span class="mono-label">You will learn</span><ul><li>Row and column major addressing</li><li>Trace bubble sort</li><li>Linear and binary search</li></ul></div>
+    <div><span class="mono-label">Key ideas</span><div class="chips"><span>base address</span><span>row major</span><span>binary search</span><span>quick sort</span></div></div>
+  </div>
+  <div class="lcard-foot"><span class="mono-label"><b>7</b> tasks with solutions</span><a class="btn" href="lab-04-array-addressing-sorting.html">Launch lab →</a></div>
+</article>
+<article class="lcard">
+  <div class="lcard-top"><span class="mono-label">Lab 05</span><span class="level">Intermediate</span></div>
+  <a class="art" href="lab-05-sorting.html" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 480 196" role="img" aria-hidden="true"><rect x="60" y="146" width="34" height="30" rx="4" class="f-pb s-p" stroke-width="1.5"/><rect x="106" y="116" width="34" height="60" rx="4" class="f-pb s-p" stroke-width="1.5"/><rect x="152" y="86" width="34" height="90" rx="4" class="f-pb s-p" stroke-width="1.5"/><rect x="198" y="56" width="34" height="120" rx="4" class="f-pb s-p" stroke-width="1.5"/><rect x="244" y="26" width="34" height="150" rx="4" class="f-cb s-c" stroke-width="1.5"/><rect x="290" y="101" width="34" height="75" rx="4" class="f-cb s-c" stroke-width="1.5"/><rect x="336" y="71" width="34" height="105" rx="4" class="f-pb s-p" stroke-width="1.5"/><rect x="382" y="131" width="34" height="45" rx="4" class="f-pb s-p" stroke-width="1.5"/><path d="M260 22 C 270 6 300 6 310 22" class="a-line s-c" stroke-width="1.6"/><text x="285" y="34" class="a-c" style="font-size:11px">swap</text></svg></a>
+  <h3><a href="lab-05-sorting.html">Array Sorting</a></h3>
+  <p class="tag">Nine ways to sort</p>
+  <p class="blurb">Bubble, selection, insertion, quick, merge, heap, radix and tree sort, each traced on a small array.</p>
+  <div class="cols">
+    <div><span class="mono-label">You will learn</span><ul><li>Bubble, selection, insertion</li><li>Quick, merge and heap sort</li><li>Radix and tree sort</li></ul></div>
+    <div><span class="mono-label">Key ideas</span><div class="chips"><span>O(n²)</span><span>O(n log n)</span><span>heap</span><span>radix</span></div></div>
+  </div>
+  <div class="lcard-foot"><span class="mono-label"><b>9</b> tasks with solutions</span><a class="btn" href="lab-05-sorting.html">Launch lab →</a></div>
+</article>
+<article class="lcard">
+  <div class="lcard-top"><span class="mono-label">Lab 06</span><span class="level">Beginner</span></div>
+  <a class="art" href="lab-06-maximum-minimum.html" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 480 196" role="img" aria-hidden="true"><rect x="40" y="80" width="50" height="34" rx="6" class="a-box" stroke-width="1.5"/><text x="65.0" y="97" class="">23</text><rect x="96" y="80" width="50" height="34" rx="6" class="a-box" stroke-width="1.5"/><text x="121.0" y="97" class="">2</text><rect x="152" y="80" width="50" height="34" rx="6" class="f-pb s-p" stroke-width="1.5"/><text x="177.0" y="97" class="a-p">41</text><rect x="208" y="80" width="50" height="34" rx="6" class="a-box" stroke-width="1.5"/><text x="233.0" y="97" class="">10</text><rect x="264" y="80" width="50" height="34" rx="6" class="f-cb s-c" stroke-width="1.5"/><text x="289.0" y="97" class="a-c">1</text><rect x="320" y="80" width="50" height="34" rx="6" class="a-box" stroke-width="1.5"/><text x="345.0" y="97" class="">19</text><rect x="376" y="80" width="50" height="34" rx="6" class="a-box" stroke-width="1.5"/><text x="401.0" y="97" class="">15</text><text x="161" y="66" class="a-p" style="font-size:11px">max</text><text x="257" y="134" class="a-c" style="font-size:11px">min</text></svg></a>
+  <h3><a href="lab-06-maximum-minimum.html">Array: Maximum and Minimum</a></h3>
+  <p class="tag">Smallest and largest</p>
+  <p class="blurb">Find the smallest and largest values of an array in one pass, returning both at once.</p>
+  <div class="cols">
+    <div><span class="mono-label">You will learn</span><ul><li>Scan an array once</li><li>Return two values together</li><li>Count comparisons</li></ul></div>
+    <div><span class="mono-label">Key ideas</span><div class="chips"><span>min</span><span>max</span><span>one pass</span></div></div>
+  </div>
+  <div class="lcard-foot"><span class="mono-label"><b>2</b> tasks with solutions</span><a class="btn" href="lab-06-maximum-minimum.html">Launch lab →</a></div>
+</article>
+<article class="lcard">
+  <div class="lcard-top"><span class="mono-label">Lab 07</span><span class="level">Intermediate</span></div>
+  <a class="art" href="lab-07-matrix-multiplication.html" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 480 196" role="img" aria-hidden="true"><rect x="30" y="50" width="34" height="34" rx="6" class="f-pb s-p" stroke-width="1.5"/><text x="47.0" y="67" class="a-p">2</text><rect x="70" y="50" width="34" height="34" rx="6" class="f-pb s-p" stroke-width="1.5"/><text x="87.0" y="67" class="a-p">3</text><rect x="110" y="50" width="34" height="34" rx="6" class="f-pb s-p" stroke-width="1.5"/><text x="127.0" y="67" class="a-p">4</text><text x="160" y="67" style="font-size:16px">×</text><rect x="180" y="20" width="34" height="34" rx="6" class="f-kb s-k" stroke-width="1.5"/><text x="197.0" y="37" class="a-k">5</text><rect x="180" y="58" width="34" height="34" rx="6" class="f-kb s-k" stroke-width="1.5"/><text x="197.0" y="75" class="a-k">4</text><rect x="180" y="96" width="34" height="34" rx="6" class="f-kb s-k" stroke-width="1.5"/><text x="197.0" y="113" class="a-k">3</text><text x="246" y="67" style="font-size:16px">=</text><rect x="270" y="50" width="50" height="34" rx="6" class="f-cb s-c" stroke-width="1.5"/><text x="295.0" y="67" class="a-c">34</text><text x="240" y="170" class="t-dim" style="font-size:11px">2·5 + 3·4 + 4·3 = 34</text></svg></a>
+  <h3><a href="lab-07-matrix-multiplication.html">2D Arrays: Matrix Multiplication</a></h3>
+  <p class="tag">Rows times columns</p>
+  <p class="blurb">Multiply a matrix by a scalar and by another matrix with three nested loops.</p>
+  <div class="cols">
+    <div><span class="mono-label">You will learn</span><ul><li>Scalar multiplication</li><li>Matrix multiplication</li><li>Three nested loops</li></ul></div>
+    <div><span class="mono-label">Key ideas</span><div class="chips"><span>m × n</span><span>dot product</span><span>c[i][j]</span></div></div>
+  </div>
+  <div class="lcard-foot"><span class="mono-label"><b>2</b> tasks with solutions</span><a class="btn" href="lab-07-matrix-multiplication.html">Launch lab →</a></div>
+</article>
+</div>
+<div class="part-row"><h3>Linked structures</h3><p>Lists, stacks and queues built from arrays and from linked nodes.</p></div>
+<div class="lcards"><article class="lcard">
+  <div class="lcard-top"><span class="mono-label">Lab 08</span><span class="level">Intermediate</span></div>
+  <a class="art" href="lab-08-linked-lists.html" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 480 196" role="img" aria-hidden="true"><rect x="30" y="80" width="56" height="34" rx="6" class="f-pb s-p" stroke-width="1.5"/><path d="M68 80V114" class="a-line"/><text x="49" y="97" class="a-p" style="font-weight:700">10</text><circle cx="77" cy="97" r="3" class="a-k"/><path d="M77 97L130 97" class="a-line s-k" stroke-width="1.6"/><path d="M121.9 100.9L130 97L121.9 93.1" class="a-line s-k" stroke-width="1.6" fill="none"/><rect x="134" y="80" width="56" height="34" rx="6" class="a-box" stroke-width="1.5"/><path d="M172 80V114" class="a-line"/><text x="153" y="97" class="" style="font-weight:700">20</text><circle cx="181" cy="97" r="3" class="a-k"/><path d="M181 97L234 97" class="a-line s-k" stroke-width="1.6"/><path d="M225.9 100.9L234 97L225.9 93.1" class="a-line s-k" stroke-width="1.6" fill="none"/><rect x="238" y="80" width="56" height="34" rx="6" class="a-box" stroke-width="1.5"/><path d="M276 80V114" class="a-line"/><text x="257" y="97" class="" style="font-weight:700">30</text><circle cx="285" cy="97" r="3" class="a-k"/><path d="M285 97L338 97" class="a-line s-k" stroke-width="1.6"/><path d="M329.9 100.9L338 97L329.9 93.1" class="a-line s-k" stroke-width="1.6" fill="none"/><rect x="342" y="80" width="56" height="34" rx="6" class="a-box" stroke-width="1.5"/><path d="M380 80V114" class="a-line"/><text x="361" y="97" class="" style="font-weight:700">40</text><circle cx="389" cy="97" r="3" class="a-k"/><path d="M398 97L448 97" class="a-line s-k" stroke-width="1.6"/><path d="M439.9 100.9L448 97L439.9 93.1" class="a-line s-k" stroke-width="1.6" fill="none"/><text x="455" y="97" class="t-dim" style="font-size:11px;text-anchor:start">null</text><text x="58" y="66" class="a-p" style="font-size:11px">start</text></svg></a>
+  <h3><a href="lab-08-linked-lists.html">Linked List Implementation</a></h3>
+  <p class="tag">Nodes and links</p>
+  <p class="blurb">Build singly, doubly and circular linked lists, and insert and delete at the start and the end of each.</p>
+  <div class="cols">
+    <div><span class="mono-label">You will learn</span><ul><li>Singly and doubly linked lists</li><li>Circular lists</li><li>Insert and delete at both ends</li></ul></div>
+    <div><span class="mono-label">Key ideas</span><div class="chips"><span>node</span><span>next</span><span>previous</span><span>circular</span></div></div>
+  </div>
+  <div class="lcard-foot"><span class="mono-label"><b>4</b> tasks with solutions</span><a class="btn" href="lab-08-linked-lists.html">Launch lab →</a></div>
+</article>
+<article class="lcard">
+  <div class="lcard-top"><span class="mono-label">Lab 09</span><span class="level">Intermediate</span></div>
+  <a class="art" href="lab-09-array-stacks-queues.html" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 480 196" role="img" aria-hidden="true"><rect x="60" y="130" width="80" height="32" rx="6" class="a-box" stroke-width="1.5"/><text x="100" y="146" class="">A</text><rect x="60" y="94" width="80" height="32" rx="6" class="a-box" stroke-width="1.5"/><text x="100" y="110" class="">B</text><rect x="60" y="58" width="80" height="32" rx="6" class="f-pb s-p" stroke-width="1.5"/><text x="100" y="74" class="a-p">C</text><text x="160" y="74" class="a-p" style="font-size:11px;text-anchor:start">← top</text><rect x="250" y="80" width="36" height="34" rx="6" class="f-kb s-k" stroke-width="1.5"/><text x="268.0" y="97" class="a-k">F</text><rect x="292" y="80" width="36" height="34" rx="6" class="a-box" stroke-width="1.5"/><text x="310.0" y="97" class="a-p"></text><rect x="334" y="80" width="36" height="34" rx="6" class="f-pb s-p" stroke-width="1.5"/><text x="352.0" y="97" class="a-p">C</text><rect x="376" y="80" width="36" height="34" rx="6" class="f-pb s-p" stroke-width="1.5"/><text x="394.0" y="97" class="a-p">D</text><rect x="418" y="80" width="36" height="34" rx="6" class="f-pb s-p" stroke-width="1.5"/><text x="436.0" y="97" class="a-p">E</text><text x="268" y="134" class="a-k" style="font-size:11px">rear</text><text x="352" y="134" class="a-p" style="font-size:11px">front</text></svg></a>
+  <h3><a href="lab-09-array-stacks-queues.html">Stacks and Queues Using Arrays</a></h3>
+  <p class="tag">LIFO and FIFO in an array</p>
+  <p class="blurb">Implement the Stack ADT (LIFO) and a circular Queue ADT (FIFO) on top of an array.</p>
+  <div class="cols">
+    <div><span class="mono-label">You will learn</span><ul><li>Stack ADT with an array</li><li>Circular queue</li><li>Full and empty tests</li></ul></div>
+    <div><span class="mono-label">Key ideas</span><div class="chips"><span>push</span><span>pop</span><span>front</span><span>rear</span></div></div>
+  </div>
+  <div class="lcard-foot"><span class="mono-label"><b>2</b> tasks with solutions</span><a class="btn" href="lab-09-array-stacks-queues.html">Launch lab →</a></div>
+</article>
+<article class="lcard">
+  <div class="lcard-top"><span class="mono-label">Lab 10</span><span class="level">Intermediate</span></div>
+  <a class="art" href="lab-10-linked-stacks-queues.html" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 480 196" role="img" aria-hidden="true"><text x="40" y="66" class="a-p" style="font-size:11px;text-anchor:start">top</text><rect x="30" y="80" width="56" height="34" rx="6" class="f-pb s-p" stroke-width="1.5"/><path d="M68 80V114" class="a-line"/><text x="49" y="97" class="a-p" style="font-weight:700">75</text><circle cx="77" cy="97" r="3" class="a-k"/><path d="M77 97L130 97" class="a-line s-k" stroke-width="1.6"/><path d="M121.9 100.9L130 97L121.9 93.1" class="a-line s-k" stroke-width="1.6" fill="none"/><rect x="134" y="80" width="56" height="34" rx="6" class="a-box" stroke-width="1.5"/><path d="M172 80V114" class="a-line"/><text x="153" y="97" class="" style="font-weight:700">70</text><circle cx="181" cy="97" r="3" class="a-k"/><path d="M181 97L234 97" class="a-line s-k" stroke-width="1.6"/><path d="M225.9 100.9L234 97L225.9 93.1" class="a-line s-k" stroke-width="1.6" fill="none"/><rect x="238" y="80" width="56" height="34" rx="6" class="a-box" stroke-width="1.5"/><path d="M276 80V114" class="a-line"/><text x="257" y="97" class="" style="font-weight:700">65</text><circle cx="285" cy="97" r="3" class="a-k"/><path d="M285 97L338 97" class="a-line s-k" stroke-width="1.6"/><path d="M329.9 100.9L338 97L329.9 93.1" class="a-line s-k" stroke-width="1.6" fill="none"/><rect x="342" y="80" width="56" height="34" rx="6" class="a-box" stroke-width="1.5"/><path d="M380 80V114" class="a-line"/><text x="361" y="97" class="" style="font-weight:700">35</text><circle cx="389" cy="97" r="3" class="a-k"/></svg></a>
+  <h3><a href="lab-10-linked-stacks-queues.html">Stacks and Queues Using Linked Lists</a></h3>
+  <p class="tag">Stacks and queues of nodes</p>
+  <p class="blurb">Implement a stack and a queue with singly linked nodes: no fixed size and no wasted space.</p>
+  <div class="cols">
+    <div><span class="mono-label">You will learn</span><ul><li>Linked stack</li><li>Linked queue</li><li>No fixed size</li></ul></div>
+    <div><span class="mono-label">Key ideas</span><div class="chips"><span>top</span><span>front</span><span>rear</span><span>garbage collector</span></div></div>
+  </div>
+  <div class="lcard-foot"><span class="mono-label"><b>2</b> tasks with solutions</span><a class="btn" href="lab-10-linked-stacks-queues.html">Launch lab →</a></div>
+</article>
+<article class="lcard">
+  <div class="lcard-top"><span class="mono-label">Lab 11</span><span class="level">Intermediate</span></div>
+  <a class="art" href="lab-11-stack-applications.html" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 480 196" role="img" aria-hidden="true"><text x="50" y="60" class="" style="font-size:16px">a</text><text x="80" y="60" class="a-k" style="font-size:16px">+</text><text x="110" y="60" class="" style="font-size:16px">b</text><text x="140" y="60" class="a-k" style="font-size:16px">*</text><text x="170" y="60" class="" style="font-size:16px">c</text><path d="M210 56L250 56" class="a-line" stroke-width="1.6"/><path d="M241.9 59.9L250 56L241.9 52.1" class="a-line" stroke-width="1.6" fill="none"/><text x="330" y="60" class="a-p" style="font-size:16px">a b c * +</text><rect x="200" y="150" width="50" height="28" rx="6" class="f-kb s-k" stroke-width="1.5"/><text x="225" y="164" class="a-k">+</text><rect x="200" y="118" width="50" height="28" rx="6" class="f-kb s-k" stroke-width="1.5"/><text x="225" y="132" class="a-k">*</text><text x="270" y="150" class="t-dim" style="font-size:11px;text-anchor:start">operator stack</text></svg></a>
+  <h3><a href="lab-11-stack-applications.html">Stack Applications</a></h3>
+  <p class="tag">Brackets without brackets</p>
+  <p class="blurb">Convert infix expressions to postfix with an operator stack, and evaluate postfix expressions with an operand stack.</p>
+  <div class="cols">
+    <div><span class="mono-label">You will learn</span><ul><li>Infix, postfix and prefix</li><li>Infix to postfix</li><li>Evaluate postfix</li></ul></div>
+    <div><span class="mono-label">Key ideas</span><div class="chips"><span>precedence</span><span>operator stack</span><span>a b +</span></div></div>
+  </div>
+  <div class="lcard-foot"><span class="mono-label"><b>2</b> tasks with solutions</span><a class="btn" href="lab-11-stack-applications.html">Launch lab →</a></div>
+</article>
+</div>
+<div class="part-row"><h3>Recursion and trees</h3><p>Recursive calls, binary trees, search trees and self-balancing AVL trees.</p></div>
+<div class="lcards"><article class="lcard">
+  <div class="lcard-top"><span class="mono-label">Lab 12</span><span class="level">Intermediate</span></div>
+  <a class="art" href="lab-12-recurrences.html" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 480 196" role="img" aria-hidden="true"><path d="M240 44L150 76" class="a-line" stroke-width="1.6"/><path d="M240 44L330 76" class="a-line" stroke-width="1.6"/><path d="M145 104L100 136" class="a-line" stroke-width="1.6"/><path d="M155 104L200 136" class="a-line" stroke-width="1.6"/><path d="M335 104L290 136" class="a-line" stroke-width="1.6"/><path d="M335 104L380 136" class="a-line" stroke-width="1.6"/><circle cx="240" cy="30" r="17" class="f-pb s-p" stroke-width="1.5"/><text x="240" y="30" class="a-p" style="font-weight:700">4</text><circle cx="150" cy="90" r="17" class="a-box" stroke-width="1.5"/><text x="150" y="90" class="" style="font-weight:700">5</text><circle cx="330" cy="90" r="17" class="a-box" stroke-width="1.5"/><text x="330" y="90" class="" style="font-weight:700">6</text><circle cx="100" cy="150" r="17" class="a-box" stroke-width="1.5"/><text x="100" y="150" class="" style="font-weight:700">6</text><circle cx="200" cy="150" r="17" class="a-box" stroke-width="1.5"/><text x="200" y="150" class="" style="font-weight:700">7</text><circle cx="290" cy="150" r="17" class="a-box" stroke-width="1.5"/><text x="290" y="150" class="" style="font-weight:700">7</text><circle cx="380" cy="150" r="17" class="a-box" stroke-width="1.5"/><text x="380" y="150" class="" style="font-weight:700">8</text></svg></a>
+  <h3><a href="lab-12-recurrences.html">Recurrences</a></h3>
+  <p class="tag">Calls that branch</p>
+  <p class="blurb">Follow a doubly recursive function call by call and count how fast the number of calls grows.</p>
+  <div class="cols">
+    <div><span class="mono-label">You will learn</span><ul><li>Trace recursive calls</li><li>Read a stack trace</li><li>Count calls</li></ul></div>
+    <div><span class="mono-label">Key ideas</span><div class="chips"><span>recursion</span><span>call stack</span><span>T(i)</span></div></div>
+  </div>
+  <div class="lcard-foot"><span class="mono-label"><b>2</b> tasks with solutions</span><a class="btn" href="lab-12-recurrences.html">Launch lab →</a></div>
+</article>
+<article class="lcard">
+  <div class="lcard-top"><span class="mono-label">Lab 13</span><span class="level">Intermediate</span></div>
+  <a class="art" href="lab-13-binary-trees.html" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 480 196" role="img" aria-hidden="true"><path d="M240 30L150 88" class="a-line" stroke-width="1.6"/><path d="M240 30L330 88" class="a-line" stroke-width="1.6"/><path d="M150 88L100 150" class="a-line" stroke-width="1.6"/><path d="M150 88L200 150" class="a-line" stroke-width="1.6"/><path d="M330 88L290 150" class="a-line" stroke-width="1.6"/><path d="M330 88L380 150" class="a-line" stroke-width="1.6"/><circle cx="240" cy="30" r="17" class="f-pb s-p" stroke-width="1.5"/><text x="240" y="30" class="a-p" style="font-weight:700">E</text><circle cx="150" cy="88" r="17" class="a-box" stroke-width="1.5"/><text x="150" y="88" class="" style="font-weight:700">C</text><circle cx="330" cy="88" r="17" class="a-box" stroke-width="1.5"/><text x="330" y="88" class="" style="font-weight:700">G</text><circle cx="100" cy="150" r="17" class="a-box" stroke-width="1.5"/><text x="100" y="150" class="" style="font-weight:700">A</text><circle cx="200" cy="150" r="17" class="a-box" stroke-width="1.5"/><text x="200" y="150" class="" style="font-weight:700">D</text><circle cx="290" cy="150" r="17" class="a-box" stroke-width="1.5"/><text x="290" y="150" class="" style="font-weight:700">F</text><circle cx="380" cy="150" r="17" class="a-box" stroke-width="1.5"/><text x="380" y="150" class="" style="font-weight:700">H</text></svg></a>
+  <h3><a href="lab-13-binary-trees.html">Binary Trees</a></h3>
+  <p class="tag">Left, root, right</p>
+  <p class="blurb">Build a linked binary tree from an array, and traverse it inorder, preorder, postorder and level by level, with and without recursion.</p>
+  <div class="cols">
+    <div><span class="mono-label">You will learn</span><ul><li>Build a tree from an array</li><li>Three depth-first traversals</li><li>Level order with a queue</li></ul></div>
+    <div><span class="mono-label">Key ideas</span><div class="chips"><span>preorder</span><span>inorder</span><span>postorder</span><span>level order</span></div></div>
+  </div>
+  <div class="lcard-foot"><span class="mono-label"><b>2</b> tasks with solutions</span><a class="btn" href="lab-13-binary-trees.html">Launch lab →</a></div>
+</article>
+<article class="lcard">
+  <div class="lcard-top"><span class="mono-label">Lab 14</span><span class="level">Advanced</span></div>
+  <a class="art" href="lab-14-binary-search-trees.html" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 480 196" role="img" aria-hidden="true"><path d="M240 30L150 88" class="a-line" stroke-width="1.6"/><path d="M240 30L330 88" class="a-line" stroke-width="1.6"/><path d="M150 88L100 150" class="a-line" stroke-width="1.6"/><path d="M150 88L200 150" class="a-line" stroke-width="1.6"/><path d="M330 88L290 150" class="a-line" stroke-width="1.6"/><path d="M330 88L380 150" class="a-line" stroke-width="1.6"/><circle cx="240" cy="30" r="17" class="f-pb s-p" stroke-width="1.5"/><text x="240" y="30" class="a-p" style="font-weight:700">45</text><circle cx="150" cy="88" r="17" class="f-pb s-p" stroke-width="1.5"/><text x="150" y="88" class="a-p" style="font-weight:700">25</text><circle cx="330" cy="88" r="17" class="a-box" stroke-width="1.5"/><text x="330" y="88" class="" style="font-weight:700">65</text><circle cx="100" cy="150" r="17" class="a-box" stroke-width="1.5"/><text x="100" y="150" class="" style="font-weight:700">15</text><circle cx="200" cy="150" r="17" class="f-pb s-p" stroke-width="1.5"/><text x="200" y="150" class="a-p" style="font-weight:700">30</text><circle cx="290" cy="150" r="17" class="a-box" stroke-width="1.5"/><text x="290" y="150" class="" style="font-weight:700">55</text><circle cx="380" cy="150" r="17" class="a-box" stroke-width="1.5"/><text x="380" y="150" class="" style="font-weight:700">75</text></svg></a>
+  <h3><a href="lab-14-binary-search-trees.html">Binary Search Trees</a></h3>
+  <p class="tag">Smaller left, larger right</p>
+  <p class="blurb">Create, search, copy and count the leaves of a binary search tree, and insert and delete keys.</p>
+  <div class="cols">
+    <div><span class="mono-label">You will learn</span><ul><li>Search and insert</li><li>Delete in three cases</li><li>Count leaves and copy</li></ul></div>
+    <div><span class="mono-label">Key ideas</span><div class="chips"><span>BST</span><span>inorder successor</span><span>leaf</span></div></div>
+  </div>
+  <div class="lcard-foot"><span class="mono-label"><b>2</b> tasks with solutions</span><a class="btn" href="lab-14-binary-search-trees.html">Launch lab →</a></div>
+</article>
+<article class="lcard">
+  <div class="lcard-top"><span class="mono-label">Lab 15</span><span class="level">Advanced</span></div>
+  <a class="art" href="lab-15-avl-trees.html" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 480 196" role="img" aria-hidden="true"><path d="M140 50L90 110" class="a-line" stroke-width="1.6"/><path d="M140 50L190 110" class="a-line" stroke-width="1.6"/><circle cx="140" cy="50" r="17" class="f-cb s-c" stroke-width="1.5"/><text x="140" y="50" class="a-c" style="font-weight:700">30</text><circle cx="90" cy="110" r="17" class="a-box" stroke-width="1.5"/><text x="90" y="110" class="" style="font-weight:700">20</text><circle cx="190" cy="110" r="17" class="a-box" stroke-width="1.5"/><text x="190" y="110" class="" style="font-weight:700">40</text><text x="140" y="20" class="a-c" style="font-size:11px">rotate</text><path d="M230 90L270 90" class="a-line s-k" stroke-width="1.6"/><path d="M261.9 93.9L270 90L261.9 86.1" class="a-line s-k" stroke-width="1.6" fill="none"/><path d="M360 50L310 110" class="a-line" stroke-width="1.6"/><path d="M360 50L410 110" class="a-line" stroke-width="1.6"/><circle cx="360" cy="50" r="17" class="f-pb s-p" stroke-width="1.5"/><text x="360" y="50" class="a-p" style="font-weight:700">40</text><circle cx="310" cy="110" r="17" class="a-box" stroke-width="1.5"/><text x="310" y="110" class="" style="font-weight:700">30</text><circle cx="410" cy="110" r="17" class="a-box" stroke-width="1.5"/><text x="410" y="110" class="" style="font-weight:700">50</text><text x="360" y="160" class="t-dim" style="font-size:11px">balanced: heights differ ≤ 1</text></svg></a>
+  <h3><a href="lab-15-avl-trees.html">AVL Trees</a></h3>
+  <p class="tag">Always balanced</p>
+  <p class="blurb">Keep a binary search tree balanced: rotate after every insertion and deletion so subtree heights differ by at most one.</p>
+  <div class="cols">
+    <div><span class="mono-label">You will learn</span><ul><li>Heights and balance</li><li>Single and double rotations</li><li>Insert and delete</li></ul></div>
+    <div><span class="mono-label">Key ideas</span><div class="chips"><span>AVL</span><span>rotation</span><span>height</span><span>O(log n)</span></div></div>
+  </div>
+  <div class="lcard-foot"><span class="mono-label"><b>2</b> tasks with solutions</span><a class="btn" href="lab-15-avl-trees.html">Launch lab →</a></div>
+</article>
+</div>
+<div class="part-row"><h3>Graphs</h3><p>Breadth-first and depth-first search, shortest paths and spanning trees.</p></div>
+<div class="lcards"><article class="lcard solo">
+  <div class="lcard-top"><span class="mono-label">Lab 16</span><span class="level">Advanced</span></div>
+  <a class="art" href="lab-16-graphs.html" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 480 196" role="img" aria-hidden="true"><path d="M100 50L220 40" class="a-line s-p" stroke-width="1.6"/><path d="M100 50L130 150" class="a-line s-p" stroke-width="1.6"/><path d="M220 40L340 60" class="a-line" stroke-width="1.6"/><path d="M220 40L260 140" class="a-line s-p" stroke-width="1.6"/><path d="M130 150L260 140" class="a-line" stroke-width="1.6"/><path d="M340 60L380 150" class="a-line" stroke-width="1.6"/><path d="M260 140L380 150" class="a-line" stroke-width="1.6"/><circle cx="100" cy="50" r="17" class="f-pb s-p" stroke-width="1.5"/><text x="100" y="50" class="a-p" style="font-weight:700">0</text><circle cx="220" cy="40" r="17" class="f-pb s-p" stroke-width="1.5"/><text x="220" y="40" class="a-p" style="font-weight:700">1</text><circle cx="340" cy="60" r="17" class="a-box" stroke-width="1.5"/><text x="340" y="60" class="" style="font-weight:700">2</text><circle cx="130" cy="150" r="17" class="f-pb s-p" stroke-width="1.5"/><text x="130" y="150" class="a-p" style="font-weight:700">3</text><circle cx="260" cy="140" r="17" class="f-pb s-p" stroke-width="1.5"/><text x="260" y="140" class="a-p" style="font-weight:700">4</text><circle cx="380" cy="150" r="17" class="a-box" stroke-width="1.5"/><text x="380" y="150" class="" style="font-weight:700">5</text></svg></a>
+  <h3><a href="lab-16-graphs.html">Graphs</a></h3>
+  <p class="tag">Vertices and edges</p>
+  <p class="blurb">Traverse a graph breadth-first and depth-first, and find minimum-cost paths and a minimum spanning tree.</p>
+  <div class="cols">
+    <div><span class="mono-label">You will learn</span><ul><li>BFS and DFS</li><li>Dijkstra&#x27;s shortest paths</li><li>Prim&#x27;s spanning tree</li></ul></div>
+    <div><span class="mono-label">Key ideas</span><div class="chips"><span>BFS</span><span>DFS</span><span>Dijkstra</span><span>Prim</span></div></div>
+  </div>
+  <div class="lcard-foot"><span class="mono-label"><b>4</b> tasks with solutions</span><a class="btn" href="lab-16-graphs.html">Launch lab →</a></div>
+</article>
+</div>
+
+  </div>
+</section>
+
+<section class="lsec" id="how">
+  <div class="wrap">
+    <div class="lsec-head"><h2>How each lab page works</h2></div>
+    <ol class="how">
+      <li><b>Step through it</b><span>Prev, Next, Play or the arrow keys walk through the lab's data structure or algorithm, with the array, list, tree or graph changing at every step.</span></li>
+      <li><b>Read the ideas</b><span>A short overview explains the concepts and the C++ syntax the programs need.</span></li>
+      <li><b>Try the program</b><span>Every program and exercise from the lab manual is on the page. Write your own first.</span></li>
+      <li><b>Check the solution</b><span>Each solution was compiled and run: compare its code and real output, or watch it run line by line.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="lsec" id="about">
+  <div class="wrap about-grid">
+    <div>
+      <h2>About these labs</h2>
+      <p>The labs follow an undergraduate Data Structures and Algorithms lab course in Java. They start with the Java tools and time complexity, then cover array addressing, searching and sorting, linked lists, stacks and queues, recursion, binary trees, binary search trees, AVL trees and graphs.</p>
+      <p>To run the solutions on your own computer you need a Java Development Kit (JDK 8 or later). Each solution is a complete program: save it under the file name shown, compile it with <code>javac</code>, run it with <code>java</code> and type the same input to see the same output.</p>
+    </div>
+    <dl>
+      <dt>Labs</dt><dd>16, in five parts</dd>
+      <dt>Programs</dt><dd>57, each with a tested solution</dd>
+      <dt>Language</dt><dd>Java</dd>
+      <dt>Before this</dt><dd><a href="../pf/">Programming Fundamentals</a> and <a href="../oop/">OOP</a> Labs</dd>
+    </dl>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© Muhammad Amjad Raza</span>
+    <span><a href="../labs/">Information Security Labs</a> and <a href="../oop/">Object Oriented Programming Labs</a> are free to use for learning and teaching.</span>
+  </div>
+</footer>
+<script src="../assets/vendor/prism.js"></script>
+<script src="../assets/js/site.js"></script>
+
+<script>
+(function () {
+  const g = document.getElementById("dsBars"), msg = document.getElementById("dsMsg");
+  const N = 9, BW = 48, GAP = 10, X0 = (560 - N * BW - (N - 1) * GAP) / 2, BASE = 370;
+  let a, steps, k, timer = null;
+  function fresh() {
+    a = Array.from({ length: N }, () => 10 + Math.floor(Math.random() * 90));
+    steps = []; const b = a.slice();
+    for (let p = 0; p < N - 1; p++) {
+      for (let i = 0; i < N - p - 1; i++) {
+        steps.push({ arr: b.slice(), i, swap: false, done: N - p });
+        if (b[i] > b[i + 1]) { [b[i], b[i + 1]] = [b[i + 1], b[i]]; steps.push({ arr: b.slice(), i, swap: true, done: N - p }); }
+      }
+    }
+    steps.push({ arr: b.slice(), i: -1, swap: false, done: 0 });
+    k = 0;
+  }
+  function stepBars() {
+    const st = steps[k];
+    g.innerHTML = st.arr.map((v, j) => {
+      const h = v * 3, x = X0 + j * (BW + GAP), cls = j >= st.done ? "ds-done" : (j === st.i || j === st.i + 1) ? (st.swap ? "ds-swap" : "ds-cmp") : "";
+      return `<g class="ds-bar ${cls}"><rect x="${x}" y="${BASE - h}" width="${BW}" height="${h}" rx="6"/><text x="${x + BW / 2}" y="${BASE + 18}">${v}</text></g>`;
+    }).join("");
+    msg.textContent = st.i < 0 ? "sorted!" : st.swap ? `${st.arr[st.i]} < ${st.arr[st.i + 1]}: swapped` : `compare a[${st.i}] and a[${st.i + 1}]`;
+    k++;
+    if (k >= steps.length) { fresh(); }
+  }
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const play = document.getElementById("dsPlay");
+  function start() { timer = setInterval(stepBars, 600); play.textContent = "Pause"; play.setAttribute("aria-pressed", "true"); }
+  function stop() { clearInterval(timer); timer = null; play.textContent = "Play"; play.setAttribute("aria-pressed", "false"); }
+  play.onclick = () => timer ? stop() : start();
+  document.getElementById("dsNew").onclick = () => { fresh(); stepBars(); };
+  fresh(); stepBars();
+  if (!reduce) start(); else stop();
+
+  const c = document.getElementById("bytes"), x = c.getContext("2d");
+  const WORDS = ["push()", "pop()", "O(n log n)", "next", "left", "right", "queue", "stack", "Θ(n²)", "null", "root", "swap", "BFS", "DFS", "head"];
+  let W, H, B = [], run = true;
+  function size() {
+    const r = c.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+    W = r.width; H = r.height; c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0);
+    B = Array.from({ length: Math.round(Math.min(40, W * H / 30000)) }, () => ({ x: Math.random() * W, y: Math.random() * H, v: .12 + Math.random() * .25, s: WORDS[Math.random() * WORDS.length | 0], t: Math.random() * 400 }));
+  }
+  addEventListener("resize", size); size();
+  new IntersectionObserver(e => run = e[0].isIntersecting).observe(c);
+  function draw() {
+    if (run) {
+      x.clearRect(0, 0, W, H);
+      x.font = "12px JBMono, monospace"; x.fillStyle = getComputedStyle(document.body).getPropertyValue("--paper-dim").trim();
+      for (const b of B) { b.y -= b.v; b.t++; if (b.y < -10) { b.y = H + 10; b.x = Math.random() * W; } x.globalAlpha = .16 + .1 * Math.sin(b.t / 50); x.fillText(b.s, b.x, b.y); }
+      x.globalAlpha = 1;
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+
+</body>
+</html>
