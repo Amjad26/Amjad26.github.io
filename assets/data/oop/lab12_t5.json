@@ -1,0 +1,1 @@
+{"steps":[[5,[["main()",5,[]]],0],[6,[["main()",6,[]]],0],[7,[["main()",7,[["n","0",0]]]],0],[8,[["main()",8,[["n","0",0]]]],26],[10,[["main()",10,[["n","-15",0]]]],30],[11,[["main()",11,[["n","-15",0]]]],30]],"capped":false,"out":"Enter a positive integer: -15\nException caught: Negative numbers are not allowed: -15\n"}
