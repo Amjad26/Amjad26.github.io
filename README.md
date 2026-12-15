@@ -45,4 +45,27 @@ Thirteen C++ labs, each with a step-by-step code trace and every lab task with a
 12. Exception Handling
 13. File Handling
 
+## Systems and Network Administration Labs
+
+`/sna/`: https://amjad26.github.io/sna/
+
+Sixteen Red Hat Enterprise Linux 6 labs, each with an animated walkthrough, the Red Hat commands and configuration files, and the network services set up on a test server with its real output:
+
+1. Installation of Red Hat Linux
+2. Software Selection and Installation
+3. Basic Commands
+4. Introduction to grub.conf
+5. Setting up a Samba Server
+6. Configuring a DHCP Server and Client
+7. Configuring a DNS Server
+8. Setting up an NFS File Server
+9. Configuring a Proxy Server (Squid)
+10. Configuring a Mail Server
+11. Configuring an FTP Server
+12. Programming in C with gcc
+13. Programming in C++ with g++
+14. Configuring the Apache Web Server
+15. Linux System Administration
+16. Using the javac Compiler
+
 The site is plain HTML, CSS and JavaScript with no build step. Python code blocks run in the browser with [Pyodide](https://pyodide.org). Fonts (Atkinson Hyperlegible, Space Grotesk, JetBrains Mono) and Prism are included in `assets/`.

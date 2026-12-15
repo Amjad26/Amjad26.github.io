@@ -804,3 +804,15 @@ details.hexfile { margin: .3rem 0 .6rem; } details.hexfile summary { cursor: poi
 .co-h-sg { fill: none; stroke: rgba(150, 150, 150, .2); stroke-width: 5; stroke-linecap: round; } .co-h-sg.on { stroke: #ff4b3e; filter: drop-shadow(0 0 3px rgba(255, 75, 62, .6)); }
 .co-h-s { font-size: 12px; fill: var(--paper-dim); font-family: var(--mono); } .co-h-m { font-size: 14px; fill: var(--paper); font-weight: 700; }
 .sim-data p, .sim-stack p, .kit-mem p { font-size: .74rem; margin: .2rem 0; }
+
+/* Systems and Network Administration: course page hero and walkthrough extras */
+.sna-h-box, .sna-h-tile rect { fill: var(--ink-2); stroke: var(--line); stroke-width: 1.5; }
+.sna-h-srv { fill: var(--key-bg); stroke: var(--key); stroke-width: 1.6; }
+.sna-h-tile.on rect { fill: var(--plain-bg); stroke: var(--accent); stroke-width: 2.4; }
+.sna-h-tile.bad rect { fill: var(--cipher-bg); stroke: var(--cipher); }
+.sna-h-wire { stroke: var(--line); stroke-width: 2; fill: none; }
+.sna-h-t { font-weight: 800; font-size: 14px; fill: var(--paper); text-anchor: middle; }
+.sna-h-s { font-size: 11px; fill: var(--paper-dim); text-anchor: middle; font-family: var(--mono); }
+.sna-h-dot { fill: var(--accent); stroke: var(--ink); stroke-width: 2; } .sna-h-dot.back { fill: var(--key); }
+.sna-h-msg { font-size: 14px; fill: var(--accent); font-weight: 700; font-family: var(--mono); }
+.fx-svg .wire.bad { stroke: var(--warn); stroke-width: 2.5; stroke-dasharray: 5 4; }
