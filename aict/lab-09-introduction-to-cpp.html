@@ -75,9 +75,6 @@
   <p>This is the first programming lab. You type a short C++ program, the compiler translates it into a program the computer can run, and you see the output. Every program on this page was compiled with g++ and run; the output shown under each one is what it really printed.</p><p>Any of the IDEs in the tools list works (Dev-C++, Code::Blocks, Visual Studio Code with a compiler). In Dev-C++: <b>File &gt; New &gt; Source File</b>, type the code, <b>File &gt; Save As</b> with a <code>.cpp</code> name, then <b>Execute &gt; Compile &amp; Run</b> (<kbd>F11</kbd>).</p><p><b>Aim of the lab:</b> To introduce the fundamental concepts of programming using the C++ language, including syntax, structure, data types, and input/output operations.</p><p><b>You need:</b> A computer running Windows or Linux with a C++ compiler (GCC/g++) and an editor or IDE: Dev-C++, Code::Blocks or Visual Studio Code. Turbo C++ is listed in the manual but is too old for standard C++; use one of the others.</p>
   <div class="chips" style="margin-top:1rem"><span>#include</span><span>int main()</span><span>cout / cin</span><span>&lt;cmath&gt;</span><span>Compiler errors</span></div>
   <p class="sol-note" style="margin-top:1.25rem">C++ programs on this page were compiled with g++ and run, and their real output is shown. Word, PowerPoint, Flowgorithm and chatbot steps cannot be run here, so their results are described as what you should see. Excel results were computed and can be checked in the small sheet in the page.</p>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual calls this lab "Experiment 1"; on this site it is Lab 9.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's Theory section (9.5) is a copy of the PowerPoint lab's theory (Slide Master, multimedia, animations). It is replaced here by the C++ theory that the rest of the lab needs: how compiling works, the parts of a program and tokens.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's tokens paragraph says "Our code displays all 6 kinds of tokens:" and then gives no list. The six kinds are listed in <b>The ideas</b>.</p></div>
 </section>
 <section id="ideas">
   <h2>The ideas</h2>
@@ -90,7 +87,6 @@
 <section id="task-1" class="task">
   <h2>Task 1: Your first program: Hello World <span class="we-lvl we-easy">Easy</span></h2>
   <div class="stmt"><p>Type, compile and run a program that prints <code>Hello World!</code>.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual writes <code>voidmain ()</code> (no space) and explains it as <code>Void main ()</code>. Standard C++ requires <code>int main()</code>; a modern compiler rejects <code>void main()</code>. The solution shows what g++ really says about the manual's version.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="hello.cpp"><pre><code class="language-cpp">// my first program in C++
 #include &lt;iostream&gt;
 using namespace std;
@@ -116,7 +112,6 @@ voidmain.cpp:5:1: error: ‘::main’ must return ‘int’
 <section id="task-2" class="task">
   <h2>Task 2: Arithmetic with cout <span class="we-lvl we-easy">Easy</span></h2>
   <div class="stmt"><p>Print the results of 10+10, 10*10, 10-10 and 10/10, one per line. Then print them again with a single <code>cout</code> statement, in the order 10/10, 10*10, 10+10, 10-10.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>In the manual the second program's output (20, 100, 0, 1) has slipped into the table of contents dots beside the code. The real output is shown above.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="arith.cpp"><pre><code class="language-cpp">// my second program in C++
 #include &lt;iostream&gt;
 using namespace std;
@@ -149,11 +144,6 @@ int main()
 <section id="task-3" class="task">
   <h2>Task 3: Math functions from &lt;cmath&gt; <span class="we-lvl we-medium">Medium</span></h2>
   <div class="stmt"><p>Use the library math functions: absolute value, exponent, power, square root, natural logarithm, the trigonometric functions and their inverses, and the hyperbolic functions. Then work out sin, cos and tan of 45 degrees correctly.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual says to include <code>math.h</code>. That C header still works, but the C++ header is <code>&lt;cmath&gt;</code>, used here.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual says <code>sin(45)</code> "gives the Sine value of 45 degrees in radians", and the same for cos, tan, the inverse and hyperbolic functions. In C++ the argument is in radians: <code>sin(45)</code> is the sine of 45 radians. Part 2 shows how to use degrees.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's "Tangent" line repeats <code>sin(45)</code>; it should be <code>tan(45)</code>.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's examples <code>asin(30)</code> and <code>acos(30)</code> have no answer (the input must be between -1 and 1); the real output is <code>nan</code>. Part 2 uses <code>asin(0.5)</code> = 30 degrees instead.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>"Natural Algorithum" in the manual means natural logarithm.</p></div>
   <details class="sol"><summary>Show the solution</summary><p class="sol-label"><b>Part 1: the manual's calls, as written</b></p><div class="codeblock" data-name="math_manual.cpp"><pre><code class="language-cpp">// math functions, called exactly as in the manual (arguments in radians)
 #include &lt;iostream&gt;
 #include &lt;cmath&gt;
@@ -237,7 +227,6 @@ int main()             // Main function - program execution starts here
 <section id="task-5" class="task">
   <h2>Task 5: Input with cin <span class="we-lvl we-easy">Easy</span></h2>
   <div class="stmt"><p>Write a program that asks for two whole numbers, then prints their sum and their average.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's objectives include input with <code>cin</code>, but no program in the lab uses it. This task adds one.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="sum_average.cpp"><pre><code class="language-cpp">// read two numbers and show their sum and average
 #include &lt;iostream&gt;
 using namespace std;

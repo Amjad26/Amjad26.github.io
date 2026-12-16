@@ -88,8 +88,6 @@
   <p>Before writing code, plan it. This lab starts with <b>Flowgorithm</b>, a free tool where you draw the steps of a solution as a flowchart, run the chart, and see the C++ code it turns into. Then it covers the building blocks every program needs: variables, the basic data types and how much memory they use, ways to give a variable its first value, strings, and printing numbers in other bases.</p><p><b>Aim of the lab:</b> Learn problem solving with flowcharts and the basics of the C++ language: data types, variables, and standard input and output.</p><p><b>You need:</b> Flowgorithm (free, for the flowcharts) and Dev C++ 5.11 or any C++ compiler.</p>
   <div class="chips" style="margin-top:1rem"><span>Flowgorithm</span><span>int, float, double, char</span><span>initialization</span><span>sizeof</span><span>string</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every C++ program on this page was compiled with g++ and run here; the outputs are the real outputs, with the sample input shown as it was typed. Flowgorithm and Dev C++ screens cannot run here, so those steps are described instead. The programs also run in Dev C++.</p>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual says that memory is not allocated when a variable is declared, only when it is defined. For the variables in these labs that difference does not exist: <code>int x;</code> inside <code>main</code> is a declaration and a definition at the same time, and it does reserve memory. Declarations without definitions (such as <code>extern int x;</code>) are a later topic.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's table declares <code>char flat, ch;</code> and then initializes <code>char flag = 'x'</code>: the first should be <code>flag</code>. The section numbers jump from 3.1 to 3.3, and the list of data types with their sizes is missing; it is given under <b>The ideas</b> on this page.</p></div>
 </section>
 <section id="ideas">
   <h2>The ideas</h2>
@@ -259,7 +257,6 @@ int main ()
 <section id="task-8" class="task">
   <h2>Task 8: Example 3.6: sizeof each data type <span class="we-lvl we-easy">Easy</span></h2>
   <div class="stmt"><p>This program uses <code>sizeof()</code>, which gives the memory space allocated for each C++ data type.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's program includes <code>&lt;climits&gt;</code>, which it does not need (that header gives the limits like <code>INT_MAX</code>), and calls <code>sizeof</code> a function. <code>sizeof</code> is an operator; the brackets are needed only around a type name, as in <code>sizeof(int)</code>.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="example3_6.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
 using namespace std;
 

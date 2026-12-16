@@ -172,7 +172,6 @@ int main() {
 <section id="task-3" class="task">
   <h2>Task 3: Hybrid inheritance (amphibious vehicle)</h2>
   <div class="stmt"><p>Create a base class <code>Vehicle</code> with <code>vehicleType</code>, derived classes <code>LandVehicle</code> and <code>WaterVehicle</code>, and a class <code>AmphibiousVehicle</code> derived from both. In <code>main()</code>, create an <code>AmphibiousVehicle</code> and display all inherited properties.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual does not say how <code>LandVehicle</code> and <code>WaterVehicle</code> should inherit from <code>Vehicle</code>. With ordinary inheritance this is the diamond problem: an <code>AmphibiousVehicle</code> holds two <code>vehicleType</code> members and "display all inherited properties" does not compile ("reference to vehicleType is ambiguous", shown below). Both must use <code>virtual public Vehicle</code>, which this lab's manual only introduces in Lab 8.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="n07_t3.cpp" data-trace="n07_t3"><pre><code class="language-cpp">#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
@@ -247,7 +246,6 @@ n07_t3b.cpp:3:40: note:                 ‘std::string Vehicle::vehicleType’</
 <section id="task-4" class="task">
   <h2>Task 4: Hybrid inheritance (smart streaming device)</h2>
   <div class="stmt"><p>Create a base class <code>Media</code> with <code>mediaName</code>; derive <code>Audio</code> and <code>Video</code> from it (hierarchical); derive <code>StreamingDevice</code> from both (multiple); and derive <code>SmartStreamingDevice</code> from <code>StreamingDevice</code>. In <code>main()</code>, create a <code>SmartStreamingDevice</code> and display all inherited attributes and functions.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>As in Task 3, <code>Audio</code> and <code>Video</code> must inherit <code>Media</code> virtually, otherwise <code>mediaName</code> is ambiguous in <code>StreamingDevice</code> and below.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="n07_t4.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;

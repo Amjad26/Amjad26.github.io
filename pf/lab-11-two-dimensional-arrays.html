@@ -82,7 +82,6 @@
   <p>A two-dimensional array is an array of arrays. You can picture it as a table with rows and columns, or as a matrix. Each element has two indices: the row first, then the column. Nested loops, one for the rows and one for the columns, are used to fill, print and process it.</p><p><b>Aim of the lab:</b> Learn how to declare, assign and manipulate two-dimensional arrays.</p><p><b>You need:</b> Dev C++ 5.11 or any C++ compiler.</p>
   <div class="chips" style="margin-top:1rem"><span>int m[2][3]</span><span>nested loops</span><span>transpose</span><span>matrix product</span><span>determinant</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every C++ program on this page was compiled with g++ and run here; the outputs are the real outputs, with the sample input shown as it was typed. Flowgorithm and Dev C++ screens cannot run here, so those steps are described instead. The programs also run in Dev C++.</p>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual initialises <code>int myarray[2][3] = {(51, 52, 53),(54, 55, 56)};</code> with round brackets and reads input with <code>cin&lt;a[i][j];</code>. The first gives the wrong values and the second does not compile; both are shown with real output in <b>The ideas</b>. The rows need curly braces and the input needs <code>&gt;&gt;</code>.</p></div>
 </section>
 <section id="ideas">
   <h2>The ideas</h2>
@@ -488,7 +487,6 @@ Descending:
 <section id="task-8" class="task">
   <h2>Task 8: Exercise 11.4: determinant with a function <span class="we-lvl we-medium">Medium</span></h2>
   <div class="stmt"><p>Write a program to input a matrix and find its determinant (by using a function).</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>Exercise 11.4 says "determent"; it means the determinant.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="exercise11_4.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
 using namespace std;
 

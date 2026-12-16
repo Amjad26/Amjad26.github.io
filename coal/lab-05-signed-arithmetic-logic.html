@@ -86,7 +86,6 @@
 <section id="task-1" class="task">
   <h2>Task 1: Program 1: signed addition <span class="we-lvl we-easy">Easy</span></h2>
   <div class="stmt"><p>Add NUM1 = +10 and NUM2 = -5 and store the result.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual says only that OF is set on signed overflow. It is worth adding that CF becomes 1 here (10 + 251 = 261 in the unsigned reading): for signed numbers CF must be ignored.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="asm-box"><div class="codeblock" data-name="SADD.ASM"><pre><code class="language-nasm">.MODEL SMALL
 .STACK 100H
 .DATA
@@ -108,7 +107,6 @@ END MAIN</code></pre></div><p class="sol-note">Output: the program prints nothin
 <section id="task-2" class="task">
   <h2>Task 2: Program 2: signed subtraction <span class="we-lvl we-easy">Easy</span></h2>
   <div class="stmt"><p>Compute 8 - (-3) and store the difference. Observe CF and SF.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual says to "observe CF and SF to analyze if the result is positive or negative". Only SF (with OF) tells the sign of a signed result. Here CF = 1 even though the answer +11 is positive: CF reports an unsigned borrow (8 is less than FDh = 253).</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="asm-box"><div class="codeblock" data-name="SSUB.ASM"><pre><code class="language-nasm">.MODEL SMALL
 .STACK 100H
 .DATA

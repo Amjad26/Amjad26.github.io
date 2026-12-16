@@ -84,8 +84,6 @@
 <section id="task-1" class="task">
   <h2>Task 1: Alpha-beta pruning on a small game tree</h2>
   <div class="stmt"><p>Implement alpha-beta pruning for a binary game tree of depth 3 with leaf values 3, 5, 6, 9, 1, 2, 0, -1 (MAX at the root). Print where pruning happens and the optimal value for the maximizer.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's code uses <code>math.inf</code> but never imports <code>math</code>, so it stops with a NameError. <code>import math</code> is added.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's expected output ("Pruned at depth 1, node 2" and "Pruned at depth 1, node 3") is not what this program prints: depth 1 has only nodes 0 and 1. The real output, shown above, is "Pruned at depth 2, node 1" then "Pruned at depth 1, node 1", and the optimal value 5.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="alphabeta.py" data-run="python" data-trace="ai06_alphabeta"><pre><code class="language-python">import math
 
 def alphabeta(depth, node_index, maximizing_player, values, alpha, beta, max_depth):

@@ -94,8 +94,6 @@ mod_double.cpp: In function ‘int main()’:
 mod_double.cpp:7:15: error: invalid operands of types ‘double’ and ‘int’ to binary ‘operator%’</pre></div>
   <div class="chips" style="margin-top:1rem"><span>integer division</span><span>%</span><span>precedence</span><span>++ and --</span><span>cmath</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every C++ program on this page was compiled with g++ and run here; the outputs are the real outputs, with the sample input shown as it was typed. Flowgorithm and Dev C++ screens cannot run here, so those steps are described instead. The programs also run in Dev C++.</p>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual says that using <code>%</code> with a <code>double</code> gives the compiler message "Illegal use of floating point". That message came from the old Turbo C compiler. Dev C++ and g++ word it differently (the real g++ message is shown above); to get a remainder of doubles, use <code>fmod(x, y)</code> from <code>&lt;cmath&gt;</code>.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual says division by zero gives "either a compilation warning or a run time error". For integers, dividing by a zero that is only known at run time usually crashes the program; for <code>double</code> values it gives <code>inf</code> or <code>nan</code> with no error at all. The table of functions also lost its symbols: <code>pow(x,y)</code> is x<sup>y</sup> and <code>sqrt(4)</code> = &radic;4 = 2. Its values for <code>sin(90)</code>, <code>cos(90)</code> and <code>tan(90)</code> are right only because 90 is taken as radians, as the run above shows.</p></div>
 </section>
 <section id="ideas">
   <h2>The ideas</h2>

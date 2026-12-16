@@ -75,9 +75,6 @@
   <p>This is the first machine learning lab. In supervised learning the computer is shown inputs with the right answers and learns a rule that maps one to the other. Linear regression learns a straight line to predict a number (a salary). Logistic regression bends that line through a sigmoid to predict a probability, and so a class (pass or fail).</p><p><b>Aim of the lab:</b> Implement linear regression and logistic regression in Python, train and evaluate the models, and interpret their coefficients and results.</p><p><b>You need:</b> Python 3 with NumPy and pandas (run here). scikit-learn and Matplotlib for the library versions, loaded in your browser when you press Run.</p>
   <div class="chips" style="margin-top:1rem"><span>Y = mX + c</span><span>MSE</span><span>R²</span><span>Sigmoid</span><span>Confusion matrix</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Python that uses only the standard library, NumPy or Pandas was run on this site and its real output is shown. Code that needs scikit-learn, Matplotlib, SciPy, NetworkX, OpenCV or NLTK has a Run button and runs in your browser. Code that needs TensorFlow, PyTorch, Transformers, Ollama or a GPU is given in full with a clearly labelled description of what you should see, never a made-up run.</p>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's MSE formula is garbled by the conversion ("𝑛 1 𝑀𝑆𝐸 = ∑𝑛 𝑖=1 ..."). It is MSE = (1/n) &Sigma;<sub>i=1..n</sub> (y<sub>i</sub> - ŷ<sub>i</sub>)², as written above.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The viva questions are numbered 10 to 24 in the manual; here they are numbered from 1. The manual's conclusion also mixes two labs' conclusions; the two topics are kept apart on this page.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The two procedures are both called a "Procedure" (8.7 and 8.9) and the second starts again at Step 1. On this page Tasks 1 to 3 follow the linear regression procedure and Tasks 4 to 7 the logistic regression one.</p></div>
 </section>
 <section id="ideas">
   <h2>The ideas</h2>
@@ -87,8 +84,6 @@
 <section id="task-1" class="task">
   <h2>Task 1: Linear regression with scikit-learn</h2>
   <div class="stmt"><p>Use scikit-learn's <code>LinearRegression</code> to predict salary from years of experience (10 records). Split the data 80/20 with <code>random_state=42</code>, print the slope, intercept, MSE and R² on the test set, and plot the regression line over the data.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's "Expected Output (Example)" (slope 7280.25, intercept 28745.5, MSE 2490625.0, R² 0.983) is not what this program gives with this data and split. Task 2 computes the real values with the same training rows: slope 7456.90, intercept 28362.07, MSE 5,478,039.54 and R² 0.9928.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The theory says the parameters are found by gradient descent. Scikit-learn's <code>LinearRegression</code> does not use gradient descent; it solves the least squares problem directly. Gradient descent reaches the same answer step by step (Task 3).</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="linreg_sklearn.py" data-run="python"><pre><code class="language-python">import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -193,8 +188,6 @@ Gradient descent: m = 7456.90, c = 28362.07  (salary units)</pre><div class="gen
 <section id="task-4" class="task">
   <h2>Task 4: Logistic regression with scikit-learn: pass or fail</h2>
   <div class="stmt"><p>Follow steps 2 to 15 of the procedure: build the study hours dataset, split it 80/20, train <code>LogisticRegression</code>, show the predictions, probabilities, accuracy, confusion matrix and classification report, predict a student who studies 6.5 hours, and plot the data.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>Steps 13 and 14 pass a plain list <code>[[6.5]]</code> to a model trained on a DataFrame, which makes scikit-learn print a warning about missing feature names. The code above passes a DataFrame with the same column name. The plot also adds the fitted probability curve, which makes the step 15 graph much more useful.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p><code>zero_division=0</code> is added to the classification report. With a 2-row test set a class can have no predicted samples, and scikit-learn would otherwise print a warning.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="logreg_sklearn.py" data-run="python"><pre><code class="language-python">import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt

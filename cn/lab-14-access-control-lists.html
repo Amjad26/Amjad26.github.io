@@ -167,7 +167,7 @@ Extended IP access list 105
     10 deny icmp 192.168.12.0 0.0.0.255 host 192.169.11.1 echo (4 match(es))
     20 permit icmp any any echo-reply
     30 permit ip any any (4 match(es))
-<span class="tp">R1#</span><span class="tc"></span></pre></div><div class="cn-fix"><b class="lbl">Correction to the manual</b>The manual has several typos in these examples: <code>19192.168.12.1</code> should be 192.168.12.1, <code>192.169.1.1</code> should be 192.169.11.1, and Example 4 is titled ACL 104 but uses 105. Example 3 applies ACL 104 on Gig0/1, but the 192.168.10.0 network is on Gig0/0, so it belongs on <b>Gig0/0 inbound</b>, as here.</div><div class="cn-try"><b class="lbl">Try it in the network above</b>Pick <b>Extended ACLs 104 and 105 on R1</b>, then open the web browser on PC1: http://192.169.10.10 opens, https://192.169.10.10 times out.</div><div class="sol-answer"><p>An extended ACL can match the exact service, so it goes close to the source, inbound on the interface the traffic enters. PC2 can still ping PC5 (192.169.11.2); only echo requests to PC4 are dropped. Both lists end in <code>permit ip any any</code>, otherwise the implicit deny would block all other traffic.</p></div></details>
+<span class="tp">R1#</span><span class="tc"></span></pre></div><div class="cn-try"><b class="lbl">Try it in the network above</b>Pick <b>Extended ACLs 104 and 105 on R1</b>, then open the web browser on PC1: http://192.169.10.10 opens, https://192.169.10.10 times out.</div><div class="sol-answer"><p>An extended ACL can match the exact service, so it goes close to the source, inbound on the interface the traffic enters. PC2 can still ping PC5 (192.169.11.2); only echo requests to PC4 are dropped. Both lists end in <code>permit ip any any</code>, otherwise the implicit deny would block all other traffic.</p></div></details>
 </section>
 <section id="task-3" class="task">
   <h2>Example 6: Telnet from one host only</h2>
@@ -211,7 +211,7 @@ User Access Verification
 Trying 10.0.0.1 ...
 % Connection timed out; remote host not responding
 
-<span class="tp">C:\&gt;</span><span class="tc"></span></pre></div><div class="cn-fix"><b class="lbl">Correction to the manual</b>The manual says "Apply ACL 106 to VTY lines" but its commands apply ACL 107, which is correct: ACL 106 goes on the interface with <code>ip access-group</code>, ACL 107 on the vty lines with <code>access-class</code>. The manual's ACL 107 also ends with <code>permit ip any any</code>, so on the vty lines it only stops PC6 from reaching other addresses; to let <i>only</i> PC6 telnet in, leave that line out.</div><div class="sol-answer"><p>PC6 reaches R2 and logs in with the password (it is not shown as you type). The telnet to R1 at 10.0.0.1 is dropped by ACL 106 as it enters R2 Gig0/2, so it times out. <code>access-class</code> filters who may open a session to the router itself, whichever interface the packet arrives on.</p></div></details>
+<span class="tp">C:\&gt;</span><span class="tc"></span></pre></div><div class="sol-answer"><p>PC6 reaches R2 and logs in with the password (it is not shown as you type). The telnet to R1 at 10.0.0.1 is dropped by ACL 106 as it enters R2 Gig0/2, so it times out. <code>access-class</code> filters who may open a session to the router itself, whichever interface the packet arrives on.</p></div></details>
 </section>
 <section id="exercises" class="task">
   <h2>Viva questions</h2>

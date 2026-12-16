@@ -88,7 +88,6 @@
   <p>A function is a named block of code that does one task. You write it once and call it whenever the task is needed. Functions split a long program into small parts that are easier to read, test and reuse. In this lab you write functions that take no arguments, functions that take arguments, and functions that return a value, and you see the difference between passing by value and by reference.</p><p><b>Aim of the lab:</b> Learn how to write user defined functions which do not return a value or return a single value.</p><p><b>You need:</b> Dev C++ 5.11 or any C++ compiler.</p>
   <div class="chips" style="margin-top:1rem"><span>prototype</span><span>void</span><span>return</span><span>by value</span><span>by reference</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every C++ program on this page was compiled with g++ and run here; the outputs are the real outputs, with the sample input shown as it was typed. Flowgorithm and Dev C++ screens cannot run here, so those steps are described instead. The programs also run in Dev C++.</p>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The theory lists "1. Built-in functions" and "2. User defined functions", but the list of function kinds (no value and no arguments, and so on) is placed between them, under built-in functions. These kinds apply to user-defined functions. The prototype for <code>fact</code> is also split over several lines in the manual; it is <code>int fact();</code>.</p></div>
 </section>
 <section id="ideas">
   <h2>The ideas</h2>
@@ -295,7 +294,6 @@ Sum = 42</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b><
 <section id="task-8" class="task">
   <h2>Task 8: Example 8.8: area of a circle <span class="we-lvl we-easy">Easy</span></h2>
   <div class="stmt"><p>Write a program that contains a function which takes the radius of a circle as an argument and returns the area of the circle to <code>main()</code>.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The task calls the function <code>calculate_area()</code>, but the program names it <code>area()</code>. Either name works; the program below keeps <code>area()</code>.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="example8_8.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
 using namespace std;
 
@@ -321,7 +319,6 @@ Area = 78.55</pre><div class="gen-explain"><p class="sol-label"><b>How it works<
 <section id="task-9" class="task">
   <h2>Task 9: Example 8.9: factorial in a function <span class="we-lvl we-easy">Easy</span></h2>
   <div class="stmt"><p>Write a program that contains a function which takes one integer argument and calculates the factorial of the number.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's program starts with <code>using namespace std;</code> and has no <code>#include &lt;iostream&gt;</code> line, so <code>cout</code> and <code>cin</code> are unknown and it does not compile. The real g++ messages are shown first, then the program with the missing line added.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="example8_9.cpp"><pre><code class="language-cpp">using namespace std;
 long factorial(int);
 

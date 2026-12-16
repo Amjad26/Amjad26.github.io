@@ -82,7 +82,6 @@
 <section id="task-1" class="task">
   <h2>Task 1: Producer and consumer with a message type</h2>
   <div class="stmt"><p>Write a producer that sends messages of the type given on the command line and a consumer that receives messages of that type. After each run, display the queue statistics with <code>msgctl()</code>. Run <code>./producer 5</code> and then <code>./consumer 5</code>.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual gives the procedure (<code>./producer 5</code>, <code>./consumer 5</code>) but no code for either program. The programs above are complete versions.</p></div>
   <details class="sol"><summary>Show the solution</summary><p class="sol-note">The code shared by the three programs is in a small header file:</p><div class="codeblock" data-name="msgq.h"><pre><code class="language-cpp">/* Shared by producer.c, consumer.c and qctl.c */
 #include &lt;stdio.h&gt;
 #include &lt;stdlib.h&gt;

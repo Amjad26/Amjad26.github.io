@@ -79,8 +79,6 @@
   <p>An agent senses its world and acts on it. Many agent problems can be written as a <b>search problem</b>: a start state, actions that change the state, a goal test and a cost for each action. This lab builds a reflex agent first, then solves search problems with the blind (uninformed) algorithms, which know nothing about where the goal is.</p><p><b>Aim of the lab:</b> Implement simple AI agents and the uninformed search algorithms BFS, DFS, depth-limited search, iterative deepening and uniform cost search, and compare their behaviour on graph problems.</p><p><b>You need:</b> Python 3 (standard library only: random, collections, heapq). Every block can be run in your browser.</p>
   <div class="chips" style="margin-top:1rem"><span>Reflex agent</span><span>State space</span><span>BFS and DFS</span><span>Uniform cost search</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Python that uses only the standard library, NumPy or Pandas was run on this site and its real output is shown. Code that needs scikit-learn, Matplotlib, SciPy, NetworkX, OpenCV or NLTK has a Run button and runs in your browser. Code that needs TensorFlow, PyTorch, Transformers, Ollama or a GPU is given in full with a clearly labelled description of what you should see, never a made-up run.</p>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's theory says agents are grouped into five classes but then describes only two. All five are summarised in The ideas above.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual describes Romania exercises but the map is only a picture. The full map is given above as a figure and as a Python dictionary inside every program.</p></div>
 </section>
 <section id="ideas">
   <h2>The ideas</h2>
@@ -91,8 +89,6 @@
 <section id="task-1" class="task">
   <h2>Task 1: Simple reflex agent for the vacuum-cleaner world</h2>
   <div class="stmt"><p>Write a simple reflex agent for the two-room vacuum world. Define the states, goal state <code>{"A": 0, "B": 0}</code>, goal test, actions, transition model and path cost (+1 for every action, cleaning or moving). The agent starts in a random room, each room is randomly clean (0) or dirty (1), and the agent can sense the status of the other room. For each possible initial state print the sequence of actions that reaches the goal and the path cost.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's class code has lost its underscores (<code>def init (self):</code> must be <code>def __init__(self):</code>) and its indentation, so it does not run as printed. Its <code>SimpleReflexVacuumAgent</code> also inherits from <code>Environment</code> for no reason; the agent and its environment are separate things.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's Score adds 1 only for cleaning and the agent always moves to the other room, even when it is clean. The task says path cost is +1 for every action including moving, and the agent can sense the other room, so the corrected version moves only when the other room is dirty and counts the move.</p></div>
   <details class="sol"><summary>Show the solution</summary><p><b>Problem definition.</b> A state is (vacuum location, status of A, status of B), so there are 2 x 2 x 2 = 8 states. Goal test: both rooms are 0. Actions: Suck, Left, Right (NoOp when done). Transition: Suck sets the current room to 0; Left and Right move the vacuum. Path cost: 1 per action.</p><p>First, the manual's program corrected so that it runs and counts the move as well as the cleaning:</p><div class="codeblock" data-name="vacuum_random.py" data-run="python"><pre><code class="language-python">import random
 
 class Environment:
@@ -185,7 +181,6 @@ B     1  1   Suck, Left, Suck            3     True</pre><div class="gen-explain
 <section id="task-2" class="task">
   <h2>Task 2: Water jug problem: the rules, applied by hand</h2>
   <div class="stmt"><p>You have a 4-gallon jug X and a 3-gallon jug Y with no markings, a pump and the ground. Write a program that defines the operators (rules) that take one state (X, Y) to another, starting from (0, 0), until X holds exactly 2 gallons (goal states (2, 0), (2, 1), (2, 2), (2, 3)).</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's output prints the menu only once, but the loop prints it before every choice; the real run above shows it each time.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="water_jug_rules.py" data-run="python"><pre><code class="language-python">print(&quot;WATER JUG PROBLEM&quot;)
 print(&quot;Jug X = 4 gallons, Jug Y = 3 gallons&quot;)
 print(&quot;Goal: Get exactly 2 gallons in Jug X&quot;)
@@ -352,7 +347,6 @@ States discovered: 14</pre><div class="sol-anim" data-trace="ai03_jug" data-dir=
 <section id="task-4" class="task">
   <h2>Task 4: Remove punctuation from a string</h2>
   <div class="stmt"><p>Write a program that removes punctuation from the string <code>"Hello!!!, he said ---and went."</code>.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's punctuation string contains a backslash (<code>\,</code>) inside a normal string. Current Python warns <code>SyntaxWarning: invalid escape sequence '\,'</code>. Make it a raw string, <code>r"""..."""</code>, as above, or simply use <code>string.punctuation</code>.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="punctuation.py" data-run="python"><pre><code class="language-python">punctuations = r&quot;&quot;&quot;!()-[]{};:&#x27;&quot;\,&lt;&gt;./?@#$%^&amp;*_~&quot;&quot;&quot;
 my_str = &quot;Hello!!!, he said ---and went.&quot;
 no_punct = &quot;&quot;
@@ -391,7 +385,6 @@ Ignoring case: [&#x27;an&#x27;, &#x27;cased&#x27;, &#x27;Example&#x27;, &#x27;He
 <section id="task-6" class="task">
   <h2>Task 6: Exercise 1: breadth-first search on the Romania map</h2>
   <div class="stmt"><p>Write a program that takes a starting city and a city to reach (for example Oradea and Zerind, or Arad and Bucharest) and returns the path, the cities explored during the search and the distance, using breadth-first search.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The exercise asks BFS for "the shortest path". BFS finds the path with the fewest steps, which is the shortest distance only when every road has the same length. On the Romania map it is not, as the Arad to Bucharest run shows.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="romania_bfs.py" data-run="python"><pre><code class="language-python">romania = {
     &quot;Arad&quot;: {&quot;Zerind&quot;: 75, &quot;Sibiu&quot;: 140, &quot;Timisoara&quot;: 118},
     &quot;Zerind&quot;: {&quot;Arad&quot;: 75, &quot;Oradea&quot;: 71},
@@ -529,7 +522,6 @@ Distance: 71 km</pre><div class="gen-explain"><p class="sol-label"><b>How it wor
 <section id="task-8" class="task">
   <h2>Task 8: Depth-limited search and iterative deepening</h2>
   <div class="stmt"><p>Make the manual's <code>depth_limited_search</code> run on the Romania map. Show the result for limits 2 and 3 from Arad to Bucharest, then use it in a loop with growing limits (DFID, depth-first iterative deepening).</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's function has no check for repeated states. On a road map with two-way roads it can go Arad, Sibiu, Arad, Sibiu... up to the limit, which wastes a lot of work. The version above skips a city that is already on the current path.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="dls_iddfs.py" data-run="python"><pre><code class="language-python">romania = {
     &quot;Arad&quot;: {&quot;Zerind&quot;: 75, &quot;Sibiu&quot;: 140, &quot;Timisoara&quot;: 118},
     &quot;Zerind&quot;: {&quot;Arad&quot;: 75, &quot;Oradea&quot;: 71},
@@ -668,8 +660,6 @@ Timisoara -&gt; Neamt: Timisoara -&gt; Arad -&gt; Sibiu -&gt; Rimnicu Vilcea -&g
 <section id="task-10" class="task">
   <h2>Task 10: The manual's BFS example and its observation</h2>
   <div class="stmt"><p>Run the example BFS program from section 3.7 on the six-node graph and check the observation in section 3.8.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>Section 3.8 says the traversal is A, B, C, D, E, F, that "F is found after exploring 5 nodes", and then computes an efficiency of 1/6 = 16.6%. None of these agree with each other or with the program. The program expands only 3 nodes (A, B, C) and prints <code>Path found: ['A', 'C', 'F']</code>. If you want a ratio, it is goal path length divided by nodes expanded, not 1/6.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>In the manual the line <code>visited.append(node)</code> is placed outside the <code>if</code>; it belongs inside it, as above. The result is the same here, but the list then grows with duplicates on larger graphs.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="bfs_example.py" data-run="python" data-trace="ai03_bfs"><pre><code class="language-python">from collections import deque
 
 def bfs(graph, start, goal):

@@ -84,9 +84,6 @@
 <section id="task-1" class="task">
   <h2>Task 1: A genetic algorithm that maximises x squared</h2>
   <div class="stmt"><p>Write a genetic algorithm that maximises f(x) = x<sup>2</sup> for whole numbers x from 0 to 31, using 5-bit binary chromosomes, roulette wheel selection, single-point crossover and bit-flip mutation. Use a population of 6 for 20 generations and print the best fitness in each generation.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's "expected output" (484, 729, ..., 961, Best Individual 11111) cannot be reproduced: the program uses random numbers without a seed, so every run is different, and with no elitism the last generation does not always contain 11111. The version above calls <code>random.seed(7)</code> so the output shown is from a real run and you get the same lines.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>If every chromosome becomes 00000 the total fitness is 0 and the manual's <code>f / total</code> divides by zero. The selection function above picks at random in that case.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's last print statement is split across two lines inside an f-string, which is a syntax error. It is joined here.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="ga_x_squared.py" data-run="python"><pre><code class="language-python">import random
 
 def fitness(x):                       # maximise f(x) = x^2 for x in [0, 31]
@@ -230,7 +227,6 @@ plt.show()</code></pre></div><p class="sol-note">Press Run to see the output. Th
 <section id="task-3" class="task">
   <h2>Task 3: Keep the best: elitism</h2>
   <div class="stmt"><p>Form each new generation by first copying the fittest individual unchanged (elitism), then filling the rest with children. Run the GA 200 times with and without elitism and compare how often the final generation contains the best answer x = 31.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>Procedure step 7 says the new generation is formed "by combining the fittest individuals", but the manual's code replaces the whole population with children. This task adds the missing elitism step.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="ga_elitism.py" data-run="python"><pre><code class="language-python">import random
 
 def fitness(x):                       # maximise f(x) = x^2 for x in [0, 31]

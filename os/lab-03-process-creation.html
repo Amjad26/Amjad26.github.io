@@ -111,7 +111,6 @@ int main() {
     printf(&quot;pid %d terminates\n&quot;, getpid());
     return 0;
 }</code></pre></div></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The program prints before <code>fork()</code> without emptying the output buffer, so when its output goes to a file or pipe the first line is printed twice (shown above). Add <code>fflush(stdout);</code> just before <code>fork()</code>.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="os-term"><p class="os-term-t">Terminal</p><pre><span class="tp">$</span> <span class="tc">gcc -Wall ex1.c -o ex1</span>
 <span class="tp">$</span> <span class="tc">./ex1</span>
 original process with pid 22941 ppid 22935
@@ -185,7 +184,6 @@ int main() {
         printf(&quot;I am the parent process.\n&quot;);
     }
 }</code></pre></div></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>Like Exercise 1, this program prints before <code>fork()</code> without <code>fflush(stdout)</code>, so <code>Hello World!</code> is printed twice when the output is piped or redirected (shown above).</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="os-term"><p class="os-term-t">Terminal</p><pre><span class="tp">$</span> <span class="tc">gcc -Wall ex3.c -o ex3</span>
 <span class="tp">$</span> <span class="tc">./ex3</span>
 Hello World!
@@ -299,7 +297,6 @@ int main(void) {
     wait(NULL);
     return 0;
 }</code></pre></div></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's version does not check the results of <code>fork()</code> and <code>execl()</code>. If exec fails (a wrong path, for example), the child carries on into the parent's code and also calls <code>wait</code>. Put <code>perror</code> and <code>exit(1)</code> after <code>execl</code>, as in the second program.</p></div>
   <details class="sol"><summary>Show the solution</summary><p class="sol-note">The manual's program, run in a small folder:</p><div class="os-term"><p class="os-term-t">Terminal</p><pre><span class="tp">$</span> <span class="tc">gcc -Wall ../ex6.c -o ../ex6</span>
 <span class="tp">$</span> <span class="tc">../ex6</span>
 total 8

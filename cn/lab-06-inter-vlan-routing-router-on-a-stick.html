@@ -135,7 +135,7 @@ Enter configuration commands, one per line.  End with CNTL/Z.
 <span class="tp">Switch1(config-if)#</span><span class="tc">switchport mode trunk</span>
 <span class="tp">Switch1(config-if)#</span><span class="tc">end</span>
 %SYS-5-CONFIG_I: Configured from console by console
-<span class="tp">Switch1#</span><span class="tc"></span></pre></div><div class="cn-fix"><b class="lbl">Correction to the manual</b>The manual shows Switch1's commands with a Switch0 prompt; the commands are the same, only the hostname differs.</div><div class="sol-answer"><p><code>vlan database</code> is the older way to make VLANs and IOS warns that it is deprecated; <code>vlan 100</code> then <code>name sales</code> in global configuration does the same. The VLANs are saved when you leave with <code>exit</code> ("APPLY completed").</p></div></details>
+<span class="tp">Switch1#</span><span class="tc"></span></pre></div><div class="sol-answer"><p><code>vlan database</code> is the older way to make VLANs and IOS warns that it is deprecated; <code>vlan 100</code> then <code>name sales</code> in global configuration does the same. The VLANs are saved when you leave with <code>exit</code> ("APPLY completed").</p></div></details>
 </section>
 <section id="task-2" class="task">
   <h2>Task 2: Configure the router's subinterfaces and test</h2>

@@ -84,7 +84,6 @@
 <section id="task-1" class="task">
   <h2>Task 1: Program I: print '*' until a key is pressed <span class="we-lvl we-medium">Medium</span></h2>
   <div class="stmt"><p>Print asterisks continuously; stop when any key is pressed and print an exit message.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The program uses <code>MOV AH, 013H</code> and <code>INT 131H</code>; these are the conversion errors for <code>MOV AH, 02H</code> and <code>INT 21H</code> (DOS, print a character).</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="asm-box"><div class="codeblock" data-name="STARS.ASM"><pre><code class="language-nasm">; Program I: print &#x27;*&#x27; continuously until a key is pressed
 .MODEL SMALL
 .STACK 100H
@@ -124,8 +123,6 @@ NEXT_KEY:
   MOV AH, 013H
   INT 131H      ; Display pressed key
   JMP NEXT_KEY</code></pre></div></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The Esc check uses 137; the ASCII code of Esc is 27 (1Bh).</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p><code>MOV AH, 00H</code> is outside the loop. After the first key, <code>MOV AH, 02H</code> (for printing) is still in AH when the loop jumps back to <code>INT 16H</code>, so the second call is function 02h, read the shift flags. It does not wait and returns the shift state in AL, so the program prints that state over and over instead of reading keys. The corrected program sets AH = 00h inside the loop.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="asm-box"><div class="codeblock" data-name="ECHOESC.ASM"><pre><code class="language-nasm">; Program II: display the keys pressed until Esc is pressed
 .MODEL SMALL
 .STACK 100H
@@ -149,7 +146,6 @@ END MAIN</code></pre></div><p class="sol-note">Output, with <code>hello⎋</code
 <section id="task-3" class="task">
   <h2>Task 3: Program III: count the keys before Enter <span class="we-lvl we-medium">Medium</span></h2>
   <div class="stmt"><p>Count the keys pressed before Enter and display the total.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual prints the count with <code>ADD AL, 30H</code>, which is right only for 0 to 9: ten keys would print ':' (3Ah). The corrected program splits the count into two digits with AAM, so it works up to 99, and skips a leading zero. The program also had no MAIN PROC and used the 2 → 13 conversion errors for INT 21h and function 02h.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="asm-box"><div class="codeblock" data-name="COUNTK.ASM"><pre><code class="language-nasm">; Program III: count the keys pressed before Enter
 .MODEL SMALL
 .STACK 100H
@@ -194,8 +190,6 @@ Total Keys Pressed: 12</pre></div><div class="sim-launch asm-run" data-cfg="{&qu
 <section id="task-4" class="task">
   <h2>Task 4: Program IV: check for a key without stopping <span class="we-lvl we-medium">Medium</span></h2>
   <div class="stmt"><p>Check once whether a key has been pressed: display it if so, otherwise display a message.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's Program IV prints <code>MSG</code> but never declares it and never sets DS, so it does not assemble. A data segment with MSG and the DS set-up were added.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The check happens a few microseconds after the program starts, long before anyone can press a key, so the manual's version always reports no key. A short delay loop was added before the check.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="asm-box"><div class="codeblock" data-name="KEYCHK.ASM"><pre><code class="language-nasm">; Program IV: detect a key press without stopping the program
 .MODEL SMALL
 .STACK 100H

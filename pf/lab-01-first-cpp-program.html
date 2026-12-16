@@ -78,7 +78,6 @@
   <p>This lab gets you writing and running C++ in Dev C++. You install the IDE, type a program, compile it to find errors, and run it to see the output. You also learn the parts every C++ program has: preprocessor directives, the <code>main</code> function and statements.</p><p><b>Aim of the lab:</b> Get to know the Dev C++ working environment and the edit, compile and run cycle for a simple C++ program.</p><p><b>You need:</b> Dev C++ 5.11 (or any C++ compiler such as g++ or Code::Blocks).</p>
   <div class="chips" style="margin-top:1rem"><span>#include</span><span>main()</span><span>cout</span><span>compile and run</span><span>syntax error</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every C++ program on this page was compiled with g++ and run here; the outputs are the real outputs, with the sample input shown as it was typed. Flowgorithm and Dev C++ screens cannot run here, so those steps are described instead. The programs also run in Dev C++.</p>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The download link in the manual (bloodshed.net) is the page of the old Bloodshed Dev-C++ 4.9.9.2, which has not been updated since 2005. Version 5.11, which the manual asks for, is the Orwell Dev-C++ release, published on SourceForge (search for "orwelldevcpp"); the newer Embarcadero Dev-C++ also works. The manual also numbers its sections 1.5 then 1.7, with no 1.6.</p></div>
 </section>
 <section id="ideas">
   <h2>The ideas</h2>
@@ -97,7 +96,6 @@ int main()                 // main function heading
 <section id="task-1" class="task">
   <h2>Task 1: The structure of a C++ program (hello World) <span class="we-lvl we-easy">Easy</span></h2>
   <div class="stmt"><p>Section 1.5 of the manual shows the general structure of a C++ program: preprocessor directives, the <code>main</code> function heading, and a body with declarations and executable statements. Type the program, compile it and run it.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual prints the program with curly quotes: <code>cout&lt;&lt;“hello World”;</code>. Word processors turn straight quotes into curly ones, but C++ only accepts the straight double quote <code>"</code> around a string. Copied as it is, the program does not compile (the compiler messages are below). The corrected program uses <code>"hello World"</code>.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="hello_manual.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
 using namespace std;
 int main()
@@ -152,7 +150,6 @@ cout&lt;&lt;&quot;the radius of the sphere is :&quot;&lt;&lt; radius;
 cout&lt;&lt;&quot;the volume of the sphere is :&quot;&lt;&lt; volume;
 return 0;
 }</code></pre></div></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The program in the manual does not compile. It has three problems: <code>#include &lt;iostream &gt;</code> has a space inside the angle brackets, so the compiler looks for a header called "iostream " and cannot find it; there is no <code>using namespace std;</code>, so <code>cout</code> and <code>cin</code> are unknown names; and the two results are printed on one line with no space between them. The corrected program fixes all three.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="sphere_manual.cpp"><pre><code class="language-cpp">/* Volume of a sphere */
 #include &lt;iostream &gt;
 #include&lt;cmath&gt;

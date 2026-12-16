@@ -81,7 +81,6 @@
   <p>Variables lose their values when a program ends. A file keeps data on disk, so the next run, or another program, can read it again. C++ works with files through streams: <code>ofstream</code> to write, <code>ifstream</code> to read and <code>fstream</code> for both. Once a file is open, it is used with <code>&lt;&lt;</code> and <code>&gt;&gt;</code> just like <code>cout</code> and <code>cin</code>.</p><p><b>Aim of the lab:</b> Learn how to name, open, read, write and close a file using C++.</p><p><b>You need:</b> Dev C++ 5.11 or any C++ compiler.</p>
   <div class="chips" style="margin-top:1rem"><span>ofstream</span><span>ifstream</span><span>ios::app</span><span>get()</span><span>binary</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every C++ program on this page was compiled with g++ and run here; the outputs are the real outputs, with the sample input shown as it was typed. Flowgorithm and Dev C++ screens cannot run here, so those steps are described instead. The programs also run in Dev C++.</p>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The section after the stream classes is numbered "14.6 Measuring Effectiveness" in this lab, carried over from Lab 14. The stream list says "Ifstream: This stream class is used." without finishing; <code>ifstream</code> is used to read from files. The table of open modes lists only <code>ios::in</code>, <code>ios::out</code> and <code>ios::binary</code>, but Exercise 15.1 and home task 2 need <code>ios::app</code>, which opens a file for writing at its end.</p></div>
 </section>
 <section id="ideas">
   <h2>The ideas</h2>
@@ -93,7 +92,6 @@
 <section id="task-1" class="task">
   <h2>Task 1: Example 15.1: write formatted data to a file <span class="we-lvl we-easy">Easy</span></h2>
   <div class="stmt"><p>Write a program that writes an int, a char and a double to a file using formatted I/O.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's task says the program "writes three characters", but it writes an int (10), a char ('*') and a double (38.125). Its <code>main()</code> also has no return type, which standard C++ does not allow; g++ accepts it only with the warning shown, and stricter compilers reject it. The paths in this lab (<code>D:\\test.txt</code>, <code>c:\\city.txt</code>, <code>D:/email.txt</code>) only work on Windows with those drives, so plain file names are used here; the file is then created in the program's folder.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="example15_1.cpp"><pre><code class="language-cpp">#include&lt;iostream&gt;
 #include&lt;cstdlib&gt;
 #include&lt;fstream&gt;
@@ -138,7 +136,6 @@ int main()
 <section id="task-2" class="task">
   <h2>Task 2: Example 15.2: five city names to city.txt <span class="we-lvl we-easy">Easy</span></h2>
   <div class="stmt"><p>Write a program that inputs the names of five cities and stores them in a file <b>city.txt</b>.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>Example 15.2 does not compile as printed. It includes <code>&lt;conio.h&gt;</code> (only on old Windows compilers, and not used) and <code>&lt;fstream.h&gt;</code> (the pre-standard name of <code>&lt;fstream&gt;</code>), uses curly quotes around its strings, and writes <code>Cin</code> with a capital C. g++ stops at the first missing header, as shown.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="example15_2.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
 #include &lt;conio.h&gt;
 #include &lt;fstream.h&gt;
@@ -185,7 +182,6 @@ Peshawar</pre></div><div class="gen-explain"><p class="sol-label"><b>How it work
 <section id="task-3" class="task">
   <h2>Task 3: Example 15.3: read test.txt back <span class="we-lvl we-easy">Easy</span></h2>
   <div class="stmt"><p>Write a program that reads the contents of the file <b>test.txt</b> and displays them on screen.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>Example 15.3 also has curly quotes in its <code>cout</code> line (”The contents of the file are as follows: ”), which g++ rejects just as in Example 9.1 of Lab 9; straight quotes are used below.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="example15_3.cpp" data-trace="pf2_l15_read"><pre><code class="language-cpp">#include &lt;iostream&gt;
 #include &lt;cstdlib&gt;
 #include &lt;fstream&gt;
@@ -216,7 +212,6 @@ int main()
 <section id="task-4" class="task">
   <h2>Task 4: Example 15.4: count characters and vowels in a file <span class="we-lvl we-medium">Medium</span></h2>
   <div class="stmt"><p>Write a program that reads the characters from a text file. It counts the total number of characters and the total number of vowels in the file.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>Example 15.4 loops with <code>while(!in.eof())</code>. End of file is only noticed after a read fails, so the loop runs once more after the last character: the last character is counted twice. The run shows 13 characters for a file of 12 ("Hello World" and a newline). Testing the read itself, <code>while (in.get(ch))</code>, fixes it.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="example15_4.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
 #include &lt;cstdlib&gt;
 #include &lt;fstream&gt;

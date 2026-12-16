@@ -272,7 +272,6 @@ indexDB&gt; stats(db.products.find({ tags: &quot;waterproof&quot; }))
 <section id="task-6" class="task">
   <h2>Exercise 6: Step 5: text index and full-text search</h2>
   <div class="stmt"><p>Create a text index on name and description (name weighted 5 times more), then search for any of two words, an exact phrase, and a word while excluding another. Compare a text search with a regular expression.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b>The manual's phrase example searches for "premium and smart". With the generator's formula (second word = words[(i * 7) % 12]) every "premium" product gets "premium" as its second word too, so that phrase never occurs and the query returns nothing. The page uses "portable and lightweight", which the generator does produce.</div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="mongosh" data-mongo="adbms-l12-s5"><pre><code class="language-javascript">db.products.createIndex(
   { name: &quot;text&quot;, description: &quot;text&quot; },
   { weights: { name: 5, description: 1 }, name: &quot;product_text&quot; }

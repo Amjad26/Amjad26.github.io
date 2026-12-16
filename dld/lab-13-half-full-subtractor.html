@@ -74,8 +74,6 @@
   <p>This page covers <b>Lab Experiment 13, 14</b>: the half subtractor and the full subtractor. A subtractor computes A minus B one bit at a time. The <b>difference</b> output is the same XOR as an adder's sum; the <b>borrow</b> output is 1 when the stage has to borrow from the next higher bit. A full subtractor also takes a borrow coming in from the stage below, so stages can be chained.</p><p><b>Aim of the lab:</b> To design, implement and verify the truth tables of half subtractor and full subtractor circuits using basic logic gates.</p><p><b>You need:</b> Digital trainer kit, ICs 7400 (NAND), 7404 (NOT), 7408 (AND), 7432 (OR), 7486 (XOR); connecting wires; Logicly or another simulator.</p>
   <div class="chips" style="margin-top:1rem"><span>Half subtractor</span><span>Full subtractor</span><span>Borrow</span><span>2&#x27;s complement</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every circuit on this page has a live model that you can switch. Each truth table was computed by a script from the circuit's Boolean expressions and checked against the expected result before it was put on the page; readings you take on the trainer should match it.</p>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The hardware list has no XOR chip, but both difference outputs use XOR gates (D = A ⊕ B and D = A ⊕ B ⊕ Bin). Add the 7486 to the list (or build each XOR from four NAND gates of a 7400).</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The truth tables and Boolean expressions printed in this experiment are correct (checked by script).</p></div>
 </section>
 <section id="ideas">
   <h2>The ideas</h2>

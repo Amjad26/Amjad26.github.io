@@ -84,7 +84,6 @@
   <p>An array stores many values of the same type under one name, in cells that sit next to each other in memory. Each cell is reached by its index, which starts at 0. With a loop you can then read, add, search or sort any number of values with a few lines of code. This lab covers one-dimensional arrays; Lab 11 adds rows and columns.</p><p><b>Aim of the lab:</b> Learn how to declare, initialise and use one-dimensional arrays.</p><p><b>You need:</b> Dev C++ 5.11 or any C++ compiler.</p>
   <div class="chips" style="margin-top:1rem"><span>int a[5]</span><span>index from 0</span><span>linear search</span><span>binary search</span><span>bubble sort</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every C++ program on this page was compiled with g++ and run here; the outputs are the real outputs, with the sample input shown as it was typed. Flowgorithm and Dev C++ screens cannot run here, so those steps are described instead. The programs also run in Dev C++.</p>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>In the theory, after <code>sum = x[0] + x[1];</code> (28.0), the manual says <code>sum += x[2];</code> makes the new sum 34.0. With x[2] = 28.0 the new sum is 56.0, as the run above shows. The manual also says <code>cout&lt;&lt;x[2*i];</code> attempts to display x[10]; because the line before used <code>i++</code>, <code>i</code> is 6 and the index is 12. Both are out of range, so the point stands.</p></div>
 </section>
 <section id="ideas">
   <h2>The ideas</h2>
@@ -129,7 +128,6 @@ i is now 6, so x[2*i] would be x[12]</pre></div>
 <section id="task-1" class="task">
   <h2>Task 1: Example 10.1: read and display five elements <span class="we-lvl we-easy">Easy</span></h2>
   <div class="stmt"><p>Write a program that contains an array of five elements. Take five values from the user, assign them to the elements of the array and display all the array elements.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>In Example 10.1 the output statement <code>cout&lt;&lt;"Element stored at index "...&lt;&lt;endl</code> has no semicolon at the end, so the program does not compile. The real g++ message is shown, then the corrected program.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="example10_1.cpp"><pre><code class="language-cpp">#include&lt;iostream&gt;
 using namespace std;
 int main() {
@@ -207,7 +205,6 @@ Sum of array elements is 66</pre><div class="gen-explain"><p class="sol-label"><
 <section id="task-3" class="task">
   <h2>Task 3: Example 10.3: copy one array into another <span class="we-lvl we-easy">Easy</span></h2>
   <div class="stmt"><p>Suppose there are two arrays of the same size. Array A has five elements while array B is not initialised yet. Write a program that copies the values of A into B. Verify your code by displaying the contents of B.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>This program has no "Example 10.3" heading in the manual; it sits under "10.7 Procedure" between Examples 10.2 and 10.4. It is numbered 10.3 here.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="example10_3.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
 using namespace std;
 
@@ -267,7 +264,6 @@ Enter the number to search: 4
 <section id="task-5" class="task">
   <h2>Task 5: Example 10.5: the largest element and its location <span class="we-lvl we-medium">Medium</span></h2>
   <div class="stmt"><p>Write a program that finds the maximum number in an array.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>In Example 10.5, <code>location</code> is only set inside the <code>if</code>. When the first element is the largest, it is never set and the program prints whatever value was in that memory. The fix is <code>location = 1;</code> next to <code>maximum = array[0];</code>.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="example10_5.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
 using namespace std;
 

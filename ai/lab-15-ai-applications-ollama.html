@@ -77,7 +77,6 @@
   <p>A local language model runs on your own computer through Ollama, so no cloud service or API key is needed and your text stays on your machine. This lab shows that the model call is only one line of an AI application: the rest is input handling, prompts, error handling, an interface and checking the output. On this site the Ollama code is shown with a description of what you should see; the application logic around it runs here with a clearly marked stand-in function in place of the model.</p><p><b>Aim of the lab:</b> Create a chatbot, code generator, email writer, text summarizer and a combined local desktop AI assistant using Python and Ollama.</p><p><b>You need:</b> Python 3.10 or higher, Ollama with phi4-mini (ollama pull phi4-mini), the ollama Python package and Tkinter, on a computer with at least 8 GB RAM. The stand-in and testing programs run on this site.</p>
   <div class="chips" style="margin-top:1rem"><span>Ollama</span><span>System prompt</span><span>Chat history</span><span>Tkinter</span><span>Testing AI output</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Python that uses only the standard library, NumPy or Pandas was run on this site and its real output is shown. Code that needs scikit-learn, Matplotlib, SciPy, NetworkX, OpenCV or NLTK has a Run button and runs in your browser. Code that needs TensorFlow, PyTorch, Transformers, Ollama or a GPU is given in full with a clearly labelled description of what you should see, never a made-up run.</p>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's Lab 15 code works with current Ollama. Its small problems (the chatbot keeping an unanswered question after an error, the menu running only once, and the desktop window freezing during generation) are fixed in Tasks 3, 7 and 8.</p></div>
 </section>
 <section id="ideas">
   <h2>The ideas</h2>
@@ -191,7 +190,6 @@ for name, (system, user) in apps.items():
 <section id="task-3" class="task">
   <h2>Task 3: Application 1: an AI chatbot that remembers the conversation</h2>
   <div class="stmt"><p>Build the console chatbot that keeps the whole conversation in a <code>messages</code> list. Test it with the three tests: a question, a follow-up that depends on the first answer, and a new topic. Then see how the history grows and limit it.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>If the model call fails, the manual's loop leaves the unanswered question in <code>messages</code>, so the next request contains two user messages in a row. <code>messages.pop()</code> in the <code>except</code> branch removes it. The manual also lets the history grow without limit; the second program shows a simple limit.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="chatbot.py"><pre><code class="language-python">import ollama
 
 MODEL = &quot;phi4-mini&quot;
@@ -462,7 +460,6 @@ Executive summary within 80 words? (False, 100)</pre><div class="gen-explain"><p
 <section id="task-7" class="task">
   <h2>Task 7: Combine the tools in a menu-based AI toolkit</h2>
   <div class="stmt"><p>Put the four applications behind one console menu. Keep the prompts in one place, check the choice before asking for text, refuse empty input, catch model errors, and let the user run several requests until they choose Exit.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's menu asks for the text even after an invalid choice and stops after one request. The version above checks the choice first and loops until Exit.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="toolkit.py"><pre><code class="language-python">import ollama
 
 MODEL = &quot;phi4-mini&quot;
@@ -592,7 +589,6 @@ Goodbye.</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b><
 <section id="task-8" class="task">
   <h2>Task 8: Mini project: the Desktop AI Assistant with all five improvements</h2>
   <div class="stmt"><p>Build the Tkinter Desktop AI Assistant with a task dropdown, an input box, Run and Clear buttons and an output box. Then add the required improvements: (1) a model dropdown with phi4-mini, gemma3, mistral and qwen3; (2) a Save Output button that writes <code>output.txt</code>; (3) ask for the programming language in Code Generator mode; (4) an email prompt that never invents dates, names or commitments; (5) a status label that shows Ready, then Generating, then Ready.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's version calls the model on the interface thread, so the window freezes while it waits; its table of common problems suggests a background thread only for advanced projects. The solution uses a thread with <code>root.after</code>, which is short and safe. All five required improvements are included (the manual asks for at least two).</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="desktop_assistant.py"><pre><code class="language-python">import threading
 import tkinter as tk
 from tkinter import messagebox, scrolledtext, ttk

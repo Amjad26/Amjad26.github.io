@@ -193,10 +193,6 @@ int main(int argc , char *argv[])
     close(sock);
     return 0;
 }</code></pre></div></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The server echoes <code>strlen(client_message)</code> bytes, but <code>recv</code> does not end the data with <code>'\0'</code>, so old bytes from a longer earlier message are sent back ("hi" came back as "hillo"). Echo <code>read_size</code> bytes.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The client prints <code>server_reply</code> with <code>puts</code> without ending it with <code>'\0'</code>, so stray bytes are printed after the reply. Keep the count from <code>recv</code> and set <code>server_reply[n] = '\0'</code>.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The client calls <code>close()</code> without <code>#include &lt;unistd.h&gt;</code> (gcc warns about an implicit declaration), and its <code>while(1)</code> loop has no way out: at end of input <code>scanf</code> fails and the old message is sent again and again. Check the result of <code>scanf</code>/<code>fgets</code> and stop.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>If <code>socket()</code> fails, both programs print a message and carry on with an invalid descriptor; they should stop. The server's <code>listen()</code> result is not checked.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="os-term"><p class="os-term-t">Terminal 1: server</p><pre><span class="tp">$</span> <span class="tc">gcc server.c -o server</span>
 <span class="tp">$</span> <span class="tc">./server</span>
 Socket created
@@ -367,7 +363,6 @@ connect failed. Error: Connection refused</pre></div><div class="gen-explain"><p
 <section id="task-5" class="task">
   <h2>Task 5: Little and big endian</h2>
   <div class="stmt"><p>Write a program that finds out whether the machine is little endian or big endian, and shows what <code>htonl</code> and <code>htons</code> do to the bytes.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The lab title is "Connection oriented communication, little and big endian", but the manual has no part on byte order. This task adds it.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="endian.c"><pre><code class="language-cpp">/* Little or big endian? Look at the bytes of an int in memory,
    then convert it to network byte order. */
 #include &lt;stdio.h&gt;

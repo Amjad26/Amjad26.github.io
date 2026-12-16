@@ -79,8 +79,6 @@
   <p>A string is a sequence of characters, such as a name or a sentence. In C++ a string can be stored in a char array, which ends with a special <code>'\0'</code> character, or in an object of the <code>string</code> class. This lab shows how to read and print strings, how the <code>'\0'</code> works, and how to use the library functions for copying, joining, measuring and comparing strings.</p><p><b>Aim of the lab:</b> Learn how to declare, initialise and use one-dimensional character arrays (strings).</p><p><b>You need:</b> Dev C++ 5.11 or any C++ compiler.</p>
   <div class="chips" style="margin-top:1rem"><span>char s[20]</span><span>&#x27;\0&#x27;</span><span>getline</span><span>strcmp</span><span>string class</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every C++ program on this page was compiled with g++ and run here; the outputs are the real outputs, with the sample input shown as it was typed. Flowgorithm and Dev C++ screens cannot run here, so those steps are described instead. The programs also run in Dev C++.</p>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The theory says <code>strchr</code> "only tells whether the string contains ch or not and it will not tell the position". In fact it returns a pointer to the first occurrence, and subtracting the start of the string gives the position, as the run in <b>The ideas</b> shows (position 4 for 'k' in "I like C").</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's sample output for home task 1 is "tac a si siht", all in lower case. Reversing "This is a cat" keeps the capital T, which ends up last: "tac a si sihT".</p></div>
 </section>
 <section id="ideas">
   <h2>The ideas</h2>
@@ -202,7 +200,6 @@ str3.size() : 11</pre><div class="gen-explain"><p class="sol-label"><b>How it wo
 <section id="task-5" class="task">
   <h2>Task 5: Example 13.5: library functions strcpy, strcat and strlen <span class="we-lvl we-medium">Medium</span></h2>
   <div class="stmt"><p>Write a program that demonstrates the library functions <code>strcpy()</code>, <code>strcat()</code> and <code>strlen()</code>.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>This program has no "Example 13.5" heading in the manual; it is under "13.7 Procedures" as "Demonstation of Library functions". Its <code>str1</code> has only 10 places, but after <code>strcat</code> it must hold the two 6- and 5-letter words plus <code>'\0'</code>: 12 places. Writing past the end of an array is undefined behaviour. The program below makes <code>str1</code> 20 characters long.</p></div>
   <details class="sol"><summary>Show the solution</summary><p class="sol-note"><p>With <code>str1[10]</code> as in the manual, g++ compiles the program, but the run below writes 2 characters past the end of <code>str1</code>. Here it happened to print the right text; another compiler or a small change can give wrong output or a crash, because those bytes belong to something else:</p></p><div class="codeblock" data-name="example13_5.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
 #include &lt;cstring&gt;
 using namespace std;
@@ -252,7 +249,6 @@ strlen(str1) : 11</pre><div class="sol-anim" data-trace="pf2_l13_strcat" data-di
 <section id="task-6" class="task">
   <h2>Task 6: Example 13.6: compare two strings with strcmp <span class="we-lvl we-medium">Medium</span></h2>
   <div class="stmt"><p>Write a program to compare two strings using <code>strcmp</code>. Also make use of <code>gets()</code> to read the strings.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>Example 13.6 uses <code>gets()</code>, which was removed from C++ in C++14 because it cannot stop at the end of the array. A modern g++ rejects it, as the real messages show. <code>cin.getline(a, 100)</code> does the same job safely.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="example13_6.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
 #include &lt;cstring&gt;
 using namespace std;
@@ -296,7 +292,6 @@ Entered strings are not equal.</pre><div class="gen-explain"><p class="sol-label
 <section id="task-7" class="task">
   <h2>Task 7: Example 13.7: print a string in reverse <span class="we-lvl we-medium">Medium</span></h2>
   <div class="stmt"><p>Write a program that prints a string in reverse order.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>Example 13.7 uses <code>strrev()</code>, which is not part of standard C or C++; only some old Windows compilers have it. g++ does not, as the real message shows (the program here already reads with <code>cin.getline</code> instead of <code>gets</code>). The fixed program reverses the string with its own short function.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="example13_7.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
 #include &lt;cstring&gt;
 using namespace std;

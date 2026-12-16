@@ -85,7 +85,6 @@
 <section id="task-1" class="task">
   <h2>Task 1: Program 1: binary input into BX <span class="we-lvl we-medium">Medium</span></h2>
   <div class="stmt"><p>Read exactly 16 binary digits. Reject any character other than 0 or 1 with an error message and keep reading. Store the value in BX.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual puts <code>.386</code> in every program. It is not needed for 8086 code and is left out here. It was there only so that MASM would accept <code>SHL BX,4</code> and <code>ROL BX,4</code>, which are 80186 and later forms: the 8086 can shift only by 1 or by CL. emu8086 accepts the immediate form, but the 8086 version is <code>PUSH CX</code> / <code>MOV CL,4</code> / <code>SHL BX,CL</code> / <code>POP CX</code> (CX is saved because it is the LOOP counter).</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="asm-box"><div class="codeblock" data-name="BININ.ASM"><pre><code class="language-nasm">; Program 1: binary input (16 bits into BX)
 .MODEL SMALL
 .STACK 100H
@@ -181,8 +180,6 @@ HAPP:
   AND AL,0FH
   OR BL,AL
   LOOP HIN</code></pre></div></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual uses the anonymous labels <code>@@:</code> and <code>JB @F</code> ("jump to the next @@"). They are a MASM feature that emu8086 and many other assemblers do not have. A named label (<code>NOTLOW</code>) does the same job.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual compares character codes with <code>JLE</code> and <code>JG</code>, which are signed jumps. They give the right answer here only because every typed character is below 80h. Character codes and digit values are unsigned, so <code>JBE</code> and <code>JA</code> are the correct jumps.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="asm-box"><div class="codeblock" data-name="HEXIN.ASM"><pre><code class="language-nasm">; Program 3: hex input (4 hex digits into BX)
 .MODEL SMALL
 .STACK 100H

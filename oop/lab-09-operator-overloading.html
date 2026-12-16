@@ -98,7 +98,6 @@ public:
 <section id="task-1" class="task">
   <h2>Task 1: Unary operator overloading (prefix ++)</h2>
   <div class="stmt"><p>Create a class <code>Counter</code> with a private data member <code>count</code>. Overload the unary <code>++</code> operator to increment the count. In <code>main()</code>, demonstrate both prefix and postfix increment on <code>Counter</code> objects.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The heading says "Prefix ++" but the statement asks for both prefix and postfix. They are two different functions in C++ (<code>operator++()</code> and <code>operator++(int)</code>), so the solution overloads both.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="n09_t1.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
 using namespace std;
 

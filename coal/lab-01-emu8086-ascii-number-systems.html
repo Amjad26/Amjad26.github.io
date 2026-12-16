@@ -165,7 +165,6 @@ FF = 255</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b><
 <section id="task-7" class="task">
   <h2>Task 7: ASCII exploration <span class="we-lvl we-easy">Easy</span></h2>
   <div class="stmt"><p>Match each character with its decimal and hex ASCII code: A, Z, 0, 9, a, z.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's table lists "A" and "Z" twice. The last two rows are meant to be the lower case letters <b>a</b> and <b>z</b>, which is the point of the exercise (upper and lower case have different codes).</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="tablewrap we-extra"><table><thead><tr><th>Character</th><th>Decimal</th><th>Hex</th></tr></thead><tbody><tr><td>A</td><td>65</td><td>41h</td></tr><tr><td>Z</td><td>90</td><td>5Ah</td></tr><tr><td>0</td><td>48</td><td>30h</td></tr><tr><td>9</td><td>57</td><td>39h</td></tr><tr><td>a</td><td>97</td><td>61h</td></tr><tr><td>z</td><td>122</td><td>7Ah</td></tr></tbody></table></div><p class="sol-note">Check them with a program: it prints the hex code of every key you type until you press Enter.</p><div class="asm-box"><div class="codeblock" data-name="ASCIIHEX.ASM"><pre><code class="language-nasm">.MODEL SMALL
 .STACK 100H
 .DATA

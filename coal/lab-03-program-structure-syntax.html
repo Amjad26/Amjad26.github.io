@@ -107,7 +107,6 @@ END MAIN            ; End of program</code></pre></div><p class="sol-note">Outpu
 <section id="task-2" class="task">
   <h2>Task 2: Program example 01: display a single character <span class="we-lvl we-easy">Easy</span></h2>
   <div class="stmt"><p>Store the character 'A' in a variable and display it with DOS function 02h.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual names the variable <code>CH</code> (<code>CH DB 'A'</code> and <code>MOV DL, CH</code>). CH is the high byte of CX, a reserved register name, so the assembler rejects it as a variable name; and if it were accepted, <code>MOV DL, CH</code> would copy the register, not the variable. The variable is renamed <code>CHR</code>.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="asm-box"><div class="codeblock" data-name="CHAR.ASM"><pre><code class="language-nasm">.MODEL SMALL
 .STACK 100H
 .DATA

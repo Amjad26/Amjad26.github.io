@@ -80,9 +80,6 @@
   <p>A normalised database keeps each fact in one table: employees in one, departments in another. To answer a question such as <i>which department does Jane work in?</i> you have to put the rows back together. A <b>join</b> does that: it combines rows from two or more tables based on a related column.</p><p>The join type decides what happens to rows that have <b>no match</b>. That is the whole difference between INNER, LEFT, RIGHT and FULL joins, and it is the one thing to watch in every result below: Emily Davis has no department, and (in one task) the Research department has no employees.</p><p><b>Aim of the lab:</b> To understand SQL joins and their types, and to implement different join operations that retrieve combined data from several tables.</p><p><b>You need:</b> SQL Server 2019 or later with SQL Server Management Studio (SSMS), or the SQL playground on this page.</p>
   <div class="chips" style="margin-top:1rem"><span>INNER JOIN</span><span>LEFT JOIN</span><span>RIGHT JOIN</span><span>FULL OUTER JOIN</span><span>SELF JOIN</span><span>CROSS JOIN</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every query on this page was checked by translating it to SQLite and running it on the sample tables; the result tables are the real output of that run. Statements that only SQL Server has (databases and files, logins and permissions, sp_rename, connection code) are shown with a description of what you should see, not a made-up log.</p>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The theory lists FULL JOIN as a separate type after the two outer joins. A full join is the third <b>outer</b> join: LEFT OUTER, RIGHT OUTER and FULL OUTER JOIN. The word OUTER is optional in all three.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The non-equi join section says <b>Example:</b> and then goes straight on to SELF JOIN, so there is no example. Task 7 below is that example: salary grades with BETWEEN.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The FULL OUTER JOIN sample result lists order IDs 10365, 10382 and 10351, which are not in the three Orders rows the manual shows (those come from the full Northwind sample database). Task 11 runs the query on exactly the rows shown, so you can see the real result.</p></div>
 </section>
 <section id="ideas">
   <h2>The ideas</h2>
@@ -178,7 +175,6 @@ ORDER BY Orders.OrderID;</code></pre></div><p class="sol-note">Result:</p><div c
 <section id="task-5" class="task">
   <h2>Task 5: FULL OUTER JOIN</h2>
   <div class="stmt"><p>Get all employees and all departments, matched where possible (procedure step 5).</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's comment says <i>MySQL doesn't support FULL JOIN directly, we use UNION of LEFT and RIGHT JOIN</i>. This course uses SQL Server, which supports <code>FULL OUTER JOIN</code> directly, so write the first query. The UNION version is only needed in MySQL.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="dbs-l13-t5.sql"><pre><code class="language-sql">SELECT e.emp_id, e.emp_name, d.dept_name, e.salary
 FROM Employees e
 FULL OUTER JOIN Departments d ON e.department_id = d.dept_id;
@@ -208,7 +204,6 @@ LEFT JOIN Employees e2 ON e1.manager_id = e2.emp_id;</code></pre></div><p class=
 <section id="task-7" class="task">
   <h2>Task 7: NON-EQUI JOIN</h2>
   <div class="stmt"><p>Assign a salary grade to each employee using the BETWEEN operator (procedure step 7).</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The grade ranges leave gaps: Grade A ends at 50000 and Grade B starts at 50001, but salary is DECIMAL(10,2), so a salary of 50000.50 would match no grade and vanish from the result. Use ranges that meet, for example <code>e.salary &gt;= sg.min_salary AND e.salary &lt; sg.max_salary</code> with Grade B starting at 50000, or make min_salary 50000.01.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="dbs-l13-t7.sql"><pre><code class="language-sql">SELECT e.emp_id, e.emp_name, e.salary, sg.grade_name
 FROM Employees e
 JOIN SalaryGrades sg ON e.salary BETWEEN sg.min_salary AND sg.max_salary

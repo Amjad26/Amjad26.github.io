@@ -78,7 +78,6 @@
   <p>Computers work with numbers, so the first problem in natural language processing is turning text into numbers. This lab goes through the main steps in order: cleaning text, counting words (Bag-of-Words and TF-IDF), predicting the next word (a bigram language model), and finally self-attention, the idea at the heart of the Transformer models behind today's chatbots.</p><p><b>Aim of the lab:</b> Preprocess text, represent it as vectors, build and evaluate a simple language model, and implement attention and a small Transformer classifier.</p><p><b>You need:</b> Python 3 with NumPy (the from-scratch parts run here). scikit-learn and NLTK run in your browser. TensorFlow for the Transformer: use Colab or Jupyter.</p>
   <div class="chips" style="margin-top:1rem"><span>Preprocessing</span><span>TF-IDF</span><span>Bigram model</span><span>Perplexity</span><span>Attention</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Python that uses only the standard library, NumPy or Pandas was run on this site and its real output is shown. Code that needs scikit-learn, Matplotlib, SciPy, NetworkX, OpenCV or NLTK has a Run button and runs in your browser. Code that needs TensorFlow, PyTorch, Transformers, Ollama or a GPU is given in full with a clearly labelled description of what you should see, never a made-up run.</p>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The conclusion mentions a responsible AI checklist and a model card that the procedure never asks for; Task 9 adds them.</p></div>
 </section>
 <section id="ideas">
   <h2>The ideas</h2>
@@ -90,7 +89,6 @@
 <section id="task-1" class="task">
   <h2>Task 1: Part A: clean a sentence step by step</h2>
   <div class="stmt"><p>Steps 2 to 4: take the sample sentence, lowercase it, remove the URL and the numbers with regular expressions, remove punctuation and collapse repeated spaces.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's regular expression is printed as <code>r"http\S+│www\.\S+"</code> with a box-drawing character │ instead of the bar <code>|</code>. With that character the pattern looks for a link followed by "│www.", never matches, and the URL is left in the text (as "httpsexamplecom" after punctuation removal). The correct pattern uses <code>|</code>. The same error appears in step 7 and in the probability formulas, where P(w<sub>2</sub> │ w<sub>1</sub>) should read P(w<sub>2</sub> | w<sub>1</sub>).</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="clean_text.py" data-run="python"><pre><code class="language-python">import re
 import string
 
@@ -121,7 +119,6 @@ Whitespace fixed:    the new transformer models were released in visit for examp
 <section id="task-2" class="task">
   <h2>Task 2: Part A: stop words, stemming and a preprocessing function</h2>
   <div class="stmt"><p>Steps 5 to 7: split the cleaned sentence into tokens, remove scikit-learn's English stop words, stem the rest with NLTK's Porter stemmer, and combine all the steps into a <code>preprocess</code> function. Test it on the three reviews and on "The food was not good."</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's step 1 imports everything for the whole lab in one cell, including TensorFlow, so the first cell already fails on a machine without TensorFlow. On this page each task imports only what it uses.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="preprocess.py" data-run="python"><pre><code class="language-python">import re
 import string
 from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
@@ -191,7 +188,6 @@ print(&quot;Cosine similarity matrix:\n&quot;, np.round(cosine_similarity(X_tfid
 <section id="task-4" class="task">
   <h2>Task 4: Part B: TF-IDF and cosine similarity by hand</h2>
   <div class="stmt"><p>Compute the Bag-of-Words counts, the TF-IDF weights and the cosine similarity matrix yourself with NumPy, first with the textbook formula tf x log(N / df) and then with the formula scikit-learn uses, and compare.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The theory gives tfidf(t, d) = tf(t, d) x log(N / df(t)), but the expected output in step 9 comes from scikit-learn's version, which smooths the IDF and normalises each document vector. The two give different numbers (for "cat": 1.386 with the plain formula, 0.453 with scikit-learn), as the output above shows.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="tfidf_numpy.py" data-run="python"><pre><code class="language-python">import re
 import numpy as np
 from collections import Counter
@@ -321,7 +317,6 @@ Perplexity 3: inf</pre><div class="gen-explain"><p class="sol-label"><b>How it w
 <section id="task-6" class="task">
   <h2>Task 6: Smoothing: fix the zero probabilities</h2>
   <div class="stmt"><p>Add Laplace (add-one) smoothing to the bigram model, P(w2 | w1) = (count(w1, w2) + 1) / (count(w1) + V), and recompute the perplexity of the three sentences.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>Step 13 says "Smoothing (Task 1) solves this problem", but the manual has no Task 1. This task is that missing exercise.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="laplace.py" data-run="python"><pre><code class="language-python">import math
 from collections import Counter, defaultdict
 
@@ -435,7 +430,6 @@ plt.show()</code></pre></div><p class="sol-note">Press Run to see the output. Th
 <section id="task-8" class="task">
   <h2>Task 8: Part D: a small Transformer for IMDB sentiment</h2>
   <div class="stmt"><p>Steps 15 to 20: build a token-and-position embedding layer and a Transformer encoder block in Keras, put them in a model with global average pooling and a sigmoid output, train it on IMDB for 2 epochs, evaluate it and plot the accuracy. Check the manual's claim that the model has about 657,737 parameters.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's step 17 is cut off in the middle of the <code>call</code> method ("ffn_output = self.ffn(out"). The full method, with the second dropout, residual connection and layer normalisation, is given above. A stray backquote after "657,737 trainable parameters" is also removed.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="imdb_transformer.py"><pre><code class="language-python">import tensorflow as tf
 from tensorflow import keras
 from tensorflow.keras import layers

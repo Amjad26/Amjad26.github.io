@@ -281,7 +281,6 @@ Number of words: 4</pre><div class="gen-explain"><p class="sol-label"><b>How it 
 <section id="task-6" class="task">
   <h2>Task 6: Function overloading and inline functions</h2>
   <div class="stmt"><p>Design a program that overloads a function <code>area()</code> to calculate the area of a circle (using radius), a rectangle (using length and width) and a triangle (using base and height). Also make one of the overloaded <code>area()</code> functions inline.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual asks for a rectangle version with (length, width) and a triangle version with (base, height). Both would be <code>area(double, double)</code>, and two functions with the same name and the same parameter types cannot be overloaded: g++ reports a redefinition (shown below). The triangle needs a different parameter list. Here it takes a third <code>char</code> argument, the same idea the manual's own home task 1.8.2 uses with an <code>int</code> flag.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="n01_t6.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
 using namespace std;
 

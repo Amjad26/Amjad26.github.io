@@ -75,8 +75,6 @@
   <p>Blind search explores in every direction. If we have even a rough idea of how far each state is from the goal, we can explore the promising states first. That rough idea is a <b>heuristic</b>. This lab uses the straight-line distance to Bucharest as the heuristic for the Romania map, first in greedy best-first search and then in A*.</p><p><b>Aim of the lab:</b> Implement informed search algorithms that use heuristic knowledge (greedy best-first search and A*) and evaluate their efficiency and optimality.</p><p><b>You need:</b> Python 3 (heapq). NetworkX and Matplotlib for the drawing (they load in your browser when you press Run).</p>
   <div class="chips" style="margin-top:1rem"><span>Heuristic h(n)</span><span>f(n) = g(n) + h(n)</span><span>Admissible</span><span>Consistent</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Python that uses only the standard library, NumPy or Pandas was run on this site and its real output is shown. Code that needs scikit-learn, Matplotlib, SciPy, NetworkX, OpenCV or NLTK has a Run button and runs in your browser. Code that needs TensorFlow, PyTorch, Transformers, Ollama or a GPU is given in full with a clearly labelled description of what you should see, never a made-up run.</p>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual writes the admissibility condition as h(n) &lt;= h*(n) "where h*(n) is the estimated cost". h*(n) is the <b>actual</b> (true optimal) cost from n to the goal; h(n) is the estimate.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>Section 4.8 claims A* reduces the total search cost "by approximately 40 to 60%" compared with BFS. No experiment in the manual measures this. Task 3 measures it on the Romania map: from Arad, BFS expanded 9 cities and A* 6, and A* found the 418 km route where BFS found 450 km.</p></div>
 </section>
 <section id="ideas">
   <h2>The ideas</h2>
@@ -87,9 +85,6 @@
 <section id="task-1" class="task">
   <h2>Task 1: Greedy best-first search: the worked example</h2>
   <div class="stmt"><p>Trace greedy best-first search on the example tree, expanding each time the node with the smallest heuristic h(n), with an OPEN and a CLOSED list. Edges: S to A and B; A to C and D; B to E and F; E to H; F to I and G. Heuristic values: S 13, A 12, B 4, C 7, D 3, E 8, F 2, H 4, I 9, G 0.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's text says that greedy best-first search uses "f(n) = g(n), where g(n) = estimated cost from node n to the goal". The estimate to the goal is the heuristic: greedy search uses <b>f(n) = h(n)</b>. In A*, g(n) is the cost from the start to n.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The example's tree and table of h values are only in a picture in the manual. They are written out in the task above (they match the OPEN and CLOSED lists the manual prints). The manual's iteration lines mix two moments (OPEN just after a node is removed, and OPEN after its children are added) and list OPEN unsorted. The table above shows OPEN once per step, after the expansion, in priority order.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The complexity is printed as O(bm); it is O(b<sup>m</sup>), exponential in the maximum depth m.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="greedy_example.py" data-run="python"><pre><code class="language-python">import heapq
 
 graph = {&quot;S&quot;: [&quot;A&quot;, &quot;B&quot;], &quot;A&quot;: [&quot;C&quot;, &quot;D&quot;], &quot;B&quot;: [&quot;E&quot;, &quot;F&quot;], &quot;C&quot;: [], &quot;D&quot;: [],
@@ -122,7 +117,6 @@ Solution path: S -&gt; B -&gt; F -&gt; G</pre><div class="tablewrap we-extra"><t
 <section id="task-2" class="task">
   <h2>Task 2: Exercise: greedy best-first search to Bucharest</h2>
   <div class="stmt"><p>Implement best-first search on the Romania map so that for any given city it returns the route and distance to Bucharest, using the straight-line distance to Bucharest as the heuristic.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The exercise asks for "the shortest distance" using best-first search. Greedy best-first search does not guarantee the shortest distance; on this map it returns 450 km from Arad instead of 418 km. A* in the next task does guarantee it.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="romania_greedy.py" data-run="python"><pre><code class="language-python">romania = {
     &quot;Arad&quot;: {&quot;Zerind&quot;: 75, &quot;Sibiu&quot;: 140, &quot;Timisoara&quot;: 118},
     &quot;Zerind&quot;: {&quot;Arad&quot;: 75, &quot;Oradea&quot;: 71},
@@ -315,7 +309,6 @@ Mehadia    A*        434         6  Mehadia, Drobeta, Craiova, Pitesti, Buchares
 <section id="task-4" class="task">
   <h2>Task 4: The manual's A* example, completed</h2>
   <div class="stmt"><p>Run the A* example of section 4.7 on the four-node graph and make it report the path and its cost.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's version only prints "Goal reached!" and fills <code>came_from</code> but never uses it, so it cannot tell you the path. The version above rebuilds and returns the path and its cost. <code>heapq</code> replaces <code>queue.PriorityQueue</code>, which is meant for threads; both work.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="astar_example.py" data-run="python" data-trace="ai04_astar"><pre><code class="language-python">import heapq
 
 def a_star_search(graph, start, goal, h):

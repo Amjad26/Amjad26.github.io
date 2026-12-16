@@ -75,7 +75,6 @@
   <p>Manual sessions 7 and 8. The 8086 has one ADD and one SUB for both signed and unsigned numbers: the bits of the result are the same either way. What differs is how you read the result, and which flag tells you it went wrong: the carry flag for unsigned numbers, the overflow flag for signed ones. Each program here stores its result in memory and prints nothing, so the tables show the registers, flags and memory from the simulator run.</p><p><b>Aim of the lab:</b> To perform signed and unsigned arithmetic with ADD, SUB, XCHG, INC and DEC and observe their effect on registers and flags.</p><p><b>You need:</b> EMU8086 (assemble with F3 is not needed: press compile, then emulate and single step), or the simulator on this page.</p>
   <div class="chips" style="margin-top:1rem"><span>ADD</span><span>SUB</span><span>XCHG</span><span>INC/DEC</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every program on this page was assembled and run by the 8086 simulator built into the site, which produced the screen output, registers and memory shown; things that only emu8086 itself shows are labelled "What you should see in emu8086".</p>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's flag table lists CF, ZF, SF, OF and PF for ADD and SUB, and ZF, SF, OF and PF for INC and DEC. The auxiliary carry flag AF is also changed by all four instructions.</p></div>
 </section>
 <section id="ideas">
   <h2>The ideas</h2>

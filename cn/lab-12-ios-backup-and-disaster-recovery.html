@@ -158,7 +158,7 @@ Copyright (c) 1986-2007 by Cisco Systems, Inc.
 6 interfaces
 
 Press RETURN to get started!
-<span class="tp">Router0&gt;</span><span class="tc"></span></pre></div><div class="cn-fix"><b class="lbl">Correction to the manual</b>The manual spells the first variable IP_ADDRES. It must be <code>IP_ADDRESS</code>; ROMmon variable names are exact and in capitals.</div><div class="sol-answer"><p>With no image in flash the router cannot load IOS and stops at <code>rommon 1 &gt;</code>. The five variables give ROMmon its own address and mask, a gateway, the TFTP server and the file name. <code>tftpdnld</code> erases flash and writes the downloaded image, and <code>reset</code> boots it. Check <code>show flash:</code> before deleting anything and again after the restore.</p></div></details>
+<span class="tp">Router0&gt;</span><span class="tc"></span></pre></div><div class="sol-answer"><p>With no image in flash the router cannot load IOS and stops at <code>rommon 1 &gt;</code>. The five variables give ROMmon its own address and mask, a gateway, the TFTP server and the file name. <code>tftpdnld</code> erases flash and writes the downloaded image, and <code>reset</code> boots it. Check <code>show flash:</code> before deleting anything and again after the restore.</p></div></details>
 </section>
 <section id="exercises" class="task">
   <h2>Viva questions</h2>

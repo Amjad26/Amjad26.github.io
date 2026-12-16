@@ -116,7 +116,6 @@ END</code></pre></div><p class="sol-note">Output:</p><div class="dosbox"><p clas
 
 
                     ***************</pre></div><div class="sim-launch asm-run" data-cfg="{&quot;input&quot;: &quot;&quot;, &quot;name&quot;: &quot;BOXMAN.ASM&quot;}"><button type="button" class="btn">▶ Run it in the 8086 simulator</button><span class="sol-note">Step through it one instruction at a time and watch the registers, flags, stack and screen. You can also edit the code.</span></div></div></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's Program I draws only a top line and stops; the bottom line and sides are never drawn. Inside the loop it uses BIOS function 09h with CX as the repeat count, while CX is also the LOOP counter, and <code>INC DL</code> never reaches the BIOS because the cursor is set only once. The first call writes 15 stars and the next 14 calls write over them at the same place. The corrected program draws all four sides.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="asm-box"><div class="codeblock" data-name="BOX.ASM"><pre><code class="language-nasm">; Program I (corrected): draw a box 15 lines high and 40 columns wide
 .MODEL SMALL
 .STACK 100H
@@ -214,7 +213,6 @@ END MAIN</code></pre></div><p class="sol-note">Output:</p><div class="dosbox"><p
 <section id="task-2" class="task">
   <h2>Task 2: Program II: print a message at row 12, column 53 <span class="we-lvl we-easy">Easy</span></h2>
   <div class="stmt"><p>Clear the screen, move the cursor to row 12, column 53, and print PAKISTAN IS THE LAND OF GARDENS there.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The title says line 113 and the code says <code>MOV DH, 113</code>; row 113 does not exist (the rows are 0 to 24). It is the conversion error for 12. The program also had no clear screen and ended with HLT; both are added or changed here.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="asm-box"><div class="codeblock" data-name="ROW12.ASM"><pre><code class="language-nasm">; Program II: print a message at row 12, column 53
 .MODEL SMALL
 .STACK 100H
@@ -258,7 +256,6 @@ DENS</pre></div><div class="sim-launch asm-run" data-cfg="{&quot;input&quot;: &q
 <section id="task-3" class="task">
   <h2>Task 3: Program III: get the cursor position <span class="we-lvl we-medium">Medium</span></h2>
   <div class="stmt"><p>Print a string, then use function 03h to find where the cursor is, and show the row and column.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's Program III is only the three lines of the function 03h call, with no program around it and nothing that shows DH and DL. It is completed here: it prints a string at a known place and then prints the row and column it reads back.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="asm-box"><div class="codeblock" data-name="GETCUR.ASM"><pre><code class="language-nasm">; Program III: get the cursor position after printing, and show it
 .MODEL SMALL
 .STACK 100H
@@ -349,7 +346,6 @@ MSG1 DB &#x27;Enter your name: $&#x27;
 MSG13 DB 0DH, 0AH,&#x27;you entered: $&#x27;
 ...
 LEA DX, BUFFER+13</code></pre></div></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p><code>BUFFER DB 130? 130 DUP ('$')</code> is <code>BUFFER DB 20, ?, 20 DUP ('$')</code>, <code>MSG13</code> is MSG2 and <code>BUFFER+13</code> is <code>BUFFER+2</code>. The quote before "you entered" is a typographic quote that no assembler accepts; it is a plain ' here.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="asm-box"><div class="codeblock" data-name="NAME0A.ASM"><pre><code class="language-nasm">; Program V: read a name with INT 21h function 0Ah and display it
 .MODEL SMALL
 .STACK 100H

@@ -168,7 +168,6 @@ Invalid marks</pre><div class="sol-anim" data-trace="pf2_l05_grade" data-dir="pf
 <section id="task-3" class="task">
   <h2>Task 3: Example 5.1: the if statement <span class="we-lvl we-easy">Easy</span></h2>
   <div class="stmt"><p>Display a congratulatory message if a student has passed a course. The passing marks are 50%.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's program starts with <code>include&lt;iostream&gt;</code>; the <code>#</code> is missing, so it does not compile (g++ says <code>'include' does not name a type</code>). The message also misspells "Congratulations". Both are corrected below.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="example5_1.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
 using namespace std;
 
@@ -277,7 +276,6 @@ Thank You.</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b
 <section id="task-7" class="task">
   <h2>Task 7: Example 5.5: the greatest of five numbers <span class="we-lvl we-medium">Medium</span></h2>
   <div class="stmt"><p>Input five values from the user and display the maximum number from the list.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's program prints nothing when the largest value appears twice, because every test uses a strict <code>&gt;</code> against all four others (run 2 below). The corrected version keeps the largest value seen so far, needs only four comparisons and works with ties.</p></div>
   <details class="sol"><summary>Show the solution</summary><p class="sol-note">The manual's program, with five different values and then with a tie:</p><div class="codeblock" data-name="example5_5.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
 using namespace std;
 

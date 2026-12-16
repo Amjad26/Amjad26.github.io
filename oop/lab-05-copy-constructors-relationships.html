@@ -161,7 +161,6 @@ Destroying Person</pre><div class="sol-anim" data-trace="lab05_x2"><button type=
 <section id="task-1" class="task">
   <h2>Task 1: Shallow copy</h2>
   <div class="stmt"><p>Create a class <code>Book</code> with data members <code>title</code> (string) and <code>pages</code> (integer). Create a <code>Book</code> object and copy it using the default copy constructor (shallow copy). Modify the copied object and show how it affects the original object when using shallow copy.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>With <code>title</code> as a <code>string</code> and <code>pages</code> as an <code>int</code>, the default copy constructor gives the copy its own title and its own pages, so changing the copy does <b>not</b> affect the original (first part of the output). The shared-memory effect the task asks to show only appears when a member is a pointer. The solution therefore shows both: the class exactly as stated, and a version where <code>pages</code> is held through a pointer, where the change does reach the original.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="n05_t1.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;

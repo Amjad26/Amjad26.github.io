@@ -73,8 +73,6 @@
   <p>This lab puts both control structures into code. Exercise A turns a decision into <code>if-else</code>; Exercise B turns a loop into <code>while</code> and then <code>for</code>. Each follows the same three phases as before: design the algorithm, draw and dry-run the flowchart, then generate and verify the code.</p><p>The C++ listings here are the manual's generated code, compiled with g++ and run; the output shown is real. The replays let you step through each program and compare it with your dry-run table.</p><p><b>Aim of the lab:</b> To generate, compile and run C++ programs for branching (if / if-else) and for iteration (while / for), using code generated from flowcharts designed in Flowgorithm.</p><p><b>You need:</b> Flowgorithm and a C++ IDE or compiler (Code::Blocks, Dev-C++ or an online compiler), on Windows or Linux.</p>
   <div class="chips" style="margin-top:1rem"><span>if-else</span><span>while</span><span>for</span><span>Loop dry run</span><span>Infinite loop</span></div>
   <p class="sol-note" style="margin-top:1.25rem">C++ programs on this page were compiled with g++ and run, and their real output is shown. Word, PowerPoint, Flowgorithm and chatbot steps cannot be run here, so their results are described as what you should see. Excel results were computed and can be checked in the small sheet in the page.</p>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual labels this lab "Experiments 2"; on this site it is Lab 15.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>Figures 15.1 to 15.4 (the two flowcharts and two console screenshots) are missing in the copy used for this site. The flowcharts are drawn here, and the console output comes from real runs. The manual's text also points to "Figure 15.2" for the loop flowchart, which is Figure 15.3 (15.2 is the console output of Exercise A).</p></div>
 </section>
 <section id="ideas">
   <h2>The ideas</h2>
@@ -91,7 +89,6 @@ for (init; condition; update) {
 <section id="task-1" class="task">
   <h2>Task 1: Exercise A: largest of two numbers (if-else) <span class="we-lvl we-easy">Easy</span></h2>
   <div class="stmt"><p>Write pseudo-code that reads a and b and finds the larger. Build the flowchart, dry-run it for a = 12, b = 27 and for a = 40, b = 15, then generate the C++ code, compile, run and compare.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's pseudo-code has no END IF, so it is not clear that DISPLAY largest runs after both branches. END IF is added.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="pseudocode.txt"><pre><code class="language-none">BEGIN
     READ a, b
     IF a &gt; b THEN
@@ -130,8 +127,6 @@ int main() {
 <section id="task-2" class="task">
   <h2>Task 2: Exercise B: sum of the first n natural numbers (while) <span class="we-lvl we-medium">Medium</span></h2>
   <div class="stmt"><p>Write pseudo-code that reads n and adds 1, 2, ..., n to a running total. Build the flowchart with a While block, complete the dry-run table for n = 5, then generate the code and check that it prints 15.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's pseudo-code has no END WHILE, so it is not clear that DISPLAY sum is outside the loop. END WHILE is added.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's generated listing for Exercise B ends without <code>return 0;</code>. This is not an error: <code>main</code> is the one function allowed to leave it out, and it then returns 0 automatically, which is why the program compiles and runs above. The other listings include it for clarity.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="pseudocode.txt"><pre><code class="language-none">BEGIN
     READ n
     sum &lt;- 0

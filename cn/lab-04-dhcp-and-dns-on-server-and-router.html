@@ -156,7 +156,7 @@ IP address       Client-ID/              Lease expiration        Type
                  Hardware address
 192.168.1.6      0028.5F0C.60C1          --                      Automatic
 192.168.1.7      00C4.63E6.1D96          --                      Automatic
-<span class="tp">DHCP-server#</span><span class="tc"></span></pre></div><div class="cn-fix"><b class="lbl">Correction to the manual</b>The manual's commands have small typos: write <code>default-router</code> (not "default router"), <code>dns-server</code> (not "dns- server") and <code>ip dhcp excluded-address</code>. The PCs only get an address once the switch port to the router has finished its 30 seconds of listening and learning, which is why the first request waits.</div><div class="sol-answer"><p>The PCs got 192.168.1.6 and 192.168.1.7: the first five addresses were excluded, so the router never hands out its own address or the DNS server's. <code>show ip dhcp binding</code> lists each lease with the client's MAC address. The ping to www.cisco.com works because the PCs learned the DNS server from DHCP.</p></div></details>
+<span class="tp">DHCP-server#</span><span class="tc"></span></pre></div><div class="sol-answer"><p>The PCs got 192.168.1.6 and 192.168.1.7: the first five addresses were excluded, so the router never hands out its own address or the DNS server's. <code>show ip dhcp binding</code> lists each lease with the client's MAC address. The ping to www.cisco.com works because the PCs learned the DNS server from DHCP.</p></div></details>
 </section>
 <section id="exercises" class="task">
   <h2>Viva questions</h2>

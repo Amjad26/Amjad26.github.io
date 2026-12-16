@@ -177,9 +177,6 @@ int main(int argc, char argv) {
     printf(&quot;%s\n&quot;, buf);
     return 1;
 }</code></pre></div></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p><code>int main(int argc, char argv)</code> declares the second parameter as one <code>char</code>; it must be <code>char *argv[]</code> (gdb shows <code>argv</code> as a single character).</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p><code>b 8</code> sets the breakpoint on <code>return 1;</code>, which the program never reaches because it crashes on line 6. To see the bad pointer before the crash, break on line 6.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The program ends with <code>return 1</code>, which tells the shell it failed. A program that worked should return 0.</p></div>
   <details class="sol"><summary>Show the solution</summary><p class="sol-note">Compile and run it as the manual says. gcc already warns about the size passed to malloc:</p><div class="os-term"><p class="os-term-t">Terminal</p><pre><span class="tp">$</span> <span class="tc">gcc -g segfault.c -o seg</span>
 segfault.c: In function ‘main’:
 segfault.c:5:11: warning: argument 1 value ‘18446744071562067968’ exceeds maximum object size 9223372036854775807 [-Walloc-size-larger-than=]
@@ -292,8 +289,6 @@ int main() {
         j=j*i;
     printf(&quot;The factorial of %d is %d\n&quot;, num, j);
 }</code></pre></div></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual numbers two exercises as "Exercise 2" (writing hello.c and debugging the factorial), and the list after them starts at 3.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The factorial program never sets <code>j</code> before using it, and its loop <code>for (i=1; i&lt;num; i++)</code> leaves out <code>num</code>. Correct: <code>j = 1</code> and <code>i &lt;= num</code>. <code>main</code> should also end with <code>return 0;</code>.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="os-term"><p class="os-term-t">Terminal</p><pre><span class="tp">$</span> <span class="tc">gcc -g factorial.c -o fact</span>
 <span class="tp">$</span> <span class="tc">./fact</span>
 Enter the number: 5
@@ -485,7 +480,6 @@ Continuing.
 <section id="task-8" class="task">
   <h2>Task 8: Build a two-file program with make</h2>
   <div class="stmt"><p>The lab's theory uses a Makefile to compile a program made of <code>main.c</code> and <code>fun.c</code>. Write the files and a Makefile, build with <code>make</code>, and see what make rebuilds after a change.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's one-line Makefile works, but the command line under <code>all:</code> must start with a <b>Tab</b>, not spaces; with spaces make stops with <code>missing separator</code>. The Makefile above also lists the dependencies, so make rebuilds only what changed.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="fun.h"><pre><code class="language-cpp">/* fun.h: what main.c needs to know about fun.c */
 int square(int x);
 int cube(int x);</code></pre></div><div class="codeblock" data-name="fun.c"><pre><code class="language-cpp">#include &quot;fun.h&quot;

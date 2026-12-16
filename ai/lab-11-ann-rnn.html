@@ -76,7 +76,6 @@
   <p>A neural network is a stack of layers, each one a set of weighted sums followed by a simple non-linear function. Trained with backpropagation, it learns its own features from the data. This lab builds two: a feed-forward network (ANN) that predicts whether a bank customer will leave, and a recurrent network (RNN) that reads a movie review word by word and decides if it is positive.</p><p><b>Aim of the lab:</b> Build, train and evaluate a basic artificial neural network for binary classification (bank customer churn) and a recurrent neural network for text sentiment classification (IMDB reviews) using TensorFlow and Keras.</p><p><b>You need:</b> Python 3 with NumPy and pandas (the NumPy networks run here and in your browser). TensorFlow/Keras for the library versions: run those in Google Colab or Jupyter. A practice copy of Churn_Modelling.csv is provided.</p>
   <div class="chips" style="margin-top:1rem"><span>Dense layers</span><span>relu and sigmoid</span><span>Adam</span><span>Embedding</span><span>SimpleRNN</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Python that uses only the standard library, NumPy or Pandas was run on this site and its real output is shown. Code that needs scikit-learn, Matplotlib, SciPy, NetworkX, OpenCV or NLTK has a Run button and runs in your browser. Code that needs TensorFlow, PyTorch, Transformers, Ollama or a GPU is given in full with a clearly labelled description of what you should see, never a made-up run.</p>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The software list says "Install using: pip install ..." inside a table and repeats the library list twice. The packages needed are pandas, numpy, matplotlib, seaborn, tensorflow and scikit-learn; seaborn is listed but never used.</p></div>
 </section>
 <section id="ideas">
   <h2>The ideas</h2>
@@ -87,8 +86,6 @@
 <section id="task-1" class="task">
   <h2>Task 1: Part A: prepare the churn data for a neural network</h2>
   <div class="stmt"><p>Load <code>Churn_Modelling.csv</code>, keep the columns from CreditScore to EstimatedSalary as features and Exited as the target, label-encode Gender, one-hot encode Geography, split 80/20 with <code>random_state=0</code> and scale the features. How many input features does the network get?</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual does not supply <code>Churn_Modelling.csv</code>. This page uses a practice file with the same 14 columns and 2,000 made-up customers (about 21% of them leave). Results will differ from the well-known 10,000-row original.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual prints <code>tf. version</code>, which is a syntax error; it should be <code>tf.__version__</code> (with two underscores on each side).</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="churn_preprocess.py" data-run="python" data-files="Churn_Modelling.csv=../assets/data/ai/Churn_Modelling.csv"><pre><code class="language-python">import numpy as np
 import pandas as pd
 from sklearn.preprocessing import LabelEncoder, OneHotEncoder, StandardScaler
@@ -122,7 +119,6 @@ print(&quot;Number of input features:&quot;, X_train.shape[1])</code></pre></div
 <section id="task-2" class="task">
   <h2>Task 2: Part A: build and train the ANN with Keras</h2>
   <div class="stmt"><p>Build a Sequential ANN with two hidden layers of 6 relu units and one sigmoid output, compile it with adam and binary cross-entropy, train it for 100 epochs with batch size 32, then predict the test set, threshold at 0.5 and report the confusion matrix and accuracy.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The code adds <code>tf.keras.Input(shape=...)</code> so the model knows its input size and <code>summary()</code> works before training, and converts X to float, because after encoding it is an object array that Keras refuses. <code>validation_split=0.1</code> is added so you can watch for overfitting during training.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="churn_ann_keras.py"><pre><code class="language-python">import numpy as np
 import pandas as pd
 import tensorflow as tf
@@ -258,7 +254,6 @@ Always predicting &#x27;stays&#x27; would score 0.7975</pre><div class="gen-expl
 <section id="task-4" class="task">
   <h2>Task 4: Part B: an RNN for IMDB sentiment with Keras</h2>
   <div class="stmt"><p>Steps 1 to 8 of Part B: load the IMDB reviews with a 10,000-word vocabulary, pad them to 200 words, build Embedding(32) + SimpleRNN(32) + Dense(1, sigmoid), train for 5 epochs with batch size 64 and a 20% validation split, evaluate on the test set and plot training against validation accuracy.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>In current Keras (version 3) <code>Embedding(..., input_length=max_length)</code> is deprecated and prints a warning. The code gives the input size with an <code>Input</code> layer instead.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="imdb_rnn_keras.py"><pre><code class="language-python">import numpy as np
 import tensorflow as tf
 from tensorflow.keras.datasets import imdb
@@ -365,7 +360,6 @@ weight scale 1.5: t=1: 6.03e+00  t=10: 1.42e+00  t=25: 2.15e-01  t=50: 4.85e-04 
 <section id="task-7" class="task">
   <h2>Task 7: Experiments: hidden units, stacked layers, dropout, LSTM and Reuters</h2>
   <div class="stmt"><p>Experiment with the RNN: more hidden units, two stacked SimpleRNN layers, a Dropout layer and an LSTM cell, and compare validation and test accuracy and the number of parameters. Then adapt the model to the Reuters newswire dataset, which has 46 topics.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's objectives, outcomes and conclusion speak of experiments with hidden units, stacked RNN layers, Dropout and multi-class Reuters classification, but the procedure has no steps for them. This task adds that code.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="rnn_experiments.py"><pre><code class="language-python">import tensorflow as tf
 from tensorflow.keras.datasets import imdb, reuters
 from tensorflow.keras.preprocessing.sequence import pad_sequences

@@ -100,10 +100,6 @@ PHEX_LOOP:
   POP DX CX BX
   RET
 PRINTAX_HEX ENDP</code></pre></div></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p><code>PUSH BX CX DX</code> and <code>POP DX CX BX</code> are an assembler shortcut (MASM 6 expands a list into separate instructions), not 8086 instructions, and not every assembler takes them. Separate <code>PUSH</code> and <code>POP</code> lines are used.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p><code>ROL BX,4</code> is an 80186 form (the manual adds <code>.386</code> to allow it). The 8086 form is <code>MOV CL,4</code> / <code>ROL BX,CL</code>, with CX pushed and popped because it is the loop counter. <code>JG</code> becomes <code>JA</code> because digit values are unsigned.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>In the manual, AX is loaded (or computed) first and then a message is printed with <code>MOV AH,09</code> / <code>INT 21H</code> before PRINTAX_HEX is called. MOV AH,09 overwrites the high byte of AX, and DOS also returns AL = 24h, so the value printed is not the intended one. The corrected programs print the message first, or keep the value on the stack while the message is printed.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual declares <code>.CRLF DB 13,10,"$"</code>. A name cannot start with a dot (dot names are directives), and the variable is never used, so it is left out.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="asm-box"><div class="codeblock" data-name="HEXPROC.ASM"><pre><code class="language-nasm">; Program I: procedure to print AX as hex
 .MODEL SMALL
 .STACK 100H
@@ -203,8 +199,6 @@ END MAIN</code></pre></div><p class="sol-note">Output:</p><div class="dosbox"><p
 <section id="task-2" class="task">
   <h2>Task 2: Experiment 1, Program II: SUM8 <span class="we-lvl we-easy">Easy</span></h2>
   <div class="stmt"><p>Write a procedure SUM8 that adds AL and BL; MAIN handles all input and output and prints the sum in hex.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>Program II ends with "reuse PRINTAX_HEX if linked together" but does not include it, so it does not assemble on its own. The procedure is copied into the program.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>After <code>CALL SUM8</code> the manual prints a message before printing AX, so the sum in AL is replaced by 24h. The corrected program pushes AX before the message and pops it after.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="asm-box"><div class="codeblock" data-name="SUM8.ASM"><pre><code class="language-nasm">; Program II: SUM8 adds AL and BL in a procedure; MAIN does the I/O
 .MODEL SMALL
 .STACK 100H
@@ -272,7 +266,6 @@ SUM (HEX): 0049</pre></div><div class="sim-launch asm-run" data-cfg="{&quot;inpu
 <section id="task-3" class="task">
   <h2>Task 3: Experiment 1, Program III: CRLF procedure <span class="we-lvl we-easy">Easy</span></h2>
   <div class="stmt"><p>Write a CRLF procedure that starts a new line and saves the registers it uses.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p><code>PUSH AX DX</code> and <code>POP DX AX</code> are split into separate instructions, as in Program I.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="asm-box"><div class="codeblock" data-name="CRLF.ASM"><pre><code class="language-nasm">; Program III: CRLF procedure that saves the registers it uses
 .MODEL SMALL
 .STACK 100H
@@ -312,8 +305,6 @@ Line 3</pre></div><div class="sim-launch asm-run" data-cfg="{&quot;input&quot;: 
 <section id="task-4" class="task">
   <h2>Task 4: Experiment 2, Program I: watch SP during PUSH and POP <span class="we-lvl we-medium">Medium</span></h2>
   <div class="stmt"><p>Print SP before a PUSH, after it and after the matching POP.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual reads SP with <code>PUSH SP</code> / <code>POP AX</code>. The 8086 pushes the value of SP after it has been decremented, while the 80286 and later push the value before, so this trick gives different answers on different CPUs. <code>MOV AX, SP</code> reads SP directly on every CPU.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>Here too the value was read into AX before the message was printed, which destroys it. SP is read after each message.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="asm-box"><div class="codeblock" data-name="SPDEMO.ASM"><pre><code class="language-nasm">; Program I: PUSH/POP demo and SP observation
 .MODEL SMALL
 .STACK 100H

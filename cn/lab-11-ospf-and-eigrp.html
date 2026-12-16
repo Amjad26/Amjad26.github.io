@@ -157,7 +157,7 @@ Ping statistics for 20.0.0.1:
 Approximate round trip times in milli-seconds:
     Minimum = 2ms, Maximum = 2ms, Average = 2ms
 
-<span class="tp">C:\&gt;</span><span class="tc"></span></pre></div><div class="cn-fix"><b class="lbl">Correction to the manual</b>The manual types the networks with a subnet mask (<code>network 10.0.0.0 255.0.0.0 area 1</code>). OSPF wants a <b>wildcard mask</b>, the inverse of the subnet mask: <code>0.255.255.255</code>.</div><div class="sol-answer"><p><code>show ip ospf neighbor</code> shows RouterA in the FULL state, so the two routers have exchanged their link-state databases. The route <code>O 10.0.0.0/8 [110/65]</code> has distance 110 and cost 65: 64 for the T1 serial link plus 1 for the FastEthernet LAN.</p></div></details>
+<span class="tp">C:\&gt;</span><span class="tc"></span></pre></div><div class="sol-answer"><p><code>show ip ospf neighbor</code> shows RouterA in the FULL state, so the two routers have exchanged their link-state databases. The route <code>O 10.0.0.0/8 [110/65]</code> has distance 110 and cost 65: 64 for the T1 serial link plus 1 for the FastEthernet LAN.</p></div></details>
 </section>
 <section id="task-2" class="task">
   <h2>Experiment 2: EIGRP</h2>

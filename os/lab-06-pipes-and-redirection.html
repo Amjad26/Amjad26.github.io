@@ -77,8 +77,6 @@
   <p>This page covers <b>Lab Experiments 6 and 7</b> of the manual. A <b>pipe</b> is a one-way channel in the kernel: what one process writes into one end, another reads from the other end. With <code>fork()</code> the two ends are shared by parent and child, with <code>dup2()</code> they can stand in for standard input and output, and with <code>exec()</code> any program can be put at either end. That is exactly how the shell runs <code>ls -l | sort</code>. The last exercise practises the shell's redirection operators with <code>cat</code>.</p><p><b>Aim of the lab:</b> To understand and implement inter-process communication with pipes, and to use input/output redirection in Linux.</p><p><b>You need:</b> Ubuntu Linux, gcc, bash. System calls: <code>pipe</code>, <code>fork</code>, <code>dup2</code>, <code>execl</code>/<code>execlp</code>, <code>open</code>, <code>close</code>, <code>wait</code>.</p>
   <div class="chips" style="margin-top:1rem"><span>pipe()</span><span>dup2()</span><span>&gt; &gt;&gt; &lt; |</span><span>file descriptors 0 1 2</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every command and C program on this page was run on Ubuntu 24.04 (gcc 13.3) and the output shown is what the terminal really printed. Process IDs, times and the order of lines from parallel processes or threads change from run to run.</p>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The theory says a pipe's buffer is about 10 KB. On Linux a pipe holds 64 KB (65536 bytes) by default; the last task measures it. What POSIX does guarantee is that a write of up to <code>PIPE_BUF</code> (4096 bytes on Linux) is never mixed with another writer's data.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The row for <code>|</code> in the theory's table of redirection operators is empty (only a stray backtick is printed). <code>a | b</code> connects the standard output of <code>a</code> to the standard input of <code>b</code>, as in <code>ls -l | more</code>.</p></div>
 </section>
 <section id="ideas">
   <h2>The ideas</h2>
@@ -164,7 +162,6 @@ int main(void) {
      }
      return 1;
 }</code></pre></div></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p><code>sort -n +4</code> uses the old key syntax. GNU sort still accepts it, but it is no longer in the POSIX standard and some systems reject it; write <code>sort -n -k5</code>. Also, <code>/bin/sort</code> exists on Ubuntu only because <code>/bin</code> is a link to <code>/usr/bin</code>; <code>execlp("sort", ...)</code> works on every system.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="os-term"><p class="os-term-t">Terminal</p><pre><span class="tp">$</span> <span class="tc">gcc -Wall ../lssort.c -o ../lssort</span>
 <span class="tp">$</span> <span class="tc">../lssort</span>
 total 28
@@ -191,7 +188,6 @@ total 28
 <section id="task-3" class="task">
   <h2>Task 3: Exercise 3: Redirect STDOUT to a file and append later</h2>
   <div class="stmt"><p>Write a program that sends its standard output to a file with <code>open()</code> and <code>dup2()</code>, goes back to the screen, and later appends more lines to the same file.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual gives no program for this exercise, only the hint to use <code>dup2()</code> and <code>open()</code> and the sentence "I can write the full program if needed.", which looks like text pasted from a chat. The complete program is above.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="redir.c"><pre><code class="language-cpp">/* redir.c: send printf output to a file with dup2(), then append more later */
 #include &lt;stdio.h&gt;
 #include &lt;fcntl.h&gt;

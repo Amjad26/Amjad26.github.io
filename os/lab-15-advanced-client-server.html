@@ -111,7 +111,6 @@ charclient  charserver    intclient     intserver    mtserver</pre></div><div cl
 <section id="task-2" class="task">
   <h2>Task 2: Exercise 2: Character increment</h2>
   <div class="stmt"><p>The client sends a character; the server increments it (A becomes B) and sends it back.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual describes Exercises 2, 3 and 4 only as lists of server and client steps, without code. The programs here are complete versions. The exercises are also numbered from 2; there is no Exercise 1.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="charserver.c"><pre><code class="language-cpp">/* Exercise 2 server: read characters from the client, send back the next character. */
 #include &lt;stdio.h&gt;
 #include &lt;unistd.h&gt;

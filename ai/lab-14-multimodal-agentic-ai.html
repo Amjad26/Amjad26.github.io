@@ -229,7 +229,6 @@ Tool result: 42</pre><div class="gen-explain"><p class="sol-label"><b>How it wor
 <section id="task-5" class="task">
   <h2>Task 5: Part C: a simple tool-selecting agent (steps 15 to 18)</h2>
   <div class="stmt"><p>Write a rule-based agent that picks a tool from keywords in the request, run it on several requests, and trace each stage: request, selected action, tool observation and final response. Include a request with no matching tool, and one that gives its own numbers.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's agent always uses the same arguments (12 and 8, 6 and 7, "AI") whatever the user asks, so "add 100 and 1" answers 20. The run above shows the problem and Task 7 builds an agent that reads the arguments from the request.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="simple_agent.py" data-run="python" data-trace="ai14_agent"><pre><code class="language-python">def add_numbers(a, b): return a + b
 def multiply_numbers(a, b): return a * b
 def get_course_room(course):

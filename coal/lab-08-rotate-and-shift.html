@@ -137,9 +137,6 @@ main proc
     int 21h
 main endp
 end main</code></pre></div></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>DOS function 09h returns with AL = 24h (the code of '$'). Because the manual's program prints each label with <code>INT 21h</code> between the rotations, every rotation after the first label works on 24h, not on B6h. The corrected program keeps the value in BL, which INT 21h does not change.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual writes the binary constant as <code>0b10110110</code>. The MASM and emu8086 form is <code>10110110b</code> (or the hex <code>0B6h</code>).</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's program prints only the labels ("After ROL:" and so on), never the value, so nothing useful appears on the screen. The corrected program prints the value in binary and CF after each step.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="asm-box"><div class="codeblock" data-name="ROTATE.ASM"><pre><code class="language-nasm">; Rotate demo: the value is kept in BL because INT 21h returns with AL = 24h
 .MODEL SMALL
 .STACK 100H
@@ -301,7 +298,6 @@ After CLC, RCR: 01000001  CF=1</pre></div><div class="sim-launch asm-run" data-c
 <section id="task-4" class="task">
   <h2>Task 4: Experiment 2: the shift demo program <span class="we-lvl we-medium">Medium</span></h2>
   <div class="stmt"><p>Write <code>shift_demo.asm</code>: starting each time from AL = 1011 0110b, apply SHL, SHR, SAL and SAR, and observe the value, CF and SF.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's shift demo has the same problems as the rotate demo: <code>0b10110110</code> instead of <code>10110110b</code>, and it prints only the labels. It reloads AL before each shift, so the AL = 24h problem does not spoil its results, but you can only see them in the register window. The corrected program prints them.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="asm-box"><div class="codeblock" data-name="SHIFT.ASM"><pre><code class="language-nasm">; Shift demo: each shift starts again from the test value
 .MODEL SMALL
 .STACK 100H

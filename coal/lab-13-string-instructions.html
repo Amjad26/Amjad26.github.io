@@ -85,8 +85,6 @@
 <section id="task-1" class="task">
   <h2>Task 1: Program I: copy 'PAKISTAN' in reverse order <span class="we-lvl we-medium">Medium</span></h2>
   <div class="stmt"><p>Copy the string PAKISTAN into DEST in reverse order. The manual's program:</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's Program I sets STD and uses <code>REP MOVSB</code> with SI at the end of SRC and DI at the start of DEST. STD makes DI go backward too, so after the first byte it writes into the bytes before DEST, which are the end of SRC. The result is not a reversed string: SRC becomes PPAKISTA and only one N reaches DEST (see the run below). The corrected program reads with STD/LODSB and writes with CLD/STOSB.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>HLT stops the CPU. emu8086 treats it as the end of the program, but under DOS the program would never return. The corrected programs end with <code>MOV AH,4CH</code> / <code>INT 21H</code>.</p></div>
   <details class="sol"><summary>Show the solution</summary><p class="sol-note">The manual's version, run in the simulator:</p><div class="asm-box"><div class="codeblock" data-name="REVBAD.ASM"><pre><code class="language-nasm">DATA SEGMENT
 SRC DB &#x27;PAKISTAN&#x27;
 DEST DB 8 DUP (?)
@@ -140,7 +138,6 @@ END START</code></pre></div><p class="sol-note">Output:</p><div class="dosbox"><
 SRC DW &#x27;EX&#x27;,&#x27; AM&#x27;,&#x27; IN&#x27;,&#x27; AT&#x27;, &#x27;IO&#x27;,&#x27; N$&#x27;
 DEST DW 6 DUP (?)
 DATA ENDS</code></pre></div></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual stores the string as words: <code>DW 'EX',' AM',' IN',...</code>. Two things go wrong. Several items have three characters (' AM' with a leading space), which do not fit in a word, and MASM stores a two-character word constant with its bytes swapped ('EX' becomes 58h 45h, "XE" in memory). The string is declared with DB instead; 12 bytes are still 6 words for MOVSW.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="asm-box"><div class="codeblock" data-name="MOVSW.ASM"><pre><code class="language-nasm">; Program II (corrected): copy &#x27;EXAMINATION&#x27; with MOVSW
 DATA SEGMENT
 SRC  DB &#x27;EXAMINATION$&#x27;   ; 12 bytes = 6 words
@@ -205,8 +202,6 @@ END START</code></pre></div><p class="sol-note">Output:</p><div class="dosbox"><
 <section id="task-4" class="task">
   <h2>Task 4: Program IV: compare two strings with CMPSB <span class="we-lvl we-medium">Medium</span></h2>
   <div class="stmt"><p>Compare two 11-character strings with REPE CMPSB and report whether they are the same.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's listing says <code>STR13</code> and <code>MOV CX, 113</code>; these are conversion errors for <code>STR2</code> and <code>MOV CX, 11</code> (EXAMINATION has 11 characters). The title says both strings are EXAMINATION, but the data has EXAMINATIAN as the second one; the task below runs both cases.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>After <code>JE SAME</code>, the manual's <code>JNE DIFF</code> is not needed: if JE did not jump, the next instruction runs anyway.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="asm-box"><div class="codeblock" data-name="CMPSB.ASM"><pre><code class="language-nasm">; Program IV (corrected): compare two strings with REPE CMPSB
 DATA SEGMENT
 STR1 DB &#x27;EXAMINATION&#x27;

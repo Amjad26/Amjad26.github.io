@@ -125,7 +125,6 @@ i is now 99</pre><div class="sol-anim" data-trace="pf2_l12_levels" data-dir="pf"
 <section id="task-1" class="task">
   <h2>Task 1: Example 12.1: pointer fundamentals <span class="we-lvl we-easy">Easy</span></h2>
   <div class="stmt"><p>Write a program that shows the fundamentals of pointers.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>In Example 12.1 the line labelled "Address of pointer pc" prints <code>pc</code>, which is the address stored in the pointer (the address of <code>c</code>), not the address of the pointer itself. The address of <code>pc</code> is <code>&amp;pc</code>. The run shows the same address on the "Address of c" and "Address of pointer pc" lines. The manual also has a harmless double semicolon in <code>int c = 22;;</code>.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="example12_1.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
 using namespace std;
 
@@ -201,7 +200,6 @@ void getSeconds(unsigned long *par)
 <section id="task-4" class="task">
   <h2>Task 4: Example 12.4: four ways to reach array elements <span class="we-lvl we-medium">Medium</span></h2>
   <div class="stmt"><p>Write a program that shows array elements with subscript notation, array name/offset notation, pointer subscript notation and pointer/offset notation.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>This program has no heading in the manual; it sits under "12.7 Procedure" between Examples 12.3 and 12.5 ("Pointers and arrays-II"). It is numbered 12.4 here.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="example12_4.cpp" data-trace="pf2_l12_notation"><pre><code class="language-cpp">#include &lt;iostream&gt;
 using namespace std;
 

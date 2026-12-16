@@ -156,7 +156,6 @@ int main() {
 
     return 0;
 }</code></pre></div></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual declares <code>char ch;</code> and compares <code>(ch = fgetc(fp)) != EOF</code>. A <code>char</code> cannot hold all 256 byte values and EOF, so the loop ends early at a byte 255 (or never ends where <code>char</code> is unsigned, as on ARM). Declare <code>int ch;</code>.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="os-term"><p class="os-term-t">Terminal</p><pre><span class="tp">$</span> <span class="tc">cat text.txt</span>
 Operating systems manage the hardware.
 A file is a sequence of bytes.
@@ -241,8 +240,6 @@ int main() {
 
     return 0;
 }</code></pre></div></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p><code>open("new.txt", O_WRONLY | O_CREAT, 0644)</code> leaves the old contents of an existing <code>new.txt</code> behind the new data (shown above). Add <code>O_TRUNC</code>. The result of this <code>open</code> and of <code>write</code> is not checked either, so the program would unlink <code>old.txt</code> even if the copy failed and the data would be lost.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>A real <code>mv</code> does not copy within one file system: it calls <code>rename()</code>, which is instant and keeps the same inode. Copy and unlink is needed only between file systems (when rename fails with <code>EXDEV</code>).</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="os-term"><p class="os-term-t">Terminal</p><pre><span class="tp">$</span> <span class="tc">echo &quot;short&quot; &gt; old.txt</span>
 <span class="tp">$</span> <span class="tc">echo &quot;a much longer line that was here before&quot; &gt; new.txt</span>
 <span class="tp">$</span> <span class="tc">gcc -Wall mymv.c -o mymv</span>
@@ -325,7 +322,6 @@ int main() {
     closedir(dp);
     return 0;
 }</code></pre></div></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p><code>d_ino</code> has type <code>ino_t</code>; printing it with <code>%lu</code> works on 64-bit Linux, but the portable way is <code>printf("%lu", (unsigned long)entry-&gt;d_ino)</code>.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="os-term"><p class="os-term-t">Terminal</p><pre><span class="tp">$</span> <span class="tc">gcc -Wall ../myls.c -o ../myls</span>
 <span class="tp">$</span> <span class="tc">../myls</span>
 Name: .  Inode: 828400

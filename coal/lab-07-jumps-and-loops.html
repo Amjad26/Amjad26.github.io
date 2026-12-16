@@ -76,7 +76,6 @@
   <p>Manual sessions 13 and 14. Jumps change the order in which instructions run: an unconditional JMP always goes, a conditional jump goes only if the flags say so. That is how assembly builds if/else. Loops are jumps backwards, and the 8086 has special loop instructions that count with CX. The manual's example scenario asks for two programs: compare two numbers with signed and unsigned jumps, and print 1 to 10 with LOOP. Both are here, with LOOPZ, LOOPNZ and JCXZ, and two loop exercises kept from the earlier manual. The walkthrough at the top shows LOOP counting CX down.</p><p><b>Aim of the lab:</b> To understand and use signed and unsigned jumps and loop instructions for decisions and repetition.</p><p><b>You need:</b> EMU8086, or the simulator on this page.</p>
   <div class="chips" style="margin-top:1rem"><span>JMP</span><span>JA / JG</span><span>LOOP</span><span>JCXZ</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every program on this page was assembled and run by the 8086 simulator built into the site, which produced the screen output, registers and memory shown; things that only emu8086 itself shows are labelled "What you should see in emu8086".</p>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual describes JCXZ as "used to exit loops". Its main use is the opposite end: placed before a loop, it skips the loop when CX is already 0, because LOOP would first decrement 0 to FFFFh and run 65,536 times.</p></div>
 </section>
 <section id="ideas">
   <h2>The ideas</h2>

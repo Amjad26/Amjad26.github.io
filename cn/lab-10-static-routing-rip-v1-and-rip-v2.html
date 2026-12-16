@@ -235,7 +235,7 @@ Ping statistics for 10.0.0.1:
 Approximate round trip times in milli-seconds:
     Minimum = 2ms, Maximum = 2ms, Average = 2ms
 
-<span class="tp">C:\&gt;</span><span class="tc"></span></pre></div><div class="cn-fix"><b class="lbl">Correction to the manual</b>The manual's Karachi RIP configuration has <code>network 192.168.0.0</code>. The network that Karachi's LAN is in is <b>192.168.30.0</b>, the classful network of 192.168.30.10, so that is the one to type; with 192.168.0.0 Karachi does not advertise its LAN.</div><div class="sol-answer"><p>The route is now <code>R 10.0.0.0/8 [120/1]</code>: learned by RIP, administrative distance 120, one hop. RIP v1 sends its whole table as a broadcast every 30 seconds and carries no subnet masks. To remove the static routes, type <code>no ip route …</code> with the same numbers.</p></div></details>
+<span class="tp">C:\&gt;</span><span class="tc"></span></pre></div><div class="sol-answer"><p>The route is now <code>R 10.0.0.0/8 [120/1]</code>: learned by RIP, administrative distance 120, one hop. RIP v1 sends its whole table as a broadcast every 30 seconds and carries no subnet masks. To remove the static routes, type <code>no ip route …</code> with the same numbers.</p></div></details>
 </section>
 <section id="task-3" class="task">
   <h2>Experiment 3: RIP version 2</h2>

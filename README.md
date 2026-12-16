@@ -136,7 +136,7 @@ Live: https://amjad26.github.io/aict/
 
 ## Applied Physics Labs
 
-Applied Physics (physics/): 15 lab pages for the PHYS01115 lab manual: series and parallel circuits, Kirchhoff's laws, neon flash lamp, Melde's experiment, PN and Zener diodes, transistor modes, logic gates, the CRO, vernier caliper, screw gauge, ticker tape timer, simple and compound pendulums. Each experiment has a labelled SVG set-up, the theory derived, sample readings in an editable readings table (assets/js/labcalc.js) with computed columns, percentage error and a least squares graph, corrections to the manual and every viva question answered.
+Applied Physics (physics/): 15 lab pages for the PHYS01115 lab manual: series and parallel circuits, Kirchhoff's laws, neon flash lamp, Melde's experiment, PN and Zener diodes, transistor modes, logic gates, the CRO, vernier caliper, screw gauge, ticker tape timer, simple and compound pendulums. Each experiment has a labelled SVG set-up, the theory derived, sample readings in an editable readings table (assets/js/labcalc.js) with computed columns, percentage error and a least squares graph and every viva question answered.
 
 Live: https://amjad26.github.io/physics/
 

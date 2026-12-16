@@ -263,7 +263,6 @@ No overlap: 0.0  identical: 1.0</pre><div class="gen-explain"><p class="sol-labe
 <section id="task-7" class="task">
   <h2>Task 7: Part B: prompting a small language model (steps 10 to 15)</h2>
   <div class="stmt"><p>Load FLAN-T5-small with the Hugging Face <code>pipeline</code>, then try zero-shot and few-shot sentiment prompts, a weak against a structured prompt, a prompt with context, and three versions of the same question.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>In step 13 the manual's strings <code>'WEAK PROMPT OUTPUT:</code> and <code>'STRUCTURED PROMPT OUTPUT:</code> are broken across lines inside single quotes, which is a syntax error. They use <code>\n</code> above.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="prompting_flan_t5.py"><pre><code class="language-python">from transformers import pipeline
 
 # Step 10: a small instruction-tuned model

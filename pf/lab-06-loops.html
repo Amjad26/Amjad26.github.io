@@ -93,8 +93,6 @@
   <p>A loop runs a statement or a block many times. Instead of writing "add a number to the total" ten times, you write it once inside a loop. This lab covers the three loops of C++: <code>for</code>, which is best when you know how many rounds are needed; <code>while</code>, which tests first and suits an unknown number of rounds; and <code>do-while</code>, which runs at least once. It also covers <code>break</code> and <code>continue</code>.</p><p><b>Aim of the lab:</b> Learn how to tell the computer that a sequence of statements must be repeated.</p><p><b>You need:</b> Flowgorithm for the flowcharts, and Dev C++ 5.11 or any C++ compiler.</p>
   <div class="chips" style="margin-top:1rem"><span>for</span><span>while</span><span>do-while</span><span>break</span><span>continue</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every C++ program on this page was compiled with g++ and run here; the outputs are the real outputs, with the sample input shown as it was typed. Flowgorithm and Dev C++ screens cannot run here, so those steps are described instead. The programs also run in Dev C++.</p>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>In the list of loop terms, the manual describes <code>continue</code> as "Causes the loop to skip the remainder of its body ... Function returning no value but accepting one or more arguments". The last sentence was copied from the functions lab by mistake and has nothing to do with <code>continue</code>. The three loop types are also numbered 3, 4 and 5, and the exercises section is numbered 6.5 a second time.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's <code>while</code> syntax example never reads a new value inside the loop, so it is an endless loop. The working version is in <b>The ideas</b> above.</p></div>
 </section>
 <section id="ideas">
   <h2>The ideas</h2>
@@ -240,7 +238,6 @@ int main()
 <section id="task-6" class="task">
   <h2>Task 6: Example 6.3: the same numbers with for and while <span class="we-lvl we-easy">Easy</span></h2>
   <div class="stmt"><p>Write a program that displays the numbers from -5 to 0, once with a for loop and once with a while loop.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's heading says "display negative numbers from 0 to 5". The program actually counts from -5 up to 0.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="example6_3.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
 using namespace std;
 
@@ -337,7 +334,6 @@ int main()
 <section id="task-10" class="task">
   <h2>Task 10: Exercise 6.1: firstNum and secondNum with while loops <span class="we-lvl we-medium">Medium</span></h2>
   <div class="stmt"><p>Write a program that uses while loops to perform the following steps:</p><ol type="a"><li>Prompt the user to input two integers, <i>firstNum</i> and <i>secondNum</i> (firstNum must be less than secondNum).</li><li>Output all odd numbers between firstNum and secondNum.</li><li>Output the sum of all even numbers between firstNum and secondNum.</li><li>Output the numbers and their squares between 1 and 10.</li><li>Output the sum of the squares of the odd numbers between firstNum and secondNum.</li></ol></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual numbers the five steps 6 to 10, continuing from an earlier list. They are steps (a) to (e) of one exercise.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="exercise6_1.cpp"><pre><code class="language-cpp">// Exercise 6.1 with while loops
 #include &lt;iostream&gt;
 using namespace std;

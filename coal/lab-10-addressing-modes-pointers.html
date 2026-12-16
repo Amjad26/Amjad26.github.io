@@ -86,7 +86,6 @@
 <section id="task-1" class="task">
   <h2>Task 1: Experiment 1: the addressing modes program <span class="we-lvl we-easy">Easy</span></h2>
   <div class="stmt"><p>Type <code>addressing_modes_demo.asm</code>, assemble it and step through it, watching AL after each <code>mov al, ...</code>.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's program starts with <code>mov al, bl</code>, but BL is never given a value, so AL just gets whatever BL holds when the program starts (00 in the simulator). One line, <code>mov bl, 0AAh</code>, was added so the register mode shows a visible copy.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="asm-box"><div class="codeblock" data-name="ADDRMODE.ASM"><pre><code class="language-nasm">; Program: demonstrate 8086 addressing modes
 .model small
 .stack 100h
@@ -174,7 +173,6 @@ end main</code></pre></div><p class="sol-note">Output: the program prints nothin
 <section id="task-4" class="task">
   <h2>Task 4: Experiment 2: corrected stack part <span class="we-lvl we-medium">Medium</span></h2>
   <div class="stmt"><p>Fix the program so that DX really receives the value that was pushed, and leave the stack as it was found.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>In the manual's program <code>mov bp, sp</code> comes before <code>push ax</code>, so <code>mov dx, [bp]</code> reads the word above the pushed value, not the pushed value. Push first, then copy SP to BP. A <code>pop ax</code> was also added so the stack ends balanced.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="asm-box"><div class="codeblock" data-name="PTRFIX.ASM"><pre><code class="language-nasm">; Program: demonstrate pointer registers in 8086 (corrected)
 .model small
 .stack 100h

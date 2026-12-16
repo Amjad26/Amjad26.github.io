@@ -105,7 +105,6 @@ int main() {
     while(1);
     return 0;
 }</code></pre></div></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p><code>while(1);</code> keeps the CPU busy at 100% while it waits. Use <code>pause()</code>, which sleeps until a signal arrives, as in the second program.</p></div>
   <details class="sol"><summary>Show the solution</summary><p class="sol-note">Two runs. In the first, Ctrl+C is pressed about 1.5 seconds in, while SIGINT is blocked (the terminal shows <code>^C</code>). In the second, nobody presses Ctrl+C until after it is unblocked:</p><div class="os-term"><p class="os-term-t">Terminal</p><pre><span class="tp">$</span> <span class="tc">gcc -Wall sigblock.c -o sigblock</span>
 <span class="tp">$</span> <span class="tc">./sigblock</span>
 Blocking SIGINT...
@@ -196,7 +195,6 @@ int main() {
 
       return 0;
 }</code></pre></div></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>Compile with <code>-pthread</code> (<code>gcc -pthread ab.c -o ab</code>). The manual's program has no way to stop: both loops are endless, so <code>pthread_join</code> never returns and you must press Ctrl+C.</p></div>
   <details class="sol"><summary>Show the solution</summary><p class="sol-note">The manual's threads never stop, so the runs below keep only the start of the output with <code>head</code> (which then closes the pipe and ends the program). <code>tr -s AB</code> squeezes each run of the same letter into one letter, so the last two commands show the pattern of switches in the first 20000 characters and count them:</p><div class="os-term"><p class="os-term-t">Terminal</p><pre><span class="tp">$</span> <span class="tc">gcc -Wall -pthread ab.c -o ab</span>
 <span class="tp">$</span> <span class="tc">./ab | head -c 120; echo</span>
 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
@@ -241,7 +239,6 @@ BABABABAABABABABABAB</pre></div><div class="gen-explain"><p class="sol-label"><b
 <section id="task-3" class="task">
   <h2>Task 3: Exercise 3: Matrix multiplication with threads and a condition variable</h2>
   <div class="stmt"><p>Multiply a 3×3 matrix by itself with three threads, one per row. Use a mutex and a condition variable: a counter tracks finished threads, and the main thread prints the result when all have finished.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual describes this exercise only in words ("each thread computes one row, a counter tracks completed threads") and gives no code. The full program is above.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="matmul.c"><pre><code class="language-cpp">/* matmul.c: C = A x A for a 3x3 matrix, one thread per row.
    The main thread waits on a condition variable until all rows are done. */
 #include &lt;stdio.h&gt;
@@ -313,8 +310,6 @@ A x A =
 <section id="task-4" class="task">
   <h2>Task 4: Exercise 4: Asynchronous file copy with signals</h2>
   <div class="stmt"><p>Copy a file asynchronously: start each read with <code>aio_read</code>, keep doing other work, and let a signal (<code>SIGRTMAX</code>) report when each read has finished.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The program needs <code>asyncmonitorsignal.h</code> and the functions <code>initsignal</code>, <code>initread</code>, <code>getdone</code>, <code>geterror</code> and <code>getbytes</code>, and <code>dowork</code>, none of which the manual gives (they come from Robbins and Robbins, <i>UNIX Systems Programming</i>). They are written out above.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The main loop is <code>for (;;)</code> with no way out, so the program keeps running after printing "Copy successful". Loop <code>while (!done)</code> instead. The nested <code>if ... if ... else</code> with assignments inside the conditions also needs braces and extra parentheses, or gcc warns that the <code>else</code> is ambiguous.</p></div>
   <details class="sol"><summary>Show the solution</summary><p class="sol-note">The manual's main program includes <code>asyncmonitorsignal.h</code> but never gives that file or the functions in it, so it cannot be compiled as printed. Here are the missing header and functions:</p><div class="codeblock" data-name="asyncmonitorsignal.h"><pre><code class="language-cpp">/* asyncmonitorsignal.h: copy a file with asynchronous reads; a signal reports each finished read */
 int initsignal(int signo);
 int initread(int fdread, int fdwrite, int signo, char *buf, int bufsize);
@@ -513,7 +508,6 @@ int main(void)
     sleep(5);
     return 0;
 }</code></pre></div></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual prints this second program under Exercise 4, after the asynchronous copy, but it is a separate example about thread IDs. It uses <code>sleep(5)</code> to wait for the threads instead of <code>pthread_join</code>; if the work took longer than 5 seconds the threads would be killed when <code>main</code> returns. A thread may also start before <code>pthread_create</code> has stored its ID in <code>tid[i]</code>, so the comparison can be wrong; the corrected version holds a mutex until both IDs are stored.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="os-term"><p class="os-term-t">Terminal</p><pre><span class="tp">$</span> <span class="tc">gcc -Wall -pthread threadid.c -o threadid</span>
 <span class="tp">$</span> <span class="tc">time ./threadid</span>
 

@@ -74,7 +74,6 @@
   <p>This lab adds three features to the functions of Lab 8. An <code>inline</code> function asks the compiler to copy the function's body into each call. Default arguments let a caller leave out the last arguments. Overloading lets several functions share one name as long as their parameter lists differ.</p><p><b>Aim of the lab:</b> Learn how to write inline functions, perform function overloading, and use default function values.</p><p><b>You need:</b> Dev C++ 5.11 or any C++ compiler.</p>
   <div class="chips" style="margin-top:1rem"><span>inline</span><span>default arguments</span><span>overloading</span><span>recursion</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every C++ program on this page was compiled with g++ and run here; the outputs are the real outputs, with the sample input shown as it was typed. Flowgorithm and Dev C++ screens cannot run here, so those steps are described instead. The programs also run in Dev C++.</p>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The outcomes and the conclusion say that students learned recursion and passing arrays and structures to functions, but the lab has no theory or example for them. Short tested examples are added in <b>The ideas</b>. The theory also says "Overloaded function can have different return types but must have different parameters lists"; a different return type alone does not make a valid overload, as the g++ error above shows.</p></div>
 </section>
 <section id="ideas">
   <h2>The ideas</h2>
@@ -155,7 +154,6 @@ int main()
 <section id="task-1" class="task">
   <h2>Task 1: Example 9.1: an inline function <span class="we-lvl we-easy">Easy</span></h2>
   <div class="stmt"><p>Write a program to demonstrate inline functions.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's programs in this lab use curly quotes (”) instead of straight double quotes ("), so none of the three examples compiles as printed. The real g++ messages for Example 9.1 are shown, then the fixed program. The output line also lacks spaces around the side length ("with side" &lt;&lt; side &lt;&lt; "is :"); spaces are added.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="example9_1.cpp"><pre><code class="language-cpp">#include&lt;iostream&gt;
 using namespace std;
 inline double cube(double s)

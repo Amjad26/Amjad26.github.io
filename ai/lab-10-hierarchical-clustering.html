@@ -75,8 +75,6 @@
   <p>In the last two labs every training example came with the right answer. Here there are no answers: we only have customers' income and spending scores, and we want the computer to find natural groups. That is <b>unsupervised learning</b>. Hierarchical clustering builds the groups step by step and shows the whole process as a tree, the dendrogram.</p><p><b>Aim of the lab:</b> Implement hierarchical clustering, an unsupervised learning algorithm, to segment a customer dataset based on spending habits.</p><p><b>You need:</b> Python 3 with NumPy and pandas (run here). SciPy, scikit-learn and Matplotlib versions run in your browser. A practice copy of Mall_Customers.csv is loaded for you.</p>
   <div class="chips" style="margin-top:1rem"><span>Unsupervised</span><span>Dendrogram</span><span>Ward linkage</span><span>Customer segments</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Python that uses only the standard library, NumPy or Pandas was run on this site and its real output is shown. Code that needs scikit-learn, Matplotlib, SciPy, NetworkX, OpenCV or NLTK has a Run button and runs in your browser. Code that needs TensorFlow, PyTorch, Transformers, Ollama or a GPU is given in full with a clearly labelled description of what you should see, never a made-up run.</p>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>Viva question 10 writes <code>iloc[:, [3][4]]</code>, which is a different expression (it indexes the list [3] with 4 and fails). The code uses <code>iloc[:, [3, 4]]</code>.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The theory calls the point distance "affinity"; in current scikit-learn the parameter is called <code>metric</code> (see Task 3).</p></div>
 </section>
 <section id="ideas">
   <h2>The ideas</h2>
@@ -86,7 +84,6 @@
 <section id="task-1" class="task">
   <h2>Task 1: Load the customer data</h2>
   <div class="stmt"><p>Step 1: load <code>Mall_Customers.csv</code> with pandas and select the Annual Income (column index 3) and Spending Score (index 4) columns as the features X.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual does not supply <code>Mall_Customers.csv</code>. This page uses a practice file with the same five columns: 200 made-up customers drawn around five groups, like the well-known original. The pictures and cluster sizes will look similar to the standard ones, not identical.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="load_customers.py" data-run="python" data-files="Mall_Customers.csv=../assets/data/ai/Mall_Customers.csv"><pre><code class="language-python">import numpy as np
 import pandas as pd
 
@@ -143,9 +140,6 @@ print(&quot;Gaps between them:  &quot;, np.round(gaps, 1))</code></pre></div><p 
 <section id="task-3" class="task">
   <h2>Task 3: Train agglomerative clustering and plot the segments</h2>
   <div class="stmt"><p>Steps 3 and 4: train <code>AgglomerativeClustering</code> with 5 clusters, Euclidean distance and Ward linkage, then plot each cluster in its own colour and describe the segments.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual uses <code>affinity='euclidean'</code>. That parameter was deprecated in scikit-learn 1.2 and removed in 1.4, so current versions stop with a TypeError. The parameter is now <code>metric='euclidean'</code>.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual gives each colour a fixed meaning ("Cluster 3 (Green): High Income, High Spending"). Cluster numbers are arbitrary labels: a different dataset, version or data order can give the same groups different numbers, and so different colours. Read the segment from where the points are, or from the printed means.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's loop of five almost identical <code>scatter</code> lines is replaced by a loop, which also prints each cluster's size and centre.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="agglomerative.py" data-run="python" data-files="Mall_Customers.csv=../assets/data/ai/Mall_Customers.csv"><pre><code class="language-python">import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt

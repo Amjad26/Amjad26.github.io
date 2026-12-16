@@ -150,10 +150,6 @@ void main()
         producer();
     }
 }</code></pre></div></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p><code>#include &lt;conio.h&gt;</code> and <code>clrscr()</code> are Turbo C (DOS) only and stop gcc with "conio.h: No such file or directory". Remove them; to clear the screen in a Linux terminal use <code>printf("\033[2J\033[H")</code> or simply leave it out.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p><code>exit()</code> needs a status, <code>exit(0)</code>, and <code>&lt;stdlib.h&gt;</code>. <code>void main()</code> should be <code>int main(void)</code>, and <code>signal_c</code>, <code>signal_p</code> and <code>buffer_check</code> are used before they are declared and have no return type (gcc 13 warns; gcc 14 and later refuse implicit declarations).</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p><code>scanf("%c", &amp;s)</code> reads the Enter key left from the previous answer, so every second prompt is skipped. Use <code>scanf(" %c", &amp;s)</code>.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The program uses ordinary global variables, which are not semaphores: nothing is atomic and nothing ever waits. It only shows the order of the steps. Real semaphores are shown in the next tasks.</p></div>
   <details class="sol"><summary>Show the solution</summary><p class="sol-note">With gcc on Linux the program does not compile as printed:</p><div class="os-term"><p class="os-term-t">Terminal</p><pre><span class="tp">$</span> <span class="tc">gcc semaphore_pc.c -o semaphore_pc</span>
 semaphore_pc.c:2:9: fatal error: conio.h: No such file or directory
     2 | #include&lt;conio.h&gt;
@@ -275,7 +271,6 @@ Enter n to stop</pre></div><div class="gen-explain"><p class="sol-label"><b>How 
 <section id="task-2" class="task">
   <h2>Task 2: Producer and consumer as two processes with System V semaphores</h2>
   <div class="stmt"><p>Solve the producer-consumer problem properly: a parent process (producer) and a child process (consumer) share a buffer of 5 slots in System V shared memory, and three System V semaphores <code>mutex</code>, <code>empty</code> and <code>full</code> keep them in step. Remove the IPC objects at the end.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's theory says the semaphore value "1 means resource is free, 0 means occupied". That is true for the binary semaphore (mutex) only. The counting semaphores <code>empty</code> and <code>full</code> hold how many free and filled slots there are, from 0 to N.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="sempc.c"><pre><code class="language-cpp">/* Producer and consumer as two processes, with System V semaphores
    and a System V shared memory buffer of 5 slots. */
 #include &lt;stdio.h&gt;
@@ -397,8 +392,6 @@ key        semid      owner      perms      nsems     </pre></div><div class="ge
 
     return semid;
 }</code></pre></div></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's function is only a fragment: it has no <code>main</code>, never checks whether <code>semget</code> or <code>semctl</code> failed, and never removes the set, so it stays in the kernel after the program ends. A fixed key such as 1234 can also clash with another program's set; <code>ftok()</code> or <code>IPC_PRIVATE</code> avoids that.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p><code>semctl(semid, 0, SETVAL, 1)</code> passes a plain <code>int</code> where the fourth argument should be a <code>union semun</code> with <code>.val = 1</code>. It happens to work on Linux x86-64, but the portable form is the one in the program above (the program itself must declare <code>union semun</code>).</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="createsem.c"><pre><code class="language-cpp">/* Exercise 2: create a semaphore set with one semaphore, set it to 1,
    use it, show it with ipcs, and remove it. */
 #include &lt;stdio.h&gt;

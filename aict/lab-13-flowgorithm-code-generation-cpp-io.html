@@ -74,8 +74,6 @@
   <p>Flowgorithm can show any flowchart as code in several languages. This lab uses that feature as a bridge: build the flowchart, look at the C++ it becomes, then compile and run that C++ in an IDE and check that both give the same output.</p><p>The C++ programs on this page were compiled with g++ and run; their output is real. Flowgorithm's generated code differs a little between versions (it may add extra <code>#include</code> lines or helper code), so the page shows the main part of it in clean form rather than claiming to reproduce one version's text exactly.</p><p><b>Aim of the lab:</b> To introduce code generation from Flowgorithm flowcharts and the basic structure of a C++ program, a C++ IDE, the Hello World program, and basic input and output operations.</p><p><b>You need:</b> A Windows PC with Flowgorithm and a C++ IDE (Code::Blocks, Dev-C++, Visual Studio, or Visual Studio Code with a compiler).</p>
   <div class="chips" style="margin-top:1rem"><span>Source Code Viewer</span><span>IDE</span><span>cout &lt;&lt;</span><span>cin &gt;&gt;</span><span>getline</span></div>
   <p class="sol-note" style="margin-top:1.25rem">C++ programs on this page were compiled with g++ and run, and their real output is shown. Word, PowerPoint, Flowgorithm and chatbot steps cannot be run here, so their results are described as what you should see. Excel results were computed and can be checked in the small sheet in the page.</p>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual calls this lab "Experiment 1"; on this site it is Lab 13. The manual also numbers two sections 13.6 and has no 13.8.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>Section 13.6 says "The following is a basic example of a C++ program:" but the example is missing in the copy used for this site. The Hello World program in Task 2 serves as that example.</p></div>
 </section>
 <section id="ideas">
   <h2>The ideas</h2>
@@ -117,7 +115,6 @@ int main()
 <section id="task-3" class="task">
   <h2>Task 3: Input and output with cin and cout <span class="we-lvl we-medium">Medium</span></h2>
   <div class="stmt"><p>Write a program that asks for the user's name and age, then displays both. Save as <code>Task3_InputOutput.cpp</code>.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's steps read the name with <code>cin</code>, which only works for a one-word name. Testing "with your own name" fails for any name with a space. The solution shows the problem and the <code>getline</code> fix.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="Task3_InputOutput.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;

@@ -96,7 +96,7 @@ Enter configuration commands, one per line.  End with CNTL/Z.
 <span class="tp">R2(config)#</span><span class="tc">ip nat inside source static 192.168.20.254 209.165.202.130</span>
 <span class="tp">R2(config)#</span><span class="tc">end</span>
 %SYS-5-CONFIG_I: Configured from console by console
-<span class="tp">R2#</span><span class="tc"></span></pre></div><div class="cn-fix"><b class="lbl">Correction to the manual</b>The manual leaves out <code>ip access-list standard R2NAT</code> and the first line, <code>permit 192.168.10.0 0.0.0.255</code>; without them PC1's network is never translated.</div><div class="sol-answer"><p>Fa0/0, S0/0/0 and S0/0/1 face the private networks, so they are <code>ip nat inside</code>; S0/1/0 faces the ISP, so it is <code>ip nat outside</code>. <code>overload</code> lets every inside host share the one pool address, told apart by port number.</p></div></details>
+<span class="tp">R2#</span><span class="tc"></span></pre></div><div class="sol-answer"><p>Fa0/0, S0/0/0 and S0/0/1 face the private networks, so they are <code>ip nat inside</code>; S0/1/0 faces the ISP, so it is <code>ip nat outside</code>. <code>overload</code> lets every inside host share the one pool address, told apart by port number.</p></div></details>
 </section>
 <section id="task-2" class="task">
   <h2>Task 2: Static NAT for local.pka</h2>

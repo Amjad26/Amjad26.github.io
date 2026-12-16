@@ -76,8 +76,6 @@
   <p>This lab gets your computer ready for the rest of the course and revises the Python basics that every later lab uses. You install Anaconda, make an environment for the AI labs, open Jupyter, and then write short programs with variables, if statements, loops and strings.</p><p><b>Aim of the lab:</b> Set up a working Python environment for AI with Anaconda and Jupyter, and use Python data types, operators, conditionals, loops and string methods to solve small problems.</p><p><b>You need:</b> Anaconda 3 (Python 3.11 or newer), Jupyter Notebook, or any Python IDE. Every program on this page can also be run in your browser with the Run button.</p>
   <div class="chips" style="margin-top:1rem"><span>Conda environment</span><span>Data types</span><span>Conditionals</span><span>Loops and strings</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Python that uses only the standard library, NumPy or Pandas was run on this site and its real output is shown. Code that needs scikit-learn, Matplotlib, SciPy, NetworkX, OpenCV or NLTK has a Run button and runs in your browser. Code that needs TensorFlow, PyTorch, Transformers, Ollama or a GPU is given in full with a clearly labelled description of what you should see, never a made-up run.</p>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's 1.7 conclusion talks about measuring "Completion Rate and Number of Errors" of participants. That paragraph belongs to a usability study, not to this lab, and can be ignored.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>Several viva questions repeat (12 and 14, 13 and 15, 21 and 31, 23 and 36/37, 25 and 34). They are all answered below, with the repeats kept short.</p></div>
 </section>
 <section id="ideas">
   <h2>The ideas</h2>
@@ -109,8 +107,6 @@ Even numbers 1 to 10: [2, 4, 6, 8, 10]</pre></div>
 <section id="task-1" class="task">
   <h2>Task 1: Set up Anaconda, a Conda environment and Jupyter</h2>
   <div class="stmt"><p>Install Anaconda 3, create a virtual environment for the AI labs, install the main libraries (NumPy, Pandas, Matplotlib, scikit-learn) and check that everything works. Then open Jupyter Notebook, create a new Python 3 notebook and print <code>Hello, World!</code>.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's IDLE section links to Python 3.4.3 installers. That version reached end of life in 2019 and current libraries do not install on it. Use the Python that comes with Anaconda (3.11 or newer). The manual also says the latest Python is 3.7.0, which is out of date.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's Hello World line uses a curly closing quote, <code>print ("Hello, World!“)</code>, which is a syntax error in Python. Use straight quotes: <code>print("Hello, World!")</code>.</p></div>
   <details class="sol"><summary>Show the solution</summary><p>Download the Windows installer from anaconda.com, run it, accept the licence, choose <b>Just Me</b>, keep the default folder and leave <b>Add Anaconda to PATH</b> unticked (the installer recommends this). When it finishes, open <b>Anaconda Prompt</b> from the Start menu and type the commands below.</p><div class="os-term"><p class="os-term-t">Anaconda Prompt</p><pre><span class="tp">(base) &gt;</span> <span class="tc">conda --version</span>
 <span class="tp">(base) &gt;</span> <span class="tc">python --version</span>
 <span class="tp">(base) &gt;</span> <span class="tc">conda create -n ailab python=3.11</span>
@@ -142,7 +138,6 @@ elif x == 1:
     print(&#x27;Single&#x27;)
 else:
     print(&#x27;More&#x27;)</code></pre></div></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>In the manual the whole program is run together on a few lines (<code>print ('Negative changed to zero')elif x ==0: ...</code>) and the input is never converted. As printed it cannot run. The corrected and indented version is shown above, with <code>int(input(...))</code>.</p></div>
   <details class="sol"><summary>Show the solution</summary><p>As printed, the program stops with an error, because <code>input()</code> always returns a string and Python 3 will not compare a string with the number 0:</p><p class="sol-note">Output (input 5):</p><pre class="sol-out">Please enter an integer: 5
 Traceback (most recent call last):
   File &quot;main.py&quot;, line 2, in &lt;module&gt;
@@ -193,7 +188,6 @@ Type of cgpa: &lt;class &#x27;float&#x27;&gt;</pre><div class="gen-explain"><p c
 <section id="task-4" class="task">
   <h2>Task 4: Classify a student's grade with if statements</h2>
   <div class="stmt"><p>Write a series of if statements that classify a grade: above 90 is <i>Excellent</i>, between 80 and 90 is <i>Good</i>, between 70 and 80 is <i>Average</i> and below 70 is <i>Needs Improvement</i>.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's ranges overlap at the edges ("between 80 and 90" and "between 70 and 80" both include 80) and do not say where exactly 90 goes. The solution uses: more than 90 is Excellent, 80 to 90 is Good, 70 to 79 is Average, under 70 is Needs Improvement.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="grades.py" data-run="python"><pre><code class="language-python">def classify(grade):
     if grade &gt; 90:
         return &quot;Excellent&quot;
@@ -271,8 +265,6 @@ AI 82 83 AI Lab 86 AI 88 89 AILab
 <section id="task-7" class="task">
   <h2>Task 7: Working with strings</h2>
   <div class="stmt"><p>Reverse a string, convert it to uppercase and print it one character at a time. Use indexing, <code>len()</code>, <code>ord()</code> and <code>chr()</code>, and the number conversions <code>bin()</code>, <code>oct()</code> and <code>hex()</code> from the theory. Finally write a palindrome check (viva question 30).</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The theory says <code>str.lower(string)</code> and <code>str.upper(string)</code>. These work, but the usual form is the method call <code>name.upper()</code>, used above.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual writes the binary literal as <code>OB111</code> (letter O). A binary literal starts with zero and b: <code>0b111</code>. Its statement that <code>14+ 0B101</code> is incorrect is also wrong: <code>14 + 0b101</code> is valid and equals 19. What Python rejects is a binary literal for the imaginary part, such as <code>0b101j</code>.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="strings.py" data-run="python"><pre><code class="language-python">text = &quot;Python&quot;
 print(&quot;Reversed:&quot;, text[::-1])
 print(&quot;Uppercase:&quot;, text.upper())

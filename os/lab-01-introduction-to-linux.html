@@ -103,7 +103,6 @@
 <section id="task-2" class="task">
   <h2>Task 2: Open the terminal and find your way (Steps 2 and 3)</h2>
   <div class="stmt"><p>Open the terminal with <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>T</kbd>. Run <code>pwd</code>, <code>ls</code>, <code>cd /home</code> and <code>ls -l</code>.</p><p>Practise first in the browser terminal below (it has a home folder of practice files; type <code>help</code> for its commands, <b>Reset</b> puts the files back). Nothing you do here touches a real computer.</p><div class="osshell" data-start="ls"></div></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual prints the command as <code>ls –l</code> with an en dash (–). The shell only understands a plain hyphen, so typing it as printed gives <code>cannot access '–l'</code>. Type <code>ls -l</code>.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="os-term"><p class="os-term-t">Terminal</p><pre><span class="tp">$</span> <span class="tc">pwd</span>
 /tmp/os-home/student
 <span class="tp">$</span> <span class="tc">ls</span>
@@ -177,7 +176,6 @@ Documents  Downloads  dir2  dir3  lab1</pre></div><div class="gen-explain"><p cl
 <section id="task-5" class="task">
   <h2>Task 5: Search inside files and for files (Step 6)</h2>
   <div class="stmt"><p>Find the lines that contain <code>hello</code> in <code>file1.txt</code> with <code>grep</code>, and find all <code>.txt</code> files with <code>find</code>.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual runs <code>find /home -name "*.txt"</code>. That searches every user's home folder and prints <code>Permission denied</code> for folders you may not read. <code>find ~ -name "*.txt"</code> searches only your own home, which is what the step wants.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="os-term"><p class="os-term-t">Terminal</p><pre><span class="tp">$</span> <span class="tc">grep &quot;hello&quot; file1.txt</span>
 hello world
 hello again
@@ -201,8 +199,6 @@ This is my first Linux lab
 <section id="task-6" class="task">
   <h2>Task 6: Archive and compress with tar (Step 7)</h2>
   <div class="stmt"><p>Pack the <code>lab1</code> folder into <code>lab1_backup.tar</code> and unpack it again.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>Step 7 runs <code>tar -cvf lab1_backup.tar lab1</code> right after Step 6, while you are still inside <code>lab1</code> (Step 4 did <code>cd lab1</code>). There is no <code>lab1</code> inside <code>lab1</code>, so tar fails with <code>Cannot stat</code>. Run <code>cd ..</code> first, as shown.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's command list says <code>tar -cvf</code> compresses. It only bundles files into one archive; to compress, add <code>-z</code> (gzip): <code>tar -czvf lab1_backup.tar.gz lab1</code>, and extract with <code>tar -xzvf</code>.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="os-term"><p class="os-term-t">Terminal</p><pre><span class="tp">$</span> <span class="tc">pwd</span>
 /tmp/os-home/student/lab1
 <span class="tp">$</span> <span class="tc">tar -cvf lab1_backup.tar lab1</span>
@@ -294,7 +290,6 @@ drwxrwxrwt 32 root root 12288 Dec 13 23:10 /tmp</pre></div><div class="sol-answe
 <section id="task-8" class="task">
   <h2>Task 8: Edit a file with vi</h2>
   <div class="stmt"><p>The manual's title includes the vi editor. Open <code>file1.txt</code> in vi, change every <code>hello</code> to <code>HELLO</code>, add a line at the end and save.</p></div>
-  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The lab's title is "Introduction to UNIX/Linux Environment &amp; Vi Editor", but the procedure only uses nano and never shows vi. This task adds the vi part.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="tablewrap we-extra"><table><thead><tr><th>Keys (in vi)</th><th>What they do</th></tr></thead><tbody><tr><td><code>vi file1.txt</code></td><td>Open the file. vi starts in <b>command mode</b>: keys are commands, not text.</td></tr><tr><td><code>i</code> / <code>a</code> / <code>o</code></td><td>Go to <b>insert mode</b>: before the cursor, after it, or on a new line below.</td></tr><tr><td><kbd>Esc</kbd></td><td>Back to command mode.</td></tr><tr><td><code>h j k l</code> or arrows</td><td>Move left, down, up, right.</td></tr><tr><td><code>x</code>, <code>dd</code>, <code>yy</code>, <code>p</code></td><td>Delete a character, delete (cut) a line, copy a line, paste.</td></tr><tr><td><code>u</code></td><td>Undo.</td></tr><tr><td><code>/hello</code></td><td>Search forward for hello (<code>n</code> for the next one).</td></tr><tr><td><code>:%s/hello/HELLO/g</code></td><td>Replace hello with HELLO on every line.</td></tr><tr><td><code>:w</code>, <code>:q</code>, <code>:wq</code>, <code>:q!</code></td><td>Save, quit, save and quit, quit without saving.</td></tr></tbody></table></div><p class="sol-note">A full-screen editor cannot be recorded as text, so the run below gives vi the same <code>:</code> commands from the command line (<code>-es</code> runs vi without a screen). In the editor you would type <code>:%s/hello/HELLO/g</code>, then <code>G</code>, <code>o</code>, <code>Edited with vi</code>, <kbd>Esc</kbd> and <code>:wq</code>.</p><div class="os-term"><p class="os-term-t">Terminal</p><pre><span class="tp">$</span> <span class="tc">cat file1.txt</span>
 hello world
 This is my first Linux lab
