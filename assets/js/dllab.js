@@ -614,7 +614,7 @@
   function posEnc(L, d) { var P = []; for (var pos = 0; pos < L; pos++) { P.push([]); for (var i = 0; i < d; i++) { var k = Math.floor(i / 2), ang = pos / Math.pow(10000, 2 * k / d); P[pos].push(i % 2 === 0 ? Math.sin(ang) : Math.cos(ang)); } } return P; }
   KINDS.transformer = {
     title: "One Transformer block, every number shown",
-    hint: "Words: the, a, cat, dog, sat, ran, on, mat (others become <unk>). Up to 6 words. d_model = 4.",
+    hint: "Words: the, a, cat, dog, sat, ran, on, mat (others become &lt;unk&gt;). Up to 6 words. d_model = 4.",
     defaults: function () { return { text: "the cat sat on the mat", pe: true, mask: false }; },
     controls: function (q) {
       return '<div class="dl-fs dl-wrow">' + txt("text", q.text, "input sentence", true) + chk("pe", q.pe, "add positional encoding") + chk("mask", q.mask, "causal mask (decoder: a word may not look ahead)") + "</div>";
