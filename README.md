@@ -1,11 +1,11 @@
 <div align="center">
 
-<img src="readme-assets/hero.svg" alt="A radar sends pulses toward a person drawn as pose keypoints who waves; echoes return and a small classifier recognises the wave" width="100%">
+<img src="readme-assets/hero.svg" alt="Four research areas, contactless sensing, biomedical AI, IoT and cybersecurity, each send data into one machine learning core that labels what it sees" width="100%">
 
 <img src="readme-assets/wordmark.svg" alt="MUHAMMAD AMJAD RAZA" width="100%">
 
-**Lecturer in Computer Science & Machine Learning Researcher**<br>
-The University of Lahore · PhD researcher, Khwaja Fareed University of Engineering and Information Technology
+**Machine Learning Researcher & Computer Science Lecturer**<br>
+Contactless sensing · Biomedical AI · IoT and embedded systems · Cybersecurity
 
 *Machines that sense people without touching them.*
 
@@ -31,12 +31,12 @@ Free lab manuals I built as interactive pages for my students, from programming 
 
 ## About
 
-I am a Lecturer in Computer Science at the University of Lahore and a PhD researcher at Khwaja Fareed University of Engineering and Information Technology. My research is contactless human sensing and healthcare AI: turning signals from ultra-wideband radar, cameras, pressure sensors and microphones into systems that recognise activity, gait, breathing, emotion and disease. I apply the same methods to medical images and industrial cybersecurity, and I collaborate with the Bioengineering Research Centre at London South Bank University and with hospitals in South Punjab.
+I teach computer science and I am a PhD researcher at Khwaja Fareed University of Engineering and Information Technology. My research is contactless human sensing and healthcare AI: turning signals from ultra-wideband radar, cameras, pressure sensors and microphones into systems that recognise activity, gait, breathing, emotion and disease. I apply the same methods to medical images and industrial cybersecurity, and I collaborate with the Bioengineering Research Centre at London South Bank University and with hospitals in South Punjab.
 
 ```python
 researcher = {
     "name":    "Muhammad Amjad Raza",
-    "teaches": "Computer Science, The University of Lahore",
+    "teaches": "Computer Science",
     "studies": "PhD Computer Science, KFUEIT (2023 to present)",
     "senses":  ["UWB radar", "cameras", "pressure sensors", "microphones"],
     "builds":  "305 interactive labs across 18 subjects",
@@ -113,6 +113,14 @@ Fuses three views of each sample, its behaviour tags, detection pattern and bina
 
 <img src="readme-assets/toolkit.svg" alt="Research: Python, deep learning, ensemble models, Transformers, CNN-LSTM, XGBoost, GAN augmentation, PoseNet. Signals and hardware: UWB radar, signal processing, force-sensing resistors, Arduino, ESP32, Raspberry Pi. Teaching stack: C++, Java, SQL Server, Oracle, MongoDB, Linux and Bash, Packet Tracer, 8086 assembly, React, Flutter." width="100%">
 
+## Experience
+
+| When | Role |
+| :-- | :-- |
+| Aug 2025 to present | **Lecturer**, The University of Lahore |
+| Sep 2024 to Aug 2025 | **Lecturer**, Riphah International University, Sahiwal Campus |
+| Mar 2021 to Jun 2023 | **Teaching Assistant and Visiting Lecturer**, Khwaja Fareed University of Engineering and Information Technology |
+
 ## Honours & Training
 
 <table>
@@ -122,7 +130,7 @@ Fuses three views of each sample, its behaviour tags, detection pattern and bina
 </tr>
 <tr>
 <td><img src="readme-assets/certificate.svg" width="56" alt=""></td>
-<td><b>Faculty Development Program on Outcome-Based Education</b>, The University of Lahore, 2026<br><b>Image and Signal Processing of Real-time Biomedical Data</b>, international workshop, Universiti Tun Hussein Onn Malaysia, 2022</td>
+<td><b>Faculty Development Program on Outcome-Based Education</b>, 2026<br><b>Image and Signal Processing of Real-time Biomedical Data</b>, international workshop, Universiti Tun Hussein Onn Malaysia, 2022</td>
 </tr>
 </table>
 

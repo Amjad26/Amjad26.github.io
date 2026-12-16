@@ -58,96 +58,143 @@ def panel(w, h, rx=14):
     return f'<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="{rx}" fill="{BG}" stroke="{LINE}"/>'
 
 
-# ---------------------------------------------------------------- hero
+# ---------------------------------------------------------------- hero (four research areas feeding one model)
 def hero():
     W, H = 960, 400
-    rx, ry = 190, 200           # radar
-    px, py = 610, 0             # person origin offset
+    CW, CH = 236, 158
+    cards = [  # x, y, title, sub, accent
+        (22, 22, "CONTACTLESS SENSING", "UWB radar and video", AMBER),
+        (22, 220, "BIOMEDICAL AI", "gait, breathing, imaging", ROSE),
+        (702, 22, "IOT AND EMBEDDED", "sensor networks, edge devices", TEAL),
+        (702, 220, "CYBERSECURITY", "industrial IoT malware", AMBER),
+    ]
+    labels = ["activity: waving", "gait: normal", "rail track: fault found", "malware: blocked"]
+    CYC, SLOT = 8, 2
     defs = (f'<pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse">'
             f'<circle cx="2" cy="2" r="1.1" fill="{GRID}"/></pattern>'
-            f'<radialGradient id="glow" cx="30%" cy="50%" r="60%"><stop offset="0" stop-color="#2B1F3D"/>'
+            f'<radialGradient id="glow" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#2B1F3D"/>'
             f'<stop offset="1" stop-color="{BG}"/></radialGradient>'
-            f'<linearGradient id="wf" x1="0" x2="1"><stop offset="0" stop-color="{TEAL}" stop-opacity="0"/>'
-            f'<stop offset=".2" stop-color="{TEAL}"/><stop offset=".8" stop-color="{AMBER}"/>'
-            f'<stop offset="1" stop-color="{AMBER}" stop-opacity="0"/></linearGradient>'
-            f'<clipPath id="strip"><rect x="40" y="318" width="880" height="56"/></clipPath>'
-            f'<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>')
+            f'<linearGradient id="core" x1="0" x2="1"><stop offset="0" stop-color="{TEAL}"/><stop offset="1" stop-color="{AMBER}"/></linearGradient>')
     b = [f'<rect width="{W}" height="{H}" rx="18" fill="url(#glow)"/>',
          f'<rect width="{W}" height="{H}" rx="18" fill="url(#g)"/>',
          f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="18" fill="none" stroke="{LINE}"/>']
-    # outgoing pulses (amber), staggered
-    for i in range(4):
-        b.append(f'<path d="{arc(rx, ry, 30, -32, 32)}" fill="none" stroke="{AMBER}" stroke-width="3" stroke-linecap="round">'
-                 f'<animate attributeName="d" dur="3.2s" begin="{i*0.8}s" repeatCount="indefinite" '
-                 f'values="{arc(rx, ry, 30, -32, 32)};{arc(rx, ry, 360, -32, 32)}"/>'
-                 f'<animate attributeName="opacity" dur="3.2s" begin="{i*0.8}s" repeatCount="indefinite" values="0;1;.9;0" keyTimes="0;.08;.7;1"/></path>')
-    # returning echoes (teal) from the person back to the radar
-    ex, ey = 600, 205
+
+    def slot_vals(on0, on1):
+        return f'values="0;0;1;1;0;0" keyTimes="0;{on0-0.01:.3f};{on0+0.01:.3f};{on1-0.01:.3f};{on1+0.01:.3f};1"'
+
+    # core box with a small network
+    bx0, by0, bx1, by1 = 372, 104, 588, 272
+    b.append(f'<rect x="{bx0}" y="{by0}" width="{bx1-bx0}" height="{by1-by0}" rx="16" fill="{BG2}" stroke="{LINE}"/>')
+    b.append(t(480, by0 + 24, "one machine learning core", 12, MUTED, 600, "middle", MONO))
+    layers = [(420, [146, 178, 210, 242]), (480, [162, 194, 226]), (540, [178, 210])]
+    for (x0, ys0), (x1, ys1) in zip(layers, layers[1:]):
+        for ya in ys0:
+            for yb in ys1:
+                b.append(f'<line x1="{x0}" y1="{ya}" x2="{x1}" y2="{yb}" stroke="url(#core)" stroke-width="1.2" opacity=".25">'
+                         f'<animate attributeName="opacity" values=".2;.85;.2" dur="{SLOT}s" begin="1.5s" repeatCount="indefinite"/></line>')
+    for li, (x, ys) in enumerate(layers):
+        for y in ys:
+            col = [TEAL, MUTED, AMBER][li]
+            b.append(f'<circle cx="{x}" cy="{y}" r="7" fill="{BG}" stroke="{col}" stroke-width="2"/>')
+    # output pill under the core
+    b.append(f'<rect x="364" y="292" width="232" height="38" rx="19" fill="{BG2}" stroke="{LINE}"/>')
+    for i, lab in enumerate(labels):
+        col = cards[i][4]
+        base = "1" if i == 0 else "0"
+        b.append(t(480, 316, lab, 14, col, 600, "middle", MONO,
+                   f'opacity="{base}"><animate attributeName="opacity" {slot_vals(.2, .45)} dur="{CYC}s" begin="{i*SLOT}s" repeatCount="indefinite"/'))
+    # connectors and travelling data dots
+    ends = [((CW + 22, 101), (bx0, 150)), ((CW + 22, 299), (bx0, 226)),
+            ((702, 101), (bx1, 150)), ((702, 299), (bx1, 226))]
+    for i, ((sx, sy), (ex, ey)) in enumerate(ends):
+        mx = (sx + ex) / 2
+        d = f"M{sx} {sy} C{mx} {sy} {mx} {ey} {ex} {ey}"
+        col = cards[i][4]
+        b.append(f'<path d="{d}" fill="none" stroke="{LINE}" stroke-width="2" stroke-dasharray="4 6"/>')
+        b.append(f'<circle r="5" fill="{col}" opacity="0"><animateMotion path="{d}" keyPoints="0;1;1" keyTimes="0;.2;1" calcMode="linear" dur="{CYC}s" begin="{i*SLOT}s" repeatCount="indefinite"/>'
+                 f'<animate attributeName="opacity" {slot_vals(.0 + .011, .2)} dur="{CYC}s" begin="{i*SLOT}s" repeatCount="indefinite"/></circle>')
+    # cards
+    for i, (x, y, title, sub, col) in enumerate(cards):
+        g = [f'<g transform="translate({x} {y})">',
+             f'<rect x=".5" y=".5" width="{CW-1}" height="{CH-1}" rx="14" fill="{BG}" stroke="{LINE}"/>',
+             f'<rect x=".5" y=".5" width="{CW-1}" height="{CH-1}" rx="14" fill="none" stroke="{col}" stroke-width="1.5" opacity="0">'
+             f'<animate attributeName="opacity" {slot_vals(.011, .45)} dur="{CYC}s" begin="{i*SLOT}s" repeatCount="indefinite"/></rect>',
+             t(16, 26, title, 11, col, 700, family=MONO, extra='letter-spacing="1"'),
+             t(16, 44, sub, 12, MUTED, 400)]
+        g.append([art_sensing, art_bio, art_iot, art_security][i]())
+        g.append('</g>')
+        b += g
+    return svg(W, H, "".join(b), "Four research areas, contactless sensing, biomedical AI, IoT and cybersecurity, each send data into one machine learning core that labels what it sees", defs)
+
+
+def art_sensing():
+    o = [f'<rect x="20" y="78" width="18" height="44" rx="5" fill="none" stroke="{AMBER}" stroke-width="2"/>']
+    for k in range(3):
+        o.append(f'<circle cx="29" cy="{90 + k*11}" r="2.5" fill="{AMBER}"/>')
     for i in range(3):
-        b.append(f'<path d="{arc(ex, ey, 20, 152, 208)}" fill="none" stroke="{TEAL}" stroke-width="2" stroke-dasharray="6 6" stroke-linecap="round">'
-                 f'<animate attributeName="d" dur="3.2s" begin="{0.5+i*1.07}s" repeatCount="indefinite" '
-                 f'values="{arc(ex, ey, 20, 152, 208)};{arc(ex, ey, 380, 160, 200)}"/>'
-                 f'<animate attributeName="opacity" dur="3.2s" begin="{0.5+i*1.07}s" repeatCount="indefinite" values="0;.9;0" keyTimes="0;.15;1"/></path>')
-    # radar device
-    b.append(f'<g><rect x="{rx-44}" y="{ry-54}" width="40" height="108" rx="8" fill="{BG2}" stroke="{AMBER}" stroke-width="2"/>'
-             f'<rect x="{rx-38}" y="{ry-44}" width="28" height="88" rx="4" fill="none" stroke="{LINE}"/>')
-    for k in range(4):
-        b.append(f'<circle cx="{rx-24}" cy="{ry-30+k*20}" r="4" fill="{AMBER}"><animate attributeName="opacity" values=".35;1;.35" dur="1.6s" begin="{k*0.2}s" repeatCount="indefinite"/></circle>')
-    b.append(f'<rect x="{rx-2}" y="{ry-6}" width="10" height="12" rx="2" fill="{AMBER}"/></g>')
-    b.append(f'<line x1="{rx-24}" y1="{ry+54}" x2="{rx-24}" y2="{ry+96}" stroke="{LINE}" stroke-width="4"/>'
-             f'<rect x="{rx-50}" y="{ry+94}" width="52" height="8" rx="4" fill="{LINE}"/>')
-    # person as pose keypoints (shoulder at origin), right arm waves, body sways
-    P = {"head": (0, -78), "neck": (0, -50), "ls": (-26, -42), "rs": (26, -42), "le": (-36, 0), "lw": (-30, 38),
-         "lh": (-16, 44), "rh": (16, 44), "lk": (-20, 104), "rk": (22, 104), "la": (-22, 160), "ra": (26, 160)}
-    ox, oy = 600 + 40, 168
-    def pt(k):
-        x, y = P[k]; return ox + x, oy + y
-    bones = [("neck", "ls"), ("neck", "rs"), ("ls", "le"), ("le", "lw"), ("ls", "lh"), ("rs", "rh"), ("lh", "rh"),
-             ("lh", "lk"), ("lk", "la"), ("rh", "rk"), ("rk", "ra")]
-    body = [f'<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="2.4s" repeatCount="indefinite"/>']
-    for a, c in bones:
-        (x1, y1), (x2, y2) = pt(a), pt(c)
-        body.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{TEAL}" stroke-width="3" stroke-linecap="round" opacity=".85"/>')
-    hx, hy = pt("head")
-    body.append(f'<circle cx="{hx}" cy="{hy}" r="18" fill="none" stroke="{TEAL}" stroke-width="3"/>')
-    # waving arm: shoulder -> elbow -> wrist, rotating about the right shoulder
-    sx, sy = pt("rs")
-    body.append(f'<g><animateTransform attributeName="transform" type="rotate" values="-10 {sx} {sy};-150 {sx} {sy};-115 {sx} {sy};-150 {sx} {sy};-10 {sx} {sy}" '
-                f'keyTimes="0;.3;.5;.7;1" dur="3.2s" repeatCount="indefinite"/>'
-                f'<line x1="{sx}" y1="{sy}" x2="{sx+8}" y2="{sy+42}" stroke="{TEAL}" stroke-width="3" stroke-linecap="round"/>'
-                f'<line x1="{sx+8}" y1="{sy+42}" x2="{sx+2}" y2="{sy+80}" stroke="{TEAL}" stroke-width="3" stroke-linecap="round"/>'
-                f'<circle cx="{sx+8}" cy="{sy+42}" r="5" fill="{AMBER}"/><circle cx="{sx+2}" cy="{sy+80}" r="6" fill="{AMBER}">'
-                f'<animate attributeName="r" values="6;8;6" dur="1.6s" repeatCount="indefinite"/></circle></g>')
-    for k in ("neck", "ls", "rs", "le", "lw", "lh", "rh", "lk", "rk", "la", "ra"):
-        x, y = pt(k)
-        body.append(f'<circle cx="{x}" cy="{y}" r="5" fill="{AMBER}"/>')
-    body.append('</g>')
-    b += body
-    # dotted link person -> classifier
-    b.append(f'<path d="M700 168 C740 168 740 120 778 120" fill="none" stroke="{MUTED}" stroke-width="1.5" stroke-dasharray="3 5">'
-             f'<animate attributeName="stroke-dashoffset" values="16;0" dur="1s" repeatCount="indefinite"/></path>')
-    # classifier output: three activity bars
-    acts = [("walk", ".2;.35;.2", 0), ("sit", ".15;.1;.15", 1), ("wave", ".55;.95;.55", 2)]
-    b.append(f'<rect x="778" y="92" width="150" height="128" rx="12" fill="{BG2}" stroke="{LINE}"/>')
-    b.append(t(792, 114, "activity", 12, MUTED, 600, family=MONO))
-    for name, vals, i in acts:
-        y = 132 + i * 28
-        col = AMBER if name == "wave" else TEAL_D
-        b.append(t(792, y + 11, name, 12, TEXT, 500, family=MONO))
-        b.append(f'<rect x="836" y="{y}" width="80" height="12" rx="6" fill="{GRID}"/>')
-        v0 = float(vals.split(";")[0]) * 80
-        wvals = ";".join(f"{float(v)*80:.0f}" for v in vals.split(";"))
-        b.append(f'<rect x="836" y="{y}" width="{v0:.0f}" height="12" rx="6" fill="{col}">'
-                 f'<animate attributeName="width" values="{wvals}" dur="3.2s" repeatCount="indefinite"/></rect>')
-    # scrolling signal strip at the bottom
+        o.append(f'<path d="{arc(42, 100, 10, -35, 35)}" fill="none" stroke="{AMBER}" stroke-width="2.5" stroke-linecap="round">'
+                 f'<animate attributeName="d" dur="2.4s" begin="{i*0.8}s" repeatCount="indefinite" values="{arc(42, 100, 10, -35, 35)};{arc(42, 100, 110, -35, 35)}"/>'
+                 f'<animate attributeName="opacity" dur="2.4s" begin="{i*0.8}s" repeatCount="indefinite" values="0;1;.8;0" keyTimes="0;.1;.7;1"/></path>')
+    fx = 186
+    o.append(f'<g stroke="{TEAL}" stroke-width="2.5" stroke-linecap="round" fill="none">'
+             f'<circle cx="{fx}" cy="70" r="8"/><path d="M{fx} 78 V112 M{fx} 112 L{fx-10} 140 M{fx} 112 L{fx+10} 140 M{fx} 88 L{fx-14} 104"/>'
+             f'<path d="M{fx} 88 L{fx+16} 74"><animateTransform attributeName="transform" type="rotate" values="0 {fx} 88;-28 {fx} 88;0 {fx} 88" dur="1.2s" repeatCount="indefinite"/></path></g>')
+    return "".join(o)
+
+
+def art_bio():
     pts = []
-    for xx in range(0, 1761, 6):
-        yv = (math.sin(xx / 22) * 9 + math.sin(xx / 7.3) * 4 + math.sin(xx / 55) * 6) * (0.6 + 0.4 * math.sin(xx / 140) ** 2)
-        pts.append(f"{xx + 40:.0f} {346 + yv:.1f}")
-    b.append(f'<g clip-path="url(#strip)"><path d="M{" L".join(pts)}" fill="none" stroke="url(#wf)" stroke-width="2">'
-             f'<animateTransform attributeName="transform" type="translate" values="0 0;-880 0" dur="9s" repeatCount="indefinite"/></path></g>')
-    b.append(f'<line x1="40" y1="318" x2="920" y2="318" stroke="{LINE}"/>')
-    return svg(W, H, "".join(b), "A radar sends amber pulses toward a person drawn as pose keypoints who waves; teal echoes return, and a small classifier recognises the wave", defs)
+    for xx in range(0, 121, 3):
+        yv = 100 + 16 * math.sin(xx / 9.5) * (0.6 + 0.4 * math.cos(xx / 40))
+        pts.append(f"{16 + xx} {yv:.1f}")
+    d = "M" + " L".join(pts)
+    o = [f'<path d="{d}" fill="none" stroke="{GRID}" stroke-width="2"/>',
+         f'<path d="{d}" fill="none" stroke="{ROSE}" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="260" stroke-dashoffset="0">'
+         f'<animate attributeName="stroke-dashoffset" values="260;0;0" keyTimes="0;.75;1" dur="3s" repeatCount="indefinite"/></path>',
+         t(16, 140, "breathing", 11, MUTED, 400, family=MONO)]
+    # pressure insole with sensors lighting heel to toe
+    fx = 190
+    o.append(f'<path d="M{fx-14} 136 C{fx-22} 120 {fx-20} 96 {fx-18} 80 C{fx-16} 62 {fx+16} 60 {fx+18} 78 C{fx+20} 98 {fx+16} 122 {fx+12} 136 C{fx+6} 146 {fx-8} 146 {fx-14} 136 Z" fill="none" stroke="{TEAL}" stroke-width="2"/>')
+    for k, (sx, sy) in enumerate([(fx - 2, 132), (fx - 6, 104), (fx + 8, 100), (fx + 2, 76)]):
+        o.append(f'<circle cx="{sx}" cy="{sy}" r="5" fill="{ROSE}" opacity=".25">'
+                 f'<animate attributeName="opacity" values=".25;1;.25" dur="1.6s" begin="{k*0.3}s" repeatCount="indefinite"/></circle>')
+    return "".join(o)
+
+
+def art_iot():
+    cx, cy = 118, 102
+    o = []
+    nodes = [(36, 70), (36, 134), (200, 70), (200, 134)]
+    for k, (nx, ny) in enumerate(nodes):
+        o.append(f'<line x1="{nx}" y1="{ny}" x2="{cx}" y2="{cy}" stroke="{LINE}" stroke-width="2"/>')
+        o.append(f'<rect x="-3.5" y="-3.5" width="7" height="7" fill="{TEAL}" transform="translate({nx} {ny})">'
+                 f'<animateTransform attributeName="transform" type="translate" values="{nx} {ny};{cx} {cy}" dur="1.8s" begin="{k*0.45}s" repeatCount="indefinite"/></rect>')
+        o.append(f'<circle cx="{nx}" cy="{ny}" r="9" fill="{BG}" stroke="{TEAL}" stroke-width="2"/>'
+                 f'<circle cx="{nx}" cy="{ny}" r="3" fill="{AMBER}"><animate attributeName="opacity" values="1;.2;1" dur="1.8s" begin="{k*0.45}s" repeatCount="indefinite"/></circle>')
+    pins = "".join(f'<path d="M{cx-12+j*8} {cy-20} v-6 M{cx-12+j*8} {cy+20} v6 M{cx-20} {cy-12+j*8} h-6 M{cx+20} {cy-12+j*8} h6"/>' for j in range(4))
+    o.append(f'<g stroke="{MUTED}" stroke-width="2">{pins}</g>')
+    o.append(f'<rect x="{cx-20}" y="{cy-20}" width="40" height="40" rx="6" fill="{BG2}" stroke="{TEAL}" stroke-width="2"/>')
+    o.append(t(cx, cy + 4, "MCU", 11, TEAL, 700, "middle", MONO))
+    return "".join(o)
+
+
+def art_security():
+    sx = 172
+    o = [f'<line x1="16" y1="104" x2="226" y2="104" stroke="{GRID}" stroke-width="2"/>']
+    # safe packets pass the shield
+    for k in range(2):
+        o.append(f'<rect x="-6" y="-6" width="12" height="12" rx="3" fill="{TEAL}" opacity="0" transform="translate(20 104)">'
+                 f'<animateTransform attributeName="transform" type="translate" values="20 104;226 104" dur="3s" begin="{k*1.5}s" repeatCount="indefinite"/>'
+                 f'<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="3s" begin="{k*1.5}s" repeatCount="indefinite"/></rect>')
+    # malicious packet stops at the shield
+    o.append(f'<rect x="-6" y="-6" width="12" height="12" rx="3" fill="{ROSE}" opacity="0" transform="translate(20 104)">'
+             f'<animateTransform attributeName="transform" type="translate" values="20 104;{sx-26} 104;{sx-26} 104" keyTimes="0;.55;1" dur="3s" begin=".75s" repeatCount="indefinite"/>'
+             f'<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.1;.6;.75;1" dur="3s" begin=".75s" repeatCount="indefinite"/></rect>')
+    o.append(f'<path d="M{sx} 74 L{sx+22} 82 V102 C{sx+22} 118 {sx+11} 128 {sx} 134 C{sx-11} 128 {sx-22} 118 {sx-22} 102 V82 Z" fill="{BG2}" stroke="{AMBER}" stroke-width="2.5"/>')
+    o.append(f'<path d="M{sx-9} 104 L{sx-2} 111 L{sx+10} 96" fill="none" stroke="{AMBER}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>')
+    o.append(t(16, 140, "blocked", 11, ROSE, 600, family=MONO,
+               extra=f'opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.5;.55;.8;1" dur="3s" begin=".75s" repeatCount="indefinite"/'))
+    return "".join(o)
 
 
 # ---------------------------------------------------------------- wordmark (text as paths)
