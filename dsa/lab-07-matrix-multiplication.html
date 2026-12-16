@@ -64,7 +64,7 @@
   <h2>What this lab covers</h2>
   <p><b>Scalar multiplication</b> multiplies every entry of a matrix by one number. <b>Matrix multiplication</b> needs the number of columns of A to equal the number of rows of B: an m × n matrix times an n × p matrix gives an m × p matrix.</p><p>Each result entry c<sub>ij</sub> is the dot product of row i of A and column j of B, so the program uses three nested loops: i over the rows, j over the columns and k along the row and column. That is O(m·n·p) work.</p>
   <div class="chips" style="margin-top:1rem"><span>m × n</span><span>dot product</span><span>c[i][j]</span></div>
-  <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for tested programs in Java, C++ and Python, their real output and a line-by-line replay of the Java version. Pick a language with the tabs above the code; your choice applies to every solution. Every solution was compiled with javac or g++ (C++17) or run with Python 3, with the input shown, and all three print the same output; where the manual's code had mistakes, the solution fixes them and says so.</p>
+  <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for tested programs in Java, C++ and Python, their real output and a line-by-line replay. Pick a language with the tabs above the code; your choice applies to every solution and to its replay. Every solution was compiled with javac or g++ (C++17) or run with Python 3, with the input shown, and all three print the same output; where the manual's code had mistakes, the solution fixes them and says so.</p>
 </section>
 <section id="task-1" class="task">
   <h2>Program 1: Multiply two matrices</h2>
@@ -143,7 +143,7 @@ Matrix 2:
 3	2	
 Multiplication:
 34	25	
-58	43</pre><div class="sol-anim" data-trace="lab07_t1" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
+58	43</pre><div class="sol-anim" data-trace="lab07_t1" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the program running in the language you picked, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-2" class="task">
   <h2>Program 2: Scalar multiplication</h2>
@@ -187,7 +187,7 @@ for row in r:
         print(v, end=&quot;\t&quot;)
     print()</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">2A =
 8	0	
-2	-18</pre><div class="sol-anim" data-trace="lab07_t2" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
+2	-18</pre><div class="sol-anim" data-trace="lab07_t2" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the program running in the language you picked, with the variables and the console at every step.</span></div></details>
 </section>
 
 <nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-06-maximum-minimum.html"><small>Previous: Lab 06</small>Array: Maximum and Minimum</a><a class="next" href="lab-08-linked-lists.html"><small>Next: Lab 08</small>Linked List Implementation</a></nav>

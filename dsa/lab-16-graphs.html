@@ -66,7 +66,7 @@
   <h2>What this lab covers</h2>
   <p>A <b>graph</b> is a set of vertices joined by edges; a labelled adjacency (cost) matrix stores the edge costs. <b>Breadth-first search</b> explores vertex by vertex in order of distance using a queue; <b>depth-first search</b> goes as deep as possible and backtracks.</p><p><b>Dijkstra's</b> algorithm finds minimum-cost paths from one vertex when costs are non-negative. <b>Prim's</b> algorithm grows a minimum spanning tree by always adding the cheapest edge that leaves the tree.</p>
   <div class="chips" style="margin-top:1rem"><span>BFS</span><span>DFS</span><span>Dijkstra</span><span>Prim</span></div>
-  <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for tested programs in Java, C++ and Python, their real output and a line-by-line replay of the Java version. Pick a language with the tabs above the code; your choice applies to every solution. Every solution was compiled with javac or g++ (C++17) or run with Python 3, with the input shown, and all three print the same output; where the manual's code had mistakes, the solution fixes them and says so.</p>
+  <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for tested programs in Java, C++ and Python, their real output and a line-by-line replay. Pick a language with the tabs above the code; your choice applies to every solution and to its replay. Every solution was compiled with javac or g++ (C++17) or run with Python 3, with the input shown, and all three print the same output; where the manual's code had mistakes, the solution fixes them and says so.</p>
 </section>
 <section id="task-1" class="task">
   <h2>Program 1: Breadth-first search</h2>
@@ -165,7 +165,7 @@ def bfs(start):
     print()
 
 
-bfs(0)</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">BFS from 0: 0 1 2 3 4 5</pre><div class="sol-anim" data-trace="lab16_t1" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
+bfs(0)</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">BFS from 0: 0 1 2 3 4 5</pre><div class="sol-anim" data-trace="lab16_t1" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the program running in the language you picked, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-2" class="task">
   <h2>Program 2: Depth-first search</h2>
@@ -242,7 +242,7 @@ def dfs(u):
 
 print(&quot;DFS from 0: &quot;, end=&quot;&quot;)
 dfs(0)
-print()</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">DFS from 0: 0 1 3 4 5 2</pre><div class="sol-anim" data-trace="lab16_t2" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
+print()</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">DFS from 0: 0 1 3 4 5 2</pre><div class="sol-anim" data-trace="lab16_t2" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the program running in the language you picked, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-3" class="task">
   <h2>Program 3: Dijkstra&#x27;s shortest paths</h2>
@@ -334,7 +334,7 @@ for v in range(n):
 shortest cost 0 -&gt; 1 = 3
 shortest cost 0 -&gt; 2 = 1
 shortest cost 0 -&gt; 3 = 4
-shortest cost 0 -&gt; 4 = 7</pre><div class="sol-anim" data-trace="lab16_t3" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
+shortest cost 0 -&gt; 4 = 7</pre><div class="sol-anim" data-trace="lab16_t3" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the program running in the language you picked, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-4" class="task">
   <h2>Program 4: Prim&#x27;s minimum spanning tree</h2>
@@ -418,7 +418,7 @@ print(&quot;Total weight =&quot;, total)</code></pre></div></div></div><p class=
   1 - 2  weight 3
   1 - 4  weight 5
   0 - 3  weight 6
-Total weight = 16</pre><div class="sol-anim" data-trace="lab16_t4" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
+Total weight = 16</pre><div class="sol-anim" data-trace="lab16_t4" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the program running in the language you picked, with the variables and the console at every step.</span></div></details>
 </section>
 
 <nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-15-avl-trees.html"><small>Previous: Lab 15</small>AVL Trees</a></nav>

@@ -15,6 +15,7 @@
       group.querySelectorAll(":scope > .langpane").forEach(p => { p.hidden = p.dataset.lang !== lang; });
     });
     if (focus) focus.focus();
+    document.dispatchEvent(new CustomEvent("dsa-langchange", { detail: { lang } }));
   }
   let saved;
   try { saved = localStorage.getItem(KEY); } catch (e) {}

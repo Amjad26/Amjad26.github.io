@@ -69,7 +69,7 @@
   <h2>What this lab covers</h2>
   <p>The <b>time complexity</b> of code is the number of operations it performs as a function of the input size n, T(n). For a simple loop the test runs n + 2 times and the body n + 1 times, so T(n) = 2n + 3.</p><p>Asymptotic notation keeps only the growth rate: f(n) = <b>Θ(g(n))</b> when c1·g(n) ≤ f(n) ≤ c2·g(n) for all n ≥ n0, for some positive constants c1, c2 and n0. A loop that doubles or halves its counter runs about log<sub>2</sub>n times.</p>
   <div class="chips" style="margin-top:1rem"><span>T(n)</span><span>O(log n)</span><span>Θ(n²)</span><span>c1, c2, n0</span></div>
-  <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for tested programs in Java, C++ and Python, their real output and a line-by-line replay of the Java version. Pick a language with the tabs above the code; your choice applies to every solution. Every solution was compiled with javac or g++ (C++17) or run with Python 3, with the input shown, and all three print the same output; where the manual's code had mistakes, the solution fixes them and says so.</p>
+  <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for tested programs in Java, C++ and Python, their real output and a line-by-line replay. Pick a language with the tabs above the code; your choice applies to every solution and to its replay. Every solution was compiled with javac or g++ (C++17) or run with Python 3, with the input shown, and all three print the same output; where the manual's code had mistakes, the solution fixes them and says so.</p>
 </section>
 <section id="task-1" class="task">
   <h2>Task 1: Count a simple loop</h2>
@@ -123,7 +123,7 @@ while True:
 print(f&quot;The count of number of instructions executed for n = {n} is: {count}&quot;)
 print(f&quot;The value of T(n) = 2n + 3 is: {2 * n + 3}&quot;)</code></pre></div></div></div><p class="sol-note">Output with the sample input typed in (the same in all three languages):</p><pre class="sol-out">Enter n: 12
 The count of number of instructions executed for n = 12 is: 27
-The value of T(n) = 2n + 3 is: 27</pre><div class="sol-anim" data-trace="lab03_t1" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
+The value of T(n) = 2n + 3 is: 27</pre><div class="sol-anim" data-trace="lab03_t1" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the program running in the language you picked, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-2" class="task">
   <h2>Task 2: Nested loops</h2>
@@ -183,7 +183,7 @@ count += 1                                       # ... plus the outer loop's las
 print(f&quot;The number of lines executed for n = {n} is: {count}&quot;)
 print(f&quot;T(n) = 2n^2 + 2n + 2 for n = {n} is: {2 * n * n + 2 * n + 2}&quot;)</code></pre></div></div></div><p class="sol-note">Output with the sample input typed in (the same in all three languages):</p><pre class="sol-out">Enter n: 5
 The number of lines executed for n = 5 is: 62
-T(n) = 2n^2 + 2n + 2 for n = 5 is: 62</pre><div class="sol-anim" data-trace="lab03_t2" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
+T(n) = 2n^2 + 2n + 2 for n = 5 is: 62</pre><div class="sol-anim" data-trace="lab03_t2" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the program running in the language you picked, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-3" class="task">
   <h2>Task 3: A doubling loop</h2>
@@ -232,7 +232,7 @@ rounds = int(math.log(n) / math.log(2)) + 1      # floor(log2 n) + 1 rounds
 print(f&quot;The number of lines executed for n = {n} is: {count}&quot;)
 print(f&quot;T(n) = 2(floor(log2 n) + 1) + 1 for n = {n} is: {2 * rounds + 1}&quot;)</code></pre></div></div></div><p class="sol-note">Output with the sample input typed in (the same in all three languages):</p><pre class="sol-out">Enter n: 4
 The number of lines executed for n = 4 is: 7
-T(n) = 2(floor(log2 n) + 1) + 1 for n = 4 is: 7</pre><div class="sol-anim" data-trace="lab03_t3" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
+T(n) = 2(floor(log2 n) + 1) + 1 for n = 4 is: 7</pre><div class="sol-anim" data-trace="lab03_t3" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the program running in the language you picked, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-4" class="task">
   <h2>Task 4: Two more loops</h2>
@@ -294,7 +294,7 @@ for n in [8, 16, 1000]:
     print(f&quot;(b) n = {n}: {total} rounds, {count} lines  -&gt;  T(n) = 2(floor(log2 n) + 1) + 2: O(log n)&quot;)</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">(a) lines executed: 32  -&gt;  T(n) = 32, a constant: O(1)
 (b) n = 8: 4 rounds, 10 lines  -&gt;  T(n) = 2(floor(log2 n) + 1) + 2: O(log n)
 (b) n = 16: 5 rounds, 12 lines  -&gt;  T(n) = 2(floor(log2 n) + 1) + 2: O(log n)
-(b) n = 1000: 10 rounds, 22 lines  -&gt;  T(n) = 2(floor(log2 n) + 1) + 2: O(log n)</pre><div class="sol-anim" data-trace="lab03_t4" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
+(b) n = 1000: 10 rounds, 22 lines  -&gt;  T(n) = 2(floor(log2 n) + 1) + 2: O(log n)</pre><div class="sol-anim" data-trace="lab03_t4" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the program running in the language you picked, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-5" class="task">
   <h2>Task 5: Running time in minutes</h2>
@@ -342,7 +342,7 @@ print(f&quot;time in days    = {seconds / 86400:.2f}&quot;)</code></pre></div></
 instructions    = 2.3253e+15
 time in seconds = 232535.0
 time in minutes = 3875.6
-time in days    = 2.69</pre><div class="sol-anim" data-trace="lab03_t5" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
+time in days    = 2.69</pre><div class="sol-anim" data-trace="lab03_t5" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the program running in the language you picked, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-6" class="task">
   <h2>Task 6: Prove 15n² + n = Θ(n²)</h2>
@@ -387,7 +387,7 @@ print(&quot;15n^2 + n = Theta(n^2) with c1 = 15, c2 = 16, n0 = 1&quot;)</code></
   8      960       968     1024   yes
   9     1215      1224     1296   yes
  10     1500      1510     1600   yes
-15n^2 + n = Theta(n^2) with c1 = 15, c2 = 16, n0 = 1</pre><div class="sol-anim" data-trace="lab03_t6" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
+15n^2 + n = Theta(n^2) with c1 = 15, c2 = 16, n0 = 1</pre><div class="sol-anim" data-trace="lab03_t6" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the program running in the language you picked, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-7" class="task">
   <h2>Task 7: Is 15n² + n = Θ(n³)?</h2>
@@ -440,7 +440,7 @@ print(&quot;15n^2 + n is NOT Theta(n^3).&quot;)</code></pre></div></div></div><p
  15      3375      3390     54000   yes
  20      8000      6020    128000   NO
 The upper bound holds (so 15n^2 + n = O(n^3)), but no c1 makes the lower bound hold for all large n:
-15n^2 + n is NOT Theta(n^3).</pre><div class="sol-anim" data-trace="lab03_t7" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
+15n^2 + n is NOT Theta(n^3).</pre><div class="sol-anim" data-trace="lab03_t7" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the program running in the language you picked, with the variables and the console at every step.</span></div></details>
 </section>
 
 <nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-02-java-overview.html"><small>Previous: Lab 02</small>Programming Overview: Java, C++ and Python</a><a class="next" href="lab-04-array-addressing-sorting.html"><small>Next: Lab 04</small>Arrays: Addressing, Searching and Sorting</a></nav>

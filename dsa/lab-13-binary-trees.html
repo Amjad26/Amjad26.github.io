@@ -64,7 +64,7 @@
   <h2>What this lab covers</h2>
   <p>A <b>binary tree</b> is either empty or a root node with a left and a right subtree, which are binary trees themselves. Stored in an array, the children of index i are at 2i + 1 and 2i + 2.</p><p><b>Preorder</b> visits a node before its subtrees, <b>inorder</b> between them and <b>postorder</b> after them. Recursion handles this naturally; the non-recursive versions use an explicit stack. <b>Level order</b> visits the tree level by level with a queue.</p>
   <div class="chips" style="margin-top:1rem"><span>preorder</span><span>inorder</span><span>postorder</span><span>level order</span></div>
-  <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for tested programs in Java, C++ and Python, their real output and a line-by-line replay of the Java version. Pick a language with the tabs above the code; your choice applies to every solution. Every solution was compiled with javac or g++ (C++17) or run with Python 3, with the input shown, and all three print the same output; where the manual's code had mistakes, the solution fixes them and says so.</p>
+  <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for tested programs in Java, C++ and Python, their real output and a line-by-line replay. Pick a language with the tabs above the code; your choice applies to every solution and to its replay. Every solution was compiled with javac or g++ (C++17) or run with Python 3, with the input shown, and all three print the same output; where the manual's code had mistakes, the solution fixes them and says so.</p>
 </section>
 <section id="task-1" class="task">
   <h2>Program 1: Recursive and non-recursive traversals</h2>
@@ -344,7 +344,7 @@ print(&quot; postorder: &quot;, end=&quot;&quot;); t.postorder_iterative(root); 
 Non-recursive Binary Tree Traversals:
  inorder: A B C D E F G H 
  preorder: E C A B D G F H 
- postorder: B A D C F H G E</pre><div class="sol-anim" data-trace="lab13_t1" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
+ postorder: B A D C F H G E</pre><div class="sol-anim" data-trace="lab13_t1" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the program running in the language you picked, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-2" class="task">
   <h2>Program 2: Level order traversal</h2>
@@ -479,7 +479,7 @@ t = BinaryTree(arr)
 root = t.build_tree(0)
 print(&quot;Level Order Tree Traversal: &quot;, end=&quot;&quot;)
 t.levelorder(root)
-print()</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">Level Order Tree Traversal: E C G A D F H B</pre><div class="sol-anim" data-trace="lab13_t2" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
+print()</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">Level Order Tree Traversal: E C G A D F H B</pre><div class="sol-anim" data-trace="lab13_t2" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the program running in the language you picked, with the variables and the console at every step.</span></div></details>
 </section>
 
 <nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-12-recurrences.html"><small>Previous: Lab 12</small>Recurrences</a><a class="next" href="lab-14-binary-search-trees.html"><small>Next: Lab 14</small>Binary Search Trees</a></nav>

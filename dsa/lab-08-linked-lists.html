@@ -66,7 +66,7 @@
   <h2>What this lab covers</h2>
   <p>A <b>linked list</b> is a chain of nodes; each node holds data and a reference to the next node. The list is entered through its <b>start</b> (head) reference, and the last node's next is null.</p><p>In a <b>doubly</b> linked list each node also refers to the previous node, so the list can be walked backwards. In a <b>circular</b> list the last node refers back to the start. Inserting or deleting at the start is O(1); at the end it is O(1) with an end reference, except deleting the last node of a singly linked list, which must first find the node before it.</p>
   <div class="chips" style="margin-top:1rem"><span>node</span><span>next</span><span>previous</span><span>circular</span></div>
-  <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for tested programs in Java, C++ and Python, their real output and a line-by-line replay of the Java version. Pick a language with the tabs above the code; your choice applies to every solution. Every solution was compiled with javac or g++ (C++17) or run with Python 3, with the input shown, and all three print the same output; where the manual's code had mistakes, the solution fixes them and says so.</p>
+  <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for tested programs in Java, C++ and Python, their real output and a line-by-line replay. Pick a language with the tabs above the code; your choice applies to every solution and to its replay. Every solution was compiled with javac or g++ (C++17) or run with Python 3, with the input shown, and all three print the same output; where the manual's code had mistakes, the solution fixes them and says so.</p>
 </section>
 <section id="task-1" class="task">
   <h2>Program 1: Singly linked list</h2>
@@ -254,7 +254,7 @@ lst.delete_from_end()
 lst.display(&quot;delete from end       &quot;)</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">insert 20, 10 at start: start -&gt; 10 -&gt; 20 -&gt; null
 insert 30, 40 at end  : start -&gt; 10 -&gt; 20 -&gt; 30 -&gt; 40 -&gt; null
 delete from start     : start -&gt; 20 -&gt; 30 -&gt; 40 -&gt; null
-delete from end       : start -&gt; 20 -&gt; 30 -&gt; null</pre><div class="sol-anim" data-trace="lab08_t1" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
+delete from end       : start -&gt; 20 -&gt; 30 -&gt; null</pre><div class="sol-anim" data-trace="lab08_t1" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the program running in the language you picked, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-2" class="task">
   <h2>Program 2: Doubly linked list</h2>
@@ -450,7 +450,7 @@ lst.display(&quot;delete from start  &quot;)
 lst.delete_from_end()
 lst.display(&quot;delete from end    &quot;)</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">after inserts      : null &lt;- 10 &lt;-&gt; 20 &lt;-&gt; 30 &lt;-&gt; 40 -&gt; null   backwards: 40 30 20 10
 delete from start  : null &lt;- 20 &lt;-&gt; 30 &lt;-&gt; 40 -&gt; null   backwards: 40 30 20
-delete from end    : null &lt;- 20 &lt;-&gt; 30 -&gt; null   backwards: 30 20</pre><div class="sol-anim" data-trace="lab08_t2" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
+delete from end    : null &lt;- 20 &lt;-&gt; 30 -&gt; null   backwards: 30 20</pre><div class="sol-anim" data-trace="lab08_t2" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the program running in the language you picked, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-3" class="task">
   <h2>Program 3: Circular singly linked list</h2>
@@ -656,7 +656,7 @@ lst.display(&quot;delete from start&quot;)
 lst.delete_from_end()
 lst.display(&quot;delete from end  &quot;)</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">after inserts    : 10 -&gt; 20 -&gt; 30 -&gt; 40 -&gt; (back to 10)
 delete from start: 20 -&gt; 30 -&gt; 40 -&gt; (back to 20)
-delete from end  : 20 -&gt; 30 -&gt; (back to 20)</pre><div class="sol-anim" data-trace="lab08_t3" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
+delete from end  : 20 -&gt; 30 -&gt; (back to 20)</pre><div class="sol-anim" data-trace="lab08_t3" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the program running in the language you picked, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-4" class="task">
   <h2>Program 4: Circular doubly linked list</h2>
@@ -860,7 +860,7 @@ lst.display(&quot;delete from start&quot;)
 lst.delete_from_end()
 lst.display(&quot;delete from end  &quot;)</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">after inserts    : 10 &lt;-&gt; 20 &lt;-&gt; 30 &lt;-&gt; 40 &lt;-&gt; (back to 10)
 delete from start: 20 &lt;-&gt; 30 &lt;-&gt; 40 &lt;-&gt; (back to 20)
-delete from end  : 20 &lt;-&gt; 30 &lt;-&gt; (back to 20)</pre><div class="sol-anim" data-trace="lab08_t4" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
+delete from end  : 20 &lt;-&gt; 30 &lt;-&gt; (back to 20)</pre><div class="sol-anim" data-trace="lab08_t4" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the program running in the language you picked, with the variables and the console at every step.</span></div></details>
 </section>
 
 <nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-07-matrix-multiplication.html"><small>Previous: Lab 07</small>2D Arrays: Matrix Multiplication</a><a class="next" href="lab-09-array-stacks-queues.html"><small>Next: Lab 09</small>Stacks and Queues Using Arrays</a></nav>

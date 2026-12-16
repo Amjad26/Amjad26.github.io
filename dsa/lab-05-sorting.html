@@ -71,7 +71,7 @@
   <h2>What this lab covers</h2>
   <p><b>Sorting</b> arranges items in ascending or descending order and is often the first step before searching. Bubble, selection and insertion sort are simple, O(n²). Quick sort is O(n log n) on average but O(n²) in its worst case; merge sort and heap sort are always O(n log n).</p><p><b>Radix sort</b> does not compare elements at all: it distributes numbers into ten queues by one digit at a time. <b>Tree sort</b> inserts the items into a binary search tree and reads them back in order.</p>
   <div class="chips" style="margin-top:1rem"><span>O(n²)</span><span>O(n log n)</span><span>heap</span><span>radix</span></div>
-  <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for tested programs in Java, C++ and Python, their real output and a line-by-line replay of the Java version. Pick a language with the tabs above the code; your choice applies to every solution. Every solution was compiled with javac or g++ (C++17) or run with Python 3, with the input shown, and all three print the same output; where the manual's code had mistakes, the solution fixes them and says so.</p>
+  <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for tested programs in Java, C++ and Python, their real output and a line-by-line replay. Pick a language with the tabs above the code; your choice applies to every solution and to its replay. Every solution was compiled with javac or g++ (C++17) or run with Python 3, with the input shown, and all three print the same output; where the manual's code had mistakes, the solution fixes them and says so.</p>
 </section>
 <section id="task-1" class="task">
   <h2>Program 1: Bubble sort</h2>
@@ -155,7 +155,7 @@ pass 1: [27, 35, 15, 37, 49, 63, 65, 75]
 pass 2: [27, 15, 35, 37, 49, 63, 65, 75]
 pass 3: [15, 27, 35, 37, 49, 63, 65, 75]
 pass 4: [15, 27, 35, 37, 49, 63, 65, 75]
-Sorted:   [15, 27, 35, 37, 49, 63, 65, 75]</pre><div class="sol-anim" data-trace="lab05_t1" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
+Sorted:   [15, 27, 35, 37, 49, 63, 65, 75]</pre><div class="sol-anim" data-trace="lab05_t1" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the program running in the language you picked, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-2" class="task">
   <h2>Program 2: Selection sort</h2>
@@ -237,7 +237,7 @@ display(arr)
 selection_sort(arr)
 print(&quot;Sorted array: &quot;, end=&quot;&quot;)
 display(arr)</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">Unsorted array: 49 27 65 37 15 75 63 60 
-Sorted array: 15 27 37 49 60 63 65 75</pre><div class="sol-anim" data-trace="lab05_t2" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
+Sorted array: 15 27 37 49 60 63 65 75</pre><div class="sol-anim" data-trace="lab05_t2" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the program running in the language you picked, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-3" class="task">
   <h2>Exercise: The kth smallest number</h2>
@@ -305,7 +305,7 @@ if 11 &lt;= k % 100 &lt;= 13:
 else:
     suffix = {1: &quot;st&quot;, 2: &quot;nd&quot;, 3: &quot;rd&quot;}.get(k % 10, &quot;th&quot;)
 print(f&quot;The {k}{suffix} smallest number is {kth_smallest(arr, k)}&quot;)</code></pre></div></div></div><p class="sol-note">Output with the sample input typed in (the same in all three languages):</p><pre class="sol-out">Enter k: 3
-The 3rd smallest number is 37</pre><div class="sol-anim" data-trace="lab05_t3" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
+The 3rd smallest number is 37</pre><div class="sol-anim" data-trace="lab05_t3" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the program running in the language you picked, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-4" class="task">
   <h2>Program 3: Insertion sort</h2>
@@ -380,7 +380,7 @@ j = 1: [50, 65, 30, 35, 25, 45]
 j = 2: [30, 50, 65, 35, 25, 45]
 j = 3: [30, 35, 50, 65, 25, 45]
 j = 4: [25, 30, 35, 50, 65, 45]
-j = 5: [25, 30, 35, 45, 50, 65]</pre><div class="sol-anim" data-trace="lab05_t4" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
+j = 5: [25, 30, 35, 45, 50, 65]</pre><div class="sol-anim" data-trace="lab05_t4" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the program running in the language you picked, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-5" class="task">
   <h2>Program 4: Quick sort</h2>
@@ -486,7 +486,7 @@ display(arr)
 quick_sort(arr, 0, len(arr) - 1)
 print(&quot;Sorted array: &quot;, end=&quot;&quot;)
 display(arr)</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">Unsorted array: 65 35 15 90 75 45 40 60 95 25 85 55 
-Sorted array: 15 25 35 40 45 55 60 65 75 85 90 95</pre><div class="sol-anim" data-trace="lab05_t5" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
+Sorted array: 15 25 35 40 45 55 60 65 75 85 90 95</pre><div class="sol-anim" data-trace="lab05_t5" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the program running in the language you picked, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-6" class="task">
   <h2>Program 5: Merge sort</h2>
@@ -601,7 +601,7 @@ int main() {
 arr = [75, 40, 10, 90, 50, 95, 55, 15, 65]
 ms = MergeSort(arr)
 ms.msort()
-print(&quot;Sorted array:&quot;, *arr)</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">Sorted array: 10 15 40 50 55 65 75 90 95</pre><div class="sol-anim" data-trace="lab05_t6" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
+print(&quot;Sorted array:&quot;, *arr)</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">Sorted array: 10 15 40 50 55 65 75 90 95</pre><div class="sol-anim" data-trace="lab05_t6" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the program running in the language you picked, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-7" class="task">
   <h2>Program 6: Heap sort</h2>
@@ -816,7 +816,7 @@ for i in range(len(arr) - 1, -1, -1):          # largest goes last
 print(&quot;Sorted array: &quot;)
 h.display_heap(arr)</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">Sorted array: 
  [0]  [1]  [2]  [3]  [4]  [5]  [6] 
-  10   20   30   40   50   60   70</pre><div class="sol-anim" data-trace="lab05_t7" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
+  10   20   30   40   50   60   70</pre><div class="sol-anim" data-trace="lab05_t7" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the program running in the language you picked, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-8" class="task">
   <h2>Program 7: Radix sort</h2>
@@ -897,7 +897,7 @@ a = [3305, 99, 52367, 125, 10, 12345, 7, 35, 7509, 3, 345]
 radix_sort(a, 10, 5)
 print(&quot;Sorted list: &quot;)
 print(*a)</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">Sorted list: 
-3 7 10 35 99 125 345 3305 7509 12345 52367</pre><div class="sol-anim" data-trace="lab05_t8" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
+3 7 10 35 99 125 345 3305 7509 12345 52367</pre><div class="sol-anim" data-trace="lab05_t8" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the program running in the language you picked, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-9" class="task">
   <h2>Program 8: Binary tree sort</h2>
@@ -1050,7 +1050,7 @@ arr = [55, 22, 99, 77, 11, 88, 44, 66, 33]
 bst = BinarySearchTree(arr)
 bst.tree_sort()
 print(&quot;Sorted array: &quot;, end=&quot;&quot;)
-bst.display()</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">Sorted array: 11 22 33 44 55 66 77 88 99</pre><div class="sol-anim" data-trace="lab05_t9" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
+bst.display()</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">Sorted array: 11 22 33 44 55 66 77 88 99</pre><div class="sol-anim" data-trace="lab05_t9" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the program running in the language you picked, with the variables and the console at every step.</span></div></details>
 </section>
 
 <nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-04-array-addressing-sorting.html"><small>Previous: Lab 04</small>Arrays: Addressing, Searching and Sorting</a><a class="next" href="lab-06-maximum-minimum.html"><small>Next: Lab 06</small>Array: Maximum and Minimum</a></nav>

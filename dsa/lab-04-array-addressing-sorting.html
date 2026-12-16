@@ -69,7 +69,7 @@
   <h2>What this lab covers</h2>
   <p>Array elements are stored in consecutive memory blocks. In a 1D array, element i is at <b>base + i</b> (with one block per element). A 2D array is stored either <b>row major</b> (row after row: base + i × columns + j) or <b>column major</b> (column after column: base + j × rows + i).</p><p><b>Linear search</b> checks every element, O(n). <b>Binary search</b> needs a sorted array and halves the search range at each step, O(log n). Merge sort and quick sort are recursive: they split the problem and solve the parts the same way.</p>
   <div class="chips" style="margin-top:1rem"><span>base address</span><span>row major</span><span>binary search</span><span>quick sort</span></div>
-  <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for tested programs in Java, C++ and Python, their real output and a line-by-line replay of the Java version. Pick a language with the tabs above the code; your choice applies to every solution. Every solution was compiled with javac or g++ (C++17) or run with Python 3, with the input shown, and all three print the same output; where the manual's code had mistakes, the solution fixes them and says so.</p>
+  <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for tested programs in Java, C++ and Python, their real output and a line-by-line replay. Pick a language with the tabs above the code; your choice applies to every solution and to its replay. Every solution was compiled with javac or g++ (C++17) or run with Python 3, with the input shown, and all three print the same output; where the manual's code had mistakes, the solution fixes them and says so.</p>
 </section>
 <section id="task-1" class="task">
   <h2>Task 1: Array addresses in memory</h2>
@@ -152,7 +152,7 @@ b  arr[25]: 30 + 25 = 55
 c  arr[30]: index 30 is outside 0..26, so there is no such element
 d  arr[10][2]: 28 + (2*11 + 10) = 60  (column major)
 e  arr[7][3]: 100 + (7*5 + 3) = 138  (row major)
-f  arr[10][5]: [10][5] is outside the 11 x 5 array, so there is no such element</pre><div class="sol-anim" data-trace="lab04_t1" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
+f  arr[10][5]: [10][5] is outside the 11 x 5 array, so there is no such element</pre><div class="sol-anim" data-trace="lab04_t1" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the program running in the language you picked, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-2" class="task">
   <h2>Task 2: Trace bubble sort</h2>
@@ -222,7 +222,7 @@ Pass 6:  [11, 10, 3, 2, 1, 21, 55, 56, 77, 79, 155]  swaps: 5
 Pass 7:  [10, 3, 2, 1, 11, 21, 55, 56, 77, 79, 155]  swaps: 4
 Pass 8:  [3, 2, 1, 10, 11, 21, 55, 56, 77, 79, 155]  swaps: 3
 Pass 9:  [2, 1, 3, 10, 11, 21, 55, 56, 77, 79, 155]  swaps: 2
-Pass 10: [1, 2, 3, 10, 11, 21, 55, 56, 77, 79, 155]  swaps: 1</pre><div class="sol-anim" data-trace="lab04_t2" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
+Pass 10: [1, 2, 3, 10, 11, 21, 55, 56, 77, 79, 155]  swaps: 1</pre><div class="sol-anim" data-trace="lab04_t2" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the program running in the language you picked, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-3" class="task">
   <h2>Task 3: Selection sort in decreasing order</h2>
@@ -291,7 +291,7 @@ arr = [49, 27, 65, 37, 15, 75, 63, 60]
 print(&quot;Unsorted:&quot;, arr)
 selection_sort_desc(arr)
 print(&quot;Sorted (decreasing):&quot;, arr)</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">Unsorted: [49, 27, 65, 37, 15, 75, 63, 60]
-Sorted (decreasing): [75, 65, 63, 60, 49, 37, 27, 15]</pre><div class="sol-anim" data-trace="lab04_t3" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
+Sorted (decreasing): [75, 65, 63, 60, 49, 37, 27, 15]</pre><div class="sol-anim" data-trace="lab04_t3" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the program running in the language you picked, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-4" class="task">
   <h2>Task 4: A recursive function</h2>
@@ -340,7 +340,7 @@ int main() {
 
 
 fun(7)
-print()</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">7	6	5	4	3	2	1	0	0	1	2	3	4	5	6	7</pre><div class="sol-anim" data-trace="lab04_t4" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
+print()</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">7	6	5	4	3	2	1	0	0	1	2	3	4	5	6	7</pre><div class="sol-anim" data-trace="lab04_t4" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the program running in the language you picked, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-5" class="task">
   <h2>Task 5: Quick sort in decreasing order</h2>
@@ -430,7 +430,7 @@ arr = [65, 35, 15, 90, 75, 45, 40, 60, 95, 25, 85, 55]
 print(&quot;Unsorted:&quot;, arr)
 quick_sort(arr, 0, len(arr) - 1)
 print(&quot;Sorted (decreasing):&quot;, arr)</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">Unsorted: [65, 35, 15, 90, 75, 45, 40, 60, 95, 25, 85, 55]
-Sorted (decreasing): [95, 90, 85, 75, 65, 60, 55, 45, 40, 35, 25, 15]</pre><div class="sol-anim" data-trace="lab04_t5" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
+Sorted (decreasing): [95, 90, 85, 75, 65, 60, 55, 45, 40, 35, 25, 15]</pre><div class="sol-anim" data-trace="lab04_t5" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the program running in the language you picked, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-6" class="task">
   <h2>Task 6: Linear search</h2>
@@ -477,7 +477,7 @@ arr = [34, 12, 89, 5, 47, 21, 60]
 for key in [47, 50]:
     pos = linear_search(arr, key)
     print(f&quot;{key} found at index {pos}&quot; if pos &gt;= 0 else f&quot;{key} not found&quot;)</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">47 found at index 4
-50 not found</pre><div class="sol-anim" data-trace="lab04_t6" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
+50 not found</pre><div class="sol-anim" data-trace="lab04_t6" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the program running in the language you picked, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-7" class="task">
   <h2>Task 7: Binary search</h2>
@@ -540,7 +540,7 @@ arr = [5, 12, 21, 34, 47, 60, 89]
 for key in [60, 13]:
     pos = binary_search(arr, key)
     print(f&quot;{key} found at index {pos}&quot; if pos &gt;= 0 else f&quot;{key} not found&quot;)</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">60 found at index 5
-13 not found</pre><div class="sol-anim" data-trace="lab04_t7" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
+13 not found</pre><div class="sol-anim" data-trace="lab04_t7" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the program running in the language you picked, with the variables and the console at every step.</span></div></details>
 </section>
 
 <nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-03-time-complexity.html"><small>Previous: Lab 03</small>Time Complexity and Asymptotic Notation</a><a class="next" href="lab-05-sorting.html"><small>Next: Lab 05</small>Array Sorting</a></nav>

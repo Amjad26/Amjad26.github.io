@@ -64,7 +64,7 @@
   <h2>What this lab covers</h2>
   <p>The <b>minimum</b> of a data set is the value less than or equal to all others, and the <b>maximum</b> is greater than or equal to all others. Both can be found in one pass by comparing each element with the smallest and largest found so far.</p><p>Starting from the first two elements and testing the maximum before the minimum saves comparisons: an element that is a new maximum cannot also be a new minimum.</p>
   <div class="chips" style="margin-top:1rem"><span>min</span><span>max</span><span>one pass</span></div>
-  <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for tested programs in Java, C++ and Python, their real output and a line-by-line replay of the Java version. Pick a language with the tabs above the code; your choice applies to every solution. Every solution was compiled with javac or g++ (C++17) or run with Python 3, with the input shown, and all three print the same output; where the manual's code had mistakes, the solution fixes them and says so.</p>
+  <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for tested programs in Java, C++ and Python, their real output and a line-by-line replay. Pick a language with the tabs above the code; your choice applies to every solution and to its replay. Every solution was compiled with javac or g++ (C++17) or run with Python 3, with the input shown, and all three print the same output; where the manual's code had mistakes, the solution fixes them and says so.</p>
 </section>
 <section id="task-1" class="task">
   <h2>Program 1: getMinMax()</h2>
@@ -157,7 +157,7 @@ arr = [1000, 11, 445, 1, 330, 3000]
 mn, mx = get_min_max(arr)
 print(&quot;Minimum element is&quot;, mn)
 print(&quot;Maximum element is&quot;, mx)</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">Minimum element is 1
-Maximum element is 3000</pre><div class="sol-anim" data-trace="lab06_t1" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
+Maximum element is 3000</pre><div class="sol-anim" data-trace="lab06_t1" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the program running in the language you picked, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-2" class="task">
   <h2>Program 2: The example data set</h2>
@@ -222,7 +222,7 @@ for x in data[1:]:
             mn = x
 print(f&quot;Minimum = {mn}, Maximum = {mx} ({comparisons} comparisons)&quot;)
 print(&quot;Sorted:&quot;, sorted(data))                 # check: the first and last of the sorted list</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">Minimum = 1, Maximum = 41 (31 comparisons)
-Sorted: [1, 2, 3, 4, 4, 10, 11, 15, 15, 19, 19, 20, 21, 22, 23, 24, 41]</pre><div class="sol-anim" data-trace="lab06_t2" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
+Sorted: [1, 2, 3, 4, 4, 10, 11, 15, 15, 19, 19, 20, 21, 22, 23, 24, 41]</pre><div class="sol-anim" data-trace="lab06_t2" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the program running in the language you picked, with the variables and the console at every step.</span></div></details>
 </section>
 
 <nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-05-sorting.html"><small>Previous: Lab 05</small>Array Sorting</a><a class="next" href="lab-07-matrix-multiplication.html"><small>Next: Lab 07</small>2D Arrays: Matrix Multiplication</a></nav>
