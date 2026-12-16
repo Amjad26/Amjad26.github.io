@@ -232,13 +232,13 @@
 .ds-q { background: var(--ink); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: .6rem .85rem; }
 .ds-opts { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0; }
 .ds-gen { font-family: var(--mono); font-size: .9rem; }
-.ds-tfw { flex: 0 1 360px; min-width: 260px; } .ds-tfd { flex: 1 1 18rem; min-width: 0; } .ds-tfd h4 { margin: .2rem 0 .4rem; color: var(--accent); }
+.ds-tfw { flex: 0 1 400px; min-width: 260px; } .ds-tfd { flex: 1 1 18rem; min-width: 0; } .ds-tfd h4 { margin: .2rem 0 .4rem; color: var(--accent); }
 .ds-tf { width: 100%; height: auto; }
 .ds-tfn { fill: color-mix(in srgb, var(--accent) 6%, transparent); stroke: var(--line); stroke-dasharray: 5 4; }
 .ds-skip { fill: none; stroke: var(--paper-dim); stroke-width: 2; stroke-dasharray: 4 3; opacity: .7; }
 .ds-flow { stroke: var(--paper-dim); stroke-width: 2; }
 .ds-tfb { cursor: pointer; } .ds-tfb rect { fill: var(--ink); stroke: var(--paper-dim); stroke-width: 1.5; transition: fill .2s, stroke .2s; }
-.ds-tfb text { fill: currentColor; text-anchor: middle; font-size: 13px; font-weight: 600; }
+.ds-tfb text { fill: currentColor; text-anchor: middle; font-size: 15px; font-weight: 600; }
 .ds-tfb:hover rect { stroke: var(--accent); } .ds-tfb.on rect { stroke: var(--accent); stroke-width: 3; fill: color-mix(in srgb, var(--accent) 18%, var(--ink)); }
 .ds-ghead { margin-bottom: .4rem; }
 .ds-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .8rem; }
@@ -250,11 +250,13 @@
 .ds-mark { font-size: 1.2rem; line-height: 1; background: none; border: 0; cursor: pointer; color: var(--paper-dim); padding: .1rem; } .ds-mark.on { color: #d08c00; }
 .ds-anim { width: 100%; height: auto; display: block; }
 .ds-anim rect { fill: color-mix(in srgb, var(--accent) 8%, var(--ink)); stroke: var(--paper-dim); stroke-width: 1.2; }
-.ds-anim text { fill: currentColor; text-anchor: middle; font-size: 12.5px; }
-.ds-astage { animation: dsPulse calc(3.6s * var(--spd)) ease-in-out infinite; animation-delay: calc(var(--k) * 1.2s * var(--spd)); transform-box: fill-box; transform-origin: center; }
-@keyframes dsPulse { 0%, 100% { opacity: .55; } 15%, 30% { opacity: 1; } }
+.ds-anim text { fill: currentColor; text-anchor: middle; font-size: 14px; }
+.ds-astage { animation: dsPulse calc(3s * var(--spd)) ease-in-out infinite; animation-delay: calc(var(--k) * 1s * var(--spd)); }
+@keyframes dsPulse { 0%, 100% { opacity: .55; } 12%, 30% { opacity: 1; } }
 .ds-apath { stroke: var(--paper-dim); stroke-width: 2; stroke-dasharray: 4 4; fill: none; }
-.ds-adot { fill: hsl(var(--h) 75% 52%); offset-path: path("M90 55 H310"); animation: dsMove calc(3.6s * var(--spd)) linear infinite; animation-delay: calc(var(--d) * -1.2s * var(--spd)); }
-@keyframes dsMove { from { offset-distance: 0%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } to { offset-distance: 100%; opacity: 0; } }
+.ds-adot { fill: hsl(var(--h) 75% 52%); animation: dsMove calc(3s * var(--spd)) linear infinite; }
+.ds-adot.a1 { offset-path: path("M125 35 H170"); animation-delay: calc(.4s * var(--spd)); }
+.ds-adot.a2 { offset-path: path("M290 35 H335"); animation-delay: calc(1.4s * var(--spd)); }
+@keyframes dsMove { 0% { offset-distance: 0%; opacity: 0; } 5% { opacity: 1; } 25% { offset-distance: 100%; opacity: 1; } 30%, 100% { offset-distance: 100%; opacity: 0; } }
 .dlstudio.ds-paused .ds-astage, .dlstudio.ds-paused .ds-adot { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .ds-panel, .ds-stage, .ds-cell, .ds-card { animation: none; } .ds-adot { animation-duration: calc(9s * var(--spd)); } }

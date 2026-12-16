@@ -832,19 +832,19 @@
     var stepEl = adoptStep(el), api, sel = "attn";
     var calc = { d: 768, heads: 12, layers: 12, vocab: 50257, ctx: 1024, learnedPos: true, tie: true };
     function diagram() {
-      var s = '<svg viewBox="0 0 520 560" class="ds-tf" role="group" aria-label="Transformer architecture, read from bottom to top">';
-      s += '<rect x="110" y="170" width="300" height="225" rx="14" class="ds-tfn"/><text x="420" y="180" class="ds-ax">× N layers</text>';
+      var s = '<svg viewBox="40 20 460 560" class="ds-tf" role="group" aria-label="Transformer architecture, read from bottom to top">';
+      s += '<rect x="110" y="170" width="300" height="225" rx="14" class="ds-tfn"/><text x="415" y="164" class="ds-ax" text-anchor="end">× N layers</text>';
       s += '<path d="M120 390 H100 V310 H120" class="ds-skip"/><path d="M120 280 H100 V200 H120" class="ds-skip"/>';
       for (var i = TBLOCKS.length - 1; i > 0; i--) s += '<line x1="260" x2="260" y1="' + (TBLOCKS[i].y - 6) + '" y2="' + (TBLOCKS[i - 1].y + 32) + '" class="ds-flow"/>';
       TBLOCKS.forEach(function (b) {
         s += '<g class="ds-tfb' + (b.id === sel ? " on" : "") + '" data-b="' + b.id + '" tabindex="0" role="button" aria-label="' + esc(b.label) + '"><rect x="130" y="' + (b.y - 6) + '" width="260" height="36" rx="9"/><text x="260" y="' + (b.y + 17) + '">' + esc(b.label) + "</text></g>";
       });
-      return s + '<text x="260" y="555" class="ds-ax" text-anchor="middle">input text</text><text x="260" y="40" class="ds-ax" text-anchor="middle">next-token probabilities</text></svg>';
+      return s + '<text x="260" y="572" class="ds-ax" text-anchor="middle">input text</text><text x="260" y="40" class="ds-ax" text-anchor="middle">next-token probabilities</text></svg>';
     }
     function detail() {
       var b = TBLOCKS.filter(function (x) { return x.id === sel; })[0];
       var toy = { d: 4, vocab: 9, ctx: 6, learnedPos: false, tie: false };
-      return "<h4>" + esc(b.label) + "</h4><p>" + b.d + "</p>" + table(["", "shape", "parameters"], [["toy model in this lab (d_model = 4)", b.shape, b.par ? n(b.par(toy), 0) : "0"], ["size set in the calculator", b.shape, b.par ? n(b.par(calc), 0) : "0"]]) +
+      return "<h4>" + esc(b.label) + "</h4><p>" + b.d + "</p>" + table(["", "parameters"], [["toy model in this lab (d_model = 4)", b.par ? Math.round(b.par(toy)).toLocaleString("en") : "0"], ["size set in Model size (d_model = " + calc.d + ")", b.par ? Math.round(b.par(calc)).toLocaleString("en") : "0"]]) + '<p class="ds-note">Shape of the output: ' + b.shape + ".</p>" +
         (b.step ? '<div class="ds-acts">' + btn("see", "See it in Step by step") + "</div>" : '<p class="ds-note">The step-by-step demo on this page stops at the block output, so this part is described here only.</p>');
     }
     var arch = {
@@ -907,10 +907,10 @@
     { id: "eval", t: "Evaluation", lv: "advanced", s: ["test questions", "system", "scores"], d: "A fixed set of questions with known answers measures retrieval hit rate and answer faithfulness after every change.", u: "Before and after changing chunk size, models or prompts." }
   ];
   function conceptSvg(c, i) {
-    var x = [40, 200, 360], s = '<svg viewBox="0 0 440 110" class="ds-anim" role="img" aria-label="' + esc(c.s.join(" to ")) + '">';
-    s += '<path d="M90 55 H150 M250 55 H310" class="ds-apath"/>';
-    c.s.forEach(function (lab, k) { s += '<g class="ds-astage" style="--k:' + k + '"><rect x="' + (x[k] - 10) + '" y="30" width="100" height="50" rx="10"/><text x="' + (x[k] + 40) + '" y="60">' + esc(lab) + "</text></g>"; });
-    for (var d = 0; d < 3; d++) s += '<circle r="5" class="ds-adot" style="--d:' + d + ";--h:" + (i * 37 % 360) + '" cx="0" cy="0"/>';
+    var x = [5, 170, 335], s = '<svg viewBox="0 0 460 70" class="ds-anim" role="img" aria-label="' + esc(c.s.join(" to ")) + '">';
+    s += '<path d="M125 35 H170 M290 35 H335" class="ds-apath"/>';
+    c.s.forEach(function (lab, k) { s += '<g class="ds-astage" style="--k:' + k + '"><rect x="' + x[k] + '" y="10" width="120" height="50" rx="10"/><text x="' + (x[k] + 60) + '" y="40">' + esc(lab) + "</text></g>"; });
+    s += '<circle r="5" class="ds-adot a1" style="--h:' + (i * 37 % 360) + '"/><circle r="5" class="ds-adot a2" style="--h:' + (i * 37 % 360) + '"/>';
     return s + "</svg>";
   }
   function galleryStudio(el) {
