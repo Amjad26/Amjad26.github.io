@@ -27,23 +27,9 @@ Fourteen labs, each with a step-by-step walkthrough, in-browser tools, and the a
 
 ## Object Oriented Programming Labs
 
-`/oop/`: https://amjad26.github.io/oop/
+Object Oriented Programming Labs (oop/): fourteen C++ labs from functions and classes to inheritance, polymorphism, templates, exceptions, file handling, the STL and object serialization. Every task has a complete program compiled with g++ and its real output; many have a line-by-line replay, and most labs open with a step-by-step walkthrough.
 
-Thirteen C++ labs, each with a step-by-step code trace and every lab task with a tested solution and its output:
-
-1. Functions and Structures
-2. Recursion, Structures and Classes
-3. Classes, Encapsulation and const
-4. Constructors and Destructors
-5. Copy Constructors and Object Relationships
-6. Single and Multilevel Inheritance
-7. Multiple, Hierarchical and Hybrid Inheritance
-8. Friend Functions, Friend Classes and Virtual Inheritance
-9. Polymorphism: Operator Overloading
-10. Runtime Polymorphism
-11. Abstract Classes and Templates
-12. Exception Handling
-13. File Handling
+Live: https://amjad26.github.io/oop/
 
 ## Systems and Network Administration Labs
 
@@ -111,5 +97,71 @@ Sixteen Red Hat Enterprise Linux 6 labs, each with an animated walkthrough, the 
 - Lab 14: Introduction to Node.js: Runtime, Modules, npm and Asynchronous I/O
 - Lab 15: Building HTTP Servers and Connecting Web Clients with Node.js
 - Lab 16: REST APIs with Express.js and Full-Stack Integration
+
+## Artificial Intelligence Labs
+
+Artificial Intelligence (CSC-13213): 16 labs covering Python, NumPy and Pandas, agents and uninformed search, heuristic search and the 8-puzzle, minimax with alpha-beta pruning, genetic algorithms, linear and logistic regression, decision trees and KNN, hierarchical clustering, ANN and RNN, NLP and Transformers, computer vision and prompting, vision-language models and tool calling, Ollama applications and RAG. Each task has a tested solution; Python runs in the page through Pyodide.
+
+Live: https://amjad26.github.io/ai/
+
+## Advanced Database Labs
+
+Advanced Database Management Systems (adbms/): 16 MongoDB labs from the CS6409 lab manual with tested solutions. Most mongosh commands can be run in a small MongoDB shell in the page; server-only features (replica sets, sharding, the profiler, backups) are shown as code with an honest description.
+
+Live: https://amjad26.github.io/adbms/
+
+## Mobile Application Development Labs
+
+Mobile Application Development (mad/): 15 Flutter and Dart labs from the CS02310 lab manual (the manual has no Lab 9), with solutions updated for Flutter 3.x, Dart 3 and Material 3. Flutter cannot run on the build machine, so app results are described as "What you should see" with phone sketches; plain Dart programs have a DartPad button, Lab 13's SQL runs in the browser, and the Java, Python and keytool outputs are from real runs.
+
+Live: https://amjad26.github.io/mad/
+
+## Human Computer Interaction Labs
+
+Human Computer Interaction (hci/): 12 labs built from the HCI lab manual. Usability metrics with in-page calculators (completion rate, time-based and relative efficiency, SUS scoring), Nielsen's ten heuristics as live bad and good interfaces, appliance redesign, step counting and person identification from phone sensors (Python runs on simulated data), and user-centred design for five user groups, with every viva question answered.
+
+Live: https://amjad26.github.io/hci/
+
+## Digital Logic Design Labs
+
+Digital Logic Design (dld/): 15 lab pages for the EE7205 lab manual, from the trainer and basic gates through code converters, K-maps, adders, decoders, multiplexers, latches and flip-flops. Each circuit has a schematic with 74xx pin numbers, a truth table computed and checked by script, and a live logic model (assets/js/logiclab.js).
+
+Live: https://amjad26.github.io/dld/
+
+## Applications of ICT Labs
+
+Applications of Information and Communication Technologies (CS-09186): 16 labs covering Microsoft Word (formatting, sections, templates, tables, newsletters, equations), Excel (formulas, sorting, conditional formatting, COUNTIF and statistics, charts, Goal Seek, with an in-page mini spreadsheet), PowerPoint (Slide Master, media, triggers), AI chatbots and prompt engineering, introduction to C++, pseudo-code and dry runs, Flowgorithm sequential and selection flowcharts, code generation, variables and data types, if-else and loops, and a capstone. C++ programs were compiled with g++ and run; several have line by line replays.
+
+Live: https://amjad26.github.io/aict/
+
+## Applied Physics Labs
+
+Applied Physics (physics/): 15 lab pages for the PHYS01115 lab manual: series and parallel circuits, Kirchhoff's laws, neon flash lamp, Melde's experiment, PN and Zener diodes, transistor modes, logic gates, the CRO, vernier caliper, screw gauge, ticker tape timer, simple and compound pendulums. Each experiment has a labelled SVG set-up, the theory derived, sample readings in an editable readings table (assets/js/labcalc.js) with computed columns, percentage error and a least squares graph, corrections to the manual and every viva question answered.
+
+Live: https://amjad26.github.io/physics/
+
+## Assembly Language Labs
+
+Computer Organization and Assembly Language (coal/): 15 lab pages for the EMU8086 lab manual (each page covers two manual sessions), from ASCII, registers and flags through jumps, shifts, addressing modes, procedures, IMUL and IDIV, string instructions, INT 10h and INT 16h. Every program runs in the in-page 8086 simulator (assets/js/walk/x86.js with the x86ext.js extension for segment definitions, string prefixes, INT 10h, INT 16h and INT 21h function 0Ah). The earlier DEBUG, trainer-kit and 8051 labs are kept as earlier pages.
+
+Live: https://amjad26.github.io/coal/
+
+## Database Systems Labs
+
+Database Systems (dbs/): 16 SQL Server labs from the Fall 2026 Database Systems lab manual, from DBMS basics, data types, DDL/DML/DCL and key constraints to SELECT, grouping, aggregates, ER/EER diagrams, joins, the semester project and a MongoDB (NoSQL) lab. Queries were checked in SQLite and run in an in-browser SQL playground; MongoDB commands run in the in-page shell. Pages from the earlier manual (functions, subqueries, views, triggers, procedures, backup and recovery) are kept for practice.
+
+Live: https://amjad26.github.io/dbs/
+
+## Operating Systems Labs
+
+Operating Systems (os/): 10 lab pages for the CS-3534 lab manual (17 lab sessions), from the Linux environment, gcc, gdb and make through fork/exec/wait, links and file I/O system calls, pipes and redirection, signals and POSIX threads, System V semaphores, TCP sockets and a multi-threaded server, to System V message queues. Every C program and command was run on Ubuntu 24.04 and the pages show the real output; earlier labs (installation, CPU scheduling, file allocation, FIFOs, kernel modules) are kept for practice.
+
+Live: https://amjad26.github.io/os/
+
+## Programming Fundamentals Labs
+
+Programming Fundamentals (pf): fifteen C++ labs for first-semester students, from Dev C++ and the first program to arrays, pointers, strings, structures and file handling. Every program was compiled with g++ and run, and the pages show its real output, with line-by-line replays and step-by-step walkthroughs for the main ideas.
+
+Live: https://amjad26.github.io/pf/
 
 The site is plain HTML, CSS and JavaScript with no build step. Python code blocks run in the browser with [Pyodide](https://pyodide.org). Fonts (Atkinson Hyperlegible, Space Grotesk, JetBrains Mono) and Prism are included in `assets/`.

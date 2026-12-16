@@ -1,0 +1,1 @@
+{"play": "CREATE TABLE Students (\n    StudentID INT PRIMARY KEY,\n    Name VARCHAR(50),\n    Age INT,\n    Grade CHAR(2),\n    AdmissionDate DATE\n);\nSELECT name, type FROM pragma_table_info('Students');", "setup": "", "stmts": []}

@@ -1,0 +1,1 @@
+{"play": "SELECT emp_name, salary, salary % 10000 AS remainder\nFROM employees;", "setup": "", "stmts": []}

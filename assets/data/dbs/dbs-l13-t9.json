@@ -1,0 +1,1 @@
+{"play": "SELECT e.emp_name, d.dept_name\nFROM Employees e\nCROSS JOIN Departments d;\n\nSELECT COUNT(*) AS combinations\nFROM Employees CROSS JOIN Departments;", "setup": "", "stmts": []}

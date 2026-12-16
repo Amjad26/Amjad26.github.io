@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADBMS Lab 10: Schema Design with JSON Schema Validation | Advanced Database Management Systems Lab Manual (CS6409)</title>
+<meta name="description" content="Make MongoDB check every insert and update: required fields, types, ranges, enums, patterns, nested objects and arrays, then add rules to existing data and design a validated schema for an online course platform. Lab 10 of the Advanced Database Management Systems Lab Manual (CS6409): 14 tasks with tested solutions, a MongoDB shell in the page and the viva questions answered.">
+<meta name="theme-color" content="#15202c">
+<meta name="keywords" content="Schema Design with JSON Schema Validation, Schema Design with JSON Schema Validation lab, Advanced Database Management Systems Lab Manual (CS6409), Advanced Database Management Systems lab tasks with solutions, Advanced Database Management Systems Lab 10, advanced database management systems lab manual, mongodb jsonschema validation lab, mongodb createCollection validator, mongodb collMod validationLevel moderate, mongodb validate nested object array, mongodb schema design example">
+<meta name="author" content="Muhammad Amjad Raza">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://amjad26.github.io/adbms/lab-10-schema-validation.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Amjad Raza">
+<meta property="og:title" content="ADBMS Lab 10: Schema Design with JSON Schema Validation | Advanced Database Management Systems Lab Manual (CS6409)">
+<meta property="og:description" content="Make MongoDB check every insert and update: required fields, types, ranges, enums, patterns, nested objects and arrays, then add rules to existing data and design a validated schema for an online course platform. Lab 10 of the Advanced Database Management Systems Lab Manual (CS6409): 14 tasks with tested solutions, a MongoDB shell in the page and the viva questions answered.">
+<meta property="og:url" content="https://amjad26.github.io/adbms/lab-10-schema-validation.html">
+<meta property="og:image" content="https://amjad26.github.io/assets/img/amjad-raza.jpg">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "ADBMS Lab 10: Schema Design with JSON Schema Validation | Advanced Database Management Systems Lab Manual (CS6409)", "description": "Make MongoDB check every insert and update: required fields, types, ranges, enums, patterns, nested objects and arrays, then add rules to existing data and design a validated schema for an online course platform. Lab 10 of the Advanced Database Management Systems Lab Manual (CS6409): 14 tasks with tested solutions, a MongoDB shell in the page and the viva questions answered.", "url": "https://amjad26.github.io/adbms/lab-10-schema-validation.html", "learningResourceType": "Lab manual", "educationalLevel": "Undergraduate", "inLanguage": "en", "author": {"@type": "Person", "name": "Muhammad Amjad Raza", "url": "https://amjad26.github.io/", "jobTitle": "Lecturer in Computer Science"}, "isPartOf": {"@type": "Course", "name": "Advanced Database Management Systems Lab", "url": "https://amjad26.github.io/adbms/"}}</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/labs.css">
+<link rel="stylesheet" href="../assets/css/codelab.css">
+<link rel="stylesheet" href="../assets/css/genlab.css">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+</head>
+
+<body class="labs">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><svg class="logo" width="30" height="30" viewBox="0 0 512 509" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M129.5 491.5C126.8 488.9 126.2 484.4 128.2 481.8C128.9 481.0 135.6 475.1 143.0 468.8C158.0 456.0 161.6 452.0 165.8 443.4C170.2 434.6 171.3 428.9 171.4 416.3L171.5 405.0L113.0 405.0C80.8 405.0 51.6 404.6 48.1 404.0C34.8 402.1 23.7 394.0 18.2 382.2L15.5 376.5L15.5 235.5C15.5 101.0 15.6 94.3 17.3 90.0C21.7 79.3 31.2 70.7 41.9 67.6C46.0 66.4 52.0 66.0 65.2 66.0L83.0 66.0L83.0 52.2C83.0 32.1 86.1 25.1 98.1 18.5L103.5 15.5L189.4 15.2C286.6 14.9 282.0 14.6 290.8 22.5C298.6 29.6 300.4 34.6 300.8 51.8L301.2 66.0L383.0 66.0C460.3 66.0 465.2 66.1 470.9 67.9C478.6 70.3 485.8 75.6 490.3 82.2C497.5 92.8 497.1 83.1 496.8 237.6L496.5 376.5L493.3 383.0C491.6 386.6 488.6 391.0 486.7 392.9L483.2 396.2L484.8 399.9C485.7 402.0 486.4 406.5 486.4 410.5C486.5 419.7 483.5 426.5 476.9 432.4C471.0 437.7 464.8 440.0 456.4 440.0C445.9 440.0 440.4 436.3 425.2 419.2L412.5 404.8L376.5 404.9L340.5 404.9L340.2 412.1C340.0 416.1 340.4 422.4 341.0 426.2C343.6 443.4 349.0 451.6 368.3 468.2C376.1 474.9 383.1 481.0 383.8 481.9C385.8 484.3 385.2 488.9 382.5 491.5L380.1 494.0L256.0 494.0L131.9 494.0L129.5 491.5ZM356.0 478.5C356.0 478.2 352.4 474.6 348.0 470.4C331.7 454.8 325.0 438.5 325.0 414.3C325.0 409.1 324.6 405.0 324.0 404.8C323.5 404.6 292.4 404.6 255.0 404.8L187.0 405.0L187.0 414.3C187.0 438.4 180.4 454.6 164.2 470.1C159.7 474.5 156.0 478.3 156.0 478.5C156.0 478.8 201.0 479.0 256.0 479.0C311.0 479.0 356.0 478.8 356.0 478.5ZM464.8 423.0C471.2 419.1 473.4 409.6 469.5 403.4C468.7 402.2 453.9 388.8 436.5 373.5L405.0 345.8L398.6 352.1L392.3 358.5L419.5 389.5C434.5 406.6 448.2 421.5 450.0 422.8C454.2 425.6 460.3 425.7 464.8 423.0ZM398.0 388.5C398.0 387.7 379.8 367.0 379.1 367.0C378.9 367.0 375.8 368.2 372.2 369.6C350.2 378.4 324.6 376.2 303.5 363.8C299.7 361.5 293.0 356.1 288.6 351.8L280.8 344.0L165.0 344.0L49.1 344.0L47.1 341.4C45.0 338.7 45.0 338.6 45.0 219.8L45.0 100.9L47.5 98.5C49.9 96.0 50.2 96.0 66.5 96.0L83.0 96.0L83.0 88.5L83.0 81.0L66.4 81.0C56.2 81.0 48.1 81.5 45.6 82.2C40.2 83.8 32.8 91.2 31.2 96.6C29.7 101.9 29.4 367.5 31.0 372.9C32.6 378.7 36.9 383.8 42.3 386.5L47.4 389.0L222.7 389.0C319.1 389.0 398.0 388.8 398.0 388.5ZM477.8 379.5C479.1 377.7 480.5 374.8 481.0 372.9C482.6 367.5 482.3 101.8 480.8 96.6C479.2 91.2 471.8 83.8 466.4 82.2C463.3 81.3 442.3 81.0 381.6 81.0L301.0 81.0L301.0 88.5L301.0 96.0L381.5 96.0L462.1 96.0L464.5 98.5L467.0 100.9L467.0 219.8C467.0 338.3 467.0 338.7 464.9 341.3L462.9 344.0L444.7 344.2L426.5 344.5L449.5 364.6C474.4 386.5 473.4 386.0 477.8 379.5ZM238.6 372.9C235.3 370.3 235.0 365.0 238.0 362.0C239.8 360.2 241.3 360.0 256.0 360.0C270.7 360.0 272.2 360.2 274.0 362.0C275.2 363.2 276.0 365.3 276.0 367.2C276.0 374.1 273.5 375.0 255.7 375.0C242.6 375.0 241.0 374.8 238.6 372.9ZM356.5 358.5C377.4 354.1 395.6 338.2 402.7 317.8C406.2 308.1 407.0 292.4 404.6 283.0C399.6 263.6 387.3 248.6 369.7 240.5C360.6 236.3 354.1 235.0 343.2 235.0C326.2 235.0 312.3 240.8 299.9 253.0C281.0 271.6 275.9 299.3 286.8 323.1C299.0 349.7 328.0 364.5 356.5 358.5ZM336.0 345.3C328.0 344.1 314.2 337.2 309.7 332.2C305.0 327.0 307.9 319.0 314.5 319.0C316.9 319.0 319.1 320.1 322.6 323.0C330.3 329.3 340.3 331.9 349.6 330.0C356.6 328.5 360.1 326.9 365.7 322.4C370.5 318.5 375.0 318.0 378.0 321.0C381.0 324.0 380.6 328.4 376.8 332.5C367.7 342.2 350.4 347.6 336.0 345.3ZM272.0 328.2C272.0 327.8 271.1 325.0 270.1 321.9C266.9 312.9 265.7 303.4 266.3 292.5C268.3 258.8 291.7 230.4 324.5 221.9C334.7 219.3 351.5 219.1 361.5 221.5C389.8 228.3 411.7 249.9 419.0 278.5C422.6 292.4 421.5 312.7 416.5 324.6C415.7 326.6 415.0 328.4 415.0 328.6C415.0 328.8 423.3 329.0 433.5 329.0L452.0 329.0L452.0 220.0L452.0 111.0L376.5 111.0L301.1 111.0L300.8 161.3C300.5 218.0 300.9 215.0 292.5 223.9C289.3 227.4 286.1 229.6 282.4 231.0C277.1 233.0 274.9 233.0 191.6 233.0C94.3 233.0 100.4 233.5 91.4 224.6C82.8 216.0 83.0 217.2 83.0 160.3L83.0 111.0L71.5 111.0L60.0 111.0L60.0 220.0L60.0 329.0L166.0 329.0C224.3 329.0 272.0 328.6 272.0 328.2ZM85.5 300.5C82.4 297.5 82.2 292.8 85.0 290.0C87.0 288.0 88.3 288.0 163.4 288.0L239.9 288.0L241.9 290.6C245.3 294.9 244.5 299.2 239.9 301.5C237.5 302.8 226.0 303.0 162.5 303.0L87.9 303.0L85.5 300.5ZM88.0 268.7C83.9 267.3 82.1 263.5 83.6 259.3C85.4 254.1 86.2 254.0 130.2 254.2C170.7 254.5 171.0 254.5 173.1 256.7C176.0 259.6 176.0 264.4 173.1 267.3C171.0 269.5 170.7 269.5 131.2 269.7C102.5 269.8 90.5 269.6 88.0 268.7ZM277.9 216.2C279.8 215.3 282.3 213.2 283.4 211.7C285.5 208.9 285.5 208.2 285.5 125.2C285.5 33.6 285.7 37.1 279.6 32.7L276.5 30.5L194.0 30.2C139.5 30.0 110.3 30.2 108.0 30.9C106.0 31.5 103.1 33.3 101.5 35.0L98.5 38.1L98.2 123.2C98.0 207.0 98.0 208.3 100.0 211.5C104.2 218.3 99.6 218.0 191.5 218.0C268.6 218.0 274.7 217.9 277.9 216.2ZM319.0 205.0C317.9 203.9 316.8 202.0 316.5 200.8C316.2 199.5 316.0 183.1 316.2 164.4C316.5 132.4 316.6 130.1 318.4 128.1C321.0 125.2 327.0 125.2 329.6 128.1C331.4 130.1 331.5 132.4 331.8 161.1L332.1 192.0L381.1 192.0L430.1 192.0L432.5 194.5C433.9 195.8 435.0 198.1 435.0 199.5C435.0 200.9 433.9 203.2 432.5 204.5L430.1 207.0L375.5 207.0C322.6 207.0 320.9 206.9 319.0 205.0ZM146.5 200.5C144.3 198.3 144.0 197.3 144.0 190.1L144.0 182.1L139.0 177.0L133.9 172.0L126.1 172.0C116.6 172.0 113.0 170.0 113.0 164.6C113.0 159.4 116.3 157.0 123.8 157.0L130.0 157.0L130.0 151.0L130.0 145.0L123.7 145.0C118.4 145.0 117.0 144.6 115.2 142.7C112.3 139.6 112.3 135.0 115.3 132.2C117.2 130.4 118.8 130.0 123.8 130.0L130.0 130.0L130.0 124.0L130.0 118.0L123.7 118.0C118.4 118.0 117.0 117.6 115.2 115.7C112.3 112.6 112.4 108.5 115.5 105.5C117.5 103.4 118.9 103.0 124.0 103.0L130.0 103.0L130.0 97.0L130.0 91.0L123.5 91.0C118.3 91.0 116.6 90.6 115.0 89.0C112.5 86.5 112.4 81.9 114.9 78.9C116.6 76.8 117.8 76.5 125.6 76.1L134.3 75.8L139.2 70.9L144.0 66.1L144.0 58.0C144.0 50.7 144.3 49.7 146.5 47.5C147.8 46.1 150.1 45.0 151.5 45.0C152.9 45.0 155.2 46.1 156.5 47.5C158.7 49.6 159.0 50.8 159.0 56.5L159.0 63.1L164.8 62.8L170.5 62.5L170.8 55.8C171.1 49.9 171.4 48.8 173.8 47.0C175.7 45.4 177.3 45.0 179.5 45.4C184.3 46.4 186.0 49.3 186.0 56.7L186.0 63.1L191.8 62.8L197.5 62.5L197.8 55.8C198.1 49.9 198.4 48.8 200.7 47.0C203.6 44.7 204.9 44.6 208.3 46.1C211.6 47.6 213.0 51.0 213.0 57.6L213.0 63.1L218.8 62.8L224.5 62.5L224.8 55.8C225.1 49.9 225.4 48.8 227.7 47.0C231.2 44.3 233.6 44.5 237.1 47.9C239.8 50.7 240.0 51.3 240.0 58.8L240.0 66.7L244.6 71.4L249.3 76.0L257.2 76.0C264.7 76.0 265.3 76.2 268.2 79.0C270.6 81.5 271.1 82.6 270.5 84.8C269.3 89.7 267.3 90.9 260.1 91.2L253.5 91.5L253.2 97.2L252.9 103.0L258.4 103.0C265.2 103.0 268.5 104.4 270.0 107.9C271.3 111.2 270.0 115.4 267.1 116.9C266.0 117.5 262.4 118.0 259.1 118.0L253.0 118.0L253.0 124.0L253.0 130.0L259.1 130.0C266.3 130.0 268.3 130.9 269.9 134.9C270.9 137.3 270.9 138.3 269.6 140.8C267.7 144.5 266.4 145.0 258.9 145.0L253.0 145.0L253.0 151.0L253.0 157.0L259.1 157.0C266.3 157.0 268.3 157.9 269.9 161.9C270.9 164.2 270.9 165.3 269.9 167.2C267.8 171.2 265.9 171.9 257.3 172.0L249.1 172.0L244.6 176.8C240.1 181.5 240.0 181.5 240.0 188.8C240.0 193.2 239.4 197.2 238.5 198.9C236.1 203.6 231.7 204.3 227.5 200.7C225.1 198.7 224.8 197.6 224.7 192.0L224.5 185.5L218.8 185.2L213.0 184.9L213.0 190.5C213.0 201.4 207.3 206.2 200.7 201.0C198.4 199.2 198.1 198.1 197.8 192.2L197.5 185.5L191.8 185.2L186.0 184.9L186.0 191.5C186.0 197.2 185.7 198.4 183.5 200.5C180.6 203.5 177.1 203.7 173.7 201.0C171.4 199.2 171.1 198.1 170.8 192.2L170.5 185.5L165.0 185.5L159.5 185.5L159.0 192.3C158.6 198.0 158.1 199.5 156.1 201.1C152.9 203.7 149.4 203.5 146.5 200.5ZM346.3 176.2C343.4 175.8 341.0 172.3 341.0 168.6C341.0 166.3 342.9 163.8 350.2 156.4C358.3 148.1 359.8 147.0 362.9 147.0C365.7 147.0 367.3 147.9 370.7 151.2L375.0 155.4L382.8 147.7C388.9 141.6 391.3 139.9 393.6 139.8C396.6 139.7 402.0 142.5 402.0 144.1C402.0 146.3 404.8 144.5 411.1 138.5C416.2 133.6 418.5 132.0 420.7 132.0C426.8 132.0 430.3 137.5 427.6 142.8C426.8 144.3 421.9 149.7 416.7 154.8C405.7 165.5 403.6 166.2 397.5 160.8L393.9 157.7L386.2 165.3C379.6 171.9 378.0 173.0 375.0 173.0C372.3 173.0 370.7 172.1 367.5 169.0L363.4 164.9L357.8 170.3C352.1 175.8 350.2 176.8 346.3 176.2ZM231.6 168.1C237.8 164.3 238.0 163.0 238.0 124.0C238.0 84.9 237.9 83.9 231.5 80.0C228.4 78.1 226.6 78.0 191.9 78.0C141.4 78.0 145.6 74.3 145.3 119.5C144.9 160.0 145.1 161.3 150.0 166.2L153.8 170.0L191.1 170.0C225.9 170.0 228.7 169.9 231.6 168.1ZM162.9 153.1C160.5 151.2 160.5 151.0 160.2 127.4C159.8 101.4 160.1 97.9 163.1 94.9C164.9 93.1 166.6 93.0 191.5 93.0L218.1 93.0L220.5 95.5L223.0 97.9L223.0 123.8C223.0 148.5 222.9 149.9 220.9 152.4L218.9 155.0L192.0 155.0C167.1 155.0 165.1 154.9 162.9 153.1ZM208.0 124.0L208.0 108.0L192.0 108.0L176.0 108.0L176.0 124.0L176.0 140.0L192.0 140.0L208.0 140.0L208.0 124.0Z"/></svg><span>Amjad Raza</span> <small>Advanced Database Labs</small></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../#research">Research</a>
+      <a href="../#experience">Experience</a>
+      <a href="../#collab">Teaching</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+    <div class="labsmenu "><button type="button" class="lm-btn" aria-expanded="false" aria-haspopup="true"><svg class="lm-grid" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" opacity=".55"/></svg>Labs<svg class="lm-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="lm-panel" role="menu"><div class="lm-head"><span class="lm-title">Lab manuals</span><span class="lm-count">18 subjects · 297 labs</span></div><div class="lm-grid2"><a class="lm-item" role="menuitem" href="../ai/" title="Artificial Intelligence Labs: Python, search, games, genetic algorithms, machine learning, neural networks, NLP, vision, LLM apps and RAG"><span class="lm-ic" style="--c1:#7c3aed;--c2:#06b6d4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2L19 19M5 19l2.8-2.8M16.2 7.8L19 5"/></svg></span><span class="lm-txt"><b>Artificial Intelligence</b><small>16 labs<span class="lm-sub"> · search, ML, LLMs, RAG</span></small></span></a><a class="lm-item" role="menuitem" href="../adbms/" title="Advanced Database Management Systems Labs: MongoDB data models, transactions, aggregation, indexing, security, replication and NoSQL" aria-current="page"><span class="lm-ic" style="--c1:#13aa52;--c2:#0b6e4f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c3 3.5 4.5 7 4.5 10.5S15 19 12 22c-3-3-4.5-6-4.5-9.5S9 5.5 12 2z"/><path d="M12 2v20"/></svg></span><span class="lm-txt"><b>Advanced Databases</b><small>16 labs<span class="lm-sub"> · MongoDB, NoSQL, tuning</span></small></span></a><a class="lm-item" role="menuitem" href="../mad/" title="Mobile Application Development Labs: Flutter and Dart widgets, layouts, gestures, state, animation, platform code, REST APIs, SQLite, testing and deployment"><span class="lm-ic" style="--c1:#13b9fd;--c2:#02569b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 18.5h3"/><path d="M9 7l3-2 3 2v4l-3 2-3-2z"/></svg></span><span class="lm-txt"><b>Mobile App Development</b><small>15 labs<span class="lm-sub"> · Flutter, Dart, Android, iOS</span></small></span></a><a class="lm-item" role="menuitem" href="../hci/" title="Human Computer Interaction Labs: usability metrics, SUS, Nielsen's heuristics, sensors and user-centred design"><span class="lm-ic" style="--c1:#f76707;--c2:#d6336c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M9 10l2 2 4-4"/></svg></span><span class="lm-txt"><b>Human Computer Interaction</b><small>12 labs<span class="lm-sub"> · usability, heuristics, UCD</span></small></span></a><a class="lm-item" role="menuitem" href="../dld/" title="Digital Logic Design Labs: gates, code converters, adders, decoders, multiplexers, latches and flip-flops with live circuits"><span class="lm-ic" style="--c1:#0f9d8a;--c2:#2a6fdb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h6a6 6 0 0 1 0 12H5z"/><path d="M1 9h4M1 15h4M17 12h6"/></svg></span><span class="lm-txt"><b>Digital Logic Design</b><small>15 labs<span class="lm-sub"> · gates to flip-flops</span></small></span></a><a class="lm-item" role="menuitem" href="../aict/" title="Applications of ICT Labs: Word, Excel and PowerPoint, AI chatbots and prompts, pseudo-code, Flowgorithm and first C++ programs"><span class="lm-ic" style="--c1:#2563eb;--c2:#f59e0b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M9 9v9M7 21h10"/></svg></span><span class="lm-txt"><b>Applications of ICT</b><small>16 labs<span class="lm-sub"> · Office, AI, flowcharts, C++</span></small></span></a><a class="lm-item" role="menuitem" href="../physics/" title="Applied Physics Labs: Kirchhoff's laws, diodes, transistors, logic gates, the CRO, vernier and screw gauge, ticker tape and pendulums"><span class="lm-ic" style="--c1:#e8590c;--c2:#1c7ed6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16"/><path d="M12 3l4.5 12"/><circle cx="17" cy="17.5" r="3"/><path d="M12 3v14" stroke-dasharray="2 2"/></svg></span><span class="lm-txt"><b>Applied Physics</b><small>15 labs<span class="lm-sub"> · circuits, electronics, mechanics</span></small></span></a><a class="lm-item" role="menuitem" href="../we/" title="Web Engineering Labs: HTML, CSS, responsive design, JavaScript, React, Firebase, Node.js and Express, with code you can edit and run in the page."><span class="lm-ic" style="--c1:#d9480f;--c2:#7048e8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8h20M9 12l-2.5 2.5L9 17M15 12l2.5 2.5L15 17"/></svg></span><span class="lm-txt"><b>Web Engineering</b><small>16 labs<span class="lm-sub"> · HTML to React and Node</span></small></span></a><a class="lm-item" role="menuitem" href="../cn/" title="Computer Networks Labs: cables, VLANs, spanning tree, static routes, RIP, OSPF, EIGRP, frame relay, ACLs and NAT, each with a network you can edit and watch."><span class="lm-ic" style="--c1:#0e8a7c;--c2:#1f86c8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-3h14v3"/></svg></span><span class="lm-txt"><b>Computer Networks</b><small>14 labs<span class="lm-sub"> · Packet Tracer</span></small></span></a><a class="lm-item" role="menuitem" href="../sna/" title="Systems and Network Administration Labs: Red Hat Linux servers: RPM, GRUB, Samba, DHCP, DNS, NFS, a Squid proxy, mail, FTP, Apache, users and sudo, checked on a real server."><span class="lm-ic" style="--c1:#1d5f8f;--c2:#2bb3a0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg></span><span class="lm-txt"><b>Network Administration</b><small>16 labs<span class="lm-sub"> · Red Hat Linux</span></small></span></a><a class="lm-item" role="menuitem" href="../coal/" title="Computer Organization & Assembly Language Labs: 8086 programming in EMU8086, from registers and flags to strings, procedures, INT 10h and INT 16h, with an 8086 simulator in the page"><span class="lm-ic" style="--c1:#5b3fa8;--c2:#d0743c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/><path d="M9.5 10h5v4h-5z"/></svg></span><span class="lm-txt"><b>Assembly Language</b><small>27 labs<span class="lm-sub"> · 8086 with EMU8086</span></small></span></a><a class="lm-item" role="menuitem" href="../os/" title="Operating Systems Labs: Linux commands, gcc and gdb, fork and exec, links and file I/O, pipes, signals, threads, semaphores, sockets and message queues, with real Ubuntu output."><span class="lm-ic" style="--c1:#3d4a5c;--c2:#4f9d6f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="m7 9 2.5 2L7 13M12 13h4M9 20h6M12 16.5V20"/></svg></span><span class="lm-txt"><b>Operating Systems</b><small>17 labs<span class="lm-sub"> · C and Bash</span></small></span></a><a class="lm-item" role="menuitem" href="../dba/" title="Database Administration Labs: Oracle and SQL*Plus: relational algebra, normalization, ER diagrams, scripts, reports, subqueries and the data dictionary."><span class="lm-ic" style="--c1:#b4442f;--c2:#d98a2b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5"/><path d="m15 15 2.5 2.5L15 20M19 20h2"/></svg></span><span class="lm-txt"><b>Database Administration</b><small>19 labs<span class="lm-sub"> · Oracle SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dbs/" title="Database Systems Labs: SQL Server: tables, keys, queries, grouping, ER diagrams, joins, the semester project and MongoDB, with a SQL playground and a MongoDB shell."><span class="lm-ic" style="--c1:#0d8f6f;--c2:#2f9bd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></svg></span><span class="lm-txt"><b>Database Systems</b><small>23 labs<span class="lm-sub"> · T-SQL and MongoDB</span></small></span></a><a class="lm-item" role="menuitem" href="../dsa/" title="Data Structures and Algorithms Labs: Sorting, linked lists, stacks, queues, trees and graphs in Java, C++ and Python, animated step by step."><span class="lm-ic" style="--c1:#2f6fd6;--c2:#7b5cd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="13" width="3.5" height="7" rx="1"/><rect x="10.25" y="8" width="3.5" height="12" rx="1"/><rect x="16.5" y="4" width="3.5" height="16" rx="1"/></svg></span><span class="lm-txt"><b>Data Structures & Algorithms</b><small>16 labs<span class="lm-sub"> · Java, C++, Python</span></small></span></a><a class="lm-item" role="menuitem" href="../pf/" title="Programming Fundamentals Labs: your first C++ programs: Dev C++, cout and cin, if-else, switch, loops, functions, arrays, pointers, strings, structures and files."><span class="lm-ic" style="--c1:#d97a1e;--c2:#e0b13c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m15 15 3 3-3 3"/></svg></span><span class="lm-txt"><b>Programming Fundamentals</b><small>15 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../oop/" title="Object Oriented Programming Labs: classes, inheritance, polymorphism, templates, exceptions, files and the STL in C++, traced line by line."><span class="lm-ic" style="--c1:#0e8a7c;--c2:#3b82c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7 3.5 12 8 17M16 7l4.5 5-4.5 5M13.5 5l-3 14"/></svg></span><span class="lm-txt"><b>Object Oriented Programming</b><small>15 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../labs/" title="Information Security Labs: Ciphers, DES, RSA, Diffie–Hellman, Wireshark, firewalls and media encryption."><span class="lm-ic" style="--c1:#6a4cc2;--c2:#c2559a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="lm-txt"><b>Information Security</b><small>14 labs<span class="lm-sub"> · Python</span></small></span></a></div><p class="lm-more"><span aria-hidden="true">✦</span> More subjects on the way</p></div></div>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Switch theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<div class="lab-head">
+  <div class="wrap">
+    <span class="eyebrow"><a href="./">Advanced Database Labs</a> · Integrity, security and indexing · Lab 10</span>
+    <h1>Schema Design with JSON Schema Validation</h1>
+    <p class="summary">Make MongoDB check every insert and update: required fields, types, ranges, enums, patterns, nested objects and arrays, then add rules to existing data and design a validated schema for an online course platform.</p>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (14)</a><a href="#viva">Questions</a></nav>
+  </div>
+</div>
+<div class="wrap lab-layout">
+  <nav class="toc" aria-label="On this page"><ol>
+<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#ideas">The ideas</a></li>
+<li><a href="#task-1">Task 1: employee collection with validation</a></li>
+<li><a href="#task-2">Task 1 (continued): more invalid employees</a></li>
+<li><a href="#task-3">Task 2: product collection with validation</a></li>
+<li><a href="#task-4">Task 3: validating embedded documents and arrays</a></li>
+<li><a href="#task-5">Task 3 (continued): queries on the validated collection</a></li>
+<li><a href="#task-6">Task 3 (continued): delete operations</a></li>
+<li><a href="#task-7">Task 4: adding validation to an existing collection (collMod)</a></li>
+<li><a href="#task-8">Task 5: schema design for an online course platform</a></li>
+<li><a href="#task-9">Task 5 (continued): test the course platform rules</a></li>
+<li><a href="#task-10">Graded tasks 1 and 2: five validated collections for the project</a></li>
+<li><a href="#task-11">Graded task 3: three valid and three invalid documents per collection</a></li>
+<li><a href="#task-12">Graded task 4: collMod with validationLevel moderate on existing data</a></li>
+<li><a href="#task-13">Graded task 5: prevent duplicates with a unique index</a></li>
+<li><a href="#task-14">Graded task 6: the project&#x27;s schema design table</a></li>
+<li><a href="#home-task">Home task</a></li>
+<li><a href="#viva">Viva questions</a></li>
+  </ol></nav>
+  <div class="lab-main oop-main">
+<section id="overview">
+  <h2>What this lab covers</h2>
+  <p>MongoDB's flexible schema lets each document have different fields. That is useful while developing, but in production it can lead to missing fields, wrong data types and impossible values. Schema validation makes MongoDB check every insert and update against rules, like NOT NULL, CHECK and data type constraints in SQL.</p><p>In this lab you write validators for employees, products and students, add rules to an existing collection, and design a complete validated schema for an online course platform.</p><p><b>Aim of the lab:</b> To implement validation rules using JSON Schema in MongoDB and to design a validated schema for a realistic use case.</p><p><b>You need:</b> MongoDB 8.0 with mongosh and Compass. Validators run in the browser shell (with shorter error messages); validationLevel "moderate" and $jsonSchema used as a query need a real server.</p>
+  <div class="chips" style="margin-top:1rem"><span>$jsonSchema</span><span>bsonType</span><span>enum / pattern</span><span>collMod</span><span>validationLevel</span></div>
+  <p class="sol-note" style="margin-top:1.25rem">Every MongoDB command marked mongosh on this page was run in the small MongoDB shell that also runs in your browser, and its output is shown as it came out. Commands that need a real server (replica sets, users that log in, the profiler, backups) are shown as code with a description of what you should see. SQL examples were run in SQLite.</p>
+</section>
+<section id="ideas">
+  <h2>The ideas</h2>
+<div class="we-concept"><h3>$jsonSchema keywords</h3><p>In mongosh, whole numbers (for example 25) are stored as <code>int</code> and decimal numbers (for example 3.5) as <code>double</code>. Use bsonType <code>"number"</code> when a field may contain either.</p><div class="tablewrap we-extra"><table><thead><tr><th>Keyword</th><th>Purpose</th><th>Example</th></tr></thead><tbody><tr><td>bsonType</td><td>Data type of the field</td><td>"string", "int", "double", "number", "date", "bool", "object", "array"</td></tr><tr><td>required</td><td>Fields that must exist</td><td><code>required: ["name", "email"]</code></td></tr><tr><td>minimum / maximum</td><td>Numeric range</td><td><code>minimum: 18, maximum: 60</code></td></tr><tr><td>minLength / maxLength</td><td>String length</td><td><code>minLength: 3</code></td></tr><tr><td>enum</td><td>Allowed values</td><td><code>enum: ["Male", "Female"]</code></td></tr><tr><td>pattern</td><td>Regular expression for strings</td><td><code>pattern: "^03[0-9]{9}$"</code></td></tr><tr><td>properties</td><td>Rules for each field (also nested objects)</td><td><code>properties: { address: { bsonType: "object", ... } }</code></td></tr><tr><td>items / minItems</td><td>Rules for array elements</td><td><code>items: { bsonType: "string" }</code></td></tr><tr><td>additionalProperties</td><td>Allow or block fields that are not listed</td><td><code>additionalProperties: false</code></td></tr><tr><td>description</td><td>Message to explain the rule</td><td><code>description: "must be an integer"</code></td></tr></tbody></table></div></div>
+<div class="we-concept"><h3>Validation level and action</h3><div class="tablewrap we-extra"><table><thead><tr><th>Option</th><th>Values</th><th>Meaning</th></tr></thead><tbody><tr><td>validationLevel</td><td>"strict" (default)</td><td>Validate all inserts and updates</td></tr><tr><td></td><td>"moderate"</td><td>Validate inserts, and updates to documents that are already valid</td></tr><tr><td></td><td>"off"</td><td>Disable validation</td></tr><tr><td>validationAction</td><td>"error" (default)</td><td>Reject invalid documents</td></tr><tr><td></td><td>"warn"</td><td>Allow the write but record a warning in the log</td></tr></tbody></table></div></div>
+</section>
+<section id="task-1" class="task">
+  <h2>Exercise 1: Task 1: employee collection with validation</h2>
+  <div class="stmt"><p>Create <code>ValidatedEmployee</code> requiring <code>employee_id</code>, <code>employee_name</code>, <code>email</code> and <code>salary</code>, with an email format check, a minimum salary of 25,000 and an optional age of 18 to 60. Insert a valid employee and one with salary 20,000.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="mongosh" data-mongo="adbms-l10-t1"><pre><code class="language-javascript">db.createCollection(&quot;ValidatedEmployee&quot;, {
+  validator: {
+    $jsonSchema: {
+      bsonType: &quot;object&quot;,
+      required: [&quot;employee_id&quot;, &quot;employee_name&quot;, &quot;email&quot;, &quot;salary&quot;],
+      properties: {
+        employee_id: { bsonType: &quot;int&quot;, description: &quot;employee_id must be an integer&quot; },
+        employee_name: { bsonType: &quot;string&quot;, minLength: 3, description: &quot;name must be a string of at least 3 characters&quot; },
+        email: { bsonType: &quot;string&quot;, pattern: &quot;^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$&quot;,
+                 description: &quot;must be a valid email address&quot; },
+        salary: { bsonType: &quot;number&quot;, minimum: 25000, description: &quot;salary must be at least 25000&quot; },
+        employee_age: { bsonType: &quot;int&quot;, minimum: 18, maximum: 60, description: &quot;age must be between 18 and 60&quot; }
+      }
+    }
+  }
+})
+   // valid insert
+   db.ValidatedEmployee.insertOne({ employee_id: 1, employee_name: &quot;Ahmed Khan&quot;, email: &quot;ahmed@gmail.com&quot;, salary: 70000, employee_age: 28 })
+   // invalid insert: salary below the minimum
+   db.ValidatedEmployee.insertOne({ employee_id: 2, employee_name: &quot;Sara Ali&quot;, email: &quot;sara@gmail.com&quot;, salary: 20000 })</code></pre></div><div class="os-term"><p class="os-term-t">mongosh</p><pre>validationDB&gt; db.createCollection(&quot;ValidatedEmployee&quot;, {
+...   validator: {
+...     $jsonSchema: {
+...       bsonType: &quot;object&quot;,
+...       required: [&quot;employee_id&quot;, &quot;employee_name&quot;, &quot;email&quot;, &quot;salary&quot;],
+...       properties: {
+...         employee_id: { bsonType: &quot;int&quot;, description: &quot;employee_id must be an integer&quot; },
+...         employee_name: { bsonType: &quot;string&quot;, minLength: 3, description: &quot;name must be a string of at least 3 characters&quot; },
+...         email: { bsonType: &quot;string&quot;, pattern: &quot;^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$&quot;,
+...                  description: &quot;must be a valid email address&quot; },
+...         salary: { bsonType: &quot;number&quot;, minimum: 25000, description: &quot;salary must be at least 25000&quot; },
+...         employee_age: { bsonType: &quot;int&quot;, minimum: 18, maximum: 60, description: &quot;age must be between 18 and 60&quot; }
+...       }
+...     }
+...   }
+... })
+{ ok: 1 }
+validationDB&gt; db.ValidatedEmployee.insertOne({ employee_id: 1, employee_name: &quot;Ahmed Khan&quot;, email: &quot;ahmed@gmail.com&quot;, salary: 70000, employee_age: 28 })
+{ acknowledged: true, insertedId: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b90001&#x27;) }
+validationDB&gt; db.ValidatedEmployee.insertOne({ employee_id: 2, employee_name: &quot;Sara Ali&quot;, email: &quot;sara@gmail.com&quot;, salary: 20000 })
+MongoServerError: Document failed validation
+  salary must be &gt;= 25000</pre></div><div class="mongo-actions"><button type="button" class="btn ghost mongo-play-btn" data-key="adbms-l10-t1" data-setup="" data-db="validationDB">Try it in the MongoDB shell</button></div><div class="mongo-host" data-host="adbms-l10-t1"></div><div class="codeblock" data-name="mongosh" data-mongo="adbms-l10-t1-real"><pre><code class="language-javascript">db.ValidatedEmployee.insertOne({ employee_id: 2, employee_name: &quot;Sara Ali&quot;, email: &quot;sara@gmail.com&quot;, salary: 20000 })</code></pre></div><div class="os-term"><p class="os-term-t">What the same error looks like on a real server:</p><pre>MongoServerError: Document failed validation
+Additional information: {
+  failingDocumentId: ObjectId(&#x27;...&#x27;),
+  details: {
+    operatorName: &#x27;$jsonSchema&#x27;,
+    schemaRulesNotSatisfied: [
+      { operatorName: &#x27;properties&#x27;, propertiesNotSatisfied: [
+        { propertyName: &#x27;salary&#x27;, description: &#x27;salary must be at least 25000&#x27;,
+          details: [ { operatorName: &#x27;minimum&#x27;, specifiedAs: { minimum: 25000 },
+                       reason: &#x27;comparison failed&#x27;, consideredValue: 20000 } ] } ] }
+    ]
+  }
+}</pre></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>The validator is attached when the collection is created, so every later insert is checked. The real server's message tells you which property failed (<code>salary</code>), which rule (<code>minimum</code>), your <code>description</code> and the value it saw. In the email pattern the backslash is doubled because the pattern is written inside a JavaScript string.</p></div></details>
+</section>
+<section id="task-2" class="task">
+  <h2>Exercise 2: Task 1 (continued): more invalid employees</h2>
+  <div class="stmt"><p>Try four more invalid inserts: a missing email, email <code>"sara.gmail"</code>, <code>employee_age</code> 15 and <code>employee_id</code> "two".</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="mongosh" data-mongo="adbms-l10-t1b"><pre><code class="language-javascript">db.ValidatedEmployee.insertOne({ employee_id: 3, employee_name: &quot;Sara Ali&quot;, salary: 40000 })
+db.ValidatedEmployee.insertOne({ employee_id: 4, employee_name: &quot;Sara Ali&quot;, email: &quot;sara.gmail&quot;, salary: 40000 })
+db.ValidatedEmployee.insertOne({ employee_id: 5, employee_name: &quot;Sara Ali&quot;, email: &quot;sara@gmail.com&quot;, salary: 40000, employee_age: 15 })
+db.ValidatedEmployee.insertOne({ employee_id: &quot;two&quot;, employee_name: &quot;Sara Ali&quot;, email: &quot;sara@gmail.com&quot;, salary: 40000 })
+db.ValidatedEmployee.countDocuments()</code></pre></div><div class="os-term"><p class="os-term-t">mongosh</p><pre>validationDB&gt; db.ValidatedEmployee.insertOne({ employee_id: 3, employee_name: &quot;Sara Ali&quot;, salary: 40000 })
+MongoServerError: Document failed validation
+  missing required field &#x27;email&#x27;
+validationDB&gt; db.ValidatedEmployee.insertOne({ employee_id: 4, employee_name: &quot;Sara Ali&quot;, email: &quot;sara.gmail&quot;, salary: 40000 })
+MongoServerError: Document failed validation
+  email must match ^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$
+validationDB&gt; db.ValidatedEmployee.insertOne({ employee_id: 5, employee_name: &quot;Sara Ali&quot;, email: &quot;sara@gmail.com&quot;, salary: 40000, employee_age: 15 })
+MongoServerError: Document failed validation
+  employee_age must be &gt;= 18
+validationDB&gt; db.ValidatedEmployee.insertOne({ employee_id: &quot;two&quot;, employee_name: &quot;Sara Ali&quot;, email: &quot;sara@gmail.com&quot;, salary: 40000 })
+MongoServerError: Document failed validation
+  employee_id must be int
+validationDB&gt; db.ValidatedEmployee.countDocuments()
+0</pre></div><div class="mongo-actions"><button type="button" class="btn ghost mongo-play-btn" data-key="adbms-l10-t1b" data-setup="../assets/data/mongo/lab10-employee.js" data-db="validationDB">Try it in the MongoDB shell</button></div><div class="mongo-host" data-host="adbms-l10-t1b"></div><p class="sol-note">The browser shell prints a short line for each rule that failed. A real server prints <code>MongoServerError: Document failed validation</code> followed by an <code>Additional information</code> object that names the same rule in more detail (shown in Task 1).</p><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>Each insert breaks one rule: <code>required</code>, <code>pattern</code>, <code>minimum</code> and <code>bsonType</code>. None of them is stored, so the count is 0 (the setup for this block creates the empty collection).</p></div></details>
+</section>
+<section id="task-3" class="task">
+  <h2>Exercise 3: Task 2: product collection with validation</h2>
+  <div class="stmt"><p>Create <code>ValidatedProduct</code> with a positive price, a quantity of 0 or more and a category from a fixed list. Insert one valid and two invalid products, then try an update that would make the quantity negative.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="mongosh" data-mongo="adbms-l10-t2"><pre><code class="language-javascript">db.createCollection(&quot;ValidatedProduct&quot;, {
+  validator: {
+    $jsonSchema: {
+      bsonType: &quot;object&quot;,
+      required: [&quot;product_id&quot;, &quot;product_name&quot;, &quot;price&quot;, &quot;quantity&quot;],
+      properties: {
+        product_id: { bsonType: &quot;int&quot; },
+        product_name: { bsonType: &quot;string&quot; },
+        price: { bsonType: &quot;number&quot;, minimum: 1 },
+        quantity: { bsonType: &quot;int&quot;, minimum: 0 },
+        category: { enum: [&quot;Electronics&quot;, &quot;Clothing&quot;, &quot;Grocery&quot;, &quot;Books&quot;] }
+      }
+    }
+  }
+})
+   // valid
+   db.ValidatedProduct.insertOne({ product_id: 101, product_name: &quot;Laptop&quot;, price: 120000, quantity: 10, category: &quot;Electronics&quot; })
+   // invalid: quantity cannot be negative
+   db.ValidatedProduct.insertOne({ product_id: 102, product_name: &quot;Keyboard&quot;, price: 5000, quantity: -5 })
+   // invalid: category not in the enum list
+   db.ValidatedProduct.insertOne({ product_id: 103, product_name: &quot;Shoes&quot;, price: 4000, quantity: 3, category: &quot;Footwear&quot; })
+   // validation also applies to updates: quantity would be -10
+   db.ValidatedProduct.updateOne({ product_id: 101 }, { $inc: { quantity: -20 } })
+   db.ValidatedProduct.find({}, { _id: 0 })</code></pre></div><div class="os-term"><p class="os-term-t">mongosh</p><pre>validationDB&gt; db.createCollection(&quot;ValidatedProduct&quot;, {
+...   validator: {
+...     $jsonSchema: {
+...       bsonType: &quot;object&quot;,
+...       required: [&quot;product_id&quot;, &quot;product_name&quot;, &quot;price&quot;, &quot;quantity&quot;],
+...       properties: {
+...         product_id: { bsonType: &quot;int&quot; },
+...         product_name: { bsonType: &quot;string&quot; },
+...         price: { bsonType: &quot;number&quot;, minimum: 1 },
+...         quantity: { bsonType: &quot;int&quot;, minimum: 0 },
+...         category: { enum: [&quot;Electronics&quot;, &quot;Clothing&quot;, &quot;Grocery&quot;, &quot;Books&quot;] }
+...       }
+...     }
+...   }
+... })
+{ ok: 1 }
+validationDB&gt; db.ValidatedProduct.insertOne({ product_id: 101, product_name: &quot;Laptop&quot;, price: 120000, quantity: 10, category: &quot;Electronics&quot; })
+{ acknowledged: true, insertedId: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b90001&#x27;) }
+validationDB&gt; db.ValidatedProduct.insertOne({ product_id: 102, product_name: &quot;Keyboard&quot;, price: 5000, quantity: -5 })
+MongoServerError: Document failed validation
+  quantity must be &gt;= 0
+validationDB&gt; db.ValidatedProduct.insertOne({ product_id: 103, product_name: &quot;Shoes&quot;, price: 4000, quantity: 3, category: &quot;Footwear&quot; })
+MongoServerError: Document failed validation
+  category must be one of [&quot;Electronics&quot;,&quot;Clothing&quot;,&quot;Grocery&quot;,&quot;Books&quot;]
+validationDB&gt; db.ValidatedProduct.updateOne({ product_id: 101 }, { $inc: { quantity: -20 } })
+MongoServerError: Document failed validation
+  quantity must be &gt;= 0
+validationDB&gt; db.ValidatedProduct.find({}, { _id: 0 })
+[
+  {
+    product_id: 101,
+    product_name: &#x27;Laptop&#x27;,
+    price: 120000,
+    quantity: 10,
+    category: &#x27;Electronics&#x27;
+  }
+]</pre></div><div class="mongo-actions"><button type="button" class="btn ghost mongo-play-btn" data-key="adbms-l10-t2" data-setup="" data-db="validationDB">Try it in the MongoDB shell</button></div><div class="mongo-host" data-host="adbms-l10-t2"></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>An update is checked against the document as it would look after the change, so <code>$inc: -20</code> on a quantity of 10 is rejected and the Laptop keeps 10. <code>category</code> is not in <code>required</code>, so it may be missing, but if present it must be one of the four values.</p></div></details>
+</section>
+<section id="task-4" class="task">
+  <h2>Exercise 4: Task 3: validating embedded documents and arrays</h2>
+  <div class="stmt"><p>Create a <code>students</code> collection whose <code>marks</code> is an embedded object with three required subjects (0 to 100), with an optional <code>address</code> object and a <code>hobbies</code> array of strings. Insert three valid students and one with databases marks of 120.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="mongosh" data-mongo="adbms-l10-t3"><pre><code class="language-javascript">db.createCollection(&quot;students&quot;, {
+  validator: {
+    $jsonSchema: {
+      bsonType: &quot;object&quot;,
+      required: [&quot;student_id&quot;, &quot;name&quot;, &quot;age&quot;, &quot;gender&quot;, &quot;course&quot;, &quot;marks&quot;],
+      properties: {
+        student_id: { bsonType: &quot;int&quot; },
+        name: { bsonType: &quot;string&quot;, minLength: 3 },
+        age: { bsonType: &quot;int&quot;, minimum: 15, maximum: 60 },
+        gender: { enum: [&quot;Male&quot;, &quot;Female&quot;] },
+        course: { bsonType: &quot;string&quot; },
+        marks: {
+          bsonType: &quot;object&quot;,
+          required: [&quot;math&quot;, &quot;programming&quot;, &quot;databases&quot;],
+          properties: {
+            math: { bsonType: &quot;number&quot;, minimum: 0, maximum: 100 },
+            programming: { bsonType: &quot;number&quot;, minimum: 0, maximum: 100 },
+            databases: { bsonType: &quot;number&quot;, minimum: 0, maximum: 100 }
+          }
+        },
+        address: {
+          bsonType: &quot;object&quot;,
+          properties: { city: { bsonType: &quot;string&quot; }, state: { bsonType: &quot;string&quot; } }
+        },
+        hobbies: { bsonType: &quot;array&quot;, items: { bsonType: &quot;string&quot; }, uniqueItems: true }
+      }
+    }
+  }
+})
+db.students.insertMany([
+  { student_id: 101, name: &quot;Ali Raza&quot;, age: 21, gender: &quot;Male&quot;, course: &quot;Computer Science&quot;,
+    marks: { math: 85, programming: 92, databases: 88 },
+    address: { city: &quot;Lahore&quot;, state: &quot;Punjab&quot; }, hobbies: [&quot;coding&quot;, &quot;football&quot;] },
+  { student_id: 102, name: &quot;Hina Malik&quot;, age: 19, gender: &quot;Female&quot;, course: &quot;Data Science&quot;,
+    marks: { math: 72, programming: 78, databases: 65 },
+    address: { city: &quot;Jhelum&quot;, state: &quot;Punjab&quot; }, hobbies: [&quot;reading&quot;] },
+  { student_id: 103, name: &quot;Usman Ali&quot;, age: 24, gender: &quot;Male&quot;, course: &quot;Software Engineering&quot;,
+    marks: { math: 90, programming: 70, databases: 95 },
+    address: { city: &quot;Islamabad&quot;, state: &quot;ICT&quot; }, hobbies: [&quot;cricket&quot;, &quot;gaming&quot;] }
+])
+   // invalid: marks.databases greater than 100
+   db.students.insertOne({ student_id: 104, name: &quot;Sana Iqbal&quot;, age: 20, gender: &quot;Female&quot;, course: &quot;CS&quot;,
+     marks: { math: 80, programming: 85, databases: 120 } })</code></pre></div><div class="os-term"><p class="os-term-t">mongosh</p><pre>validationDB&gt; db.createCollection(&quot;students&quot;, {
+...   validator: {
+...     $jsonSchema: {
+...       bsonType: &quot;object&quot;,
+...       required: [&quot;student_id&quot;, &quot;name&quot;, &quot;age&quot;, &quot;gender&quot;, &quot;course&quot;, &quot;marks&quot;],
+...       properties: {
+...         student_id: { bsonType: &quot;int&quot; },
+...         name: { bsonType: &quot;string&quot;, minLength: 3 },
+...         age: { bsonType: &quot;int&quot;, minimum: 15, maximum: 60 },
+...         gender: { enum: [&quot;Male&quot;, &quot;Female&quot;] },
+...         course: { bsonType: &quot;string&quot; },
+...         marks: {
+...           bsonType: &quot;object&quot;,
+...           required: [&quot;math&quot;, &quot;programming&quot;, &quot;databases&quot;],
+...           properties: {
+...             math: { bsonType: &quot;number&quot;, minimum: 0, maximum: 100 },
+...             programming: { bsonType: &quot;number&quot;, minimum: 0, maximum: 100 },
+...             databases: { bsonType: &quot;number&quot;, minimum: 0, maximum: 100 }
+...           }
+...         },
+...         address: {
+...           bsonType: &quot;object&quot;,
+...           properties: { city: { bsonType: &quot;string&quot; }, state: { bsonType: &quot;string&quot; } }
+...         },
+...         hobbies: { bsonType: &quot;array&quot;, items: { bsonType: &quot;string&quot; }, uniqueItems: true }
+...       }
+...     }
+...   }
+... })
+{ ok: 1 }
+validationDB&gt; db.students.insertMany([
+...   { student_id: 101, name: &quot;Ali Raza&quot;, age: 21, gender: &quot;Male&quot;, course: &quot;Computer Science&quot;,
+...     marks: { math: 85, programming: 92, databases: 88 },
+...     address: { city: &quot;Lahore&quot;, state: &quot;Punjab&quot; }, hobbies: [&quot;coding&quot;, &quot;football&quot;] },
+...   { student_id: 102, name: &quot;Hina Malik&quot;, age: 19, gender: &quot;Female&quot;, course: &quot;Data Science&quot;,
+...     marks: { math: 72, programming: 78, databases: 65 },
+...     address: { city: &quot;Jhelum&quot;, state: &quot;Punjab&quot; }, hobbies: [&quot;reading&quot;] },
+...   { student_id: 103, name: &quot;Usman Ali&quot;, age: 24, gender: &quot;Male&quot;, course: &quot;Software Engineering&quot;,
+...     marks: { math: 90, programming: 70, databases: 95 },
+...     address: { city: &quot;Islamabad&quot;, state: &quot;ICT&quot; }, hobbies: [&quot;cricket&quot;, &quot;gaming&quot;] }
+... ])
+{
+  acknowledged: true,
+  insertedIds: {
+    &#x27;0&#x27;: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b90001&#x27;),
+    &#x27;1&#x27;: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b90002&#x27;),
+    &#x27;2&#x27;: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b90003&#x27;)
+  }
+}
+validationDB&gt; db.students.insertOne({ student_id: 104, name: &quot;Sana Iqbal&quot;, age: 20, gender: &quot;Female&quot;, course: &quot;CS&quot;,
+...      marks: { math: 80, programming: 85, databases: 120 } })
+MongoServerError: Document failed validation
+  marks.databases must be &lt;= 100</pre></div><div class="mongo-actions"><button type="button" class="btn ghost mongo-play-btn" data-key="adbms-l10-t3" data-setup="" data-db="validationDB">Try it in the MongoDB shell</button></div><div class="mongo-host" data-host="adbms-l10-t3"></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>A nested object gets its own <code>bsonType: "object"</code>, <code>required</code> list and <code>properties</code>, so the rules go as deep as the document. For arrays, <code>items</code> describes each element and <code>uniqueItems: true</code> forbids repeated hobbies on a real server (the browser shell does not check <code>uniqueItems</code>).</p></div></details>
+</section>
+<section id="task-5" class="task">
+  <h2>Exercise 5: Task 3 (continued): queries on the validated collection</h2>
+  <div class="stmt"><p>Find students with database marks below 80, younger than 22 and aged 15 to 30. Add 10 database marks for students below 80, then find students with database marks above 80 and age above 21.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="mongosh" data-mongo="adbms-l10-t3q"><pre><code class="language-javascript">const p = { _id: 0, name: 1, age: 1, &quot;marks.databases&quot;: 1 }
+db.students.find({ &quot;marks.databases&quot;: { $lt: 80 } }, p)
+db.students.find({ age: { $lt: 22 } }, p)
+db.students.find({ age: { $gte: 15, $lte: 30 } }, p)
+db.students.updateMany({ &quot;marks.databases&quot;: { $lt: 80 } }, { $inc: { &quot;marks.databases&quot;: 10 } })
+db.students.find({ &quot;marks.databases&quot;: { $gt: 80 }, age: { $gt: 21 } }, p)</code></pre></div><div class="os-term"><p class="os-term-t">mongosh</p><pre>validationDB&gt; const p = { _id: 0, name: 1, age: 1, &quot;marks.databases&quot;: 1 }
+validationDB&gt; db.students.find({ &quot;marks.databases&quot;: { $lt: 80 } }, p)
+[ { name: &#x27;Hina Malik&#x27;, age: 19, marks: { databases: 65 } } ]
+validationDB&gt; db.students.find({ age: { $lt: 22 } }, p)
+[
+  { name: &#x27;Ali Raza&#x27;, age: 21, marks: { databases: 88 } },
+  { name: &#x27;Hina Malik&#x27;, age: 19, marks: { databases: 65 } }
+]
+validationDB&gt; db.students.find({ age: { $gte: 15, $lte: 30 } }, p)
+[
+  { name: &#x27;Ali Raza&#x27;, age: 21, marks: { databases: 88 } },
+  { name: &#x27;Hina Malik&#x27;, age: 19, marks: { databases: 65 } },
+  { name: &#x27;Usman Ali&#x27;, age: 24, marks: { databases: 95 } }
+]
+validationDB&gt; db.students.updateMany({ &quot;marks.databases&quot;: { $lt: 80 } }, { $inc: { &quot;marks.databases&quot;: 10 } })
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+validationDB&gt; db.students.find({ &quot;marks.databases&quot;: { $gt: 80 }, age: { $gt: 21 } }, p)
+[ { name: &#x27;Usman Ali&#x27;, age: 24, marks: { databases: 95 } } ]</pre></div><div class="mongo-actions"><button type="button" class="btn ghost mongo-play-btn" data-key="adbms-l10-t3q" data-setup="../assets/data/mongo/lab10-students.js" data-db="validationDB">Try it in the MongoDB shell</button></div><div class="mongo-host" data-host="adbms-l10-t3q"></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>Dot notation (<code>"marks.databases"</code>) reaches inside the embedded object, in filters, projections and updates. Hina's 65 becomes 75, which still passes the 0 to 100 rule. Only Usman has databases marks above 80 and is older than 21 (Ali is exactly 21).</p></div></details>
+</section>
+<section id="task-6" class="task">
+  <h2>Exercise 6: Task 3 (continued): delete operations</h2>
+  <div class="stmt"><p>Delete one student, then many by course, then by two conditions, then all documents, and finally drop the collection.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="mongosh" data-mongo="adbms-l10-t3d"><pre><code class="language-javascript">db.students.deleteOne({ student_id: 101 })                       // single document
+db.students.deleteMany({ course: &quot;Data Science&quot; })               // multiple documents
+db.students.deleteMany({ age: { $gt: 22 }, gender: &quot;Male&quot; })     // multiple conditions
+db.students.deleteMany({})                                       // all documents, keep collection
+db.students.drop()                                               // remove the collection</code></pre></div><div class="os-term"><p class="os-term-t">mongosh</p><pre>validationDB&gt; db.students.deleteOne({ student_id: 101 })                       // single document
+{ acknowledged: true, deletedCount: 1 }
+validationDB&gt; db.students.deleteMany({ course: &quot;Data Science&quot; })               // multiple documents
+{ acknowledged: true, deletedCount: 1 }
+validationDB&gt; db.students.deleteMany({ age: { $gt: 22 }, gender: &quot;Male&quot; })     // multiple conditions
+{ acknowledged: true, deletedCount: 1 }
+validationDB&gt; db.students.deleteMany({})                                       // all documents, keep collection
+{ acknowledged: true, deletedCount: 0 }
+validationDB&gt; db.students.drop()                                               // remove the collection
+true</pre></div><div class="mongo-actions"><button type="button" class="btn ghost mongo-play-btn" data-key="adbms-l10-t3d" data-setup="../assets/data/mongo/lab10-students.js" data-db="validationDB">Try it in the MongoDB shell</button></div><div class="mongo-host" data-host="adbms-l10-t3d"></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>Deletes are not validated, because they do not create invalid data. <code>deleteMany({})</code> empties the collection but keeps it and its validator; <code>drop()</code> removes the collection, its indexes and its validator.</p></div></details>
+</section>
+<section id="task-7" class="task">
+  <h2>Exercise 7: Task 4: adding validation to an existing collection (collMod)</h2>
+  <div class="stmt"><p>Insert two customers, one with an invalid phone. Add a validator with <code>collMod</code> (<code>validationLevel: "moderate"</code>), list the documents that break the new rule, view the validator, then switch to <code>"warn"</code> and insert an invalid customer.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="mongosh" data-mongo="adbms-l10-t4"><pre><code class="language-javascript">db.customers.insertMany([
+  { name: &quot;Old Customer&quot;, phone: &quot;12345&quot; },   // already invalid
+  { name: &quot;Ali&quot;, phone: &quot;03001234567&quot; }
+])
+db.runCommand({
+  collMod: &quot;customers&quot;,
+  validator: { $jsonSchema: {
+    bsonType: &quot;object&quot;,
+    required: [&quot;name&quot;, &quot;phone&quot;],
+    properties: { phone: { bsonType: &quot;string&quot;, pattern: &quot;^03[0-9]{9}$&quot;,
+                           description: &quot;phone must be 11 digits starting with 03&quot; } }
+  } },
+  validationLevel: &quot;moderate&quot;,
+  validationAction: &quot;error&quot;
+})
+// view the current validator
+db.getCollectionInfos({ name: &quot;customers&quot; })[0].options
+// new inserts must be valid
+db.customers.insertOne({ name: &quot;Bad&quot;, phone: &quot;0300&quot; })
+// switch to warn: invalid inserts are accepted (with a warning in the server log)
+db.runCommand({ collMod: &quot;customers&quot;, validationAction: &quot;warn&quot; })
+db.customers.insertOne({ name: &quot;Test&quot;, phone: &quot;999&quot; })
+db.customers.countDocuments()</code></pre></div><div class="os-term"><p class="os-term-t">mongosh</p><pre>validationDB&gt; db.customers.insertMany([
+...   { name: &quot;Old Customer&quot;, phone: &quot;12345&quot; },   // already invalid
+...   { name: &quot;Ali&quot;, phone: &quot;03001234567&quot; }
+... ])
+{
+  acknowledged: true,
+  insertedIds: {
+    &#x27;0&#x27;: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b90001&#x27;),
+    &#x27;1&#x27;: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b90002&#x27;)
+  }
+}
+validationDB&gt; db.runCommand({
+...   collMod: &quot;customers&quot;,
+...   validator: { $jsonSchema: {
+...     bsonType: &quot;object&quot;,
+...     required: [&quot;name&quot;, &quot;phone&quot;],
+...     properties: { phone: { bsonType: &quot;string&quot;, pattern: &quot;^03[0-9]{9}$&quot;,
+...                            description: &quot;phone must be 11 digits starting with 03&quot; } }
+...   } },
+...   validationLevel: &quot;moderate&quot;,
+...   validationAction: &quot;error&quot;
+... })
+{ ok: 1 }
+validationDB&gt; db.getCollectionInfos({ name: &quot;customers&quot; })[0].options
+{
+  validator: {
+    $jsonSchema: {
+      bsonType: &#x27;object&#x27;,
+      required: [ &#x27;name&#x27;, &#x27;phone&#x27; ],
+      properties: {
+        phone: {
+          bsonType: &#x27;string&#x27;,
+          pattern: &#x27;^03[0-9]{9}$&#x27;,
+          description: &#x27;phone must be 11 digits starting with 03&#x27;
+        }
+      }
+    }
+  },
+  validationAction: &#x27;error&#x27;,
+  validationLevel: &#x27;moderate&#x27;
+}
+validationDB&gt; db.customers.insertOne({ name: &quot;Bad&quot;, phone: &quot;0300&quot; })
+MongoServerError: Document failed validation
+  phone must match ^03[0-9]{9}$
+validationDB&gt; db.runCommand({ collMod: &quot;customers&quot;, validationAction: &quot;warn&quot; })
+{ ok: 1 }
+validationDB&gt; db.customers.insertOne({ name: &quot;Test&quot;, phone: &quot;999&quot; })
+{ acknowledged: true, insertedId: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b90004&#x27;) }
+validationDB&gt; db.customers.countDocuments()
+3</pre></div><div class="mongo-actions"><button type="button" class="btn ghost mongo-play-btn" data-key="adbms-l10-t4" data-setup="" data-db="validationDB">Try it in the MongoDB shell</button></div><div class="mongo-host" data-host="adbms-l10-t4"></div><div class="codeblock" data-name="mongosh" data-mongo="adbms-l10-t4-nor"><pre><code class="language-javascript">// find existing documents that do not satisfy the new rules
+db.customers.find({ $nor: [ db.getCollectionInfos({ name: &quot;customers&quot; })[0].options.validator ] })</code></pre></div><div class="os-term"><p class="os-term-t">What you should see on a real server (before the warn insert):</p><pre>[ { _id: ObjectId(&#x27;...&#x27;), name: &#x27;Old Customer&#x27;, phone: &#x27;12345&#x27; } ]</pre></div><p class="sol-note">Two things here need a real server: using <code>$jsonSchema</code> inside a query (the <code>$nor</code> trick), and the <code>moderate</code> level, which lets you still update the old invalid "Old Customer" document. The browser shell checks every update strictly.</p><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p><code>collMod</code> changes a collection's options without recreating it. Existing documents are not checked when the validator is added, which is why you need the <code>$nor</code> query to find them: it returns every document that does not match the validator. <code>moderate</code> is useful when old data cannot be fixed at once: new and already valid documents must follow the rules, old invalid ones can still be edited. With <code>warn</code> the write succeeds and the server logs a warning, so the count becomes 3.</p></div></details>
+</section>
+<section id="task-8" class="task">
+  <h2>Exercise 8: Task 5: schema design for an online course platform</h2>
+  <div class="stmt"><p>Design the collections for an online course platform, then create validated <code>courses</code> and <code>enrollments</code> collections with a unique index that stops duplicate enrollments.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="tablewrap we-extra"><table><thead><tr><th>Collection</th><th>Key fields</th><th>Design choice</th></tr></thead><tbody><tr><td>instructors</td><td>instructor_id, name, email, expertise[]</td><td>Separate collection (shared by many courses)</td></tr><tr><td>courses</td><td>course_id, title, instructor_id, price, level, lessons[]</td><td>Lessons embedded (always read with the course); instructor referenced</td></tr><tr><td>learners</td><td>learner_id, name, email, address{}</td><td>Address embedded</td></tr><tr><td>enrollments</td><td>learner_id, course_id, enrolled_on, progress, status</td><td>Separate collection (many-to-many, grows over time)</td></tr></tbody></table></div><div class="codeblock" data-name="mongosh" data-mongo="adbms-l10-t5"><pre><code class="language-javascript">db.createCollection(&quot;courses&quot;, {
+  validator: { $jsonSchema: {
+    bsonType: &quot;object&quot;,
+    required: [&quot;course_id&quot;, &quot;title&quot;, &quot;instructor_id&quot;, &quot;price&quot;, &quot;level&quot;, &quot;lessons&quot;],
+    additionalProperties: false,
+    properties: {
+      _id: { bsonType: &quot;objectId&quot; },
+      course_id: { bsonType: &quot;string&quot;, pattern: &quot;^C[0-9]{3}$&quot; },
+      title: { bsonType: &quot;string&quot;, minLength: 5 },
+      instructor_id: { bsonType: &quot;int&quot; },
+      price: { bsonType: &quot;number&quot;, minimum: 0 },
+      level: { enum: [&quot;Beginner&quot;, &quot;Intermediate&quot;, &quot;Advanced&quot;] },
+      lessons: {
+        bsonType: &quot;array&quot;,
+        minItems: 1,
+        items: {
+          bsonType: &quot;object&quot;,
+          required: [&quot;no&quot;, &quot;title&quot;, &quot;duration_min&quot;],
+          properties: {
+            no: { bsonType: &quot;int&quot;, minimum: 1 },
+            title: { bsonType: &quot;string&quot; },
+            duration_min: { bsonType: &quot;int&quot;, minimum: 1, maximum: 180 }
+          }
+        }
+      }
+    }
+  } }
+})
+   db.courses.insertOne({
+     course_id: &quot;C101&quot;, title: &quot;MongoDB for Developers&quot;, instructor_id: 1, price: 4999, level: &quot;Intermediate&quot;,
+     lessons: [ { no: 1, title: &quot;Introduction&quot;, duration_min: 20 }, { no: 2, title: &quot;CRUD Operations&quot;, duration_min: 45 } ]
+   })
+   db.createCollection(&quot;enrollments&quot;, {
+  validator: { $jsonSchema: {
+    bsonType: &quot;object&quot;,
+    required: [&quot;learner_id&quot;, &quot;course_id&quot;, &quot;enrolled_on&quot;, &quot;status&quot;],
+    properties: {
+      learner_id: { bsonType: &quot;int&quot; },
+      course_id: { bsonType: &quot;string&quot; },
+      enrolled_on: { bsonType: &quot;date&quot; },
+      progress: { bsonType: &quot;number&quot;, minimum: 0, maximum: 100 },
+      status: { enum: [&quot;Active&quot;, &quot;Completed&quot;, &quot;Dropped&quot;] }
+    }
+  } }
+})
+db.enrollments.createIndex({ learner_id: 1, course_id: 1 }, { unique: true })
+   db.enrollments.insertOne({ learner_id: 1, course_id: &quot;C101&quot;, enrolled_on: new Date(), progress: 0, status: &quot;Active&quot; })</code></pre></div><div class="os-term"><p class="os-term-t">mongosh</p><pre>coursePlatformDB&gt; db.createCollection(&quot;courses&quot;, {
+...   validator: { $jsonSchema: {
+...     bsonType: &quot;object&quot;,
+...     required: [&quot;course_id&quot;, &quot;title&quot;, &quot;instructor_id&quot;, &quot;price&quot;, &quot;level&quot;, &quot;lessons&quot;],
+...     additionalProperties: false,
+...     properties: {
+...       _id: { bsonType: &quot;objectId&quot; },
+...       course_id: { bsonType: &quot;string&quot;, pattern: &quot;^C[0-9]{3}$&quot; },
+...       title: { bsonType: &quot;string&quot;, minLength: 5 },
+...       instructor_id: { bsonType: &quot;int&quot; },
+...       price: { bsonType: &quot;number&quot;, minimum: 0 },
+...       level: { enum: [&quot;Beginner&quot;, &quot;Intermediate&quot;, &quot;Advanced&quot;] },
+...       lessons: {
+...         bsonType: &quot;array&quot;,
+...         minItems: 1,
+...         items: {
+...           bsonType: &quot;object&quot;,
+...           required: [&quot;no&quot;, &quot;title&quot;, &quot;duration_min&quot;],
+...           properties: {
+...             no: { bsonType: &quot;int&quot;, minimum: 1 },
+...             title: { bsonType: &quot;string&quot; },
+...             duration_min: { bsonType: &quot;int&quot;, minimum: 1, maximum: 180 }
+...           }
+...         }
+...       }
+...     }
+...   } }
+... })
+{ ok: 1 }
+coursePlatformDB&gt; db.courses.insertOne({
+...      course_id: &quot;C101&quot;, title: &quot;MongoDB for Developers&quot;, instructor_id: 1, price: 4999, level: &quot;Intermediate&quot;,
+...      lessons: [ { no: 1, title: &quot;Introduction&quot;, duration_min: 20 }, { no: 2, title: &quot;CRUD Operations&quot;, duration_min: 45 } ]
+...    })
+{ acknowledged: true, insertedId: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b90001&#x27;) }
+coursePlatformDB&gt; db.createCollection(&quot;enrollments&quot;, {
+...   validator: { $jsonSchema: {
+...     bsonType: &quot;object&quot;,
+...     required: [&quot;learner_id&quot;, &quot;course_id&quot;, &quot;enrolled_on&quot;, &quot;status&quot;],
+...     properties: {
+...       learner_id: { bsonType: &quot;int&quot; },
+...       course_id: { bsonType: &quot;string&quot; },
+...       enrolled_on: { bsonType: &quot;date&quot; },
+...       progress: { bsonType: &quot;number&quot;, minimum: 0, maximum: 100 },
+...       status: { enum: [&quot;Active&quot;, &quot;Completed&quot;, &quot;Dropped&quot;] }
+...     }
+...   } }
+... })
+{ ok: 1 }
+coursePlatformDB&gt; db.enrollments.createIndex({ learner_id: 1, course_id: 1 }, { unique: true })
+learner_id_1_course_id_1
+coursePlatformDB&gt; db.enrollments.insertOne({ learner_id: 1, course_id: &quot;C101&quot;, enrolled_on: new Date(), progress: 0, status: &quot;Active&quot; })
+{ acknowledged: true, insertedId: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b90002&#x27;) }</pre></div><div class="mongo-actions"><button type="button" class="btn ghost mongo-play-btn" data-key="adbms-l10-t5" data-setup="" data-db="coursePlatformDB">Try it in the MongoDB shell</button></div><div class="mongo-host" data-host="adbms-l10-t5"></div><p class="sol-note"><code>$jsonSchema</code> cannot compare a field with documents in another collection (for example, check that <code>course_id</code> exists in <code>courses</code>). Such referential checks are done in application logic or in mongosh functions, like <code>placeOrder()</code> in Lab 9, which checks that the product exists.</p><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p><code>additionalProperties: false</code> blocks any field not listed, so <code>_id</code> must be listed too or every insert would fail. The lessons array needs at least one lesson, and each lesson is checked as an object. The compound unique index on <code>learner_id</code> and <code>course_id</code> allows a learner many courses and a course many learners, but not the same pair twice.</p></div></details>
+</section>
+<section id="task-9" class="task">
+  <h2>Exercise 9: Task 5 (continued): test the course platform rules</h2>
+  <div class="stmt"><p>Try a course with an unknown field, a course with no lessons, a lesson of 200 minutes, and the same enrollment twice.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="mongosh" data-mongo="adbms-l10-t5b"><pre><code class="language-javascript">db.courses.insertOne({ course_id: &quot;C102&quot;, title: &quot;Python Basics&quot;, instructor_id: 2, price: 0, level: &quot;Beginner&quot;,
+  lessons: [ { no: 1, title: &quot;Setup&quot;, duration_min: 15 } ], discount: 10 })
+db.courses.insertOne({ course_id: &quot;C103&quot;, title: &quot;Data Science&quot;, instructor_id: 2, price: 3000, level: &quot;Advanced&quot;, lessons: [] })
+db.courses.insertOne({ course_id: &quot;C104&quot;, title: &quot;Big Data Tools&quot;, instructor_id: 3, price: 6000, level: &quot;Advanced&quot;,
+  lessons: [ { no: 1, title: &quot;Hadoop&quot;, duration_min: 200 } ] })
+db.enrollments.insertOne({ learner_id: 7, course_id: &quot;C101&quot;, enrolled_on: new Date(), status: &quot;Active&quot; })
+db.enrollments.insertOne({ learner_id: 7, course_id: &quot;C101&quot;, enrolled_on: new Date(), status: &quot;Active&quot; })</code></pre></div><div class="os-term"><p class="os-term-t">mongosh</p><pre>coursePlatformDB&gt; db.courses.insertOne({ course_id: &quot;C102&quot;, title: &quot;Python Basics&quot;, instructor_id: 2, price: 0, level: &quot;Beginner&quot;,
+...   lessons: [ { no: 1, title: &quot;Setup&quot;, duration_min: 15 } ], discount: 10 })
+MongoServerError: Document failed validation
+  field &#x27;discount&#x27; is not allowed
+coursePlatformDB&gt; db.courses.insertOne({ course_id: &quot;C103&quot;, title: &quot;Data Science&quot;, instructor_id: 2, price: 3000, level: &quot;Advanced&quot;, lessons: [] })
+MongoServerError: Document failed validation
+  lessons needs at least 1 items
+coursePlatformDB&gt; db.courses.insertOne({ course_id: &quot;C104&quot;, title: &quot;Big Data Tools&quot;, instructor_id: 3, price: 6000, level: &quot;Advanced&quot;,
+...   lessons: [ { no: 1, title: &quot;Hadoop&quot;, duration_min: 200 } ] })
+MongoServerError: Document failed validation
+  lessons.0.duration_min must be &lt;= 180
+coursePlatformDB&gt; db.enrollments.insertOne({ learner_id: 7, course_id: &quot;C101&quot;, enrolled_on: new Date(), status: &quot;Active&quot; })
+{ acknowledged: true, insertedId: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b90004&#x27;) }
+coursePlatformDB&gt; db.enrollments.insertOne({ learner_id: 7, course_id: &quot;C101&quot;, enrolled_on: new Date(), status: &quot;Active&quot; })
+MongoServerError: E11000 duplicate key error collection: coursePlatformDB.enrollments index: learner_id_1_course_id_1 dup key: { learner_id: 7, course_id: &#x27;C101&#x27; }</pre></div><div class="mongo-actions"><button type="button" class="btn ghost mongo-play-btn" data-key="adbms-l10-t5b" data-setup="../assets/data/mongo/lab10-courses.js" data-db="coursePlatformDB">Try it in the MongoDB shell</button></div><div class="mongo-host" data-host="adbms-l10-t5b"></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>The first three fail validation (<code>additionalProperties</code>, <code>minItems</code>, <code>maximum</code> inside an array element). The last insert passes validation but breaks the unique index, so it fails with duplicate key error E11000. Validation and unique indexes work together.</p></div></details>
+</section>
+<section id="task-10" class="task">
+  <h2>Exercise 10: Graded tasks 1 and 2: five validated collections for the project</h2>
+  <div class="stmt"><p>1. Create at least five collections with different data types (string, int, double, date, bool, object, array) for your project database. 2. Apply JSON Schema validation to each collection, including at least one enum, one pattern and one nested object rule.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="mongosh" data-mongo="adbms-l10-g12"><pre><code class="language-javascript">// customers: string, date, bool, embedded object, pattern
+db.createCollection(&quot;customers&quot;, { validator: { $jsonSchema: {
+  bsonType: &quot;object&quot;,
+  required: [&quot;_id&quot;, &quot;name&quot;, &quot;email&quot;, &quot;joined&quot;, &quot;active&quot;],
+  properties: {
+    _id: { bsonType: &quot;int&quot; },
+    name: { bsonType: &quot;string&quot;, minLength: 3 },
+    email: { bsonType: &quot;string&quot;, pattern: &quot;^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}$&quot; },
+    joined: { bsonType: &quot;date&quot; },
+    active: { bsonType: &quot;bool&quot; },
+    address: { bsonType: &quot;object&quot;, required: [&quot;city&quot;],
+               properties: { city: { bsonType: &quot;string&quot; }, postcode: { bsonType: &quot;string&quot;, pattern: &quot;^[0-9]{5}$&quot; } } }
+  } } } })
+// products: int, double, enum, array of strings
+db.createCollection(&quot;products&quot;, { validator: { $jsonSchema: {
+  bsonType: &quot;object&quot;,
+  required: [&quot;_id&quot;, &quot;name&quot;, &quot;category&quot;, &quot;price&quot;, &quot;stock&quot;],
+  properties: {
+    _id: { bsonType: &quot;int&quot; },
+    name: { bsonType: &quot;string&quot; },
+    category: { enum: [&quot;Electronics&quot;, &quot;Furniture&quot;, &quot;Stationery&quot;] },
+    price: { bsonType: &quot;number&quot;, minimum: 1 },
+    stock: { bsonType: &quot;int&quot;, minimum: 0 },
+    tags: { bsonType: &quot;array&quot;, items: { bsonType: &quot;string&quot; } }
+  } } } })
+// orders: array of embedded objects, enum, date
+db.createCollection(&quot;orders&quot;, { validator: { $jsonSchema: {
+  bsonType: &quot;object&quot;,
+  required: [&quot;_id&quot;, &quot;customer_id&quot;, &quot;date&quot;, &quot;status&quot;, &quot;items&quot;],
+  properties: {
+    _id: { bsonType: &quot;int&quot; },
+    customer_id: { bsonType: &quot;int&quot; },
+    date: { bsonType: &quot;date&quot; },
+    status: { enum: [&quot;Pending&quot;, &quot;Shipped&quot;, &quot;Delivered&quot;, &quot;Cancelled&quot;] },
+    items: { bsonType: &quot;array&quot;, minItems: 1, items: {
+      bsonType: &quot;object&quot;, required: [&quot;product_id&quot;, &quot;qty&quot;, &quot;price&quot;],
+      properties: { product_id: { bsonType: &quot;int&quot; }, qty: { bsonType: &quot;int&quot;, minimum: 1 }, price: { bsonType: &quot;number&quot;, minimum: 0 } } } }
+  } } } })
+// reviews: int range, string length
+db.createCollection(&quot;reviews&quot;, { validator: { $jsonSchema: {
+  bsonType: &quot;object&quot;,
+  required: [&quot;product_id&quot;, &quot;customer_id&quot;, &quot;rating&quot;],
+  properties: {
+    product_id: { bsonType: &quot;int&quot; },
+    customer_id: { bsonType: &quot;int&quot; },
+    rating: { bsonType: &quot;int&quot;, minimum: 1, maximum: 5 },
+    comment: { bsonType: &quot;string&quot;, maxLength: 200 }
+  } } } })
+// payments: double, bool, date, enum
+db.createCollection(&quot;payments&quot;, { validator: { $jsonSchema: {
+  bsonType: &quot;object&quot;,
+  required: [&quot;order_id&quot;, &quot;amount&quot;, &quot;method&quot;, &quot;paid&quot;],
+  properties: {
+    order_id: { bsonType: &quot;int&quot; },
+    amount: { bsonType: &quot;number&quot;, minimum: 0.01 },   // &quot;number&quot;: whole or decimal amounts
+    method: { enum: [&quot;Cash&quot;, &quot;Card&quot;, &quot;Bank transfer&quot;] },
+    paid: { bsonType: &quot;bool&quot; },
+    paid_on: { bsonType: &quot;date&quot; }
+  } } } })
+db.getCollectionNames()</code></pre></div><div class="os-term"><p class="os-term-t">mongosh</p><pre>projectDB&gt; db.createCollection(&quot;customers&quot;, { validator: { $jsonSchema: {
+...   bsonType: &quot;object&quot;,
+...   required: [&quot;_id&quot;, &quot;name&quot;, &quot;email&quot;, &quot;joined&quot;, &quot;active&quot;],
+...   properties: {
+...     _id: { bsonType: &quot;int&quot; },
+...     name: { bsonType: &quot;string&quot;, minLength: 3 },
+...     email: { bsonType: &quot;string&quot;, pattern: &quot;^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}$&quot; },
+...     joined: { bsonType: &quot;date&quot; },
+...     active: { bsonType: &quot;bool&quot; },
+...     address: { bsonType: &quot;object&quot;, required: [&quot;city&quot;],
+...                properties: { city: { bsonType: &quot;string&quot; }, postcode: { bsonType: &quot;string&quot;, pattern: &quot;^[0-9]{5}$&quot; } } }
+...   } } } })
+{ ok: 1 }
+projectDB&gt; db.createCollection(&quot;products&quot;, { validator: { $jsonSchema: {
+...   bsonType: &quot;object&quot;,
+...   required: [&quot;_id&quot;, &quot;name&quot;, &quot;category&quot;, &quot;price&quot;, &quot;stock&quot;],
+...   properties: {
+...     _id: { bsonType: &quot;int&quot; },
+...     name: { bsonType: &quot;string&quot; },
+...     category: { enum: [&quot;Electronics&quot;, &quot;Furniture&quot;, &quot;Stationery&quot;] },
+...     price: { bsonType: &quot;number&quot;, minimum: 1 },
+...     stock: { bsonType: &quot;int&quot;, minimum: 0 },
+...     tags: { bsonType: &quot;array&quot;, items: { bsonType: &quot;string&quot; } }
+...   } } } })
+{ ok: 1 }
+projectDB&gt; db.createCollection(&quot;orders&quot;, { validator: { $jsonSchema: {
+...   bsonType: &quot;object&quot;,
+...   required: [&quot;_id&quot;, &quot;customer_id&quot;, &quot;date&quot;, &quot;status&quot;, &quot;items&quot;],
+...   properties: {
+...     _id: { bsonType: &quot;int&quot; },
+...     customer_id: { bsonType: &quot;int&quot; },
+...     date: { bsonType: &quot;date&quot; },
+...     status: { enum: [&quot;Pending&quot;, &quot;Shipped&quot;, &quot;Delivered&quot;, &quot;Cancelled&quot;] },
+...     items: { bsonType: &quot;array&quot;, minItems: 1, items: {
+...       bsonType: &quot;object&quot;, required: [&quot;product_id&quot;, &quot;qty&quot;, &quot;price&quot;],
+...       properties: { product_id: { bsonType: &quot;int&quot; }, qty: { bsonType: &quot;int&quot;, minimum: 1 }, price: { bsonType: &quot;number&quot;, minimum: 0 } } } }
+...   } } } })
+{ ok: 1 }
+projectDB&gt; db.createCollection(&quot;reviews&quot;, { validator: { $jsonSchema: {
+...   bsonType: &quot;object&quot;,
+...   required: [&quot;product_id&quot;, &quot;customer_id&quot;, &quot;rating&quot;],
+...   properties: {
+...     product_id: { bsonType: &quot;int&quot; },
+...     customer_id: { bsonType: &quot;int&quot; },
+...     rating: { bsonType: &quot;int&quot;, minimum: 1, maximum: 5 },
+...     comment: { bsonType: &quot;string&quot;, maxLength: 200 }
+...   } } } })
+{ ok: 1 }
+projectDB&gt; db.createCollection(&quot;payments&quot;, { validator: { $jsonSchema: {
+...   bsonType: &quot;object&quot;,
+...   required: [&quot;order_id&quot;, &quot;amount&quot;, &quot;method&quot;, &quot;paid&quot;],
+...   properties: {
+...     order_id: { bsonType: &quot;int&quot; },
+...     amount: { bsonType: &quot;number&quot;, minimum: 0.01 },   // &quot;number&quot;: whole or decimal amounts
+...     method: { enum: [&quot;Cash&quot;, &quot;Card&quot;, &quot;Bank transfer&quot;] },
+...     paid: { bsonType: &quot;bool&quot; },
+...     paid_on: { bsonType: &quot;date&quot; }
+...   } } } })
+{ ok: 1 }
+projectDB&gt; db.getCollectionNames()
+[ &#x27;customers&#x27;, &#x27;orders&#x27;, &#x27;payments&#x27;, &#x27;products&#x27;, &#x27;reviews&#x27; ]</pre></div><div class="mongo-actions"><button type="button" class="btn ghost mongo-play-btn" data-key="adbms-l10-g12" data-setup="" data-db="projectDB">Try it in the MongoDB shell</button></div><div class="mongo-host" data-host="adbms-l10-g12"></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>Worked example for the sample store project. All seven types appear: <code>name</code> (string), <code>_id</code> and <code>stock</code> (int), <code>price: 99.5</code> and <code>amount: 50000.5</code> (double), <code>joined</code> (date), <code>active</code> and <code>paid</code> (bool), <code>address</code> (object) and <code>items</code> / <code>tags</code> (array). There are enums (category, status, method), patterns (email, postcode) and nested rules (address, order items). Money fields use <code>bsonType: "number"</code> because mongosh stores a whole amount such as 150000 as an int and 50000.5 as a double; <code>"double"</code> would reject the whole amounts on a real server.</p></div></details>
+</section>
+<section id="task-11" class="task">
+  <h2>Exercise 11: Graded task 3: three valid and three invalid documents per collection</h2>
+  <div class="stmt"><p>Insert three valid and three invalid documents per collection and record the error messages.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="mongosh" data-mongo="adbms-l10-g3-cust"><pre><code class="language-javascript">// three valid documents
+db.customers.insertMany([
+  { _id: 1, name: &quot;Ayesha Khan&quot;, email: &quot;ayesha@example.com&quot;, joined: ISODate(&quot;2025-01-10&quot;), active: true, address: { city: &quot;Lahore&quot;, postcode: &quot;54000&quot; } },
+  { _id: 2, name: &quot;Bilal Ahmed&quot;, email: &quot;bilal@example.com&quot;, joined: ISODate(&quot;2025-02-03&quot;), active: true },
+  { _id: 3, name: &quot;Hina Raza&quot;, email: &quot;hina@example.com&quot;, joined: ISODate(&quot;2025-03-15&quot;), active: false, address: { city: &quot;Islamabad&quot; } }
+])
+// three invalid documents
+db.customers.insertOne({ _id: 4, name: &quot;Om&quot;, email: &quot;om@example.com&quot;, joined: ISODate(&quot;2025-04-22&quot;), active: true })
+db.customers.insertOne({ _id: 5, name: &quot;Sana Tariq&quot;, email: &quot;sana-at-example&quot;, joined: ISODate(&quot;2025-04-22&quot;), active: true })
+db.customers.insertOne({ _id: 6, name: &quot;Zaid Ali&quot;, email: &quot;zaid@example.com&quot;, joined: ISODate(&quot;2025-04-22&quot;), active: &quot;yes&quot;, address: { postcode: &quot;540&quot; } })
+db.customers.countDocuments()</code></pre></div><div class="os-term"><p class="os-term-t">mongosh</p><pre>projectDB&gt; db.customers.insertMany([
+...   { _id: 1, name: &quot;Ayesha Khan&quot;, email: &quot;ayesha@example.com&quot;, joined: ISODate(&quot;2025-01-10&quot;), active: true, address: { city: &quot;Lahore&quot;, postcode: &quot;54000&quot; } },
+...   { _id: 2, name: &quot;Bilal Ahmed&quot;, email: &quot;bilal@example.com&quot;, joined: ISODate(&quot;2025-02-03&quot;), active: true },
+...   { _id: 3, name: &quot;Hina Raza&quot;, email: &quot;hina@example.com&quot;, joined: ISODate(&quot;2025-03-15&quot;), active: false, address: { city: &quot;Islamabad&quot; } }
+... ])
+{ acknowledged: true, insertedIds: { &#x27;0&#x27;: 1, &#x27;1&#x27;: 2, &#x27;2&#x27;: 3 } }
+projectDB&gt; db.customers.insertOne({ _id: 4, name: &quot;Om&quot;, email: &quot;om@example.com&quot;, joined: ISODate(&quot;2025-04-22&quot;), active: true })
+MongoServerError: Document failed validation
+  name is shorter than 3
+projectDB&gt; db.customers.insertOne({ _id: 5, name: &quot;Sana Tariq&quot;, email: &quot;sana-at-example&quot;, joined: ISODate(&quot;2025-04-22&quot;), active: true })
+MongoServerError: Document failed validation
+  email must match ^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$
+projectDB&gt; db.customers.insertOne({ _id: 6, name: &quot;Zaid Ali&quot;, email: &quot;zaid@example.com&quot;, joined: ISODate(&quot;2025-04-22&quot;), active: &quot;yes&quot;, address: { postcode: &quot;540&quot; } })
+MongoServerError: Document failed validation
+  active must be bool
+  missing required field &#x27;address.city&#x27;
+  address.postcode must match ^[0-9]{5}$
+projectDB&gt; db.customers.countDocuments()
+3</pre></div><div class="mongo-actions"><button type="button" class="btn ghost mongo-play-btn" data-key="adbms-l10-g3-cust" data-setup="../assets/data/mongo/lab10-project.js" data-db="projectDB">Try it in the MongoDB shell</button></div><div class="mongo-host" data-host="adbms-l10-g3-cust"></div><div class="codeblock" data-name="mongosh" data-mongo="adbms-l10-g3-prod"><pre><code class="language-javascript">// three valid documents
+db.products.insertMany([
+  { _id: 101, name: &quot;Laptop&quot;, category: &quot;Electronics&quot;, price: 150000, stock: 12, tags: [&quot;computer&quot;, &quot;portable&quot;] },
+  { _id: 102, name: &quot;Office Chair&quot;, category: &quot;Furniture&quot;, price: 25000, stock: 8 },
+  { _id: 103, name: &quot;Gel Pen&quot;, category: &quot;Stationery&quot;, price: 99.5, stock: 300 }
+])
+// three invalid documents
+db.products.insertOne({ _id: 104, name: &quot;Desk&quot;, category: &quot;Kitchen&quot;, price: 9000, stock: 3 })
+db.products.insertOne({ _id: 105, name: &quot;Mouse&quot;, category: &quot;Electronics&quot;, price: 0, stock: 10 })
+db.products.insertOne({ _id: 106, name: &quot;Lamp&quot;, category: &quot;Furniture&quot;, price: 3500, stock: 2.5, tags: &quot;light&quot; })
+db.products.countDocuments()</code></pre></div><div class="os-term"><p class="os-term-t">mongosh</p><pre>projectDB&gt; db.products.insertMany([
+...   { _id: 101, name: &quot;Laptop&quot;, category: &quot;Electronics&quot;, price: 150000, stock: 12, tags: [&quot;computer&quot;, &quot;portable&quot;] },
+...   { _id: 102, name: &quot;Office Chair&quot;, category: &quot;Furniture&quot;, price: 25000, stock: 8 },
+...   { _id: 103, name: &quot;Gel Pen&quot;, category: &quot;Stationery&quot;, price: 99.5, stock: 300 }
+... ])
+{ acknowledged: true, insertedIds: { &#x27;0&#x27;: 101, &#x27;1&#x27;: 102, &#x27;2&#x27;: 103 } }
+projectDB&gt; db.products.insertOne({ _id: 104, name: &quot;Desk&quot;, category: &quot;Kitchen&quot;, price: 9000, stock: 3 })
+MongoServerError: Document failed validation
+  category must be one of [&quot;Electronics&quot;,&quot;Furniture&quot;,&quot;Stationery&quot;]
+projectDB&gt; db.products.insertOne({ _id: 105, name: &quot;Mouse&quot;, category: &quot;Electronics&quot;, price: 0, stock: 10 })
+MongoServerError: Document failed validation
+  price must be &gt;= 1
+projectDB&gt; db.products.insertOne({ _id: 106, name: &quot;Lamp&quot;, category: &quot;Furniture&quot;, price: 3500, stock: 2.5, tags: &quot;light&quot; })
+MongoServerError: Document failed validation
+  stock must be int
+  tags must be array
+projectDB&gt; db.products.countDocuments()
+3</pre></div><div class="mongo-actions"><button type="button" class="btn ghost mongo-play-btn" data-key="adbms-l10-g3-prod" data-setup="../assets/data/mongo/lab10-project.js" data-db="projectDB">Try it in the MongoDB shell</button></div><div class="mongo-host" data-host="adbms-l10-g3-prod"></div><div class="codeblock" data-name="mongosh" data-mongo="adbms-l10-g3-ord"><pre><code class="language-javascript">// three valid documents
+db.orders.insertMany([
+  { _id: 1001, customer_id: 1, date: ISODate(&quot;2025-05-02&quot;), status: &quot;Delivered&quot;, items: [ { product_id: 101, qty: 1, price: 150000 } ] },
+  { _id: 1002, customer_id: 2, date: ISODate(&quot;2025-05-04&quot;), status: &quot;Shipped&quot;, items: [ { product_id: 102, qty: 2, price: 25000 } ] },
+  { _id: 1003, customer_id: 1, date: ISODate(&quot;2025-05-10&quot;), status: &quot;Pending&quot;, items: [ { product_id: 103, qty: 10, price: 99.5 }, { product_id: 101, qty: 1, price: 150000 } ] }
+])
+// three invalid documents
+db.orders.insertOne({ _id: 1004, customer_id: 3, date: ISODate(&quot;2025-05-12&quot;), status: &quot;Lost&quot;, items: [ { product_id: 101, qty: 1, price: 150000 } ] })
+db.orders.insertOne({ _id: 1005, customer_id: 3, date: ISODate(&quot;2025-05-12&quot;), status: &quot;Pending&quot;, items: [] })
+db.orders.insertOne({ _id: 1006, customer_id: 3, date: &quot;12 May&quot;, status: &quot;Pending&quot;, items: [ { product_id: 101, qty: 0, price: 150000 } ] })
+db.orders.countDocuments()</code></pre></div><div class="os-term"><p class="os-term-t">mongosh</p><pre>projectDB&gt; db.orders.insertMany([
+...   { _id: 1001, customer_id: 1, date: ISODate(&quot;2025-05-02&quot;), status: &quot;Delivered&quot;, items: [ { product_id: 101, qty: 1, price: 150000 } ] },
+...   { _id: 1002, customer_id: 2, date: ISODate(&quot;2025-05-04&quot;), status: &quot;Shipped&quot;, items: [ { product_id: 102, qty: 2, price: 25000 } ] },
+...   { _id: 1003, customer_id: 1, date: ISODate(&quot;2025-05-10&quot;), status: &quot;Pending&quot;, items: [ { product_id: 103, qty: 10, price: 99.5 }, { product_id: 101, qty: 1, price: 150000 } ] }
+... ])
+{ acknowledged: true, insertedIds: { &#x27;0&#x27;: 1001, &#x27;1&#x27;: 1002, &#x27;2&#x27;: 1003 } }
+projectDB&gt; db.orders.insertOne({ _id: 1004, customer_id: 3, date: ISODate(&quot;2025-05-12&quot;), status: &quot;Lost&quot;, items: [ { product_id: 101, qty: 1, price: 150000 } ] })
+MongoServerError: Document failed validation
+  status must be one of [&quot;Pending&quot;,&quot;Shipped&quot;,&quot;Delivered&quot;,&quot;Cancelled&quot;]
+projectDB&gt; db.orders.insertOne({ _id: 1005, customer_id: 3, date: ISODate(&quot;2025-05-12&quot;), status: &quot;Pending&quot;, items: [] })
+MongoServerError: Document failed validation
+  items needs at least 1 items
+projectDB&gt; db.orders.insertOne({ _id: 1006, customer_id: 3, date: &quot;12 May&quot;, status: &quot;Pending&quot;, items: [ { product_id: 101, qty: 0, price: 150000 } ] })
+MongoServerError: Document failed validation
+  date must be date
+  items.0.qty must be &gt;= 1
+projectDB&gt; db.orders.countDocuments()
+3</pre></div><div class="mongo-actions"><button type="button" class="btn ghost mongo-play-btn" data-key="adbms-l10-g3-ord" data-setup="../assets/data/mongo/lab10-project.js" data-db="projectDB">Try it in the MongoDB shell</button></div><div class="mongo-host" data-host="adbms-l10-g3-ord"></div><div class="codeblock" data-name="mongosh" data-mongo="adbms-l10-g3-rev"><pre><code class="language-javascript">// three valid documents
+db.reviews.insertMany([
+  { product_id: 101, customer_id: 1, rating: 5, comment: &quot;Fast and light&quot; },
+  { product_id: 102, customer_id: 2, rating: 3 },
+  { product_id: 103, customer_id: 1, rating: 4, comment: &quot;Writes smoothly&quot; }
+])
+// three invalid documents
+db.reviews.insertOne({ product_id: 101, customer_id: 2, rating: 6 })
+db.reviews.insertOne({ product_id: 101, customer_id: 3, rating: 4.5 })
+db.reviews.insertOne({ product_id: 102, customer_id: 3, comment: &quot;No rating given&quot; })
+db.reviews.countDocuments()</code></pre></div><div class="os-term"><p class="os-term-t">mongosh</p><pre>projectDB&gt; db.reviews.insertMany([
+...   { product_id: 101, customer_id: 1, rating: 5, comment: &quot;Fast and light&quot; },
+...   { product_id: 102, customer_id: 2, rating: 3 },
+...   { product_id: 103, customer_id: 1, rating: 4, comment: &quot;Writes smoothly&quot; }
+... ])
+{
+  acknowledged: true,
+  insertedIds: {
+    &#x27;0&#x27;: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b90001&#x27;),
+    &#x27;1&#x27;: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b90002&#x27;),
+    &#x27;2&#x27;: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b90003&#x27;)
+  }
+}
+projectDB&gt; db.reviews.insertOne({ product_id: 101, customer_id: 2, rating: 6 })
+MongoServerError: Document failed validation
+  rating must be &lt;= 5
+projectDB&gt; db.reviews.insertOne({ product_id: 101, customer_id: 3, rating: 4.5 })
+MongoServerError: Document failed validation
+  rating must be int
+projectDB&gt; db.reviews.insertOne({ product_id: 102, customer_id: 3, comment: &quot;No rating given&quot; })
+MongoServerError: Document failed validation
+  missing required field &#x27;rating&#x27;
+projectDB&gt; db.reviews.countDocuments()
+3</pre></div><div class="mongo-actions"><button type="button" class="btn ghost mongo-play-btn" data-key="adbms-l10-g3-rev" data-setup="../assets/data/mongo/lab10-project.js" data-db="projectDB">Try it in the MongoDB shell</button></div><div class="mongo-host" data-host="adbms-l10-g3-rev"></div><div class="codeblock" data-name="mongosh" data-mongo="adbms-l10-g3-pay"><pre><code class="language-javascript">// three valid documents
+db.payments.insertMany([
+  { order_id: 1001, amount: 150000, method: &quot;Card&quot;, paid: true, paid_on: ISODate(&quot;2025-05-02&quot;) },
+  { order_id: 1002, amount: 50000.5, method: &quot;Bank transfer&quot;, paid: true, paid_on: ISODate(&quot;2025-05-05&quot;) },
+  { order_id: 1003, amount: 150995, method: &quot;Cash&quot;, paid: false }
+])
+// three invalid documents
+db.payments.insertOne({ order_id: 1004, amount: 5000, method: &quot;Cheque&quot;, paid: false })
+db.payments.insertOne({ order_id: 1005, amount: 0, method: &quot;Cash&quot;, paid: false })
+db.payments.insertOne({ order_id: 1006, amount: 700, method: &quot;Card&quot;, paid: &quot;no&quot; })
+db.payments.countDocuments()</code></pre></div><div class="os-term"><p class="os-term-t">mongosh</p><pre>projectDB&gt; db.payments.insertMany([
+...   { order_id: 1001, amount: 150000, method: &quot;Card&quot;, paid: true, paid_on: ISODate(&quot;2025-05-02&quot;) },
+...   { order_id: 1002, amount: 50000.5, method: &quot;Bank transfer&quot;, paid: true, paid_on: ISODate(&quot;2025-05-05&quot;) },
+...   { order_id: 1003, amount: 150995, method: &quot;Cash&quot;, paid: false }
+... ])
+{
+  acknowledged: true,
+  insertedIds: {
+    &#x27;0&#x27;: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b90001&#x27;),
+    &#x27;1&#x27;: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b90002&#x27;),
+    &#x27;2&#x27;: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b90003&#x27;)
+  }
+}
+projectDB&gt; db.payments.insertOne({ order_id: 1004, amount: 5000, method: &quot;Cheque&quot;, paid: false })
+MongoServerError: Document failed validation
+  method must be one of [&quot;Cash&quot;,&quot;Card&quot;,&quot;Bank transfer&quot;]
+projectDB&gt; db.payments.insertOne({ order_id: 1005, amount: 0, method: &quot;Cash&quot;, paid: false })
+MongoServerError: Document failed validation
+  amount must be &gt;= 0.01
+projectDB&gt; db.payments.insertOne({ order_id: 1006, amount: 700, method: &quot;Card&quot;, paid: &quot;no&quot; })
+MongoServerError: Document failed validation
+  paid must be bool
+projectDB&gt; db.payments.countDocuments()
+3</pre></div><div class="mongo-actions"><button type="button" class="btn ghost mongo-play-btn" data-key="adbms-l10-g3-pay" data-setup="../assets/data/mongo/lab10-project.js" data-db="projectDB">Try it in the MongoDB shell</button></div><div class="mongo-host" data-host="adbms-l10-g3-pay"></div><p class="sol-note">The browser shell prints a short line for each rule that failed. A real server prints <code>MongoServerError: Document failed validation</code> followed by an <code>Additional information</code> object that names the same rule in more detail (shown in Task 1).</p><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>Record each error message in your report next to the rule that caused it. Most invalid documents here break one rule, so the message points to exactly one field; the last customer breaks three (<code>active</code> is not a bool, the address has no city and the postcode is too short), and every failing rule is listed.</p></div></details>
+</section>
+<section id="task-12" class="task">
+  <h2>Exercise 12: Graded task 4: collMod with validationLevel moderate on existing data</h2>
+  <div class="stmt"><p>Add validation to an existing collection using <code>collMod</code> with <code>validationLevel: "moderate"</code>, and list the documents that violate the new rules.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="mongosh" data-mongo="adbms-l10-g4"><pre><code class="language-javascript">// the sample project&#x27;s reviews, created earlier without a validator
+db.reviews.find({}, { _id: 0 })
+db.runCommand({
+  collMod: &quot;reviews&quot;,
+  validator: { $jsonSchema: { bsonType: &quot;object&quot;, required: [&quot;product_id&quot;, &quot;customer_id&quot;, &quot;rating&quot;, &quot;comment&quot;],
+    properties: { rating: { bsonType: &quot;int&quot;, minimum: 1, maximum: 5 }, comment: { bsonType: &quot;string&quot;, minLength: 15 } } } },
+  validationLevel: &quot;moderate&quot;
+})
+// documents that break the new rule (comment shorter than 15 characters)
+db.reviews.find({ $expr: { $lt: [ { $strLenCP: &quot;$comment&quot; }, 15 ] } }, { _id: 0 })</code></pre></div><div class="os-term"><p class="os-term-t">mongosh</p><pre>projectDB&gt; db.reviews.find({}, { _id: 0 })
+[
+  {
+    product_id: 101,
+    customer_id: 1,
+    rating: 5,
+    comment: &#x27;Fast and light&#x27;
+  },
+  { product_id: 102, customer_id: 3, rating: 4, comment: &#x27;Good value&#x27; },
+  {
+    product_id: 104,
+    customer_id: 2,
+    rating: 3,
+    comment: &#x27;Comfortable but slow delivery&#x27;
+  }
+]
+projectDB&gt; db.runCommand({
+...   collMod: &quot;reviews&quot;,
+...   validator: { $jsonSchema: { bsonType: &quot;object&quot;, required: [&quot;product_id&quot;, &quot;customer_id&quot;, &quot;rating&quot;, &quot;comment&quot;],
+...     properties: { rating: { bsonType: &quot;int&quot;, minimum: 1, maximum: 5 }, comment: { bsonType: &quot;string&quot;, minLength: 15 } } } },
+...   validationLevel: &quot;moderate&quot;
+... })
+{ ok: 1 }
+projectDB&gt; db.reviews.find({ $expr: { $lt: [ { $strLenCP: &quot;$comment&quot; }, 15 ] } }, { _id: 0 })
+[
+  {
+    product_id: 101,
+    customer_id: 1,
+    rating: 5,
+    comment: &#x27;Fast and light&#x27;
+  },
+  { product_id: 102, customer_id: 3, rating: 4, comment: &#x27;Good value&#x27; }
+]</pre></div><div class="mongo-actions"><button type="button" class="btn ghost mongo-play-btn" data-key="adbms-l10-g4" data-setup="../assets/data/mongo/project-store.js" data-db="projectDB">Try it in the MongoDB shell</button></div><div class="mongo-host" data-host="adbms-l10-g4"></div><div class="codeblock" data-name="mongosh" data-mongo="adbms-l10-g4-nor"><pre><code class="language-javascript">db.reviews.find({ $nor: [ db.getCollectionInfos({ name: &quot;reviews&quot; })[0].options.validator ] }, { _id: 0 })</code></pre></div><div class="os-term"><p class="os-term-t">What you should see on a real server (the general way, using the validator itself):</p><pre>[
+  { product_id: 101, customer_id: 1, rating: 5, comment: &#x27;Fast and light&#x27; },
+  { product_id: 102, customer_id: 3, rating: 4, comment: &#x27;Good value&#x27; }
+]</pre></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>The new rule requires a comment of at least 15 characters. Two old reviews are too short, and because the level is <code>moderate</code> they stay in the collection and can still be edited, while new reviews must follow the rule. The <code>$nor</code> query works for any validator; the <code>$expr</code> query is a hand-written check for this one rule, which also runs in the browser shell.</p></div></details>
+</section>
+<section id="task-13" class="task">
+  <h2>Exercise 13: Graded task 5: prevent duplicates with a unique index</h2>
+  <div class="stmt"><p>Prevent duplicate values using a unique index and show the duplicate key error.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="mongosh" data-mongo="adbms-l10-g5"><pre><code class="language-javascript">db.customers.createIndex({ email: 1 }, { unique: true })
+db.customers.insertOne({ _id: 5, name: &quot;Ayesha K.&quot;, email: &quot;ayesha@example.com&quot;, city: &quot;Multan&quot;, joined: new Date() })</code></pre></div><div class="os-term"><p class="os-term-t">mongosh</p><pre>projectDB&gt; db.customers.createIndex({ email: 1 }, { unique: true })
+email_1
+projectDB&gt; db.customers.insertOne({ _id: 5, name: &quot;Ayesha K.&quot;, email: &quot;ayesha@example.com&quot;, city: &quot;Multan&quot;, joined: new Date() })
+MongoServerError: E11000 duplicate key error collection: projectDB.customers index: email_1 dup key: { email: &#x27;ayesha@example.com&#x27; }</pre></div><div class="mongo-actions"><button type="button" class="btn ghost mongo-play-btn" data-key="adbms-l10-g5" data-setup="../assets/data/mongo/project-store.js" data-db="projectDB">Try it in the MongoDB shell</button></div><div class="mongo-host" data-host="adbms-l10-g5"></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>The email already belongs to customer 1, so the insert fails with error code E11000 and the index name. A validator checks one document at a time and cannot see other documents, so uniqueness across documents always needs a unique index.</p></div></details>
+</section>
+<section id="task-14" class="task">
+  <h2>Exercise 14: Graded task 6: the project's schema design table</h2>
+  <div class="stmt"><p>Submit your project's schema design table (collections, fields, types, rules, embed/reference decisions).</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="tablewrap we-extra"><table><thead><tr><th>Collection</th><th>Fields and types</th><th>Rules</th><th>Embed / reference</th></tr></thead><tbody><tr><td>customers</td><td>_id int, name string, email string, joined date, active bool, address object</td><td>email pattern, unique email index, address.city required</td><td>address embedded (one per customer, read together)</td></tr><tr><td>products</td><td>_id int, name string, category string, price number, stock int, tags array</td><td>category enum, price at least 1, stock at least 0</td><td>referenced from orders and reviews</td></tr><tr><td>orders</td><td>_id int, customer_id int, date date, status string, items array of objects</td><td>status enum, at least 1 item, qty at least 1</td><td>items embedded (fixed at order time); customer referenced</td></tr><tr><td>reviews</td><td>product_id int, customer_id int, rating int, comment string</td><td>rating 1 to 5, comment at most 200 characters</td><td>separate collection (many per product, grows)</td></tr><tr><td>payments</td><td>order_id int, amount number (int or double), method string, paid bool, paid_on date</td><td>method enum, amount above 0</td><td>references the order</td></tr></tbody></table></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>Use the same five columns for your own project. For every embed/reference choice, give the reason using the Lab 2 rules: how the data is read, how it grows and whether it is shared.</p></div></details>
+</section>
+<section id="home-task" class="task">
+  <h2>Home task</h2>
+  <div class="stmt"><p>Quiz preparation: given a short description of a system, write a <code>$jsonSchema</code> validator from memory with required fields, types, one enum, one pattern and one nested object, and say which validationLevel you would use for a collection that already holds old data.</p></div>
+  <details class="sol"><summary>How to approach it</summary><p>Practise on a library member record: required name, a member code like <code>M1234</code>, a membership type and an embedded contact object. For old data use <code>moderate</code>, then clean up the documents the <code>$nor</code> query finds.</p><div class="codeblock" data-name="mongosh" data-mongo="adbms-l10-home"><pre><code class="language-javascript">db.createCollection(&quot;members&quot;, { validator: { $jsonSchema: {
+  bsonType: &quot;object&quot;, required: [&quot;code&quot;, &quot;name&quot;, &quot;type&quot;, &quot;contact&quot;],
+  properties: {
+    code: { bsonType: &quot;string&quot;, pattern: &quot;^M[0-9]{4}$&quot; },
+    name: { bsonType: &quot;string&quot;, minLength: 3 },
+    type: { enum: [&quot;Student&quot;, &quot;Staff&quot;, &quot;Guest&quot;] },
+    contact: { bsonType: &quot;object&quot;, required: [&quot;phone&quot;], properties: { phone: { bsonType: &quot;string&quot;, pattern: &quot;^03[0-9]{9}$&quot; } } }
+  } } } })
+db.members.insertOne({ code: &quot;M1001&quot;, name: &quot;Amna&quot;, type: &quot;Student&quot;, contact: { phone: &quot;03211234567&quot; } })
+db.members.insertOne({ code: &quot;1001&quot;, name: &quot;Amna&quot;, type: &quot;Visitor&quot;, contact: {} })</code></pre></div><div class="os-term"><p class="os-term-t">mongosh</p><pre>libraryDB&gt; db.createCollection(&quot;members&quot;, { validator: { $jsonSchema: {
+...   bsonType: &quot;object&quot;, required: [&quot;code&quot;, &quot;name&quot;, &quot;type&quot;, &quot;contact&quot;],
+...   properties: {
+...     code: { bsonType: &quot;string&quot;, pattern: &quot;^M[0-9]{4}$&quot; },
+...     name: { bsonType: &quot;string&quot;, minLength: 3 },
+...     type: { enum: [&quot;Student&quot;, &quot;Staff&quot;, &quot;Guest&quot;] },
+...     contact: { bsonType: &quot;object&quot;, required: [&quot;phone&quot;], properties: { phone: { bsonType: &quot;string&quot;, pattern: &quot;^03[0-9]{9}$&quot; } } }
+...   } } } })
+{ ok: 1 }
+libraryDB&gt; db.members.insertOne({ code: &quot;M1001&quot;, name: &quot;Amna&quot;, type: &quot;Student&quot;, contact: { phone: &quot;03211234567&quot; } })
+{ acknowledged: true, insertedId: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b90001&#x27;) }
+libraryDB&gt; db.members.insertOne({ code: &quot;1001&quot;, name: &quot;Amna&quot;, type: &quot;Visitor&quot;, contact: {} })
+MongoServerError: Document failed validation
+  code must match ^M[0-9]{4}$
+  type must be one of [&quot;Student&quot;,&quot;Staff&quot;,&quot;Guest&quot;]
+  missing required field &#x27;contact.phone&#x27;</pre></div><div class="mongo-actions"><button type="button" class="btn ghost mongo-play-btn" data-key="adbms-l10-home" data-setup="" data-db="libraryDB">Try it in the MongoDB shell</button></div><div class="mongo-host" data-host="adbms-l10-home"></div></details>
+</section>
+<section id="viva" class="task">
+  <h2>Viva questions</h2>
+  <div class="stmt"><ol><li>Why is schema validation needed in MongoDB if the schema is flexible?</li><li>What is $jsonSchema? Name five keywords used inside it.</li><li>What is the difference between bsonType "int", "double" and "number"?</li><li>How do you validate fields inside an embedded document?</li><li>What does additionalProperties: false do?</li><li>What is the difference between validationLevel "strict" and "moderate"?</li><li>What is the difference between validationAction "error" and "warn"?</li><li>How do you add validation to an existing collection?</li><li>Can $jsonSchema enforce referential integrity between collections?</li><li>How do you prevent duplicate values in a field?</li></ol></div>
+  <details class="sol"><summary>Show the answers</summary><ol class="answers"><li><p><b>Why is schema validation needed in MongoDB if the schema is flexible?</b></p><p>Flexibility helps during development, but in production it lets missing fields, wrong types and impossible values in. Validation makes the database itself reject bad data, whichever application writes it.</p></li><li><p><b>What is $jsonSchema? Name five keywords used inside it.</b></p><p>It is the validator operator that describes allowed documents using JSON Schema. Keywords include bsonType, required, properties, minimum/maximum, minLength, enum, pattern, items and additionalProperties.</p></li><li><p><b>What is the difference between bsonType "int", "double" and "number"?</b></p><p>"int" accepts only 32-bit integers, "double" only floating-point numbers, and "number" accepts any numeric type (int, long, double or decimal).</p></li><li><p><b>How do you validate fields inside an embedded document?</b></p><p>Give the field <code>bsonType: "object"</code> with its own <code>required</code> list and <code>properties</code> rules, as with <code>marks</code> in Task 3.</p></li><li><p><b>What does additionalProperties: false do?</b></p><p>It rejects any document that has a field not listed in <code>properties</code>; <code>_id</code> must then be listed too.</p></li><li><p><b>What is the difference between validationLevel "strict" and "moderate"?</b></p><p>strict checks every insert and update. moderate checks inserts and updates to documents that are already valid, but lets you update existing documents that were invalid before the rule was added.</p></li><li><p><b>What is the difference between validationAction "error" and "warn"?</b></p><p>error rejects the invalid write. warn accepts it and writes a warning to the server log.</p></li><li><p><b>How do you add validation to an existing collection?</b></p><p>With the collMod command: <code>db.runCommand({ collMod: "customers", validator: {...}, validationLevel: "moderate" })</code>.</p></li><li><p><b>Can $jsonSchema enforce referential integrity between collections?</b></p><p>No. It checks one document at a time and cannot look at other collections, so such checks are done in application code or functions (or with a transaction that reads first).</p></li><li><p><b>How do you prevent duplicate values in a field?</b></p><p>Create a unique index, for example <code>db.customers.createIndex({ email: 1 }, { unique: true })</code>; a duplicate then fails with E11000.</p></li></ol></details>
+</section>
+
+<nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-09-functions-views-triggers.html"><small>Previous: Lab 09</small>Stored Logic in MongoDB: Functions, Views and Change Stream Triggers</a><a class="next" href="lab-11-security-access-control.html"><small>Next: Lab 11</small>Integrity and Access Control: Users, Roles and Privileges</a></nav>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© Muhammad Amjad Raza</span>
+    <span><a href="../labs/">Information Security Labs</a> and <a href="../oop/">Object Oriented Programming Labs</a> are free to use for learning and teaching.</span>
+  </div>
+</footer>
+
+<script src="../assets/vendor/prism.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/mongolab.js"></script>
+</body>
+</html>

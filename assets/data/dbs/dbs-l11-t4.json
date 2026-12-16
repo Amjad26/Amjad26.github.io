@@ -1,0 +1,1 @@
+{"play": "SELECT CourseID, MAX(Marks) AS top_marks\nFROM Enrollments\nGROUP BY CourseID;", "setup": "", "stmts": []}

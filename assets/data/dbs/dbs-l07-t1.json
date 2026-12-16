@@ -1,0 +1,1 @@
+{"play": "CREATE TABLE Student (\n    ID INT PRIMARY KEY,\n    Name VARCHAR(50),\n    Age INT,\n    City VARCHAR(50)\n);\nSELECT * FROM Student;", "setup": "", "stmts": []}

@@ -1,0 +1,1 @@
+{"play": "SELECT emp_name, salary * 12 AS yearly_salary\nFROM employees;", "setup": "", "stmts": []}

@@ -1,0 +1,1 @@
+{"play": "CREATE TABLE testTable (test_id INT, Name VARCHAR(225));\nALTER TABLE testTable RENAME TO testTable2;\nALTER TABLE testTable2 ADD COLUMN dob SMALLINT;\nALTER TABLE testTable2 DROP COLUMN dob;\nSELECT * FROM testTable2;", "setup": "", "stmts": []}

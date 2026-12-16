@@ -1,0 +1,1 @@
+{"play": "SELECT COUNT(*) AS total_students FROM Students;", "setup": "", "stmts": []}

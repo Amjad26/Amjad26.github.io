@@ -1,0 +1,1 @@
+{"play": "SELECT * FROM employees\nWHERE emp_id IN (1, 3, 5, 7);", "setup": "", "stmts": []}

@@ -1,0 +1,1 @@
+{"play": "SELECT * FROM Profile_info WHERE City = 'Redmond';   -- the rows that will go\nDELETE FROM Profile_info WHERE City = 'Redmond';\nSELECT * FROM Profile_info;", "setup": "", "stmts": []}

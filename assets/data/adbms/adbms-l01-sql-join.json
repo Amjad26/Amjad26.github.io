@@ -1,0 +1,1 @@
+{"play": "SELECT s.name, d.dept_name\nFROM student s JOIN department d ON s.dept_id = d.dept_id;", "setup": "", "stmts": []}

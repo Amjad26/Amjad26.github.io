@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Lab 02: Python Data Structures, NumPy, Pandas and Matplotlib | Artificial Intelligence Lab Manual (CSC-13213)</title>
+<meta name="description" content="Use lists, tuples, dictionaries and functions, then the three libraries every AI project needs: NumPy for arrays, Pandas for tables and Matplotlib for plots. Lab 02 of the Artificial Intelligence Lab Manual (CSC-13213): 13 tasks with tested solutions, runnable Python in the page and the viva questions answered.">
+<meta name="theme-color" content="#15202c">
+<meta name="keywords" content="Python Data Structures, NumPy, Pandas and Matplotlib, Python Data Structures, NumPy, Pandas and Matplotlib lab, Artificial Intelligence Lab Manual (CSC-13213), Artificial Intelligence lab tasks with solutions, Artificial Intelligence Lab 2, artificial intelligence lab manual, numpy exercises with solutions, pandas missing values lab, matplotlib bar chart programming languages, numpy linear algebra exercises">
+<meta name="author" content="Muhammad Amjad Raza">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://amjad26.github.io/ai/lab-02-numpy-pandas-matplotlib.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Amjad Raza">
+<meta property="og:title" content="AI Lab 02: Python Data Structures, NumPy, Pandas and Matplotlib | Artificial Intelligence Lab Manual (CSC-13213)">
+<meta property="og:description" content="Use lists, tuples, dictionaries and functions, then the three libraries every AI project needs: NumPy for arrays, Pandas for tables and Matplotlib for plots. Lab 02 of the Artificial Intelligence Lab Manual (CSC-13213): 13 tasks with tested solutions, runnable Python in the page and the viva questions answered.">
+<meta property="og:url" content="https://amjad26.github.io/ai/lab-02-numpy-pandas-matplotlib.html">
+<meta property="og:image" content="https://amjad26.github.io/assets/img/amjad-raza.jpg">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "AI Lab 02: Python Data Structures, NumPy, Pandas and Matplotlib | Artificial Intelligence Lab Manual (CSC-13213)", "description": "Use lists, tuples, dictionaries and functions, then the three libraries every AI project needs: NumPy for arrays, Pandas for tables and Matplotlib for plots. Lab 02 of the Artificial Intelligence Lab Manual (CSC-13213): 13 tasks with tested solutions, runnable Python in the page and the viva questions answered.", "url": "https://amjad26.github.io/ai/lab-02-numpy-pandas-matplotlib.html", "learningResourceType": "Lab manual", "educationalLevel": "Undergraduate", "inLanguage": "en", "author": {"@type": "Person", "name": "Muhammad Amjad Raza", "url": "https://amjad26.github.io/", "jobTitle": "Lecturer in Computer Science"}, "isPartOf": {"@type": "Course", "name": "Artificial Intelligence Lab", "url": "https://amjad26.github.io/ai/"}}</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/labs.css">
+<link rel="stylesheet" href="../assets/css/codelab.css">
+<link rel="stylesheet" href="../assets/css/genlab.css">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+</head>
+
+<body class="labs">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><svg class="logo" width="30" height="30" viewBox="0 0 512 509" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M129.5 491.5C126.8 488.9 126.2 484.4 128.2 481.8C128.9 481.0 135.6 475.1 143.0 468.8C158.0 456.0 161.6 452.0 165.8 443.4C170.2 434.6 171.3 428.9 171.4 416.3L171.5 405.0L113.0 405.0C80.8 405.0 51.6 404.6 48.1 404.0C34.8 402.1 23.7 394.0 18.2 382.2L15.5 376.5L15.5 235.5C15.5 101.0 15.6 94.3 17.3 90.0C21.7 79.3 31.2 70.7 41.9 67.6C46.0 66.4 52.0 66.0 65.2 66.0L83.0 66.0L83.0 52.2C83.0 32.1 86.1 25.1 98.1 18.5L103.5 15.5L189.4 15.2C286.6 14.9 282.0 14.6 290.8 22.5C298.6 29.6 300.4 34.6 300.8 51.8L301.2 66.0L383.0 66.0C460.3 66.0 465.2 66.1 470.9 67.9C478.6 70.3 485.8 75.6 490.3 82.2C497.5 92.8 497.1 83.1 496.8 237.6L496.5 376.5L493.3 383.0C491.6 386.6 488.6 391.0 486.7 392.9L483.2 396.2L484.8 399.9C485.7 402.0 486.4 406.5 486.4 410.5C486.5 419.7 483.5 426.5 476.9 432.4C471.0 437.7 464.8 440.0 456.4 440.0C445.9 440.0 440.4 436.3 425.2 419.2L412.5 404.8L376.5 404.9L340.5 404.9L340.2 412.1C340.0 416.1 340.4 422.4 341.0 426.2C343.6 443.4 349.0 451.6 368.3 468.2C376.1 474.9 383.1 481.0 383.8 481.9C385.8 484.3 385.2 488.9 382.5 491.5L380.1 494.0L256.0 494.0L131.9 494.0L129.5 491.5ZM356.0 478.5C356.0 478.2 352.4 474.6 348.0 470.4C331.7 454.8 325.0 438.5 325.0 414.3C325.0 409.1 324.6 405.0 324.0 404.8C323.5 404.6 292.4 404.6 255.0 404.8L187.0 405.0L187.0 414.3C187.0 438.4 180.4 454.6 164.2 470.1C159.7 474.5 156.0 478.3 156.0 478.5C156.0 478.8 201.0 479.0 256.0 479.0C311.0 479.0 356.0 478.8 356.0 478.5ZM464.8 423.0C471.2 419.1 473.4 409.6 469.5 403.4C468.7 402.2 453.9 388.8 436.5 373.5L405.0 345.8L398.6 352.1L392.3 358.5L419.5 389.5C434.5 406.6 448.2 421.5 450.0 422.8C454.2 425.6 460.3 425.7 464.8 423.0ZM398.0 388.5C398.0 387.7 379.8 367.0 379.1 367.0C378.9 367.0 375.8 368.2 372.2 369.6C350.2 378.4 324.6 376.2 303.5 363.8C299.7 361.5 293.0 356.1 288.6 351.8L280.8 344.0L165.0 344.0L49.1 344.0L47.1 341.4C45.0 338.7 45.0 338.6 45.0 219.8L45.0 100.9L47.5 98.5C49.9 96.0 50.2 96.0 66.5 96.0L83.0 96.0L83.0 88.5L83.0 81.0L66.4 81.0C56.2 81.0 48.1 81.5 45.6 82.2C40.2 83.8 32.8 91.2 31.2 96.6C29.7 101.9 29.4 367.5 31.0 372.9C32.6 378.7 36.9 383.8 42.3 386.5L47.4 389.0L222.7 389.0C319.1 389.0 398.0 388.8 398.0 388.5ZM477.8 379.5C479.1 377.7 480.5 374.8 481.0 372.9C482.6 367.5 482.3 101.8 480.8 96.6C479.2 91.2 471.8 83.8 466.4 82.2C463.3 81.3 442.3 81.0 381.6 81.0L301.0 81.0L301.0 88.5L301.0 96.0L381.5 96.0L462.1 96.0L464.5 98.5L467.0 100.9L467.0 219.8C467.0 338.3 467.0 338.7 464.9 341.3L462.9 344.0L444.7 344.2L426.5 344.5L449.5 364.6C474.4 386.5 473.4 386.0 477.8 379.5ZM238.6 372.9C235.3 370.3 235.0 365.0 238.0 362.0C239.8 360.2 241.3 360.0 256.0 360.0C270.7 360.0 272.2 360.2 274.0 362.0C275.2 363.2 276.0 365.3 276.0 367.2C276.0 374.1 273.5 375.0 255.7 375.0C242.6 375.0 241.0 374.8 238.6 372.9ZM356.5 358.5C377.4 354.1 395.6 338.2 402.7 317.8C406.2 308.1 407.0 292.4 404.6 283.0C399.6 263.6 387.3 248.6 369.7 240.5C360.6 236.3 354.1 235.0 343.2 235.0C326.2 235.0 312.3 240.8 299.9 253.0C281.0 271.6 275.9 299.3 286.8 323.1C299.0 349.7 328.0 364.5 356.5 358.5ZM336.0 345.3C328.0 344.1 314.2 337.2 309.7 332.2C305.0 327.0 307.9 319.0 314.5 319.0C316.9 319.0 319.1 320.1 322.6 323.0C330.3 329.3 340.3 331.9 349.6 330.0C356.6 328.5 360.1 326.9 365.7 322.4C370.5 318.5 375.0 318.0 378.0 321.0C381.0 324.0 380.6 328.4 376.8 332.5C367.7 342.2 350.4 347.6 336.0 345.3ZM272.0 328.2C272.0 327.8 271.1 325.0 270.1 321.9C266.9 312.9 265.7 303.4 266.3 292.5C268.3 258.8 291.7 230.4 324.5 221.9C334.7 219.3 351.5 219.1 361.5 221.5C389.8 228.3 411.7 249.9 419.0 278.5C422.6 292.4 421.5 312.7 416.5 324.6C415.7 326.6 415.0 328.4 415.0 328.6C415.0 328.8 423.3 329.0 433.5 329.0L452.0 329.0L452.0 220.0L452.0 111.0L376.5 111.0L301.1 111.0L300.8 161.3C300.5 218.0 300.9 215.0 292.5 223.9C289.3 227.4 286.1 229.6 282.4 231.0C277.1 233.0 274.9 233.0 191.6 233.0C94.3 233.0 100.4 233.5 91.4 224.6C82.8 216.0 83.0 217.2 83.0 160.3L83.0 111.0L71.5 111.0L60.0 111.0L60.0 220.0L60.0 329.0L166.0 329.0C224.3 329.0 272.0 328.6 272.0 328.2ZM85.5 300.5C82.4 297.5 82.2 292.8 85.0 290.0C87.0 288.0 88.3 288.0 163.4 288.0L239.9 288.0L241.9 290.6C245.3 294.9 244.5 299.2 239.9 301.5C237.5 302.8 226.0 303.0 162.5 303.0L87.9 303.0L85.5 300.5ZM88.0 268.7C83.9 267.3 82.1 263.5 83.6 259.3C85.4 254.1 86.2 254.0 130.2 254.2C170.7 254.5 171.0 254.5 173.1 256.7C176.0 259.6 176.0 264.4 173.1 267.3C171.0 269.5 170.7 269.5 131.2 269.7C102.5 269.8 90.5 269.6 88.0 268.7ZM277.9 216.2C279.8 215.3 282.3 213.2 283.4 211.7C285.5 208.9 285.5 208.2 285.5 125.2C285.5 33.6 285.7 37.1 279.6 32.7L276.5 30.5L194.0 30.2C139.5 30.0 110.3 30.2 108.0 30.9C106.0 31.5 103.1 33.3 101.5 35.0L98.5 38.1L98.2 123.2C98.0 207.0 98.0 208.3 100.0 211.5C104.2 218.3 99.6 218.0 191.5 218.0C268.6 218.0 274.7 217.9 277.9 216.2ZM319.0 205.0C317.9 203.9 316.8 202.0 316.5 200.8C316.2 199.5 316.0 183.1 316.2 164.4C316.5 132.4 316.6 130.1 318.4 128.1C321.0 125.2 327.0 125.2 329.6 128.1C331.4 130.1 331.5 132.4 331.8 161.1L332.1 192.0L381.1 192.0L430.1 192.0L432.5 194.5C433.9 195.8 435.0 198.1 435.0 199.5C435.0 200.9 433.9 203.2 432.5 204.5L430.1 207.0L375.5 207.0C322.6 207.0 320.9 206.9 319.0 205.0ZM146.5 200.5C144.3 198.3 144.0 197.3 144.0 190.1L144.0 182.1L139.0 177.0L133.9 172.0L126.1 172.0C116.6 172.0 113.0 170.0 113.0 164.6C113.0 159.4 116.3 157.0 123.8 157.0L130.0 157.0L130.0 151.0L130.0 145.0L123.7 145.0C118.4 145.0 117.0 144.6 115.2 142.7C112.3 139.6 112.3 135.0 115.3 132.2C117.2 130.4 118.8 130.0 123.8 130.0L130.0 130.0L130.0 124.0L130.0 118.0L123.7 118.0C118.4 118.0 117.0 117.6 115.2 115.7C112.3 112.6 112.4 108.5 115.5 105.5C117.5 103.4 118.9 103.0 124.0 103.0L130.0 103.0L130.0 97.0L130.0 91.0L123.5 91.0C118.3 91.0 116.6 90.6 115.0 89.0C112.5 86.5 112.4 81.9 114.9 78.9C116.6 76.8 117.8 76.5 125.6 76.1L134.3 75.8L139.2 70.9L144.0 66.1L144.0 58.0C144.0 50.7 144.3 49.7 146.5 47.5C147.8 46.1 150.1 45.0 151.5 45.0C152.9 45.0 155.2 46.1 156.5 47.5C158.7 49.6 159.0 50.8 159.0 56.5L159.0 63.1L164.8 62.8L170.5 62.5L170.8 55.8C171.1 49.9 171.4 48.8 173.8 47.0C175.7 45.4 177.3 45.0 179.5 45.4C184.3 46.4 186.0 49.3 186.0 56.7L186.0 63.1L191.8 62.8L197.5 62.5L197.8 55.8C198.1 49.9 198.4 48.8 200.7 47.0C203.6 44.7 204.9 44.6 208.3 46.1C211.6 47.6 213.0 51.0 213.0 57.6L213.0 63.1L218.8 62.8L224.5 62.5L224.8 55.8C225.1 49.9 225.4 48.8 227.7 47.0C231.2 44.3 233.6 44.5 237.1 47.9C239.8 50.7 240.0 51.3 240.0 58.8L240.0 66.7L244.6 71.4L249.3 76.0L257.2 76.0C264.7 76.0 265.3 76.2 268.2 79.0C270.6 81.5 271.1 82.6 270.5 84.8C269.3 89.7 267.3 90.9 260.1 91.2L253.5 91.5L253.2 97.2L252.9 103.0L258.4 103.0C265.2 103.0 268.5 104.4 270.0 107.9C271.3 111.2 270.0 115.4 267.1 116.9C266.0 117.5 262.4 118.0 259.1 118.0L253.0 118.0L253.0 124.0L253.0 130.0L259.1 130.0C266.3 130.0 268.3 130.9 269.9 134.9C270.9 137.3 270.9 138.3 269.6 140.8C267.7 144.5 266.4 145.0 258.9 145.0L253.0 145.0L253.0 151.0L253.0 157.0L259.1 157.0C266.3 157.0 268.3 157.9 269.9 161.9C270.9 164.2 270.9 165.3 269.9 167.2C267.8 171.2 265.9 171.9 257.3 172.0L249.1 172.0L244.6 176.8C240.1 181.5 240.0 181.5 240.0 188.8C240.0 193.2 239.4 197.2 238.5 198.9C236.1 203.6 231.7 204.3 227.5 200.7C225.1 198.7 224.8 197.6 224.7 192.0L224.5 185.5L218.8 185.2L213.0 184.9L213.0 190.5C213.0 201.4 207.3 206.2 200.7 201.0C198.4 199.2 198.1 198.1 197.8 192.2L197.5 185.5L191.8 185.2L186.0 184.9L186.0 191.5C186.0 197.2 185.7 198.4 183.5 200.5C180.6 203.5 177.1 203.7 173.7 201.0C171.4 199.2 171.1 198.1 170.8 192.2L170.5 185.5L165.0 185.5L159.5 185.5L159.0 192.3C158.6 198.0 158.1 199.5 156.1 201.1C152.9 203.7 149.4 203.5 146.5 200.5ZM346.3 176.2C343.4 175.8 341.0 172.3 341.0 168.6C341.0 166.3 342.9 163.8 350.2 156.4C358.3 148.1 359.8 147.0 362.9 147.0C365.7 147.0 367.3 147.9 370.7 151.2L375.0 155.4L382.8 147.7C388.9 141.6 391.3 139.9 393.6 139.8C396.6 139.7 402.0 142.5 402.0 144.1C402.0 146.3 404.8 144.5 411.1 138.5C416.2 133.6 418.5 132.0 420.7 132.0C426.8 132.0 430.3 137.5 427.6 142.8C426.8 144.3 421.9 149.7 416.7 154.8C405.7 165.5 403.6 166.2 397.5 160.8L393.9 157.7L386.2 165.3C379.6 171.9 378.0 173.0 375.0 173.0C372.3 173.0 370.7 172.1 367.5 169.0L363.4 164.9L357.8 170.3C352.1 175.8 350.2 176.8 346.3 176.2ZM231.6 168.1C237.8 164.3 238.0 163.0 238.0 124.0C238.0 84.9 237.9 83.9 231.5 80.0C228.4 78.1 226.6 78.0 191.9 78.0C141.4 78.0 145.6 74.3 145.3 119.5C144.9 160.0 145.1 161.3 150.0 166.2L153.8 170.0L191.1 170.0C225.9 170.0 228.7 169.9 231.6 168.1ZM162.9 153.1C160.5 151.2 160.5 151.0 160.2 127.4C159.8 101.4 160.1 97.9 163.1 94.9C164.9 93.1 166.6 93.0 191.5 93.0L218.1 93.0L220.5 95.5L223.0 97.9L223.0 123.8C223.0 148.5 222.9 149.9 220.9 152.4L218.9 155.0L192.0 155.0C167.1 155.0 165.1 154.9 162.9 153.1ZM208.0 124.0L208.0 108.0L192.0 108.0L176.0 108.0L176.0 124.0L176.0 140.0L192.0 140.0L208.0 140.0L208.0 124.0Z"/></svg><span>Amjad Raza</span> <small>Artificial Intelligence Labs</small></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../#research">Research</a>
+      <a href="../#experience">Experience</a>
+      <a href="../#collab">Teaching</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+    <div class="labsmenu "><button type="button" class="lm-btn" aria-expanded="false" aria-haspopup="true"><svg class="lm-grid" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" opacity=".55"/></svg>Labs<svg class="lm-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="lm-panel" role="menu"><div class="lm-head"><span class="lm-title">Lab manuals</span><span class="lm-count">18 subjects · 297 labs</span></div><div class="lm-grid2"><a class="lm-item" role="menuitem" href="../ai/" title="Artificial Intelligence Labs: Python, search, games, genetic algorithms, machine learning, neural networks, NLP, vision, LLM apps and RAG" aria-current="page"><span class="lm-ic" style="--c1:#7c3aed;--c2:#06b6d4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2L19 19M5 19l2.8-2.8M16.2 7.8L19 5"/></svg></span><span class="lm-txt"><b>Artificial Intelligence</b><small>16 labs<span class="lm-sub"> · search, ML, LLMs, RAG</span></small></span></a><a class="lm-item" role="menuitem" href="../adbms/" title="Advanced Database Management Systems Labs: MongoDB data models, transactions, aggregation, indexing, security, replication and NoSQL"><span class="lm-ic" style="--c1:#13aa52;--c2:#0b6e4f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c3 3.5 4.5 7 4.5 10.5S15 19 12 22c-3-3-4.5-6-4.5-9.5S9 5.5 12 2z"/><path d="M12 2v20"/></svg></span><span class="lm-txt"><b>Advanced Databases</b><small>16 labs<span class="lm-sub"> · MongoDB, NoSQL, tuning</span></small></span></a><a class="lm-item" role="menuitem" href="../mad/" title="Mobile Application Development Labs: Flutter and Dart widgets, layouts, gestures, state, animation, platform code, REST APIs, SQLite, testing and deployment"><span class="lm-ic" style="--c1:#13b9fd;--c2:#02569b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 18.5h3"/><path d="M9 7l3-2 3 2v4l-3 2-3-2z"/></svg></span><span class="lm-txt"><b>Mobile App Development</b><small>15 labs<span class="lm-sub"> · Flutter, Dart, Android, iOS</span></small></span></a><a class="lm-item" role="menuitem" href="../hci/" title="Human Computer Interaction Labs: usability metrics, SUS, Nielsen's heuristics, sensors and user-centred design"><span class="lm-ic" style="--c1:#f76707;--c2:#d6336c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M9 10l2 2 4-4"/></svg></span><span class="lm-txt"><b>Human Computer Interaction</b><small>12 labs<span class="lm-sub"> · usability, heuristics, UCD</span></small></span></a><a class="lm-item" role="menuitem" href="../dld/" title="Digital Logic Design Labs: gates, code converters, adders, decoders, multiplexers, latches and flip-flops with live circuits"><span class="lm-ic" style="--c1:#0f9d8a;--c2:#2a6fdb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h6a6 6 0 0 1 0 12H5z"/><path d="M1 9h4M1 15h4M17 12h6"/></svg></span><span class="lm-txt"><b>Digital Logic Design</b><small>15 labs<span class="lm-sub"> · gates to flip-flops</span></small></span></a><a class="lm-item" role="menuitem" href="../aict/" title="Applications of ICT Labs: Word, Excel and PowerPoint, AI chatbots and prompts, pseudo-code, Flowgorithm and first C++ programs"><span class="lm-ic" style="--c1:#2563eb;--c2:#f59e0b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M9 9v9M7 21h10"/></svg></span><span class="lm-txt"><b>Applications of ICT</b><small>16 labs<span class="lm-sub"> · Office, AI, flowcharts, C++</span></small></span></a><a class="lm-item" role="menuitem" href="../physics/" title="Applied Physics Labs: Kirchhoff's laws, diodes, transistors, logic gates, the CRO, vernier and screw gauge, ticker tape and pendulums"><span class="lm-ic" style="--c1:#e8590c;--c2:#1c7ed6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16"/><path d="M12 3l4.5 12"/><circle cx="17" cy="17.5" r="3"/><path d="M12 3v14" stroke-dasharray="2 2"/></svg></span><span class="lm-txt"><b>Applied Physics</b><small>15 labs<span class="lm-sub"> · circuits, electronics, mechanics</span></small></span></a><a class="lm-item" role="menuitem" href="../we/" title="Web Engineering Labs: HTML, CSS, responsive design, JavaScript, React, Firebase, Node.js and Express, with code you can edit and run in the page."><span class="lm-ic" style="--c1:#d9480f;--c2:#7048e8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8h20M9 12l-2.5 2.5L9 17M15 12l2.5 2.5L15 17"/></svg></span><span class="lm-txt"><b>Web Engineering</b><small>16 labs<span class="lm-sub"> · HTML to React and Node</span></small></span></a><a class="lm-item" role="menuitem" href="../cn/" title="Computer Networks Labs: cables, VLANs, spanning tree, static routes, RIP, OSPF, EIGRP, frame relay, ACLs and NAT, each with a network you can edit and watch."><span class="lm-ic" style="--c1:#0e8a7c;--c2:#1f86c8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-3h14v3"/></svg></span><span class="lm-txt"><b>Computer Networks</b><small>14 labs<span class="lm-sub"> · Packet Tracer</span></small></span></a><a class="lm-item" role="menuitem" href="../sna/" title="Systems and Network Administration Labs: Red Hat Linux servers: RPM, GRUB, Samba, DHCP, DNS, NFS, a Squid proxy, mail, FTP, Apache, users and sudo, checked on a real server."><span class="lm-ic" style="--c1:#1d5f8f;--c2:#2bb3a0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg></span><span class="lm-txt"><b>Network Administration</b><small>16 labs<span class="lm-sub"> · Red Hat Linux</span></small></span></a><a class="lm-item" role="menuitem" href="../coal/" title="Computer Organization & Assembly Language Labs: 8086 programming in EMU8086, from registers and flags to strings, procedures, INT 10h and INT 16h, with an 8086 simulator in the page"><span class="lm-ic" style="--c1:#5b3fa8;--c2:#d0743c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/><path d="M9.5 10h5v4h-5z"/></svg></span><span class="lm-txt"><b>Assembly Language</b><small>27 labs<span class="lm-sub"> · 8086 with EMU8086</span></small></span></a><a class="lm-item" role="menuitem" href="../os/" title="Operating Systems Labs: Linux commands, gcc and gdb, fork and exec, links and file I/O, pipes, signals, threads, semaphores, sockets and message queues, with real Ubuntu output."><span class="lm-ic" style="--c1:#3d4a5c;--c2:#4f9d6f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="m7 9 2.5 2L7 13M12 13h4M9 20h6M12 16.5V20"/></svg></span><span class="lm-txt"><b>Operating Systems</b><small>17 labs<span class="lm-sub"> · C and Bash</span></small></span></a><a class="lm-item" role="menuitem" href="../dba/" title="Database Administration Labs: Oracle and SQL*Plus: relational algebra, normalization, ER diagrams, scripts, reports, subqueries and the data dictionary."><span class="lm-ic" style="--c1:#b4442f;--c2:#d98a2b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5"/><path d="m15 15 2.5 2.5L15 20M19 20h2"/></svg></span><span class="lm-txt"><b>Database Administration</b><small>19 labs<span class="lm-sub"> · Oracle SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dbs/" title="Database Systems Labs: SQL Server: tables, keys, queries, grouping, ER diagrams, joins, the semester project and MongoDB, with a SQL playground and a MongoDB shell."><span class="lm-ic" style="--c1:#0d8f6f;--c2:#2f9bd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></svg></span><span class="lm-txt"><b>Database Systems</b><small>23 labs<span class="lm-sub"> · T-SQL and MongoDB</span></small></span></a><a class="lm-item" role="menuitem" href="../dsa/" title="Data Structures and Algorithms Labs: Sorting, linked lists, stacks, queues, trees and graphs in Java, C++ and Python, animated step by step."><span class="lm-ic" style="--c1:#2f6fd6;--c2:#7b5cd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="13" width="3.5" height="7" rx="1"/><rect x="10.25" y="8" width="3.5" height="12" rx="1"/><rect x="16.5" y="4" width="3.5" height="16" rx="1"/></svg></span><span class="lm-txt"><b>Data Structures & Algorithms</b><small>16 labs<span class="lm-sub"> · Java, C++, Python</span></small></span></a><a class="lm-item" role="menuitem" href="../pf/" title="Programming Fundamentals Labs: your first C++ programs: Dev C++, cout and cin, if-else, switch, loops, functions, arrays, pointers, strings, structures and files."><span class="lm-ic" style="--c1:#d97a1e;--c2:#e0b13c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m15 15 3 3-3 3"/></svg></span><span class="lm-txt"><b>Programming Fundamentals</b><small>15 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../oop/" title="Object Oriented Programming Labs: classes, inheritance, polymorphism, templates, exceptions, files and the STL in C++, traced line by line."><span class="lm-ic" style="--c1:#0e8a7c;--c2:#3b82c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7 3.5 12 8 17M16 7l4.5 5-4.5 5M13.5 5l-3 14"/></svg></span><span class="lm-txt"><b>Object Oriented Programming</b><small>15 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../labs/" title="Information Security Labs: Ciphers, DES, RSA, Diffie–Hellman, Wireshark, firewalls and media encryption."><span class="lm-ic" style="--c1:#6a4cc2;--c2:#c2559a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="lm-txt"><b>Information Security</b><small>14 labs<span class="lm-sub"> · Python</span></small></span></a></div><p class="lm-more"><span aria-hidden="true">✦</span> More subjects on the way</p></div></div>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Switch theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<div class="lab-head">
+  <div class="wrap">
+    <span class="eyebrow"><a href="./">Artificial Intelligence Labs</a> · Python for AI · Lab 02</span>
+    <h1>Python Data Structures, NumPy, Pandas and Matplotlib</h1>
+    <p class="summary">Use lists, tuples, dictionaries and functions, then the three libraries every AI project needs: NumPy for arrays, Pandas for tables and Matplotlib for plots.</p>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (13)</a><a href="#viva">Questions</a></nav>
+  </div>
+</div>
+<div class="wrap lab-layout">
+  <nav class="toc" aria-label="On this page"><ol>
+<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#ideas">The ideas</a></li>
+<li><a href="#task-1">Lists, tuples, dictionaries and functions</a></li>
+<li><a href="#task-2">Exercises 1 to 3: input, reassignment and fixing errors</a></li>
+<li><a href="#task-3">NumPy arrays: attributes, creation, reshape and flatten</a></li>
+<li><a href="#task-4">NumPy indexing, operations, ufuncs and sorting</a></li>
+<li><a href="#task-5">Matplotlib: histogram and scatter plot</a></li>
+<li><a href="#task-6">Bar chart of programming language popularity</a></li>
+<li><a href="#task-7">Scatter plot of balls with different sizes</a></li>
+<li><a href="#task-8">Pandas: change a Series to numeric and delete data</a></li>
+<li><a href="#task-9">Pandas: load, inspect, clean and summarise car data</a></li>
+<li><a href="#task-10">Pandas and Matplotlib: stage-discharge curve and time series</a></li>
+<li><a href="#task-11">NumPy linear algebra, part 1 (exercises 1 to 7)</a></li>
+<li><a href="#task-12">NumPy linear algebra, part 2 (exercises 8 to 19)</a></li>
+<li><a href="#task-13">NumPy for AI: random data, statistics and speed compared with lists</a></li>
+<li><a href="#home-task">Home task</a></li>
+<li><a href="#viva">Viva questions</a></li>
+  </ol></nav>
+  <div class="lab-main oop-main">
+<section id="overview">
+  <h2>What this lab covers</h2>
+  <p>Almost every AI program loads data into a table, turns it into arrays of numbers, does maths on those arrays and plots the result. This lab teaches those four steps. It starts with Python's own data structures and functions, then NumPy, Pandas and Matplotlib.</p><p><b>Aim of the lab:</b> Use Python lists, tuples, dictionaries and functions, and use NumPy, Pandas and Matplotlib to compute with arrays, clean and analyse data and draw charts.</p><p><b>You need:</b> Python 3 with NumPy, Pandas and Matplotlib (Anaconda has them all). Every block here has a Run button.</p>
+  <div class="chips" style="margin-top:1rem"><span>Lists and dictionaries</span><span>NumPy arrays</span><span>Pandas DataFrame</span><span>Matplotlib plots</span></div>
+  <p class="sol-note" style="margin-top:1.25rem">Python that uses only the standard library, NumPy or Pandas was run on this site and its real output is shown. Code that needs scikit-learn, Matplotlib, SciPy, NetworkX, OpenCV or NLTK has a Run button and runs in your browser. Code that needs TensorFlow, PyTorch, Transformers, Ollama or a GPU is given in full with a clearly labelled description of what you should see, never a made-up run.</p>
+  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual says "All the examples discussed below will not run on an online IDE". That was true years ago; today NumPy, Pandas and Matplotlib run in Google Colab and even in your browser, as the Run buttons on this page show.</p></div>
+  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's Windows install advice (download pre-built NumPy from an unofficial site) is out of date. Use <code>conda install numpy</code> or <code>pip install numpy</code>; both work on Windows.</p></div>
+</section>
+<section id="ideas">
+  <h2>The ideas</h2>
+<div class="we-concept"><h3>Four ways to hold data</h3><p>A <b>list</b> <code>[1, 2, 3]</code> is ordered and changeable. A <b>tuple</b> <code>(10, 20)</code> is ordered but fixed. A <b>dictionary</b> <code>{"name": "Ali"}</code> finds values by key. A <b>set</b> <code>{1, 2}</code> keeps unique items. A <b>function</b> (<code>def</code>) wraps a task so it can be reused with different inputs.</p></div>
+<div class="we-concept"><h3>Why NumPy</h3><p>A NumPy <code>ndarray</code> holds numbers of one type in one block of memory. Arithmetic on it is elementwise (<code>a * 2</code> doubles every element) and runs in compiled code. Arrays have axes: a table is 2-D with axis 0 going down the rows and axis 1 going across the columns. <b>Broadcasting</b> lets an array combine with a smaller one, for example adding one row to every row of a table.</p><div class="codeblock" data-name="broadcast.py" data-run="python"><pre><code class="language-python">import numpy as np
+table = np.array([[1, 2, 3], [4, 5, 6]])
+print(table + np.array([10, 20, 30]))   # the row is added to each row
+print(table.sum(axis=0), table.sum(axis=1))</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">[[11 22 33]
+ [14 25 36]]
+[5 7 9] [ 6 15]</pre></div>
+<div class="we-concept"><h3>Pandas and Matplotlib</h3><p>Pandas gives you the <b>DataFrame</b>, a table with named columns, and the <b>Series</b>, one column. You load a CSV with <code>read_csv</code>, look at it with <code>head</code>, <code>info</code> and <code>describe</code>, fix missing values with <code>fillna</code> or <code>dropna</code>, and summarise with <code>groupby</code>. Matplotlib's <code>pyplot</code> draws the result: <code>plot</code> for lines, <code>scatter</code> for points, <code>bar</code> for categories and <code>hist</code> for distributions. Always add axis labels and a title.</p></div>
+</section>
+<section id="task-1" class="task">
+  <h2>Task 1: Lists, tuples, dictionaries and functions</h2>
+  <div class="stmt"><p>Write programs that access, add and remove list items, use a tuple and a dictionary, and define functions: one that adds two numbers, one that returns two values (<code>add_sub</code>) and <code>multiplybytwo</code>. Execute each program, change the values and note how the output changes.</p></div>
+  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's "Using a function" example shows only <code>return a,b</code> and the call, without the function header. The full <code>add_sub</code> function is given above.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="structures.py" data-run="python"><pre><code class="language-python">names = [&quot;John&quot;, &quot;Alice&quot;, &quot;Sarah&quot;, &quot;George&quot;]
+print(names[2])            # Sarah
+names.append(&quot;Simon&quot;)
+print(names[-1])           # Simon
+names = [&quot;John&quot;, &quot;Sarah&quot;, &quot;Alice&quot;, &quot;John&quot;]
+names.remove(&quot;John&quot;)       # removes only the first John
+print(names)
+
+numbers = [1, 2, 3, 4, 5]
+numbers.append(6)
+print(&quot;List after appending:&quot;, numbers)
+print(&quot;First element:&quot;, numbers[0])
+
+coordinates = (10, 20)
+print(&quot;X-coordinate:&quot;, coordinates[0])
+
+student = {&quot;name&quot;: &quot;Ahmed&quot;, &quot;age&quot;: 22, &quot;major&quot;: &quot;CS&quot;}
+print(&quot;Student Name:&quot;, student[&quot;name&quot;])
+student[&quot;age&quot;] = 23
+print(&quot;Updated Dictionary:&quot;, student)
+
+def add(a, b):
+    return a + b
+print(&quot;Sum:&quot;, add(5, 10))
+
+def add_sub(a, b):
+    return a + b, a - b    # a tuple of two values
+result1, result2 = add_sub(5, 10)
+print(result1, result2)
+
+def multiplybytwo(x):
+    return x * 2
+a = multiplybytwo(70)
+print(a)</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Sarah
+Simon
+[&#x27;Sarah&#x27;, &#x27;Alice&#x27;, &#x27;John&#x27;]
+List after appending: [1, 2, 3, 4, 5, 6]
+First element: 1
+X-coordinate: 10
+Student Name: Ahmed
+Updated Dictionary: {&#x27;name&#x27;: &#x27;Ahmed&#x27;, &#x27;age&#x27;: 23, &#x27;major&#x27;: &#x27;CS&#x27;}
+Sum: 15
+15 -5
+140</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>Lists are changeable, so <code>append</code> and <code>remove</code> work in place; <code>remove</code> deletes only the first matching item. A tuple is read with an index but cannot be changed. A dictionary is read and updated by key. A function that returns <code>a + b, a - b</code> really returns one tuple, which is unpacked into two variables.</p></div></details>
+  <div class="we-try"><b class="lbl">Try it yourself</b><ol><li>What happens if you call <code>names.remove("Zara")</code>?</li><li>Try <code>coordinates[0] = 5</code>. What happens?</li></ol></div>
+  <details class="sol"><summary>Show the answers</summary><ol class="answers"><li><p><b>What happens if you call <code>names.remove("Zara")</code>?</b></p><p>ValueError: list.remove(x): x not in list.</p></li><li><p><b>Try <code>coordinates[0] = 5</code>. What happens?</b></p><p>TypeError: 'tuple' object does not support item assignment, because tuples are immutable.</p></li></ol></details>
+</section>
+<section id="task-2" class="task">
+  <h2>Task 2: Exercises 1 to 3: input, reassignment and fixing errors</h2>
+  <div class="stmt"><p><b>Exercise 1.</b> Ask the user for their name and age, store them in two variables and print them. <b>Exercise 2.</b> Assign a new value to a variable that already exists and print it before and after. <b>Exercise 3.</b> Find and fix the errors in this program:</p><div class="codeblock" data-name="buggy.py"><pre><code class="language-python">hourly_wage = input(&quot;Please enter your hourly wage: &#x27;)
+prnt(&quot;Hourly wage: &quot;)
+print(hourlyw age)
+print(&quot;Hours worked: &quot;)
+print(hours_worked)
+hours_worked = input(&quot;How many hours did you work this week? &quot;)</code></pre></div></div>
+  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's "solution" to Exercise 3 still contains the error <code>print(hourly_w age)</code> (a space in the name). The corrected line is <code>print(hourly_wage)</code>.</p></div>
+  <details class="sol"><summary>Show the solution</summary><p><b>Exercise 1</b> (run with the inputs Sara and 20):</p><div class="codeblock" data-name="ex1.py" data-run="python"><pre><code class="language-python">name = input(&quot;Please enter your name: &quot;)
+age = input(&quot;Please enter your age: &quot;)
+print(name)
+print(age)</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Please enter your name: Sara
+Please enter your age: 20
+Sara
+20</pre><p><b>Exercise 2:</b></p><div class="codeblock" data-name="ex2.py" data-run="python"><pre><code class="language-python">x = 5
+print(x)    # 5: the old value
+x = 7
+print(x)    # 7: the name now refers to the new value</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">5
+7</pre><p><b>Exercise 3.</b> There are five errors: mismatched quotes on line 1, <code>prnt</code> instead of <code>print</code>, a space inside the name <code>hourly_wage</code>, <code>hours_worked</code> used before it is assigned, and (a logic point) nothing is calculated. The corrected program also works out the weekly pay. Run with 450 and 38:</p><div class="codeblock" data-name="ex3.py" data-run="python"><pre><code class="language-python">hourly_wage = float(input(&quot;Please enter your hourly wage: &quot;))
+hours_worked = float(input(&quot;How many hours did you work this week? &quot;))
+print(&quot;Hourly wage:&quot;, hourly_wage)
+print(&quot;Hours worked:&quot;, hours_worked)
+print(&quot;Weekly pay:&quot;, hourly_wage * hours_worked)</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Please enter your hourly wage: 450
+How many hours did you work this week? 38
+Hourly wage: 450.0
+Hours worked: 38.0
+Weekly pay: 17100.0</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>Python reads the program from top to bottom, so a variable must be assigned before the line that uses it, and a name can never contain a space. <code>input()</code> returns text, so it is converted with <code>float()</code> before the multiplication.</p></div></details>
+  <div class="we-try"><b class="lbl">Try it yourself</b><ol><li>In Exercise 1, how would you print the age next year?</li></ol></div>
+  <details class="sol"><summary>Show the answers</summary><ol class="answers"><li><p><b>In Exercise 1, how would you print the age next year?</b></p><code>print(int(age) + 1)</code>. Without <code>int()</code> you get a TypeError, because age is a string.</li></ol></details>
+</section>
+<section id="task-3" class="task">
+  <h2>Task 3: NumPy arrays: attributes, creation, reshape and flatten</h2>
+  <div class="stmt"><p>Create a NumPy array and print its type, number of dimensions, shape, size and element type. Then create arrays from a list and a tuple, with zeros, with a constant complex value, with random values, with <code>arange</code> and <code>linspace</code>; reshape a 3x4 array to 2x2x3 and flatten a 2x3 array.</p></div>
+  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual prints "Fattened array"; it is a flattened array. Its code also runs words together (<code>importnumpy as np</code>), which is a syntax error.</p></div>
+  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's output was made with an old NumPy that printed floats as <code>1.</code> with spaces. Current NumPy prints <code>[[1. 2. 4.]</code>, as shown above. The values are the same.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="numpy_create.py" data-run="python"><pre><code class="language-python">import numpy as np
+
+arr = np.array([[1, 2, 3], [4, 2, 5]])
+print(&quot;Array is of type:&quot;, type(arr))
+print(&quot;No. of dimensions:&quot;, arr.ndim)
+print(&quot;Shape of array:&quot;, arr.shape)
+print(&quot;Size of array:&quot;, arr.size)
+print(&quot;Array stores elements of type:&quot;, arr.dtype)
+
+a = np.array([[1, 2, 4], [5, 8, 7]], dtype=&#x27;float&#x27;)
+print(&quot;\nArray created using passed list:\n&quot;, a)
+b = np.array((1, 3, 2))
+print(&quot;\nArray created using passed tuple:\n&quot;, b)
+c = np.zeros((3, 4))
+print(&quot;\nAn array initialized with all zeros:\n&quot;, c)
+d = np.full((3, 3), 6, dtype=&#x27;complex&#x27;)
+print(&quot;\nAn array initialized with all 6s. Array type is complex:\n&quot;, d)
+np.random.seed(0)
+e = np.random.random((2, 2))
+print(&quot;\nA random array:\n&quot;, e)
+f = np.arange(0, 30, 5)
+print(&quot;\nA sequential array with steps of 5:\n&quot;, f)
+g = np.linspace(0, 5, 10)
+print(&quot;\nA sequential array with 10 values between 0 and 5:\n&quot;, g)
+
+arr = np.array([[1, 2, 3, 4], [5, 2, 4, 2], [1, 2, 0, 1]])
+newarr = arr.reshape(2, 2, 3)
+print(&quot;\nOriginal array:\n&quot;, arr)
+print(&quot;Reshaped array:\n&quot;, newarr)
+arr = np.array([[1, 2, 3], [4, 5, 6]])
+print(&quot;\nOriginal array:\n&quot;, arr)
+print(&quot;Flattened array:\n&quot;, arr.flatten())</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Array is of type: &lt;class &#x27;numpy.ndarray&#x27;&gt;
+No. of dimensions: 2
+Shape of array: (2, 3)
+Size of array: 6
+Array stores elements of type: int64
+
+Array created using passed list:
+ [[1. 2. 4.]
+ [5. 8. 7.]]
+
+Array created using passed tuple:
+ [1 3 2]
+
+An array initialized with all zeros:
+ [[0. 0. 0. 0.]
+ [0. 0. 0. 0.]
+ [0. 0. 0. 0.]]
+
+An array initialized with all 6s. Array type is complex:
+ [[6.+0.j 6.+0.j 6.+0.j]
+ [6.+0.j 6.+0.j 6.+0.j]
+ [6.+0.j 6.+0.j 6.+0.j]]
+
+A random array:
+ [[0.5488135  0.71518937]
+ [0.60276338 0.54488318]]
+
+A sequential array with steps of 5:
+ [ 0  5 10 15 20 25]
+
+A sequential array with 10 values between 0 and 5:
+ [0.         0.55555556 1.11111111 1.66666667 2.22222222 2.77777778
+ 3.33333333 3.88888889 4.44444444 5.        ]
+
+Original array:
+ [[1 2 3 4]
+ [5 2 4 2]
+ [1 2 0 1]]
+Reshaped array:
+ [[[1 2 3]
+  [4 5 2]]
+
+ [[4 2 1]
+  [2 0 1]]]
+
+Original array:
+ [[1 2 3]
+ [4 5 6]]
+Flattened array:
+ [1 2 3 4 5 6]</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p><code>shape</code> gives the length along each axis and <code>size</code> is their product (2 x 3 = 6). <code>reshape</code> only rearranges the same 12 numbers, which is why 3x4 can become 2x2x3 (both have 12 elements). <code>linspace(0, 5, 10)</code> includes both ends, so the step is 5/9 = 0.5556. A seed is set before the random array so the run can be repeated; without it you get different numbers every time.</p></div></details>
+  <div class="we-try"><b class="lbl">Try it yourself</b><ol><li>What error do you get from <code>np.arange(12).reshape(5, 3)</code>?</li><li>Make a 3x3 identity matrix.</li></ol></div>
+  <details class="sol"><summary>Show the answers</summary><ol class="answers"><li><p><b>What error do you get from <code>np.arange(12).reshape(5, 3)</code>?</b></p><p>ValueError: cannot reshape array of size 12 into shape (5,3), because 5 x 3 = 15.</p></li><li><p><b>Make a 3x3 identity matrix.</b></p><code>np.eye(3)</code></li></ol></details>
+</section>
+<section id="task-4" class="task">
+  <h2>Task 4: NumPy indexing, operations, ufuncs and sorting</h2>
+  <div class="stmt"><p>Demonstrate slicing, integer array indexing and boolean indexing; operations on one array (+1, -3, x10, squaring, <code>*=</code>, transpose); unary operations (max, min, sum, cumsum with an axis); binary operations (sum, elementwise and matrix product); universal functions (sin, exp, sqrt); and sorting, including a structured array sorted by name and by year then CGPA.</p></div>
+  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>In the manual's unary example the line <code>print ("Sum of all array elements: arr.sum())</code> is missing a closing quote, so it is a syntax error. It should be <code>print("Sum of all array elements:", arr.sum())</code>.</p></div>
+  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>Structured arrays with <code>'S10'</code> store names as bytes, so current NumPy prints them as <code>b'Aakash'</code>. The manual's output shows them without the <code>b</code> prefix; use <code>'U10'</code> if you want plain text.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="numpy_ops.py" data-run="python"><pre><code class="language-python">import numpy as np
+
+arr = np.array([[-1, 2, 0, 4],
+                [4, -0.5, 6, 0],
+                [2.6, 0, 7, 8],
+                [3, -7, 4, 2.0]])
+print(&quot;First 2 rows, columns 0 and 2:\n&quot;, arr[:2, ::2])
+print(&quot;Elements at (0,3), (1,2), (2,1), (3,0):&quot;, arr[[0, 1, 2, 3], [3, 2, 1, 0]])
+print(&quot;Elements greater than 0:&quot;, arr[arr &gt; 0])
+
+a = np.array([1, 2, 5, 3])
+print(&quot;\nAdding 1:&quot;, a + 1, &quot;| Subtracting 3:&quot;, a - 3)
+print(&quot;Times 10:&quot;, a * 10, &quot;| Squared:&quot;, a ** 2)
+a *= 2
+print(&quot;Doubled in place:&quot;, a)
+m = np.array([[1, 2, 3], [3, 4, 5], [9, 6, 0]])
+print(&quot;Transpose:\n&quot;, m.T)
+
+arr = np.array([[1, 5, 6], [4, 7, 2], [3, 1, 9]])
+print(&quot;\nLargest element:&quot;, arr.max())
+print(&quot;Row-wise maximum:&quot;, arr.max(axis=1))
+print(&quot;Column-wise minimum:&quot;, arr.min(axis=0))
+print(&quot;Sum of all elements:&quot;, arr.sum())
+print(&quot;Cumulative sum along each row:\n&quot;, arr.cumsum(axis=1))
+
+a = np.array([[1, 2], [3, 4]]); b = np.array([[4, 3], [2, 1]])
+print(&quot;\nArray sum:\n&quot;, a + b)
+print(&quot;Elementwise product:\n&quot;, a * b)
+print(&quot;Matrix product:\n&quot;, a.dot(b))
+
+print(&quot;\nsin:&quot;, np.sin(np.array([0, np.pi / 2, np.pi])))
+x = np.array([0, 1, 2, 3])
+print(&quot;exp:&quot;, np.exp(x))
+print(&quot;sqrt:&quot;, np.sqrt(x))
+
+a = np.array([[1, 4, 2], [3, 4, 6], [0, -1, 5]])
+print(&quot;\nAll elements sorted:&quot;, np.sort(a, axis=None))
+print(&quot;Row-wise sorted:\n&quot;, np.sort(a, axis=1))
+print(&quot;Column-wise (mergesort):\n&quot;, np.sort(a, axis=0, kind=&#x27;mergesort&#x27;))
+dtypes = [(&#x27;name&#x27;, &#x27;S10&#x27;), (&#x27;grad_year&#x27;, int), (&#x27;cgpa&#x27;, float)]
+values = [(&#x27;Hrithik&#x27;, 2009, 8.5), (&#x27;Ajay&#x27;, 2008, 8.7), (&#x27;Pankaj&#x27;, 2008, 7.9), (&#x27;Aakash&#x27;, 2009, 9.0)]
+s = np.array(values, dtype=dtypes)
+print(&quot;Sorted by name:\n&quot;, np.sort(s, order=&#x27;name&#x27;))
+print(&quot;Sorted by year then cgpa:\n&quot;, np.sort(s, order=[&#x27;grad_year&#x27;, &#x27;cgpa&#x27;]))</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">First 2 rows, columns 0 and 2:
+ [[-1.  0.]
+ [ 4.  6.]]
+Elements at (0,3), (1,2), (2,1), (3,0): [4. 6. 0. 3.]
+Elements greater than 0: [2.  4.  4.  6.  2.6 7.  8.  3.  4.  2. ]
+
+Adding 1: [2 3 6 4] | Subtracting 3: [-2 -1  2  0]
+Times 10: [10 20 50 30] | Squared: [ 1  4 25  9]
+Doubled in place: [ 2  4 10  6]
+Transpose:
+ [[1 3 9]
+ [2 4 6]
+ [3 5 0]]
+
+Largest element: 9
+Row-wise maximum: [6 7 9]
+Column-wise minimum: [1 1 2]
+Sum of all elements: 38
+Cumulative sum along each row:
+ [[ 1  6 12]
+ [ 4 11 13]
+ [ 3  4 13]]
+
+Array sum:
+ [[5 5]
+ [5 5]]
+Elementwise product:
+ [[4 6]
+ [6 4]]
+Matrix product:
+ [[ 8  5]
+ [20 13]]
+
+sin: [0.0000000e+00 1.0000000e+00 1.2246468e-16]
+exp: [ 1.          2.71828183  7.3890561  20.08553692]
+sqrt: [0.         1.         1.41421356 1.73205081]
+
+All elements sorted: [-1  0  1  2  3  4  4  5  6]
+Row-wise sorted:
+ [[ 1  2  4]
+ [ 3  4  6]
+ [-1  0  5]]
+Column-wise (mergesort):
+ [[ 0 -1  2]
+ [ 1  4  5]
+ [ 3  4  6]]
+Sorted by name:
+ [(b&#x27;Aakash&#x27;, 2009, 9. ) (b&#x27;Ajay&#x27;, 2008, 8.7) (b&#x27;Hrithik&#x27;, 2009, 8.5)
+ (b&#x27;Pankaj&#x27;, 2008, 7.9)]
+Sorted by year then cgpa:
+ [(b&#x27;Pankaj&#x27;, 2008, 7.9) (b&#x27;Ajay&#x27;, 2008, 8.7) (b&#x27;Hrithik&#x27;, 2009, 8.5)
+ (b&#x27;Aakash&#x27;, 2009, 9. )]</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>A slice <code>[:2, ::2]</code> takes rows 0 and 1 and every second column. Integer indexing pairs the two lists position by position, giving the four elements (0,3), (1,2), (2,1), (3,0). <code>arr &gt; 0</code> is an array of True/False and using it as an index keeps only the True positions. <code>axis=1</code> works across each row and <code>axis=0</code> down each column. <code>*</code> multiplies matching elements, while <code>dot</code> is real matrix multiplication (row times column).</p></div></details>
+  <div class="we-try"><b class="lbl">Try it yourself</b><ol><li>Get the last column of a 2D array <code>m</code>.</li><li>How do you multiply two matrices with an operator?</li></ol></div>
+  <details class="sol"><summary>Show the answers</summary><ol class="answers"><li><p><b>Get the last column of a 2D array <code>m</code>.</b></p><code>m[:, -1]</code></li><li><p><b>How do you multiply two matrices with an operator?</b></p><code>a @ b</code>, which is the same as <code>a.dot(b)</code>.</li></ol></details>
+</section>
+<section id="task-5" class="task">
+  <h2>Task 5: Matplotlib: histogram and scatter plot</h2>
+  <div class="stmt"><p>Make an array <code>x</code> of random numbers from a standard normal distribution and plot its histogram. Then make two arrays <code>a</code> and <code>b</code> of 100 random numbers and draw a scatter plot. How can you stop the histogram from showing and let the program show only the scatter plot?</p></div>
+  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual refers to "the x array we just created" with <code>randn</code>, but the code that creates it is only in a screenshot. The line is <code>x = np.random.randn(1000)</code> (any size works).</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="plots.py" data-run="python"><pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.random.randn(1000)          # 1000 values from a standard normal distribution
+plt.hist(x, bins=30)
+plt.title(&quot;Histogram of x&quot;)
+plt.show()
+
+a = np.random.random(100)
+b = np.random.random(100)
+plt.scatter(a, b)
+plt.title(&quot;Scatter plot of a and b&quot;)
+plt.show()</code></pre></div><p class="sol-note">Press Run to see the output. The code runs in your browser (Python with the libraries it imports is loaded the first time).</p><p><b>Showing only the scatter plot.</b> Comment out (put <code>#</code> before) the three histogram lines <code>plt.hist</code>, <code>plt.title</code> and the first <code>plt.show()</code>. Another way is to keep the histogram code but call <code>plt.close()</code> instead of the first <code>plt.show()</code>, which throws the figure away without displaying it.</p><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p><code>randn</code> gives values that cluster around 0, so the histogram has the bell shape of the normal distribution. <code>random</code> gives values spread evenly between 0 and 1, so the scatter plot fills the unit square with no pattern. Each <code>plt.show()</code> displays the figures made so far, which is why the histogram appears first.</p></div></details>
+  <div class="we-try"><b class="lbl">Try it yourself</b><ol><li>Change <code>bins=30</code> to <code>bins=5</code> and to <code>bins=100</code>. What changes?</li></ol></div>
+  <details class="sol"><summary>Show the answers</summary><ol class="answers"><li><p><b>Change <code>bins=30</code> to <code>bins=5</code> and to <code>bins=100</code>. What changes?</b></p><p>With 5 bins the shape is coarse blocks; with 100 bins the bars are thin and the outline is noisy. The data is the same.</p></li></ol></details>
+</section>
+<section id="task-6" class="task">
+  <h2>Task 6: Bar chart of programming language popularity</h2>
+  <div class="stmt"><p>Display a bar chart of the popularity of programming languages. Languages: Java, Python, PHP, JavaScript, C#, C++. Popularity: 22.2, 17.6, 8.8, 8, 7.7, 6.7.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="bar_chart.py" data-run="python"><pre><code class="language-python">import matplotlib.pyplot as plt
+
+languages = [&quot;Java&quot;, &quot;Python&quot;, &quot;PHP&quot;, &quot;JavaScript&quot;, &quot;C#&quot;, &quot;C++&quot;]
+popularity = [22.2, 17.6, 8.8, 8, 7.7, 6.7]
+
+plt.bar(languages, popularity, color=&quot;tab:blue&quot;)
+plt.xlabel(&quot;Languages&quot;)
+plt.ylabel(&quot;Popularity (%)&quot;)
+plt.title(&quot;Popularity of Programming Languages&quot;)
+for i, v in enumerate(popularity):
+    plt.text(i, v + 0.3, str(v), ha=&quot;center&quot;)
+plt.grid(axis=&quot;y&quot;, linestyle=&quot;:&quot;, alpha=0.6)
+plt.show()</code></pre></div><p class="sol-note">Press Run to see the output. The code runs in your browser (Python with the libraries it imports is loaded the first time).</p><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p><code>plt.bar</code> takes the category names for the x axis and the heights. The loop writes each value just above its bar with <code>plt.text</code>, using the bar's position <code>i</code> as x. The tallest bar is Java (22.2), then Python (17.6).</p></div></details>
+  <div class="we-try"><b class="lbl">Try it yourself</b><ol><li>Make the bars horizontal.</li></ol></div>
+  <details class="sol"><summary>Show the answers</summary><ol class="answers"><li><p><b>Make the bars horizontal.</b></p><p>Use <code>plt.barh(languages, popularity)</code> and swap the axis labels.</p></li></ol></details>
+</section>
+<section id="task-7" class="task">
+  <h2>Task 7: Scatter plot of balls with different sizes</h2>
+  <div class="stmt"><p>Draw a scatter plot using random distributions to generate balls of different sizes.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="balls.py" data-run="python"><pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+np.random.seed(1)
+n = 50
+x = np.random.rand(n)
+y = np.random.rand(n)
+colors = np.random.rand(n)
+sizes = (30 * np.random.rand(n)) ** 2     # areas from 0 to 900 points squared
+
+plt.scatter(x, y, s=sizes, c=colors, alpha=0.5, cmap=&quot;viridis&quot;)
+plt.title(&quot;Balls of different sizes&quot;)
+plt.colorbar(label=&quot;random colour value&quot;)
+plt.show()</code></pre></div><p class="sol-note">Press Run to see the output. The code runs in your browser (Python with the libraries it imports is loaded the first time).</p><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>The <code>s</code> argument of <code>scatter</code> is the marker area, so random sizes give balls of different sizes, and <code>c</code> with a colour map gives each ball a colour. <code>alpha=0.5</code> makes them half transparent so overlapping balls stay visible.</p></div></details>
+</section>
+<section id="task-8" class="task">
+  <h2>Task 8: Pandas: change a Series to numeric and delete data</h2>
+  <div class="stmt"><p>Change the data type of a given Series to numeric. Sample Series: <code>100, 200, python, 300.12, 400</code>. Then delete data from a DataFrame: a column, a row by label and the rows that match a condition.</p></div>
+  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's text is cut off here: "Write a pandas program to delete Data" and the sample Series is missing. The sample used above is the standard one for this exercise, and the delete part shows the three common ways to delete data from a DataFrame.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="pandas_series.py" data-run="python"><pre><code class="language-python">import pandas as pd
+
+s = pd.Series([&quot;100&quot;, &quot;200&quot;, &quot;python&quot;, &quot;300.12&quot;, &quot;400&quot;])
+print(&quot;Original Data Series:&quot;)
+print(s)
+s2 = pd.to_numeric(s, errors=&quot;coerce&quot;)
+print(&quot;Change the said data type to numeric:&quot;)
+print(s2)
+
+df = pd.DataFrame({&quot;name&quot;: [&quot;Ali&quot;, &quot;Sara&quot;, &quot;Omar&quot;, &quot;Hina&quot;],
+                   &quot;marks&quot;: [72, 91, 45, 66],
+                   &quot;city&quot;: [&quot;Lahore&quot;, &quot;Karachi&quot;, &quot;Lahore&quot;, &quot;Multan&quot;]})
+print(&quot;\nDataFrame:\n&quot;, df)
+print(&quot;\nDrop the column &#x27;city&#x27;:\n&quot;, df.drop(columns=&quot;city&quot;))
+print(&quot;\nDrop the row with label 2:\n&quot;, df.drop(index=2))
+print(&quot;\nDelete rows where marks &lt; 50:\n&quot;, df[df[&quot;marks&quot;] &gt;= 50])</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Original Data Series:
+0       100
+1       200
+2    python
+3    300.12
+4       400
+dtype: str
+Change the said data type to numeric:
+0    100.00
+1    200.00
+2       NaN
+3    300.12
+4    400.00
+dtype: float64
+
+DataFrame:
+    name  marks     city
+0   Ali     72   Lahore
+1  Sara     91  Karachi
+2  Omar     45   Lahore
+3  Hina     66   Multan
+
+Drop the column &#x27;city&#x27;:
+    name  marks
+0   Ali     72
+1  Sara     91
+2  Omar     45
+3  Hina     66
+
+Drop the row with label 2:
+    name  marks     city
+0   Ali     72   Lahore
+1  Sara     91  Karachi
+3  Hina     66   Multan
+
+Delete rows where marks &lt; 50:
+    name  marks     city
+0   Ali     72   Lahore
+1  Sara     91  Karachi
+3  Hina     66   Multan</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p><code>pd.to_numeric</code> converts text to numbers. With <code>errors="coerce"</code>, anything that is not a number (here <code>python</code>) becomes <code>NaN</code> instead of stopping the program, and the Series type becomes float64. <code>drop</code> returns a new DataFrame without the named column or row; keeping only the rows where a condition is True is the usual way to delete rows by value.</p></div></details>
+</section>
+<section id="task-9" class="task">
+  <h2>Task 9: Pandas: load, inspect, clean and summarise car data</h2>
+  <div class="stmt"><p>Load <code>car_data.csv</code>, inspect it with <code>.info()</code> and <code>.describe()</code>, find missing values with <code>.isnull().sum()</code>, fill them with the mean, median or mode using <code>.fillna()</code>, use <code>.groupby()</code>, <code>.sort_values()</code> and <code>.value_counts()</code>, and plot the price distribution with Pandas' <code>.plot()</code>.</p></div>
+  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual uses a file <code>car_data.csv</code> that is not supplied. The solution makes a small file with the same idea (make, year, kilometres, price with some missing values) so the steps can be run. With your own file only the first block changes.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="cars.py" data-run="python"><pre><code class="language-python">import numpy as np
+import pandas as pd
+
+# car_data.csv is not given with the manual, so a small one is made here
+df = pd.DataFrame({
+    &quot;make&quot;:  [&quot;Toyota&quot;, &quot;Honda&quot;, &quot;Suzuki&quot;, &quot;Toyota&quot;, &quot;Kia&quot;, &quot;Honda&quot;, &quot;Suzuki&quot;, &quot;Kia&quot;, &quot;Toyota&quot;, &quot;Honda&quot;],
+    &quot;year&quot;:  [2018, 2020, 2017, 2021, 2019, 2016, 2022, 2020, 2015, 2019],
+    &quot;km&quot;:    [65000, 32000, np.nan, 21000, 48000, 99000, 12000, np.nan, 120000, 54000],
+    &quot;price&quot;: [4.2, 5.6, 2.1, 6.9, 4.8, np.nan, 3.3, 5.1, 3.0, 5.0],   # million rupees
+})
+df.to_csv(&quot;car_data.csv&quot;, index=False)
+
+df = pd.read_csv(&quot;car_data.csv&quot;)
+print(&quot;Rows, columns:&quot;, df.shape)
+df.info()
+print(df.describe().round(2))
+
+print(&quot;\nMissing values per column:\n&quot;, df.isnull().sum())
+df[&quot;km&quot;] = df[&quot;km&quot;].fillna(df[&quot;km&quot;].median())
+df[&quot;price&quot;] = df[&quot;price&quot;].fillna(df[&quot;price&quot;].mean())
+print(&quot;\nAfter fillna:\n&quot;, df.isnull().sum())
+
+print(&quot;\nAverage price by make:\n&quot;, df.groupby(&quot;make&quot;)[&quot;price&quot;].mean().round(2))
+print(&quot;\nNewest cars first:\n&quot;, df.sort_values(&quot;year&quot;, ascending=False).head(3))
+print(&quot;\nCars per make:\n&quot;, df[&quot;make&quot;].value_counts())</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Rows, columns: (10, 4)
+&lt;class &#x27;pandas.DataFrame&#x27;&gt;
+RangeIndex: 10 entries, 0 to 9
+Data columns (total 4 columns):
+ #   Column  Non-Null Count  Dtype  
+---  ------  --------------  -----  
+ 0   make    10 non-null     str    
+ 1   year    10 non-null     int64  
+ 2   km      8 non-null      float64
+ 3   price   9 non-null      float64
+dtypes: float64(2), int64(1), str(1)
+memory usage: 452.0 bytes
+          year         km  price
+count    10.00       8.00   9.00
+mean   2018.70   56375.00   4.44
+std       2.21   37473.56   1.47
+min    2015.00   12000.00   2.10
+25%    2017.25   29250.00   3.30
+50%    2019.00   51000.00   4.80
+75%    2020.00   73500.00   5.10
+max    2022.00  120000.00   6.90
+
+Missing values per column:
+ make     0
+year     0
+km       2
+price    1
+dtype: int64
+
+After fillna:
+ make     0
+year     0
+km       0
+price    0
+dtype: int64
+
+Average price by make:
+ make
+Honda     5.01
+Kia       4.95
+Suzuki    2.70
+Toyota    4.70
+Name: price, dtype: float64
+
+Newest cars first:
+      make  year       km  price
+6  Suzuki  2022  12000.0    3.3
+3  Toyota  2021  21000.0    6.9
+7     Kia  2020  51000.0    5.1
+
+Cars per make:
+ make
+Toyota    3
+Honda     3
+Suzuki    2
+Kia       2
+Name: count, dtype: int64</pre><p>The plot needs Matplotlib, so press Run on this block to see it in your browser:</p><div class="codeblock" data-name="price_plot.py" data-run="python"><pre><code class="language-python">import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.DataFrame({&quot;price&quot;: [4.2, 5.6, 2.1, 6.9, 4.8, 4.44, 3.3, 5.1, 3.0, 5.0]})
+df[&quot;price&quot;].plot(kind=&quot;hist&quot;, bins=5, edgecolor=&quot;black&quot;, title=&quot;Price distribution (million Rs)&quot;)
+plt.xlabel(&quot;Price&quot;)
+plt.show()</code></pre></div><p class="sol-note">Press Run to see the output. The code runs in your browser (Python with the libraries it imports is loaded the first time).</p><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p><code>info()</code> shows each column's type and how many values are not null (8 of 10 for km and 9 of 10 for price). Kilometres are skewed by one very high value, so the median is a safer fill value; price uses the mean as the manual suggests. After <code>fillna</code> the missing counts are all zero. <code>groupby("make")</code> splits the rows by make before taking the mean of each group.</p></div></details>
+</section>
+<section id="task-10" class="task">
+  <h2>Task 10: Pandas and Matplotlib: stage-discharge curve and time series</h2>
+  <div class="stmt"><p>Read <code>wabash.csv</code> with the columns <code>datetime</code>, <code>discharge</code> and <code>stage</code>, convert the date strings with <code>pd.to_datetime</code>, plot discharge against stage with axis labels and a title, then write your own code for a discharge time series with axis labels and a title.</p></div>
+  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The file path <code>'C:/temp/wabash.csv'</code> and the file itself are not supplied with the manual, so a small made-up set of readings stands in for it. Do not report these numbers as real river data.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="wabash.py" data-run="python"><pre><code class="language-python">import pandas as pd
+import matplotlib.pyplot as plt
+
+# wabash.csv is not supplied; these readings are made up for practice
+data = pd.DataFrame({
+    &quot;datetime&quot;: [&quot;2024-04-01 00:00&quot;, &quot;2024-04-01 06:00&quot;, &quot;2024-04-01 12:00&quot;, &quot;2024-04-01 18:00&quot;,
+                 &quot;2024-04-02 00:00&quot;, &quot;2024-04-02 06:00&quot;, &quot;2024-04-02 12:00&quot;, &quot;2024-04-02 18:00&quot;],
+    &quot;stage&quot;:     [4.1, 4.6, 5.4, 6.3, 7.0, 6.6, 5.8, 5.0],          # feet
+    &quot;discharge&quot;: [5200, 6400, 8600, 11500, 13900, 12500, 9800, 7600], # cubic feet per second
+})
+timestamp = pd.to_datetime(data.datetime)
+
+plt.plot(data.stage.sort_values(), data.discharge.sort_values(), marker=&quot;o&quot;)
+plt.xlabel(&quot;Stage (ft)&quot;)
+plt.ylabel(&quot;Discharge (cfs)&quot;)
+plt.title(&quot;Stage Discharge Curve for Wabash&quot;)
+plt.show()
+
+plt.plot(timestamp, data.discharge, marker=&quot;o&quot;, color=&quot;tab:green&quot;)
+plt.xlabel(&quot;Date and time&quot;)
+plt.ylabel(&quot;Discharge (cfs)&quot;)
+plt.title(&quot;Discharge Time Series for Wabash&quot;)
+plt.gcf().autofmt_xdate()
+plt.show()</code></pre></div><p class="sol-note">Press Run to see both plots in your browser. With the real file, replace the DataFrame with <code>data = pd.read_csv('wabash.csv', usecols=['datetime', 'discharge', 'stage'])</code>.</p><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p><code>pd.to_datetime</code> turns text such as <code>2024-04-01 06:00</code> into real dates, so Matplotlib spaces the time axis correctly. <code>plot</code> joins the points with a line (scatter would only draw points). For the rating curve the values are sorted by stage so the line goes from left to right.</p></div></details>
+</section>
+<section id="task-11" class="task">
+  <h2>Task 11: NumPy linear algebra, part 1 (exercises 1 to 7)</h2>
+  <div class="stmt"><ol><li>Multiply two given matrices.</li><li>Outer product of two vectors.</li><li>Cross product of two vectors.</li><li>Determinant of a square array.</li><li>Einstein's summation convention of two arrays.</li><li>Inner product of 1-D arrays (without complex conjugation) and in higher dimension.</li><li>Eigenvalues and right eigenvectors of a square array.</li></ol></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="linalg1.py" data-run="python"><pre><code class="language-python">import numpy as np
+
+A = np.array([[1, 2], [3, 4]])
+B = np.array([[5, 6], [7, 8]])
+print(&quot;1. Matrix product A @ B:\n&quot;, A @ B)
+
+u = np.array([1, 2, 3]); v = np.array([4, 5, 6])
+print(&quot;2. Outer product of u and v:\n&quot;, np.outer(u, v))
+print(&quot;3. Cross product u x v:&quot;, np.cross(u, v))
+
+M = np.array([[4, 2, 1], [0, 3, 5], [2, 1, 6]])
+print(&quot;4. Determinant of M:&quot;, round(np.linalg.det(M), 4))
+
+X = np.arange(6).reshape(2, 3); Y = np.arange(6).reshape(3, 2)
+print(&quot;5. einsum(&#x27;ij,jk-&gt;ik&#x27;) (matrix product):\n&quot;, np.einsum(&quot;ij,jk-&gt;ik&quot;, X, Y))
+print(&quot;   einsum(&#x27;i,i&#x27;, u, v) (dot product):&quot;, np.einsum(&quot;i,i&quot;, u, v))
+
+print(&quot;6. Inner product of 1-D vectors:&quot;, np.inner(u, v))
+print(&quot;   Inner product in higher dimension:\n&quot;, np.inner(A, B))
+
+S = np.array([[2, 0], [0, 3]])
+w, vecs = np.linalg.eig(np.array([[4, 1], [2, 3]]))
+print(&quot;7. Eigenvalues:&quot;, w)
+print(&quot;   Right eigenvectors (columns):\n&quot;, vecs.round(4))</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">1. Matrix product A @ B:
+ [[19 22]
+ [43 50]]
+2. Outer product of u and v:
+ [[ 4  5  6]
+ [ 8 10 12]
+ [12 15 18]]
+3. Cross product u x v: [-3  6 -3]
+4. Determinant of M: 66.0
+5. einsum(&#x27;ij,jk-&gt;ik&#x27;) (matrix product):
+ [[10 13]
+ [28 40]]
+   einsum(&#x27;i,i&#x27;, u, v) (dot product): 32
+6. Inner product of 1-D vectors: 32
+   Inner product in higher dimension:
+ [[17 23]
+ [39 53]]
+7. Eigenvalues: [5.+0.j 2.+0.j]
+   Right eigenvectors (columns):
+ [[ 0.7071+0.j -0.4472+0.j]
+ [ 0.7071+0.j  0.8944+0.j]]</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>The outer product of a 3-vector with a 3-vector is the 3x3 table of all products u<sub>i</sub>v<sub>j</sub>. The cross product (2x6 - 3x5, 3x4 - 1x6, 1x5 - 2x4) = (-3, 6, -3) is perpendicular to both vectors. <code>einsum</code> names the axes with letters: a repeated letter that disappears from the output is summed, so <code>ij,jk-&gt;ik</code> is matrix multiplication. For 2-D arrays <code>np.inner</code> multiplies rows of A with rows of B (A times B transposed). Each eigenvector column x satisfies M x = λ x.</p></div></details>
+  <div class="we-try"><b class="lbl">Try it yourself</b><ol><li>Check the first eigenpair: what should <code>M @ vecs[:, 0]</code> equal?</li></ol></div>
+  <details class="sol"><summary>Show the answers</summary><ol class="answers"><li><p><b>Check the first eigenpair: what should <code>M @ vecs[:, 0]</code> equal?</b></p><code>w[0] * vecs[:, 0]</code>. For [[4,1],[2,3]] the eigenvalues are 5 and 2.</li></ol></details>
+</section>
+<section id="task-12" class="task">
+  <h2>Task 12: NumPy linear algebra, part 2 (exercises 8 to 19)</h2>
+  <div class="stmt"><p>Condition number of a matrix; Kronecker product; matrix or vector norm; determinant; inverse; QR decomposition; condition number (again); sum of the diagonal; lower-triangular L of the Cholesky decomposition; QR factorization (again); Singular Value Decomposition; Frobenius norm and condition number.</p></div>
+  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's list repeats three exercises (condition number, determinant and QR each appear twice) and its numbering restarts at 1. They are kept in one list here, and the repeats show a second way of doing the same thing.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="linalg2.py" data-run="python"><pre><code class="language-python">import numpy as np
+np.set_printoptions(precision=4, suppress=True)
+
+A = np.array([[4.0, 2.0], [2.0, 3.0]])          # symmetric positive definite
+B = np.array([[1, 2], [3, 4]])
+print(&quot;1. Condition number of A:&quot;, round(np.linalg.cond(A), 4))
+print(&quot;2. Kronecker product of B and I2:\n&quot;, np.kron(B, np.eye(2, dtype=int)))
+v = np.array([3, 4])
+print(&quot;3. Vector 2-norm:&quot;, np.linalg.norm(v), &quot;| Matrix (Frobenius) norm of B:&quot;, round(np.linalg.norm(B), 4))
+print(&quot;4. Determinant of B:&quot;, round(np.linalg.det(B), 4))
+print(&quot;5. Inverse of A:\n&quot;, np.linalg.inv(A))
+Q, R = np.linalg.qr(B)
+print(&quot;6. QR decomposition of B: Q =\n&quot;, Q, &quot;\n   R =\n&quot;, R)
+print(&quot;7. Condition number of B:&quot;, round(np.linalg.cond(B), 4))
+print(&quot;8. Sum of the diagonal (trace) of B:&quot;, np.trace(B))
+L = np.linalg.cholesky(A)
+print(&quot;9. Cholesky lower-triangular L of A:\n&quot;, L, &quot;\n   check L @ L.T == A:&quot;, np.allclose(L @ L.T, A))
+print(&quot;10. QR factorization again with &#x27;complete&#x27; mode, Q @ R == B:&quot;, np.allclose(np.dot(*np.linalg.qr(B, mode=&quot;complete&quot;)), B))
+U, s, Vt = np.linalg.svd(B)
+print(&quot;11. SVD of B: singular values&quot;, s)
+print(&quot;    U =\n&quot;, U, &quot;\n    Vt =\n&quot;, Vt)
+print(&quot;12. Frobenius norm of B:&quot;, round(np.linalg.norm(B, &quot;fro&quot;), 4), &quot;| condition number:&quot;, round(np.linalg.cond(B), 4))</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">1. Condition number of A: 3.8664
+2. Kronecker product of B and I2:
+ [[1 0 2 0]
+ [0 1 0 2]
+ [3 0 4 0]
+ [0 3 0 4]]
+3. Vector 2-norm: 5.0 | Matrix (Frobenius) norm of B: 5.4772
+4. Determinant of B: -2.0
+5. Inverse of A:
+ [[ 0.375 -0.25 ]
+ [-0.25   0.5  ]]
+6. QR decomposition of B: Q =
+ [[-0.3162 -0.9487]
+ [-0.9487  0.3162]] 
+   R =
+ [[-3.1623 -4.4272]
+ [ 0.     -0.6325]]
+7. Condition number of B: 14.933
+8. Sum of the diagonal (trace) of B: 5
+9. Cholesky lower-triangular L of A:
+ [[2.     0.    ]
+ [1.     1.4142]] 
+   check L @ L.T == A: True
+10. QR factorization again with &#x27;complete&#x27; mode, Q @ R == B: True
+11. SVD of B: singular values [5.465 0.366]
+    U =
+ [[-0.4046 -0.9145]
+ [-0.9145  0.4046]] 
+    Vt =
+ [[-0.576  -0.8174]
+ [ 0.8174 -0.576 ]]
+12. Frobenius norm of B: 5.4772 | condition number: 14.933</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>The condition number (largest singular value divided by the smallest) says how much errors in the input can grow; B's value of about 14.9 is moderate. Cholesky needs a symmetric positive definite matrix, so it is applied to A, and the check <code>L @ L.T == A</code> proves it. QR writes B as an orthogonal Q times an upper-triangular R. The SVD singular values 5.465 and 0.366 give the condition number 5.465 / 0.366 = 14.93 and the Frobenius norm sqrt(5.465² + 0.366²) = 5.477 = sqrt(1+4+9+16).</p></div></details>
+</section>
+<section id="task-13" class="task">
+  <h2>Task 13: NumPy for AI: random data, statistics and speed compared with lists</h2>
+  <div class="stmt"><p>Generate random numerical data with NumPy functions (<code>np.random</code>, <code>np.arange</code>, <code>np.linspace</code>), apply <code>mean()</code>, <code>sum()</code>, <code>sqrt()</code> and <code>dot()</code>, and compare the speed of NumPy arrays with regular Python lists.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="speed.py" data-run="python"><pre><code class="language-python">import time
+import numpy as np
+
+n = 1_000_000
+py_list = list(range(n))
+np_arr = np.arange(n)
+
+t0 = time.perf_counter()
+squares_list = [x * x for x in py_list]
+t1 = time.perf_counter()
+squares_arr = np_arr * np_arr
+t2 = time.perf_counter()
+
+print(f&quot;Python list: {t1 - t0:.4f} s&quot;)
+print(f&quot;NumPy array: {t2 - t1:.4f} s&quot;)
+print(f&quot;NumPy was about {(t1 - t0) / (t2 - t1):.0f} times faster&quot;)
+
+rng = np.random.default_rng(7)
+data = rng.normal(50, 10, size=10)
+print(&quot;\nRandom data:&quot;, data.round(2))
+print(&quot;mean:&quot;, data.mean().round(3), &quot;sum:&quot;, data.sum().round(3), &quot;std:&quot;, data.std().round(3))
+print(&quot;sqrt of first 3:&quot;, np.sqrt(data[:3]).round(3), &quot;| dot(data, data):&quot;, np.dot(data, data).round(2))</code></pre></div><p class="sol-note">Output (a real run on this site; your times will differ):</p><pre class="sol-out">Python list: 0.0697 s
+NumPy array: 0.0040 s
+NumPy was about 17 times faster
+
+Random data: [50.01 52.99 47.26 41.09 45.45 40.08 50.6  63.4  45.08 43.8 ]
+mean: 47.977 sum: 479.766 std: 6.454
+sqrt of first 3: [7.072 7.279 6.874] | dot(data, data): 23434.08</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>The list version runs a Python loop, so each multiplication goes through the interpreter one at a time. The NumPy version is one call that runs a compiled loop over a block of memory holding plain numbers of one type. That is why it is many times faster, and why AI libraries keep data in arrays.</p></div></details>
+</section>
+<section id="home-task" class="task">
+  <h2>Home task</h2>
+  <div class="stmt"><p>Make a DataFrame of 12 students with columns name, section (A or B), marks in AI and marks in Maths, with two missing marks. Fill the missing marks with the column median, add a column <code>total</code>, print the average total of each section, the top three students, and draw a bar chart of the totals.</p></div>
+  <details class="sol"><summary>How to approach it</summary><p>One solution. The table work runs here; press Run to see the chart.</p><div class="codeblock" data-name="home.py" data-run="python"><pre><code class="language-python">import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.DataFrame({
+    &quot;name&quot;: [&quot;Ali&quot;, &quot;Sara&quot;, &quot;Omar&quot;, &quot;Hina&quot;, &quot;Bilal&quot;, &quot;Zara&quot;, &quot;Usman&quot;, &quot;Aiman&quot;, &quot;Hamza&quot;, &quot;Noor&quot;, &quot;Fahad&quot;, &quot;Iqra&quot;],
+    &quot;section&quot;: [&quot;A&quot;, &quot;B&quot;] * 6,
+    &quot;ai&quot;: [78, 85, np.nan, 66, 90, 72, 58, 88, 69, 95, 61, 80],
+    &quot;maths&quot;: [70, 92, 81, 59, 85, np.nan, 64, 79, 73, 90, 55, 76],
+})
+for col in [&quot;ai&quot;, &quot;maths&quot;]:
+    df[col] = df[col].fillna(df[col].median())
+df[&quot;total&quot;] = df[&quot;ai&quot;] + df[&quot;maths&quot;]
+print(df.groupby(&quot;section&quot;)[&quot;total&quot;].mean())
+print(df.sort_values(&quot;total&quot;, ascending=False).head(3)[[&quot;name&quot;, &quot;total&quot;]])
+df.plot(x=&quot;name&quot;, y=&quot;total&quot;, kind=&quot;bar&quot;, legend=False, title=&quot;Total marks&quot;)
+plt.ylabel(&quot;Total&quot;)
+plt.show()</code></pre></div><p class="sol-note">Press Run to see the output. The code runs in your browser (Python with the libraries it imports is loaded the first time).</p></details>
+</section>
+<section id="viva" class="task">
+  <h2>Viva questions</h2>
+  <div class="stmt"><ol><li>What is the difference between a list and a tuple?</li><li>Can a tuple contain a list inside it?</li><li>What is the key difference between mutable and immutable objects?</li><li>How do you add or remove elements from a list?</li><li>How is a dictionary different from a list?</li><li>What happens if you try to access a key that doesn't exist in a dictionary?</li><li>What is the purpose of functions in programming?</li><li>What are positional and keyword arguments?</li><li>Can a function return multiple values in Python?</li><li>What is a default parameter in a function?</li><li>What is NumPy, and why is it used in AI?</li><li>How does a NumPy array differ from a Python list?</li><li>What function is used to create an array in NumPy?</li><li>Explain the concept of broadcasting in NumPy.</li><li>How can you find the shape and size of an array?</li><li>What is the purpose of the dtype attribute in NumPy?</li><li>Write a command to create a 3×3 matrix of random integers.</li><li>How do you perform matrix multiplication in NumPy?</li><li>What does np.linspace() do?</li><li>How do you compute the mean and standard deviation of an array?</li><li>How can you reshape an array from 1D to 2D?</li><li>What is the difference between np.zeros() and np.ones()?</li><li>How can you find the maximum and minimum values in an array?</li><li>Explain the use of slicing in NumPy arrays.</li><li>What is the function of np.dot()?</li><li>How does NumPy handle element-wise operations?</li><li>Why is NumPy faster than regular Python lists?</li><li>How can you concatenate two arrays in NumPy?</li><li>What is the role of random number generation in AI model development?</li><li>Give real-world examples where NumPy is used in AI or ML.</li><li>What is Pandas, and why is it used in AI?</li><li>What are the main data structures in Pandas?</li><li>How do you create a DataFrame manually?</li><li>How can you load a CSV file in Pandas?</li><li>What is the difference between loc[] and iloc[]?</li><li>How do you check for missing values in a DataFrame?</li><li>What functions can you use to handle missing data?</li><li>How can you rename columns in a DataFrame?</li><li>What is the purpose of .describe() in Pandas?</li><li>How do you sort a DataFrame by a column?</li><li>What is the difference between .head() and .tail()?</li><li>How do you group and aggregate data in Pandas?</li><li>How can you merge or join two DataFrames?</li><li>What does .value_counts() return?</li><li>How do you convert categorical data into numerical values?</li></ol></div>
+  <details class="sol"><summary>Show the answers</summary><ol class="answers"><li><p><b>What is the difference between a list and a tuple?</b></p><p>A list is mutable (items can be added, removed or changed) and is written with []. A tuple is immutable and written with (). Tuples are a little faster and can be dictionary keys.</p></li><li><p><b>Can a tuple contain a list inside it?</b></p><p>Yes, for example <code>t = (1, [2, 3])</code>. The tuple itself cannot change, but the list inside it can: <code>t[1].append(4)</code> works.</p></li><li><p><b>What is the key difference between mutable and immutable objects?</b></p><p>A mutable object can be changed in place and keeps the same identity. An immutable object cannot; any change creates a new object.</p></li><li><p><b>How do you add or remove elements from a list?</b></p><p>Add with <code>append(x)</code>, <code>insert(i, x)</code> or <code>extend(list)</code>. Remove with <code>remove(x)</code> (by value), <code>pop(i)</code> (by index) or <code>del lst[i]</code>.</p></li><li><p><b>How is a dictionary different from a list?</b></p><p>A list stores items in order and you reach them by position (0, 1, 2). A dictionary stores key-value pairs and you reach a value by its key, such as <code>student["name"]</code>.</p></li><li><p><b>What happens if you try to access a key that doesn't exist in a dictionary?</b></p><code>d["x"]</code> raises a <code>KeyError</code>. <code>d.get("x")</code> returns None (or a default you give) instead.</li><li><p><b>What is the purpose of functions in programming?</b></p><p>To put a task in one named, reusable block. This avoids repeating code, makes programs shorter and easier to test, and lets you change the task in one place.</p></li><li><p><b>What are positional and keyword arguments?</b></p><p>Positional arguments are matched by order: <code>f(1, 2)</code>. Keyword arguments are matched by name: <code>f(b=2, a=1)</code>.</p></li><li><p><b>Can a function return multiple values in Python?</b></p><p>Yes. <code>return a + b, a - b</code> returns a tuple, which can be unpacked: <code>s, d = add_sub(5, 10)</code>.</p></li><li><p><b>What is a default parameter in a function?</b></p><p>A parameter with a value given in the definition, used when the caller leaves it out: <code>def greet(name="Student")</code>.</p></li><li><p><b>What is NumPy, and why is it used in AI?</b></p><p>NumPy is Python's library for fast arrays and maths on them. AI data (images, feature tables, weights) are arrays, and NumPy does vector and matrix operations on them quickly.</p></li><li><p><b>How does a NumPy array differ from a Python list?</b></p><p>An array holds elements of one type in one block of memory and supports elementwise maths (<code>a * 2</code>). A list can mix types, stores references to separate objects and <code>list * 2</code> repeats the list.</p></li><li><p><b>What function is used to create an array in NumPy?</b></p><code>np.array()</code> from a list or tuple; also <code>np.zeros</code>, <code>np.ones</code>, <code>np.full</code>, <code>np.arange</code> and <code>np.linspace</code>.</li><li><p><b>Explain the concept of broadcasting in NumPy.</b></p><p>Broadcasting lets NumPy combine arrays of different shapes by stretching the smaller one. <code>a + 1</code> adds 1 to every element, and a (3,3) array plus a (3,) row adds the row to each of the 3 rows.</p></li><li><p><b>How can you find the shape and size of an array?</b></p><code>arr.shape</code> gives the length along each axis and <code>arr.size</code> gives the total number of elements.</li><li><p><b>What is the purpose of the dtype attribute in NumPy?</b></p><p>It tells the type of the elements (int64, float64, complex, bool...). You can also set it when creating an array: <code>np.array([1, 2], dtype=float)</code>.</p></li><li><p><b>Write a command to create a 3×3 matrix of random integers.</b></p><code>np.random.randint(0, 10, size=(3, 3))</code> gives integers from 0 to 9.</li><li><p><b>How do you perform matrix multiplication in NumPy?</b></p><code>A @ B</code>, <code>np.dot(A, B)</code> or <code>A.dot(B)</code>. <code>A * B</code> is elementwise, not matrix multiplication.</li><li><p><b>What does np.linspace() do?</b></p><p>It returns a chosen number of evenly spaced values between a start and an end, including both ends. <code>np.linspace(0, 1, 5)</code> gives 0, 0.25, 0.5, 0.75, 1.</p></li><li><p><b>How do you compute the mean and standard deviation of an array?</b></p><code>arr.mean()</code> and <code>arr.std()</code> (or <code>np.mean(arr)</code>, <code>np.std(arr)</code>). Add <code>axis=0</code> or <code>axis=1</code> for each column or row.</li><li><p><b>How can you reshape an array from 1D to 2D?</b></p><code>a.reshape(rows, cols)</code>, for example <code>np.arange(6).reshape(2, 3)</code>. <code>reshape(-1, 1)</code> makes a single column.</li><li><p><b>What is the difference between np.zeros() and np.ones()?</b></p><p>Both create an array of a given shape; <code>zeros</code> fills it with 0.0 and <code>ones</code> fills it with 1.0.</p></li><li><p><b>How can you find the maximum and minimum values in an array?</b></p><code>arr.max()</code> and <code>arr.min()</code>; <code>argmax()</code> and <code>argmin()</code> give their positions.</li><li><p><b>Explain the use of slicing in NumPy arrays.</b></p><p>Slicing takes a part of an array with start:stop:step for each axis. <code>arr[:2, ::2]</code> is the first two rows and every second column. A slice is a view, so changing it changes the original.</p></li><li><p><b>What is the function of np.dot()?</b></p><p>It gives the dot product of two vectors or the matrix product of two 2-D arrays.</p></li><li><p><b>How does NumPy handle element-wise operations?</b></p><p>Operators like + - * / ** on arrays act on matching elements, using broadcasting when shapes differ, and run as compiled loops.</p></li><li><p><b>Why is NumPy faster than regular Python lists?</b></p><p>Its data is stored in one block of memory with one type, and its loops are written in C, so there is no per-element interpreter overhead. Task 13 measured the difference.</p></li><li><p><b>How can you concatenate two arrays in NumPy?</b></p><code>np.concatenate([a, b], axis=0)</code>, or <code>np.vstack</code> (rows) and <code>np.hstack</code> (columns).</li><li><p><b>What is the role of random number generation in AI model development?</b></p><p>It is used to initialise weights, shuffle and split data, sample mini-batches, add dropout and make synthetic data. Fixing the seed makes experiments repeatable.</p></li><li><p><b>Give real-world examples where NumPy is used in AI or ML.</b></p><p>Images are stored as NumPy arrays (OpenCV), scikit-learn takes NumPy arrays as input, feature scaling and distance calculations in KNN, and the matrix maths inside small neural networks.</p></li><li><p><b>What is Pandas, and why is it used in AI?</b></p><p>Pandas is a library for tables of data. It is used to load, clean, explore and prepare datasets (missing values, filtering, grouping) before training a model.</p></li><li><p><b>What are the main data structures in Pandas?</b></p><p>Series (one labelled column) and DataFrame (a table of columns with row and column labels).</p></li><li><p><b>How do you create a DataFrame manually?</b></p><p>From a dictionary of lists: <code>pd.DataFrame({"name": ["Ali", "Sara"], "marks": [72, 91]})</code>.</p></li><li><p><b>How can you load a CSV file in Pandas?</b></p><code>df = pd.read_csv("file.csv")</code>; <code>usecols=[...]</code> picks columns.</li><li><p><b>What is the difference between loc[] and iloc[]?</b></p><code>loc</code> selects by label (row index label and column names). <code>iloc</code> selects by integer position, like a list index.</li><li><p><b>How do you check for missing values in a DataFrame?</b></p><code>df.isnull().sum()</code> counts missing values in each column; <code>df.info()</code> also shows the non-null counts.</li><li><p><b>What functions can you use to handle missing data?</b></p><code>fillna()</code> to replace them (mean, median, mode or a constant), <code>dropna()</code> to remove rows or columns, and <code>interpolate()</code> to estimate them.</li><li><p><b>How can you rename columns in a DataFrame?</b></p><code>df.rename(columns={"old": "new"})</code>, or assign a new list to <code>df.columns</code>.</li><li><p><b>What is the purpose of .describe() in Pandas?</b></p><p>It gives summary statistics of numeric columns: count, mean, std, min, quartiles and max.</p></li><li><p><b>How do you sort a DataFrame by a column?</b></p><code>df.sort_values("price", ascending=False)</code>.</li><li><p><b>What is the difference between .head() and .tail()?</b></p><code>head(n)</code> shows the first n rows and <code>tail(n)</code> the last n rows (5 by default).</li><li><p><b>How do you group and aggregate data in Pandas?</b></p><code>df.groupby("make")["price"].mean()</code>; <code>agg()</code> applies several functions at once.</li><li><p><b>How can you merge or join two DataFrames?</b></p><code>pd.merge(df1, df2, on="id", how="inner")</code>, <code>df1.join(df2)</code>, or <code>pd.concat</code> to stack them.</li><li><p><b>What does .value_counts() return?</b></p><p>A Series with each unique value and how many times it appears, largest count first.</p></li><li><p><b>How do you convert categorical data into numerical values?</b></p><p>Label encoding (<code>df["g"].map({"Male": 0, "Female": 1})</code> or <code>astype("category").cat.codes</code>) or one-hot encoding with <code>pd.get_dummies(df, columns=["city"])</code>.</p></li></ol></details>
+</section>
+
+<nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-01-python-setup-and-basics.html"><small>Previous: Lab 01</small>Python Setup and Basics for AI</a><a class="next" href="lab-03-agents-uninformed-search.html"><small>Next: Lab 03</small>Agents and Uninformed Search</a></nav>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© Muhammad Amjad Raza</span>
+    <span><a href="../labs/">Information Security Labs</a> and <a href="../oop/">Object Oriented Programming Labs</a> are free to use for learning and teaching.</span>
+  </div>
+</footer>
+
+<script src="../assets/vendor/prism.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

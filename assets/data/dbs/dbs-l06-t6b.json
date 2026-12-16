@@ -1,0 +1,1 @@
+{"play": "SELECT first_name, salary FROM employees\nORDER BY salary DESC;", "setup": "", "stmts": []}

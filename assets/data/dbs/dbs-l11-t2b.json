@@ -1,0 +1,1 @@
+{"play": "SELECT Dept, COUNT(*) AS students\nFROM Students\nGROUP BY Dept\nORDER BY students DESC;", "setup": "", "stmts": []}

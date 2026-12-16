@@ -1,0 +1,1 @@
+{"play": "SELECT * FROM employees\nWHERE salary > 40000 AND salary < 60000;", "setup": "", "stmts": []}

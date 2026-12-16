@@ -1,0 +1,1 @@
+{"play": "INSERT INTO Students VALUES (1, 'Ali', 20, 'A', '2024-09-01');\nSELECT * FROM Students;", "setup": "CREATE TABLE Students (\n    StudentID INT PRIMARY KEY,\n    Name VARCHAR(50),\n    Age INT,\n    Grade CHAR(2),\n    AdmissionDate DATE\n);", "stmts": []}

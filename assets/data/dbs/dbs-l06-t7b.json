@@ -1,0 +1,1 @@
+{"play": "SELECT DISTINCT department\nFROM employees\nWHERE salary > 50000\nORDER BY department;", "setup": "", "stmts": []}

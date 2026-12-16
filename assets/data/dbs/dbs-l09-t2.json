@@ -1,0 +1,1 @@
+{"play": "SELECT emp_name, salary, salary * 1.10 AS increased_salary\nFROM employees;", "setup": "", "stmts": []}

@@ -1,0 +1,1 @@
+{"play": "CREATE TABLE Employee (\n  Emp_ID INT PRIMARY KEY,\n  Email VARCHAR(100) UNIQUE\n);\nINSERT INTO Employee VALUES (1, 'ali@uol.edu.pk');\nINSERT INTO Employee VALUES (3, NULL);\nSELECT * FROM Employee;\n-- Now try: INSERT INTO Employee VALUES (2, 'ali@uol.edu.pk');", "setup": "", "stmts": []}

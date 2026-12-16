@@ -1,0 +1,1 @@
+{"play": "SELECT COUNT(*) AS wrong_way FROM employees WHERE commission = NULL;", "setup": "", "stmts": []}

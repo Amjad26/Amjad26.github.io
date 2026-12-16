@@ -1,0 +1,1 @@
+{"play": "SELECT name FROM students\nWHERE name LIKE 'A%';", "setup": "", "stmts": []}

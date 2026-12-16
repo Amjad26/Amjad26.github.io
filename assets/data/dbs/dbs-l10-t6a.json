@@ -1,0 +1,1 @@
+{"play": "SELECT dept_id, AVG(salary) AS avg_salary\nFROM employees\nGROUP BY dept_id\nHAVING AVG(salary) > 50000;", "setup": "", "stmts": []}

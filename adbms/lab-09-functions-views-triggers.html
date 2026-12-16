@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADBMS Lab 09: Stored Logic in MongoDB: Functions, Views and Change Stream Triggers | Advanced Database Management Systems Lab Manual (CS6409)</title>
+<meta name="description" content="Write mongosh functions that work like SQL functions and procedures, save them in a file, store queries as views, and build a trigger with a change stream that writes an audit log and a low-stock alert. Lab 09 of the Advanced Database Management Systems Lab Manual (CS6409): 15 tasks with tested solutions, a MongoDB shell in the page and the viva questions answered.">
+<meta name="theme-color" content="#15202c">
+<meta name="keywords" content="Stored Logic in MongoDB: Functions, Views and Change Stream Triggers, Stored Logic in MongoDB: Functions, Views and Change Stream Triggers lab, Advanced Database Management Systems Lab Manual (CS6409), Advanced Database Management Systems lab tasks with solutions, Advanced Database Management Systems Lab 9, advanced database management systems lab manual, mongodb stored procedure equivalent, mongosh function load js file, mongodb createView lookup, mongodb change stream trigger, mongodb audit log trigger">
+<meta name="author" content="Muhammad Amjad Raza">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://amjad26.github.io/adbms/lab-09-functions-views-triggers.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Amjad Raza">
+<meta property="og:title" content="ADBMS Lab 09: Stored Logic in MongoDB: Functions, Views and Change Stream Triggers | Advanced Database Management Systems Lab Manual (CS6409)">
+<meta property="og:description" content="Write mongosh functions that work like SQL functions and procedures, save them in a file, store queries as views, and build a trigger with a change stream that writes an audit log and a low-stock alert. Lab 09 of the Advanced Database Management Systems Lab Manual (CS6409): 15 tasks with tested solutions, a MongoDB shell in the page and the viva questions answered.">
+<meta property="og:url" content="https://amjad26.github.io/adbms/lab-09-functions-views-triggers.html">
+<meta property="og:image" content="https://amjad26.github.io/assets/img/amjad-raza.jpg">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "ADBMS Lab 09: Stored Logic in MongoDB: Functions, Views and Change Stream Triggers | Advanced Database Management Systems Lab Manual (CS6409)", "description": "Write mongosh functions that work like SQL functions and procedures, save them in a file, store queries as views, and build a trigger with a change stream that writes an audit log and a low-stock alert. Lab 09 of the Advanced Database Management Systems Lab Manual (CS6409): 15 tasks with tested solutions, a MongoDB shell in the page and the viva questions answered.", "url": "https://amjad26.github.io/adbms/lab-09-functions-views-triggers.html", "learningResourceType": "Lab manual", "educationalLevel": "Undergraduate", "inLanguage": "en", "author": {"@type": "Person", "name": "Muhammad Amjad Raza", "url": "https://amjad26.github.io/", "jobTitle": "Lecturer in Computer Science"}, "isPartOf": {"@type": "Course", "name": "Advanced Database Management Systems Lab", "url": "https://amjad26.github.io/adbms/"}}</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/labs.css">
+<link rel="stylesheet" href="../assets/css/codelab.css">
+<link rel="stylesheet" href="../assets/css/genlab.css">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+</head>
+
+<body class="labs">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><svg class="logo" width="30" height="30" viewBox="0 0 512 509" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M129.5 491.5C126.8 488.9 126.2 484.4 128.2 481.8C128.9 481.0 135.6 475.1 143.0 468.8C158.0 456.0 161.6 452.0 165.8 443.4C170.2 434.6 171.3 428.9 171.4 416.3L171.5 405.0L113.0 405.0C80.8 405.0 51.6 404.6 48.1 404.0C34.8 402.1 23.7 394.0 18.2 382.2L15.5 376.5L15.5 235.5C15.5 101.0 15.6 94.3 17.3 90.0C21.7 79.3 31.2 70.7 41.9 67.6C46.0 66.4 52.0 66.0 65.2 66.0L83.0 66.0L83.0 52.2C83.0 32.1 86.1 25.1 98.1 18.5L103.5 15.5L189.4 15.2C286.6 14.9 282.0 14.6 290.8 22.5C298.6 29.6 300.4 34.6 300.8 51.8L301.2 66.0L383.0 66.0C460.3 66.0 465.2 66.1 470.9 67.9C478.6 70.3 485.8 75.6 490.3 82.2C497.5 92.8 497.1 83.1 496.8 237.6L496.5 376.5L493.3 383.0C491.6 386.6 488.6 391.0 486.7 392.9L483.2 396.2L484.8 399.9C485.7 402.0 486.4 406.5 486.4 410.5C486.5 419.7 483.5 426.5 476.9 432.4C471.0 437.7 464.8 440.0 456.4 440.0C445.9 440.0 440.4 436.3 425.2 419.2L412.5 404.8L376.5 404.9L340.5 404.9L340.2 412.1C340.0 416.1 340.4 422.4 341.0 426.2C343.6 443.4 349.0 451.6 368.3 468.2C376.1 474.9 383.1 481.0 383.8 481.9C385.8 484.3 385.2 488.9 382.5 491.5L380.1 494.0L256.0 494.0L131.9 494.0L129.5 491.5ZM356.0 478.5C356.0 478.2 352.4 474.6 348.0 470.4C331.7 454.8 325.0 438.5 325.0 414.3C325.0 409.1 324.6 405.0 324.0 404.8C323.5 404.6 292.4 404.6 255.0 404.8L187.0 405.0L187.0 414.3C187.0 438.4 180.4 454.6 164.2 470.1C159.7 474.5 156.0 478.3 156.0 478.5C156.0 478.8 201.0 479.0 256.0 479.0C311.0 479.0 356.0 478.8 356.0 478.5ZM464.8 423.0C471.2 419.1 473.4 409.6 469.5 403.4C468.7 402.2 453.9 388.8 436.5 373.5L405.0 345.8L398.6 352.1L392.3 358.5L419.5 389.5C434.5 406.6 448.2 421.5 450.0 422.8C454.2 425.6 460.3 425.7 464.8 423.0ZM398.0 388.5C398.0 387.7 379.8 367.0 379.1 367.0C378.9 367.0 375.8 368.2 372.2 369.6C350.2 378.4 324.6 376.2 303.5 363.8C299.7 361.5 293.0 356.1 288.6 351.8L280.8 344.0L165.0 344.0L49.1 344.0L47.1 341.4C45.0 338.7 45.0 338.6 45.0 219.8L45.0 100.9L47.5 98.5C49.9 96.0 50.2 96.0 66.5 96.0L83.0 96.0L83.0 88.5L83.0 81.0L66.4 81.0C56.2 81.0 48.1 81.5 45.6 82.2C40.2 83.8 32.8 91.2 31.2 96.6C29.7 101.9 29.4 367.5 31.0 372.9C32.6 378.7 36.9 383.8 42.3 386.5L47.4 389.0L222.7 389.0C319.1 389.0 398.0 388.8 398.0 388.5ZM477.8 379.5C479.1 377.7 480.5 374.8 481.0 372.9C482.6 367.5 482.3 101.8 480.8 96.6C479.2 91.2 471.8 83.8 466.4 82.2C463.3 81.3 442.3 81.0 381.6 81.0L301.0 81.0L301.0 88.5L301.0 96.0L381.5 96.0L462.1 96.0L464.5 98.5L467.0 100.9L467.0 219.8C467.0 338.3 467.0 338.7 464.9 341.3L462.9 344.0L444.7 344.2L426.5 344.5L449.5 364.6C474.4 386.5 473.4 386.0 477.8 379.5ZM238.6 372.9C235.3 370.3 235.0 365.0 238.0 362.0C239.8 360.2 241.3 360.0 256.0 360.0C270.7 360.0 272.2 360.2 274.0 362.0C275.2 363.2 276.0 365.3 276.0 367.2C276.0 374.1 273.5 375.0 255.7 375.0C242.6 375.0 241.0 374.8 238.6 372.9ZM356.5 358.5C377.4 354.1 395.6 338.2 402.7 317.8C406.2 308.1 407.0 292.4 404.6 283.0C399.6 263.6 387.3 248.6 369.7 240.5C360.6 236.3 354.1 235.0 343.2 235.0C326.2 235.0 312.3 240.8 299.9 253.0C281.0 271.6 275.9 299.3 286.8 323.1C299.0 349.7 328.0 364.5 356.5 358.5ZM336.0 345.3C328.0 344.1 314.2 337.2 309.7 332.2C305.0 327.0 307.9 319.0 314.5 319.0C316.9 319.0 319.1 320.1 322.6 323.0C330.3 329.3 340.3 331.9 349.6 330.0C356.6 328.5 360.1 326.9 365.7 322.4C370.5 318.5 375.0 318.0 378.0 321.0C381.0 324.0 380.6 328.4 376.8 332.5C367.7 342.2 350.4 347.6 336.0 345.3ZM272.0 328.2C272.0 327.8 271.1 325.0 270.1 321.9C266.9 312.9 265.7 303.4 266.3 292.5C268.3 258.8 291.7 230.4 324.5 221.9C334.7 219.3 351.5 219.1 361.5 221.5C389.8 228.3 411.7 249.9 419.0 278.5C422.6 292.4 421.5 312.7 416.5 324.6C415.7 326.6 415.0 328.4 415.0 328.6C415.0 328.8 423.3 329.0 433.5 329.0L452.0 329.0L452.0 220.0L452.0 111.0L376.5 111.0L301.1 111.0L300.8 161.3C300.5 218.0 300.9 215.0 292.5 223.9C289.3 227.4 286.1 229.6 282.4 231.0C277.1 233.0 274.9 233.0 191.6 233.0C94.3 233.0 100.4 233.5 91.4 224.6C82.8 216.0 83.0 217.2 83.0 160.3L83.0 111.0L71.5 111.0L60.0 111.0L60.0 220.0L60.0 329.0L166.0 329.0C224.3 329.0 272.0 328.6 272.0 328.2ZM85.5 300.5C82.4 297.5 82.2 292.8 85.0 290.0C87.0 288.0 88.3 288.0 163.4 288.0L239.9 288.0L241.9 290.6C245.3 294.9 244.5 299.2 239.9 301.5C237.5 302.8 226.0 303.0 162.5 303.0L87.9 303.0L85.5 300.5ZM88.0 268.7C83.9 267.3 82.1 263.5 83.6 259.3C85.4 254.1 86.2 254.0 130.2 254.2C170.7 254.5 171.0 254.5 173.1 256.7C176.0 259.6 176.0 264.4 173.1 267.3C171.0 269.5 170.7 269.5 131.2 269.7C102.5 269.8 90.5 269.6 88.0 268.7ZM277.9 216.2C279.8 215.3 282.3 213.2 283.4 211.7C285.5 208.9 285.5 208.2 285.5 125.2C285.5 33.6 285.7 37.1 279.6 32.7L276.5 30.5L194.0 30.2C139.5 30.0 110.3 30.2 108.0 30.9C106.0 31.5 103.1 33.3 101.5 35.0L98.5 38.1L98.2 123.2C98.0 207.0 98.0 208.3 100.0 211.5C104.2 218.3 99.6 218.0 191.5 218.0C268.6 218.0 274.7 217.9 277.9 216.2ZM319.0 205.0C317.9 203.9 316.8 202.0 316.5 200.8C316.2 199.5 316.0 183.1 316.2 164.4C316.5 132.4 316.6 130.1 318.4 128.1C321.0 125.2 327.0 125.2 329.6 128.1C331.4 130.1 331.5 132.4 331.8 161.1L332.1 192.0L381.1 192.0L430.1 192.0L432.5 194.5C433.9 195.8 435.0 198.1 435.0 199.5C435.0 200.9 433.9 203.2 432.5 204.5L430.1 207.0L375.5 207.0C322.6 207.0 320.9 206.9 319.0 205.0ZM146.5 200.5C144.3 198.3 144.0 197.3 144.0 190.1L144.0 182.1L139.0 177.0L133.9 172.0L126.1 172.0C116.6 172.0 113.0 170.0 113.0 164.6C113.0 159.4 116.3 157.0 123.8 157.0L130.0 157.0L130.0 151.0L130.0 145.0L123.7 145.0C118.4 145.0 117.0 144.6 115.2 142.7C112.3 139.6 112.3 135.0 115.3 132.2C117.2 130.4 118.8 130.0 123.8 130.0L130.0 130.0L130.0 124.0L130.0 118.0L123.7 118.0C118.4 118.0 117.0 117.6 115.2 115.7C112.3 112.6 112.4 108.5 115.5 105.5C117.5 103.4 118.9 103.0 124.0 103.0L130.0 103.0L130.0 97.0L130.0 91.0L123.5 91.0C118.3 91.0 116.6 90.6 115.0 89.0C112.5 86.5 112.4 81.9 114.9 78.9C116.6 76.8 117.8 76.5 125.6 76.1L134.3 75.8L139.2 70.9L144.0 66.1L144.0 58.0C144.0 50.7 144.3 49.7 146.5 47.5C147.8 46.1 150.1 45.0 151.5 45.0C152.9 45.0 155.2 46.1 156.5 47.5C158.7 49.6 159.0 50.8 159.0 56.5L159.0 63.1L164.8 62.8L170.5 62.5L170.8 55.8C171.1 49.9 171.4 48.8 173.8 47.0C175.7 45.4 177.3 45.0 179.5 45.4C184.3 46.4 186.0 49.3 186.0 56.7L186.0 63.1L191.8 62.8L197.5 62.5L197.8 55.8C198.1 49.9 198.4 48.8 200.7 47.0C203.6 44.7 204.9 44.6 208.3 46.1C211.6 47.6 213.0 51.0 213.0 57.6L213.0 63.1L218.8 62.8L224.5 62.5L224.8 55.8C225.1 49.9 225.4 48.8 227.7 47.0C231.2 44.3 233.6 44.5 237.1 47.9C239.8 50.7 240.0 51.3 240.0 58.8L240.0 66.7L244.6 71.4L249.3 76.0L257.2 76.0C264.7 76.0 265.3 76.2 268.2 79.0C270.6 81.5 271.1 82.6 270.5 84.8C269.3 89.7 267.3 90.9 260.1 91.2L253.5 91.5L253.2 97.2L252.9 103.0L258.4 103.0C265.2 103.0 268.5 104.4 270.0 107.9C271.3 111.2 270.0 115.4 267.1 116.9C266.0 117.5 262.4 118.0 259.1 118.0L253.0 118.0L253.0 124.0L253.0 130.0L259.1 130.0C266.3 130.0 268.3 130.9 269.9 134.9C270.9 137.3 270.9 138.3 269.6 140.8C267.7 144.5 266.4 145.0 258.9 145.0L253.0 145.0L253.0 151.0L253.0 157.0L259.1 157.0C266.3 157.0 268.3 157.9 269.9 161.9C270.9 164.2 270.9 165.3 269.9 167.2C267.8 171.2 265.9 171.9 257.3 172.0L249.1 172.0L244.6 176.8C240.1 181.5 240.0 181.5 240.0 188.8C240.0 193.2 239.4 197.2 238.5 198.9C236.1 203.6 231.7 204.3 227.5 200.7C225.1 198.7 224.8 197.6 224.7 192.0L224.5 185.5L218.8 185.2L213.0 184.9L213.0 190.5C213.0 201.4 207.3 206.2 200.7 201.0C198.4 199.2 198.1 198.1 197.8 192.2L197.5 185.5L191.8 185.2L186.0 184.9L186.0 191.5C186.0 197.2 185.7 198.4 183.5 200.5C180.6 203.5 177.1 203.7 173.7 201.0C171.4 199.2 171.1 198.1 170.8 192.2L170.5 185.5L165.0 185.5L159.5 185.5L159.0 192.3C158.6 198.0 158.1 199.5 156.1 201.1C152.9 203.7 149.4 203.5 146.5 200.5ZM346.3 176.2C343.4 175.8 341.0 172.3 341.0 168.6C341.0 166.3 342.9 163.8 350.2 156.4C358.3 148.1 359.8 147.0 362.9 147.0C365.7 147.0 367.3 147.9 370.7 151.2L375.0 155.4L382.8 147.7C388.9 141.6 391.3 139.9 393.6 139.8C396.6 139.7 402.0 142.5 402.0 144.1C402.0 146.3 404.8 144.5 411.1 138.5C416.2 133.6 418.5 132.0 420.7 132.0C426.8 132.0 430.3 137.5 427.6 142.8C426.8 144.3 421.9 149.7 416.7 154.8C405.7 165.5 403.6 166.2 397.5 160.8L393.9 157.7L386.2 165.3C379.6 171.9 378.0 173.0 375.0 173.0C372.3 173.0 370.7 172.1 367.5 169.0L363.4 164.9L357.8 170.3C352.1 175.8 350.2 176.8 346.3 176.2ZM231.6 168.1C237.8 164.3 238.0 163.0 238.0 124.0C238.0 84.9 237.9 83.9 231.5 80.0C228.4 78.1 226.6 78.0 191.9 78.0C141.4 78.0 145.6 74.3 145.3 119.5C144.9 160.0 145.1 161.3 150.0 166.2L153.8 170.0L191.1 170.0C225.9 170.0 228.7 169.9 231.6 168.1ZM162.9 153.1C160.5 151.2 160.5 151.0 160.2 127.4C159.8 101.4 160.1 97.9 163.1 94.9C164.9 93.1 166.6 93.0 191.5 93.0L218.1 93.0L220.5 95.5L223.0 97.9L223.0 123.8C223.0 148.5 222.9 149.9 220.9 152.4L218.9 155.0L192.0 155.0C167.1 155.0 165.1 154.9 162.9 153.1ZM208.0 124.0L208.0 108.0L192.0 108.0L176.0 108.0L176.0 124.0L176.0 140.0L192.0 140.0L208.0 140.0L208.0 124.0Z"/></svg><span>Amjad Raza</span> <small>Advanced Database Labs</small></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../#research">Research</a>
+      <a href="../#experience">Experience</a>
+      <a href="../#collab">Teaching</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+    <div class="labsmenu "><button type="button" class="lm-btn" aria-expanded="false" aria-haspopup="true"><svg class="lm-grid" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" opacity=".55"/></svg>Labs<svg class="lm-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="lm-panel" role="menu"><div class="lm-head"><span class="lm-title">Lab manuals</span><span class="lm-count">18 subjects · 297 labs</span></div><div class="lm-grid2"><a class="lm-item" role="menuitem" href="../ai/" title="Artificial Intelligence Labs: Python, search, games, genetic algorithms, machine learning, neural networks, NLP, vision, LLM apps and RAG"><span class="lm-ic" style="--c1:#7c3aed;--c2:#06b6d4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2L19 19M5 19l2.8-2.8M16.2 7.8L19 5"/></svg></span><span class="lm-txt"><b>Artificial Intelligence</b><small>16 labs<span class="lm-sub"> · search, ML, LLMs, RAG</span></small></span></a><a class="lm-item" role="menuitem" href="../adbms/" title="Advanced Database Management Systems Labs: MongoDB data models, transactions, aggregation, indexing, security, replication and NoSQL" aria-current="page"><span class="lm-ic" style="--c1:#13aa52;--c2:#0b6e4f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c3 3.5 4.5 7 4.5 10.5S15 19 12 22c-3-3-4.5-6-4.5-9.5S9 5.5 12 2z"/><path d="M12 2v20"/></svg></span><span class="lm-txt"><b>Advanced Databases</b><small>16 labs<span class="lm-sub"> · MongoDB, NoSQL, tuning</span></small></span></a><a class="lm-item" role="menuitem" href="../mad/" title="Mobile Application Development Labs: Flutter and Dart widgets, layouts, gestures, state, animation, platform code, REST APIs, SQLite, testing and deployment"><span class="lm-ic" style="--c1:#13b9fd;--c2:#02569b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 18.5h3"/><path d="M9 7l3-2 3 2v4l-3 2-3-2z"/></svg></span><span class="lm-txt"><b>Mobile App Development</b><small>15 labs<span class="lm-sub"> · Flutter, Dart, Android, iOS</span></small></span></a><a class="lm-item" role="menuitem" href="../hci/" title="Human Computer Interaction Labs: usability metrics, SUS, Nielsen's heuristics, sensors and user-centred design"><span class="lm-ic" style="--c1:#f76707;--c2:#d6336c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M9 10l2 2 4-4"/></svg></span><span class="lm-txt"><b>Human Computer Interaction</b><small>12 labs<span class="lm-sub"> · usability, heuristics, UCD</span></small></span></a><a class="lm-item" role="menuitem" href="../dld/" title="Digital Logic Design Labs: gates, code converters, adders, decoders, multiplexers, latches and flip-flops with live circuits"><span class="lm-ic" style="--c1:#0f9d8a;--c2:#2a6fdb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h6a6 6 0 0 1 0 12H5z"/><path d="M1 9h4M1 15h4M17 12h6"/></svg></span><span class="lm-txt"><b>Digital Logic Design</b><small>15 labs<span class="lm-sub"> · gates to flip-flops</span></small></span></a><a class="lm-item" role="menuitem" href="../aict/" title="Applications of ICT Labs: Word, Excel and PowerPoint, AI chatbots and prompts, pseudo-code, Flowgorithm and first C++ programs"><span class="lm-ic" style="--c1:#2563eb;--c2:#f59e0b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M9 9v9M7 21h10"/></svg></span><span class="lm-txt"><b>Applications of ICT</b><small>16 labs<span class="lm-sub"> · Office, AI, flowcharts, C++</span></small></span></a><a class="lm-item" role="menuitem" href="../physics/" title="Applied Physics Labs: Kirchhoff's laws, diodes, transistors, logic gates, the CRO, vernier and screw gauge, ticker tape and pendulums"><span class="lm-ic" style="--c1:#e8590c;--c2:#1c7ed6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16"/><path d="M12 3l4.5 12"/><circle cx="17" cy="17.5" r="3"/><path d="M12 3v14" stroke-dasharray="2 2"/></svg></span><span class="lm-txt"><b>Applied Physics</b><small>15 labs<span class="lm-sub"> · circuits, electronics, mechanics</span></small></span></a><a class="lm-item" role="menuitem" href="../we/" title="Web Engineering Labs: HTML, CSS, responsive design, JavaScript, React, Firebase, Node.js and Express, with code you can edit and run in the page."><span class="lm-ic" style="--c1:#d9480f;--c2:#7048e8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8h20M9 12l-2.5 2.5L9 17M15 12l2.5 2.5L15 17"/></svg></span><span class="lm-txt"><b>Web Engineering</b><small>16 labs<span class="lm-sub"> · HTML to React and Node</span></small></span></a><a class="lm-item" role="menuitem" href="../cn/" title="Computer Networks Labs: cables, VLANs, spanning tree, static routes, RIP, OSPF, EIGRP, frame relay, ACLs and NAT, each with a network you can edit and watch."><span class="lm-ic" style="--c1:#0e8a7c;--c2:#1f86c8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-3h14v3"/></svg></span><span class="lm-txt"><b>Computer Networks</b><small>14 labs<span class="lm-sub"> · Packet Tracer</span></small></span></a><a class="lm-item" role="menuitem" href="../sna/" title="Systems and Network Administration Labs: Red Hat Linux servers: RPM, GRUB, Samba, DHCP, DNS, NFS, a Squid proxy, mail, FTP, Apache, users and sudo, checked on a real server."><span class="lm-ic" style="--c1:#1d5f8f;--c2:#2bb3a0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg></span><span class="lm-txt"><b>Network Administration</b><small>16 labs<span class="lm-sub"> · Red Hat Linux</span></small></span></a><a class="lm-item" role="menuitem" href="../coal/" title="Computer Organization & Assembly Language Labs: 8086 programming in EMU8086, from registers and flags to strings, procedures, INT 10h and INT 16h, with an 8086 simulator in the page"><span class="lm-ic" style="--c1:#5b3fa8;--c2:#d0743c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/><path d="M9.5 10h5v4h-5z"/></svg></span><span class="lm-txt"><b>Assembly Language</b><small>27 labs<span class="lm-sub"> · 8086 with EMU8086</span></small></span></a><a class="lm-item" role="menuitem" href="../os/" title="Operating Systems Labs: Linux commands, gcc and gdb, fork and exec, links and file I/O, pipes, signals, threads, semaphores, sockets and message queues, with real Ubuntu output."><span class="lm-ic" style="--c1:#3d4a5c;--c2:#4f9d6f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="m7 9 2.5 2L7 13M12 13h4M9 20h6M12 16.5V20"/></svg></span><span class="lm-txt"><b>Operating Systems</b><small>17 labs<span class="lm-sub"> · C and Bash</span></small></span></a><a class="lm-item" role="menuitem" href="../dba/" title="Database Administration Labs: Oracle and SQL*Plus: relational algebra, normalization, ER diagrams, scripts, reports, subqueries and the data dictionary."><span class="lm-ic" style="--c1:#b4442f;--c2:#d98a2b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5"/><path d="m15 15 2.5 2.5L15 20M19 20h2"/></svg></span><span class="lm-txt"><b>Database Administration</b><small>19 labs<span class="lm-sub"> · Oracle SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dbs/" title="Database Systems Labs: SQL Server: tables, keys, queries, grouping, ER diagrams, joins, the semester project and MongoDB, with a SQL playground and a MongoDB shell."><span class="lm-ic" style="--c1:#0d8f6f;--c2:#2f9bd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></svg></span><span class="lm-txt"><b>Database Systems</b><small>23 labs<span class="lm-sub"> · T-SQL and MongoDB</span></small></span></a><a class="lm-item" role="menuitem" href="../dsa/" title="Data Structures and Algorithms Labs: Sorting, linked lists, stacks, queues, trees and graphs in Java, C++ and Python, animated step by step."><span class="lm-ic" style="--c1:#2f6fd6;--c2:#7b5cd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="13" width="3.5" height="7" rx="1"/><rect x="10.25" y="8" width="3.5" height="12" rx="1"/><rect x="16.5" y="4" width="3.5" height="16" rx="1"/></svg></span><span class="lm-txt"><b>Data Structures & Algorithms</b><small>16 labs<span class="lm-sub"> · Java, C++, Python</span></small></span></a><a class="lm-item" role="menuitem" href="../pf/" title="Programming Fundamentals Labs: your first C++ programs: Dev C++, cout and cin, if-else, switch, loops, functions, arrays, pointers, strings, structures and files."><span class="lm-ic" style="--c1:#d97a1e;--c2:#e0b13c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m15 15 3 3-3 3"/></svg></span><span class="lm-txt"><b>Programming Fundamentals</b><small>15 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../oop/" title="Object Oriented Programming Labs: classes, inheritance, polymorphism, templates, exceptions, files and the STL in C++, traced line by line."><span class="lm-ic" style="--c1:#0e8a7c;--c2:#3b82c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7 3.5 12 8 17M16 7l4.5 5-4.5 5M13.5 5l-3 14"/></svg></span><span class="lm-txt"><b>Object Oriented Programming</b><small>15 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../labs/" title="Information Security Labs: Ciphers, DES, RSA, Diffie–Hellman, Wireshark, firewalls and media encryption."><span class="lm-ic" style="--c1:#6a4cc2;--c2:#c2559a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="lm-txt"><b>Information Security</b><small>14 labs<span class="lm-sub"> · Python</span></small></span></a></div><p class="lm-more"><span aria-hidden="true">✦</span> More subjects on the way</p></div></div>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Switch theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<div class="lab-head">
+  <div class="wrap">
+    <span class="eyebrow"><a href="./">Advanced Database Labs</a> · Queries, optimization and stored logic · Lab 09</span>
+    <h1>Stored Logic in MongoDB: Functions, Views and Change Stream Triggers</h1>
+    <p class="summary">Write mongosh functions that work like SQL functions and procedures, save them in a file, store queries as views, and build a trigger with a change stream that writes an audit log and a low-stock alert.</p>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (15)</a><a href="#viva">Questions</a></nav>
+  </div>
+</div>
+<div class="wrap lab-layout">
+  <nav class="toc" aria-label="On this page"><ol>
+<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#ideas">The ideas</a></li>
+<li><a href="#task-1">SQL refresher: a trigger in a relational database</a></li>
+<li><a href="#task-2">Part 1: sample data</a></li>
+<li><a href="#task-3">Part 2: user-defined functions in mongosh</a></li>
+<li><a href="#task-4">Part 3: save functions in a file and load them</a></li>
+<li><a href="#task-5">Part 4: save a query as a view</a></li>
+<li><a href="#task-6">Part 4 (continued): a view that hides a join, then modify and drop it</a></li>
+<li><a href="#task-7">Part 5: trigger using a change stream</a></li>
+<li><a href="#task-8">Part 5 (in the browser): an application-side trigger</a></li>
+<li><a href="#task-9">Part 6 (optional): application-side trigger in Node.js</a></li>
+<li><a href="#task-10">Graded task 1: getGrade(marks)</a></li>
+<li><a href="#task-11">Graded task 2: print each student&#x27;s grade</a></li>
+<li><a href="#task-12">Graded task 3: addStudent(name, marks) with a check</a></li>
+<li><a href="#task-13">Graded task 4: save both functions in a file and load them</a></li>
+<li><a href="#task-14">Graded task 5: a passedStudents view</a></li>
+<li><a href="#task-15">Graded task 6: change-stream trigger on students</a></li>
+<li><a href="#home-task">Home task</a></li>
+<li><a href="#viva">Viva questions</a></li>
+  </ol></nav>
+  <div class="lab-main oop-main">
+<section id="overview">
+  <h2>What this lab covers</h2>
+  <p>Relational databases keep logic inside the database as functions, stored procedures and triggers. MongoDB Community Server has no <code>CREATE PROCEDURE</code> or <code>CREATE TRIGGER</code>, but you can get the same results: JavaScript functions in mongosh for procedures, views for saved queries, and change streams for triggers.</p><p>In this lab you build each of these on a small shop database.</p><p><b>Aim of the lab:</b> To write user-defined functions in JavaScript, save reusable logic, and implement simple triggers using Change Streams and application-side logic in MongoDB.</p><p><b>You need:</b> MongoDB 8.0 with mongosh (two windows for Part 5), the replica set from Lab 5 for change streams, Notepad, and optionally Node.js for Part 6. Functions run in the browser shell; views, load() and change streams need your own server and are shown as code.</p>
+  <div class="chips" style="margin-top:1rem"><span>functions</span><span>load()</span><span>createView</span><span>$cond</span><span>change streams</span></div>
+  <p class="sol-note" style="margin-top:1.25rem">Every MongoDB command marked mongosh on this page was run in the small MongoDB shell that also runs in your browser, and its output is shown as it came out. Commands that need a real server (replica sets, users that log in, the profiler, backups) are shown as code with a description of what you should see. SQL examples were run in SQLite.</p>
+</section>
+<section id="ideas">
+  <h2>The ideas</h2>
+<div class="we-concept"><h3>Stored logic in relational databases</h3><div class="tablewrap we-extra"><table><thead><tr><th>Object</th><th>Simple meaning</th><th>Example (SQL)</th></tr></thead><tbody><tr><td>Function</td><td>Takes input, returns a value</td><td><code>get_grade(marks)</code> returns 'A'</td></tr><tr><td>Stored procedure</td><td>A saved set of steps that changes data</td><td><code>add_stock(product, qty)</code></td></tr><tr><td>Trigger</td><td>Runs automatically when data is inserted, updated or deleted</td><td>After a product is updated, write a row in an audit table</td></tr></tbody></table></div></div>
+<div class="we-concept"><h3>Stored logic in MongoDB</h3><p>Change streams work only on a replica set (Lab 5). MongoDB Atlas also provides ready-made Atlas Triggers.</p><div class="tablewrap we-extra"><table><thead><tr><th>SQL feature</th><th>MongoDB way</th></tr></thead><tbody><tr><td>Function / procedure</td><td>JavaScript function in mongosh, saved in a .js file and loaded with <code>load()</code></td></tr><tr><td>Saved query</td><td>View (<code>db.createView</code>)</td></tr><tr><td>Trigger</td><td>Change stream: a program "watches" a collection and reacts to every insert, update or delete</td></tr></tbody></table></div></div>
+</section>
+<section id="task-1" class="task">
+  <h2>Exercise 1: SQL refresher: a trigger in a relational database</h2>
+  <div class="stmt"><p>Write a trigger that records the old and new price in <code>price_audit</code> whenever a product's price is updated.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="MySQL"><pre><code class="language-sql">CREATE TRIGGER trg_price_audit
+AFTER UPDATE ON product
+FOR EACH ROW
+INSERT INTO price_audit(product_id, old_price, new_price)
+VALUES (OLD.id, OLD.price, NEW.price);</code></pre></div><div class="codeblock" data-name="SQLite version (already created for the block below)"><pre><code class="language-sql">CREATE TABLE product (id INTEGER PRIMARY KEY, name TEXT, price INTEGER);
+CREATE TABLE price_audit (product_id INTEGER, old_price INTEGER, new_price INTEGER);
+CREATE TRIGGER trg_price_audit
+AFTER UPDATE OF price ON product
+FOR EACH ROW
+BEGIN
+  INSERT INTO price_audit(product_id, old_price, new_price)
+  VALUES (OLD.id, OLD.price, NEW.price);
+END;
+INSERT INTO product VALUES (1, &#x27;Laptop&#x27;, 150000), (2, &#x27;Mouse&#x27;, 1500);</code></pre></div><div class="codeblock" data-name="adbms-l09-trigger.sql"><pre><code class="language-sql">UPDATE product SET price = 1800 WHERE id = 2;
+UPDATE product SET price = 140000 WHERE id = 1;
+SELECT * FROM price_audit;</code></pre></div><p class="sol-note">Result:</p><div class="sqlres-wrap"><table class="sqlres "><thead><tr><th>product_id</th><th>old_price</th><th>new_price</th></tr></thead><tbody><tr><td>2</td><td>1500</td><td>1800</td></tr><tr><td>1</td><td>150000</td><td>140000</td></tr></tbody></table></div><p class="sol-note">2 rows</p><div class="sql-actions"><button type="button" class="btn ghost sql-play-btn" data-key="adbms-l09-trigger" data-dir="adbms" data-db="empty">Try it in your browser</button></div><div class="sql-host" data-host="adbms-l09-trigger"></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>The trigger runs by itself after each row is updated: <code>OLD</code> holds the row before the change and <code>NEW</code> the row after it. SQLite needs <code>BEGIN ... END</code> around the trigger body, while MySQL accepts a single statement directly. The rest of the lab builds the same idea in MongoDB.</p></div></details>
+</section>
+<section id="task-2" class="task">
+  <h2>Exercise 2: Part 1: sample data</h2>
+  <div class="stmt"><p>In <code>shopDB</code> insert four products with sku, name, price and stock.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="mongosh" data-mongo="adbms-l09-p1"><pre><code class="language-javascript">db.products.insertMany([
+  { sku: &quot;P1&quot;, name: &quot;Laptop&quot;, price: 150000, stock: 12 },
+  { sku: &quot;P2&quot;, name: &quot;Mouse&quot;, price: 1500, stock: 80 },
+  { sku: &quot;P3&quot;, name: &quot;Notebook&quot;, price: 250, stock: 4 },
+  { sku: &quot;P4&quot;, name: &quot;Bag&quot;, price: 3500, stock: 25 }
+])
+db.products.find({}, { _id: 0 })</code></pre></div><div class="os-term"><p class="os-term-t">mongosh</p><pre>shopDB&gt; db.products.insertMany([
+...   { sku: &quot;P1&quot;, name: &quot;Laptop&quot;, price: 150000, stock: 12 },
+...   { sku: &quot;P2&quot;, name: &quot;Mouse&quot;, price: 1500, stock: 80 },
+...   { sku: &quot;P3&quot;, name: &quot;Notebook&quot;, price: 250, stock: 4 },
+...   { sku: &quot;P4&quot;, name: &quot;Bag&quot;, price: 3500, stock: 25 }
+... ])
+{
+  acknowledged: true,
+  insertedIds: {
+    &#x27;0&#x27;: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b90001&#x27;),
+    &#x27;1&#x27;: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b90002&#x27;),
+    &#x27;2&#x27;: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b90003&#x27;),
+    &#x27;3&#x27;: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b90004&#x27;)
+  }
+}
+shopDB&gt; db.products.find({}, { _id: 0 })
+[
+  { sku: &#x27;P1&#x27;, name: &#x27;Laptop&#x27;, price: 150000, stock: 12 },
+  { sku: &#x27;P2&#x27;, name: &#x27;Mouse&#x27;, price: 1500, stock: 80 },
+  { sku: &#x27;P3&#x27;, name: &#x27;Notebook&#x27;, price: 250, stock: 4 },
+  { sku: &#x27;P4&#x27;, name: &#x27;Bag&#x27;, price: 3500, stock: 25 }
+]</pre></div><div class="mongo-actions"><button type="button" class="btn ghost mongo-play-btn" data-key="adbms-l09-p1" data-setup="" data-db="shopDB">Try it in the MongoDB shell</button></div><div class="mongo-host" data-host="adbms-l09-p1"></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>Notebook (stock 4) is low on purpose, so the low-stock checks later have something to find.</p></div></details>
+</section>
+<section id="task-3" class="task">
+  <h2>Exercise 3: Part 2: user-defined functions in mongosh</h2>
+  <div class="stmt"><p>Write three functions: <code>priceWithTax(price)</code> that returns the price plus 18% tax; <code>addStock(sku, qty)</code> that increases stock; and <code>lowStock(limit)</code> that returns products with stock below a limit. Add 20 notebooks, then list products below 20.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="mongosh" data-mongo="adbms-l09-p2"><pre><code class="language-javascript">// Function 1: returns a value (like a SQL function)
+function priceWithTax(price) {
+  return price + price * 0.18;
+}
+priceWithTax(1000)
+// Function 2: changes data (like a stored procedure)
+function addStock(sku, qty) {
+  db.products.updateOne({ sku: sku }, { $inc: { stock: qty } });
+  return &quot;Stock of &quot; + sku + &quot; increased by &quot; + qty;
+}
+addStock(&quot;P3&quot;, 20)
+db.products.findOne({ sku: &quot;P3&quot; }).stock
+// Function 3: returns a report
+function lowStock(limit) {
+  return db.products.find({ stock: { $lt: limit } }, { _id: 0, name: 1, stock: 1 }).toArray();
+}
+lowStock(20)</code></pre></div><div class="os-term"><p class="os-term-t">mongosh</p><pre>shopDB&gt; function priceWithTax(price) {
+...   return price + price * 0.18;
+... }
+shopDB&gt; priceWithTax(1000)
+1180
+shopDB&gt; function addStock(sku, qty) {
+...   db.products.updateOne({ sku: sku }, { $inc: { stock: qty } });
+...   return &quot;Stock of &quot; + sku + &quot; increased by &quot; + qty;
+... }
+shopDB&gt; addStock(&quot;P3&quot;, 20)
+Stock of P3 increased by 20
+shopDB&gt; db.products.findOne({ sku: &quot;P3&quot; }).stock
+24
+shopDB&gt; function lowStock(limit) {
+...   return db.products.find({ stock: { $lt: limit } }, { _id: 0, name: 1, stock: 1 }).toArray();
+... }
+shopDB&gt; lowStock(20)
+[ { name: &#x27;Laptop&#x27;, stock: 12 } ]</pre></div><div class="mongo-actions"><button type="button" class="btn ghost mongo-play-btn" data-key="adbms-l09-p2" data-setup="../assets/data/mongo/lab09-shop.js" data-db="shopDB">Try it in the MongoDB shell</button></div><div class="mongo-host" data-host="adbms-l09-p2"></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>mongosh is a JavaScript shell, so any function you define can use <code>db</code>. <code>addStock</code> changes data like a stored procedure. After it, the Notebook has 24 in stock, so only the Laptop (12) is below 20. <code>toArray()</code> turns the cursor into a normal array that the function can return. These functions live only in the current mongosh session.</p></div></details>
+</section>
+<section id="task-4" class="task">
+  <h2>Exercise 4: Part 3: save functions in a file and load them</h2>
+  <div class="stmt"><p>Create <code>C:\lab9\shop.js</code> with <code>priceWithTax</code> and <code>placeOrder(customer, sku, qty)</code>, load it in mongosh and place three orders: Ali buys 5 mice, Sara wants 50 laptops, Usman orders an unknown product.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="C:\lab9\shop.js"><pre><code class="language-javascript">// shop.js : functions for the shop database
+function priceWithTax(price) {
+  return price + price * 0.18;
+}
+function placeOrder(customer, sku, qty) {
+  const product = db.products.findOne({ sku: sku });
+  if (product == null) {
+    return &quot;Product not found&quot;;
+  }
+  if (product.stock &lt; qty) {
+    return &quot;Sorry, only &quot; + product.stock + &quot; in stock&quot;;
+  }
+  db.products.updateOne({ sku: sku }, { $inc: { stock: -qty } });
+  db.orders.insertOne({
+    customer: customer,
+    sku: sku,
+    qty: qty,
+    bill: priceWithTax(product.price * qty),
+    date: new Date()
+  });
+  return &quot;Order placed for &quot; + customer;
+}</code></pre></div><div class="codeblock" data-name="mongosh" data-mongo="adbms-l09-p3-load"><pre><code class="language-javascript">load(&quot;C:/lab9/shop.js&quot;)</code></pre></div><div class="os-term"><p class="os-term-t">What you should see (load() needs your own computer):</p><pre>true</pre></div><p>In the browser shell, paste the file's functions instead of loading it, then call them:</p><div class="codeblock" data-name="mongosh" data-mongo="adbms-l09-p3"><pre><code class="language-javascript">// shop.js : functions for the shop database
+function priceWithTax(price) {
+  return price + price * 0.18;
+}
+function placeOrder(customer, sku, qty) {
+  const product = db.products.findOne({ sku: sku });
+  if (product == null) {
+    return &quot;Product not found&quot;;
+  }
+  if (product.stock &lt; qty) {
+    return &quot;Sorry, only &quot; + product.stock + &quot; in stock&quot;;
+  }
+  db.products.updateOne({ sku: sku }, { $inc: { stock: -qty } });
+  db.orders.insertOne({
+    customer: customer,
+    sku: sku,
+    qty: qty,
+    bill: priceWithTax(product.price * qty),
+    date: new Date()
+  });
+  return &quot;Order placed for &quot; + customer;
+}
+    placeOrder(&quot;Ali&quot;, &quot;P2&quot;, 5)
+    placeOrder(&quot;Sara&quot;, &quot;P1&quot;, 50)
+    placeOrder(&quot;Usman&quot;, &quot;P9&quot;, 1)
+    db.orders.find({}, { _id: 0, date: 0 })
+    db.products.findOne({ sku: &quot;P2&quot; }, { _id: 0, name: 1, stock: 1 })</code></pre></div><div class="os-term"><p class="os-term-t">mongosh</p><pre>shopDB&gt; function priceWithTax(price) {
+...   return price + price * 0.18;
+... }
+shopDB&gt; function placeOrder(customer, sku, qty) {
+...   const product = db.products.findOne({ sku: sku });
+...   if (product == null) {
+...     return &quot;Product not found&quot;;
+...   }
+...   if (product.stock &lt; qty) {
+...     return &quot;Sorry, only &quot; + product.stock + &quot; in stock&quot;;
+...   }
+...   db.products.updateOne({ sku: sku }, { $inc: { stock: -qty } });
+...   db.orders.insertOne({
+...     customer: customer,
+...     sku: sku,
+...     qty: qty,
+...     bill: priceWithTax(product.price * qty),
+...     date: new Date()
+...   });
+...   return &quot;Order placed for &quot; + customer;
+... }
+shopDB&gt; placeOrder(&quot;Ali&quot;, &quot;P2&quot;, 5)
+Order placed for Ali
+shopDB&gt; placeOrder(&quot;Sara&quot;, &quot;P1&quot;, 50)
+Sorry, only 12 in stock
+shopDB&gt; placeOrder(&quot;Usman&quot;, &quot;P9&quot;, 1)
+Product not found
+shopDB&gt; db.orders.find({}, { _id: 0, date: 0 })
+[ { customer: &#x27;Ali&#x27;, sku: &#x27;P2&#x27;, qty: 5, bill: 8850 } ]
+shopDB&gt; db.products.findOne({ sku: &quot;P2&quot; }, { _id: 0, name: 1, stock: 1 })
+{ name: &#x27;Mouse&#x27;, stock: 75 }</pre></div><div class="mongo-actions"><button type="button" class="btn ghost mongo-play-btn" data-key="adbms-l09-p3" data-setup="../assets/data/mongo/lab09-shop.js" data-db="shopDB">Try it in the MongoDB shell</button></div><div class="mongo-host" data-host="adbms-l09-p3"></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p><code>load()</code> runs a JavaScript file inside the current session, so its functions become available, like installing procedures. <code>placeOrder</code> checks that the product exists and has enough stock before it reduces the stock and inserts the order. The bill is 5 x 1500 = 7500 plus 18% = 8850. The <code>date</code> field is hidden in the output because it holds the current time, which is different every run; the Mouse stock is now 75.</p></div></details>
+</section>
+<section id="task-5" class="task">
+  <h2>Exercise 5: Part 4: save a query as a view</h2>
+  <div class="stmt"><p>Create a view <code>reorderList</code> that shows each product's name, stock and <code>reorder: "YES"</code> if the stock is below 15, otherwise "NO".</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="mongosh" data-mongo="adbms-l09-p4-view"><pre><code class="language-javascript">db.createView(&quot;reorderList&quot;, &quot;products&quot;, [
+  { $project: { _id: 0, name: 1, stock: 1,
+      reorder: { $cond: [ { $lt: [&quot;$stock&quot;, 15] }, &quot;YES&quot;, &quot;NO&quot; ] } } }
+])
+db.reorderList.find()</code></pre></div><div class="os-term"><p class="os-term-t">What you should see on your server:</p><pre>{ ok: 1 }
+[
+  { name: &#x27;Laptop&#x27;, stock: 12, reorder: &#x27;YES&#x27; },
+  { name: &#x27;Mouse&#x27;, stock: 75, reorder: &#x27;NO&#x27; },
+  { name: &#x27;Notebook&#x27;, stock: 24, reorder: &#x27;NO&#x27; },
+  { name: &#x27;Bag&#x27;, stock: 25, reorder: &#x27;NO&#x27; }
+]</pre></div><p class="sol-note">The browser shell has no <code>db.createView()</code>, so the view itself is shown as code. A view is only a stored pipeline, so the runnable block below runs exactly the same pipeline with <code>aggregate()</code> and gives the rows the view would show.</p><div class="codeblock" data-name="mongosh" data-mongo="adbms-l09-p4"><pre><code class="language-javascript">db.products.aggregate([
+  { $project: { _id: 0, name: 1, stock: 1,
+      reorder: { $cond: [ { $lt: [&quot;$stock&quot;, 15] }, &quot;YES&quot;, &quot;NO&quot; ] } } }
+])</code></pre></div><div class="os-term"><p class="os-term-t">mongosh</p><pre>shopDB&gt; db.products.aggregate([
+...   { $project: { _id: 0, name: 1, stock: 1,
+...       reorder: { $cond: [ { $lt: [&quot;$stock&quot;, 15] }, &quot;YES&quot;, &quot;NO&quot; ] } } }
+... ])
+[
+  { name: &#x27;Laptop&#x27;, stock: 12, reorder: &#x27;YES&#x27; },
+  { name: &#x27;Mouse&#x27;, stock: 75, reorder: &#x27;NO&#x27; },
+  { name: &#x27;Notebook&#x27;, stock: 24, reorder: &#x27;NO&#x27; },
+  { name: &#x27;Bag&#x27;, stock: 25, reorder: &#x27;NO&#x27; }
+]</pre></div><div class="mongo-actions"><button type="button" class="btn ghost mongo-play-btn" data-key="adbms-l09-p4" data-setup="../assets/data/mongo/lab09-shop-p3.js" data-db="shopDB">Try it in the MongoDB shell</button></div><div class="mongo-host" data-host="adbms-l09-p4"></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>A view stores the pipeline, not the results, so it always shows the latest data. <code>$cond: [condition, then, else]</code> works like if/else. A view is read-only: <code>db.reorderList.insertOne(...)</code> fails with an error because there is no data behind it to change.</p></div></details>
+</section>
+<section id="task-6" class="task">
+  <h2>Exercise 6: Part 4 (continued): a view that hides a join, then modify and drop it</h2>
+  <div class="stmt"><p>In <code>viewDB</code>, create a <code>sales</code> view that joins each order with its inventory price. Use it to work out the amount sold per product, then change the view's pipeline with <code>collMod</code> and drop it.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="mongosh" data-mongo="adbms-l09-p4b-data"><pre><code class="language-javascript">db.inventory.insertMany([
+  { prodId: 100, price: 20, quantity: 125 },
+  { prodId: 101, price: 10, quantity: 234 },
+  { prodId: 102, price: 15, quantity: 432 },
+  { prodId: 103, price: 17, quantity: 320 }
+])
+db.orders.insertMany([
+  { orderId: 201, prodId: 100, numPurchased: 20 },
+  { orderId: 202, prodId: 101, numPurchased: 10 },
+  { orderId: 203, prodId: 102, numPurchased: 5 },
+  { orderId: 204, prodId: 103, numPurchased: 15 },
+  { orderId: 205, prodId: 103, numPurchased: 20 },
+  { orderId: 206, prodId: 102, numPurchased: 1 },
+  { orderId: 207, prodId: 101, numPurchased: 5 },
+  { orderId: 208, prodId: 100, numPurchased: 10 },
+  { orderId: 209, prodId: 103, numPurchased: 30 }
+])</code></pre></div><div class="os-term"><p class="os-term-t">mongosh</p><pre>viewDB&gt; db.inventory.insertMany([
+...   { prodId: 100, price: 20, quantity: 125 },
+...   { prodId: 101, price: 10, quantity: 234 },
+...   { prodId: 102, price: 15, quantity: 432 },
+...   { prodId: 103, price: 17, quantity: 320 }
+... ])
+{
+  acknowledged: true,
+  insertedIds: {
+    &#x27;0&#x27;: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b90001&#x27;),
+    &#x27;1&#x27;: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b90002&#x27;),
+    &#x27;2&#x27;: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b90003&#x27;),
+    &#x27;3&#x27;: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b90004&#x27;)
+  }
+}
+viewDB&gt; db.orders.insertMany([
+...   { orderId: 201, prodId: 100, numPurchased: 20 },
+...   { orderId: 202, prodId: 101, numPurchased: 10 },
+...   { orderId: 203, prodId: 102, numPurchased: 5 },
+...   { orderId: 204, prodId: 103, numPurchased: 15 },
+...   { orderId: 205, prodId: 103, numPurchased: 20 },
+...   { orderId: 206, prodId: 102, numPurchased: 1 },
+...   { orderId: 207, prodId: 101, numPurchased: 5 },
+...   { orderId: 208, prodId: 100, numPurchased: 10 },
+...   { orderId: 209, prodId: 103, numPurchased: 30 }
+... ])
+{
+  acknowledged: true,
+  insertedIds: {
+    &#x27;0&#x27;: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b90005&#x27;),
+    &#x27;1&#x27;: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b90006&#x27;),
+    &#x27;2&#x27;: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b90007&#x27;),
+    &#x27;3&#x27;: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b90008&#x27;),
+    &#x27;4&#x27;: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b90009&#x27;),
+    &#x27;5&#x27;: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b9000a&#x27;),
+    &#x27;6&#x27;: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b9000b&#x27;),
+    &#x27;7&#x27;: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b9000c&#x27;),
+    &#x27;8&#x27;: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b9000d&#x27;)
+  }
+}</pre></div><div class="mongo-actions"><button type="button" class="btn ghost mongo-play-btn" data-key="adbms-l09-p4b-data" data-setup="" data-db="viewDB">Try it in the MongoDB shell</button></div><div class="mongo-host" data-host="adbms-l09-p4b-data"></div><div class="codeblock" data-name="mongosh" data-mongo="adbms-l09-p4b-view"><pre><code class="language-javascript">db.createView(&quot;sales&quot;, &quot;orders&quot;, [
+  { $lookup: { from: &quot;inventory&quot;, localField: &quot;prodId&quot;, foreignField: &quot;prodId&quot;, as: &quot;inv&quot; } },
+  { $project: { _id: 0, orderId: 1, prodId: 1, numPurchased: 1, price: &quot;$inv.price&quot; } },
+  { $unwind: &quot;$price&quot; }
+])
+    db.sales.find().limit(3)
+    // total amount sold for each product, from the view
+    db.sales.aggregate([
+      { $group: { _id: &quot;$prodId&quot;, amountSold: { $sum: { $multiply: [&quot;$price&quot;, &quot;$numPurchased&quot;] } } } },
+      { $sort: { _id: 1 } }
+    ])</code></pre></div><p class="sol-note">The browser shell has no <code>db.createView()</code>, so the view itself is shown as code. A view is only a stored pipeline, so the runnable block below runs exactly the same pipeline with <code>aggregate()</code> and gives the rows the view would show.</p><div class="codeblock" data-name="mongosh" data-mongo="adbms-l09-p4b"><pre><code class="language-javascript">// the rows of the view
+db.orders.aggregate([
+  { $lookup: { from: &quot;inventory&quot;, localField: &quot;prodId&quot;, foreignField: &quot;prodId&quot;, as: &quot;inv&quot; } },
+  { $project: { _id: 0, orderId: 1, prodId: 1, numPurchased: 1, price: &quot;$inv.price&quot; } },
+  { $unwind: &quot;$price&quot; }
+].concat([{ $limit: 3 }]))
+// the report, run on top of the view&#x27;s pipeline
+db.orders.aggregate([
+  { $lookup: { from: &quot;inventory&quot;, localField: &quot;prodId&quot;, foreignField: &quot;prodId&quot;, as: &quot;inv&quot; } },
+  { $project: { _id: 0, orderId: 1, prodId: 1, numPurchased: 1, price: &quot;$inv.price&quot; } },
+  { $unwind: &quot;$price&quot; }
+].concat([
+  { $group: { _id: &quot;$prodId&quot;, amountSold: { $sum: { $multiply: [&quot;$price&quot;, &quot;$numPurchased&quot;] } } } },
+  { $sort: { _id: 1 } }
+]))</code></pre></div><div class="os-term"><p class="os-term-t">mongosh</p><pre>viewDB&gt; db.orders.aggregate([
+...   { $lookup: { from: &quot;inventory&quot;, localField: &quot;prodId&quot;, foreignField: &quot;prodId&quot;, as: &quot;inv&quot; } },
+...   { $project: { _id: 0, orderId: 1, prodId: 1, numPurchased: 1, price: &quot;$inv.price&quot; } },
+...   { $unwind: &quot;$price&quot; }
+... ].concat([{ $limit: 3 }]))
+[
+  { orderId: 201, prodId: 100, numPurchased: 20, price: 20 },
+  { orderId: 202, prodId: 101, numPurchased: 10, price: 10 },
+  { orderId: 203, prodId: 102, numPurchased: 5, price: 15 }
+]
+viewDB&gt; db.orders.aggregate([
+...   { $lookup: { from: &quot;inventory&quot;, localField: &quot;prodId&quot;, foreignField: &quot;prodId&quot;, as: &quot;inv&quot; } },
+...   { $project: { _id: 0, orderId: 1, prodId: 1, numPurchased: 1, price: &quot;$inv.price&quot; } },
+...   { $unwind: &quot;$price&quot; }
+... ].concat([
+...   { $group: { _id: &quot;$prodId&quot;, amountSold: { $sum: { $multiply: [&quot;$price&quot;, &quot;$numPurchased&quot;] } } } },
+...   { $sort: { _id: 1 } }
+... ]))
+[
+  { _id: 100, amountSold: 600 },
+  { _id: 101, amountSold: 150 },
+  { _id: 102, amountSold: 90 },
+  { _id: 103, amountSold: 1105 }
+]</pre></div><div class="mongo-actions"><button type="button" class="btn ghost mongo-play-btn" data-key="adbms-l09-p4b" data-setup="../assets/data/mongo/lab09-viewdb.js" data-db="viewDB">Try it in the MongoDB shell</button></div><div class="mongo-host" data-host="adbms-l09-p4b"></div><div class="codeblock" data-name="mongosh" data-mongo="adbms-l09-p4b-mod"><pre><code class="language-javascript">db.runCommand({
+  collMod: &quot;sales&quot;,
+  viewOn: &quot;orders&quot;,
+  pipeline: [ { $match: { numPurchased: { $gte: 10 } } } ]
+})
+db.sales.find().count()     // only orders with 10 or more items
+db.sales.drop()              // removes the view; orders is not affected</code></pre></div><div class="os-term"><p class="os-term-t">What you should see on your server:</p><pre>{ ok: 1 }
+6
+true</pre></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>Users of the view write a simple <code>find()</code> or <code>aggregate()</code> and never see the <code>$lookup</code>. When you aggregate on a view, MongoDB adds your stages after the view's pipeline, which is exactly what <code>concat</code> does in the runnable block. <code>$unwind</code> turns the one-element <code>price</code> array into a plain number. Product 103 sold 65 items at 17, so 1105. Dropping a view deletes only its definition.</p></div></details>
+</section>
+<section id="task-7" class="task">
+  <h2>Exercise 7: Part 5: trigger using a change stream</h2>
+  <div class="stmt"><p>In window 1, watch <code>products</code>: write every change into <code>audit_log</code> and print an alert when a product's stock falls below 5. In window 2, update the Bag's stock to 3, insert a Pen and delete it.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="mongosh" data-mongo="adbms-l09-p5-w1"><pre><code class="language-javascript">use shopDB
+const watcher = db.products.watch([], { fullDocument: &quot;updateLookup&quot; })
+print(&quot;Trigger started. Waiting for changes...&quot;)
+while (!watcher.isClosed()) {
+  const change = watcher.tryNext()
+  if (change == null) { sleep(500); continue }
+  print(&quot;Change detected: &quot; + change.operationType)
+  // Trigger action 1: save every change in an audit log
+  db.audit_log.insertOne({ action: change.operationType, time: new Date() })
+  // Trigger action 2: low-stock alert
+  if (change.fullDocument &amp;&amp; change.fullDocument.stock &lt; 5) {
+    print(&quot;ALERT: &quot; + change.fullDocument.name + &quot; is low in stock!&quot;)
+  }
+}</code></pre></div><div class="codeblock" data-name="Window 2"><pre><code class="language-javascript">use shopDB
+db.products.updateOne({ sku: &quot;P4&quot; }, { $set: { stock: 3 } })
+db.products.insertOne({ sku: &quot;P5&quot;, name: &quot;Pen&quot;, price: 50, stock: 100 })
+db.products.deleteOne({ sku: &quot;P5&quot; })</code></pre></div><p class="sol-note">What window 1 shows:</p><pre class="sol-out">Trigger started. Waiting for changes...
+Change detected: update
+ALERT: Bag is low in stock!
+Change detected: insert
+Change detected: delete</pre><div class="codeblock" data-name="mongosh" data-mongo="adbms-l09-p5-log"><pre><code class="language-javascript">db.audit_log.find({}, { _id: 0 })</code></pre></div><div class="os-term"><p class="os-term-t">What you should see in window 2 (then press Ctrl + C in window 1 to stop the trigger):</p><pre>[
+  { action: &#x27;update&#x27;, time: ISODate(&#x27;...&#x27;) },
+  { action: &#x27;insert&#x27;, time: ISODate(&#x27;...&#x27;) },
+  { action: &#x27;delete&#x27;, time: ISODate(&#x27;...&#x27;) }
+]</pre></div><p class="sol-note">Change streams need a replica set, and the browser shell has no <code>watch()</code>, so this part is shown as code.</p><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p><code>watch()</code> opens a cursor on the collection's changes. <code>tryNext()</code> returns the next change or <code>null</code> if there is none yet, so the loop sleeps 500 ms and tries again. <code>fullDocument: "updateLookup"</code> makes update events carry the whole current document, which is why the alert can read the Bag's stock. A delete event has no <code>fullDocument</code>, so the <code>if</code> checks for it first.</p></div></details>
+</section>
+<section id="task-8" class="task">
+  <h2>Exercise 8: Part 5 (in the browser): an application-side trigger</h2>
+  <div class="stmt"><p>Without a change stream, the application can call the trigger logic itself after every write. Wrap the writes in helper functions that call <code>onChange()</code>.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="mongosh" data-mongo="adbms-l09-p5-app"><pre><code class="language-javascript">function onChange(type, doc) {
+  db.audit_log.insertOne({ action: type, sku: doc.sku })
+  print(&quot;Change detected: &quot; + type)
+  if (doc.stock !== undefined &amp;&amp; doc.stock &lt; 5) print(&quot;ALERT: &quot; + doc.name + &quot; is low in stock!&quot;)
+}
+function updateProduct(sku, changes) {
+  db.products.updateOne({ sku: sku }, changes)
+  onChange(&quot;update&quot;, db.products.findOne({ sku: sku }))
+}
+function insertProduct(doc) { db.products.insertOne(doc); onChange(&quot;insert&quot;, doc) }
+function deleteProduct(sku) { db.products.deleteOne({ sku: sku }); onChange(&quot;delete&quot;, { sku: sku }) }
+
+updateProduct(&quot;P4&quot;, { $set: { stock: 3 } })
+insertProduct({ sku: &quot;P5&quot;, name: &quot;Pen&quot;, price: 50, stock: 100 })
+deleteProduct(&quot;P5&quot;)
+db.audit_log.find({}, { _id: 0 })</code></pre></div><div class="os-term"><p class="os-term-t">mongosh</p><pre>shopDB&gt; function onChange(type, doc) {
+...   db.audit_log.insertOne({ action: type, sku: doc.sku })
+...   print(&quot;Change detected: &quot; + type)
+...   if (doc.stock !== undefined &amp;&amp; doc.stock &lt; 5) print(&quot;ALERT: &quot; + doc.name + &quot; is low in stock!&quot;)
+... }
+shopDB&gt; function updateProduct(sku, changes) {
+...   db.products.updateOne({ sku: sku }, changes)
+...   onChange(&quot;update&quot;, db.products.findOne({ sku: sku }))
+... }
+shopDB&gt; function insertProduct(doc) { db.products.insertOne(doc); onChange(&quot;insert&quot;, doc) }
+shopDB&gt; function deleteProduct(sku) { db.products.deleteOne({ sku: sku }); onChange(&quot;delete&quot;, { sku: sku }) }
+shopDB&gt; updateProduct(&quot;P4&quot;, { $set: { stock: 3 } })
+Change detected: update
+ALERT: Bag is low in stock!
+shopDB&gt; insertProduct({ sku: &quot;P5&quot;, name: &quot;Pen&quot;, price: 50, stock: 100 })
+Change detected: insert
+shopDB&gt; deleteProduct(&quot;P5&quot;)
+Change detected: delete
+shopDB&gt; db.audit_log.find({}, { _id: 0 })
+[
+  { action: &#x27;update&#x27;, sku: &#x27;P4&#x27; },
+  { action: &#x27;insert&#x27;, sku: &#x27;P5&#x27; },
+  { action: &#x27;delete&#x27;, sku: &#x27;P5&#x27; }
+]</pre></div><div class="mongo-actions"><button type="button" class="btn ghost mongo-play-btn" data-key="adbms-l09-p5-app" data-setup="../assets/data/mongo/lab09-shop-p3.js" data-db="shopDB">Try it in the MongoDB shell</button></div><div class="mongo-host" data-host="adbms-l09-p5-app"></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>This gives the same audit log and alert, but only for writes that go through these functions; a write made any other way is missed. That is the main reason to prefer a change stream or an Atlas Trigger, which see every change made by any client.</p></div></details>
+</section>
+<section id="task-9" class="task">
+  <h2>Exercise 9: Part 6 (optional): application-side trigger in Node.js</h2>
+  <div class="stmt"><p>Watch the <code>orders</code> collection from a Node.js program and print a message for each new order.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="os-term"><p class="os-term-t">Command Prompt</p><pre>C:\lab9\app&gt; npm install mongodb</pre></div><div class="codeblock" data-name="trigger.js"><pre><code class="language-javascript">const { MongoClient } = require(&quot;mongodb&quot;);
+const client = new MongoClient(&quot;mongodb://localhost:27017/?replicaSet=rs0&quot;);
+async function main() {
+  await client.connect();
+  const orders = client.db(&quot;shopDB&quot;).collection(&quot;orders&quot;);
+  console.log(&quot;Waiting for new orders...&quot;);
+  orders.watch().on(&quot;change&quot;, (change) =&gt; {
+    if (change.operationType === &quot;insert&quot;) {
+      console.log(&quot;New order from &quot; + change.fullDocument.customer);
+    }
+  });
+}
+main();</code></pre></div><div class="os-term"><p class="os-term-t">Command Prompt (after placeOrder(&quot;Hina&quot;, &quot;P2&quot;, 1) in mongosh)</p><pre>C:\lab9\app&gt; node trigger.js
+Waiting for new orders...
+New order from Hina</pre></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>The driver's <code>watch()</code> returns an event emitter, so the callback runs for every change. Insert events always include <code>fullDocument</code>, so the customer's name is available. The connection string names the replica set because change streams need one.</p></div></details>
+</section>
+<section id="task-10" class="task">
+  <h2>Exercise 10: Graded task 1: getGrade(marks)</h2>
+  <div class="stmt"><p>Write a function <code>getGrade(marks)</code> that returns "A" (80+), "B" (65-79), "C" (50-64) or "F" (below 50). Test it with 3 values.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="mongosh" data-mongo="adbms-l09-g1"><pre><code class="language-javascript">function getGrade(marks) {
+  if (marks &gt;= 80) return &quot;A&quot;;
+  if (marks &gt;= 65) return &quot;B&quot;;
+  if (marks &gt;= 50) return &quot;C&quot;;
+  return &quot;F&quot;;
+}
+getGrade(85)
+getGrade(70)
+getGrade(40)</code></pre></div><div class="os-term"><p class="os-term-t">mongosh</p><pre>schoolDB&gt; function getGrade(marks) {
+...   if (marks &gt;= 80) return &quot;A&quot;;
+...   if (marks &gt;= 65) return &quot;B&quot;;
+...   if (marks &gt;= 50) return &quot;C&quot;;
+...   return &quot;F&quot;;
+... }
+schoolDB&gt; getGrade(85)
+A
+schoolDB&gt; getGrade(70)
+B
+schoolDB&gt; getGrade(40)
+F</pre></div><div class="mongo-actions"><button type="button" class="btn ghost mongo-play-btn" data-key="adbms-l09-g1" data-setup="" data-db="schoolDB">Try it in the MongoDB shell</button></div><div class="mongo-host" data-host="adbms-l09-g1"></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>The tests go from the highest grade down, so each <code>return</code> stops the function as soon as one condition is true. Boundary values (80, 65, 50) belong to the higher grade because of <code>&gt;=</code>.</p></div></details>
+</section>
+<section id="task-11" class="task">
+  <h2>Exercise 11: Graded task 2: print each student's grade</h2>
+  <div class="stmt"><p>Create a <code>students</code> collection with 5 students (name, marks). Use <code>db.students.find().forEach()</code> with <code>getGrade()</code> to print each student's name and grade.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="mongosh" data-mongo="adbms-l09-g2"><pre><code class="language-javascript">db.students.insertMany([
+  { name: &quot;Ali&quot;, marks: 85 },
+  { name: &quot;Sara&quot;, marks: 72 },
+  { name: &quot;Usman&quot;, marks: 58 },
+  { name: &quot;Hina&quot;, marks: 45 },
+  { name: &quot;Bilal&quot;, marks: 91 }
+])
+function getGrade(marks) {
+  if (marks &gt;= 80) return &quot;A&quot;;
+  if (marks &gt;= 65) return &quot;B&quot;;
+  if (marks &gt;= 50) return &quot;C&quot;;
+  return &quot;F&quot;;
+}
+   db.students.find().forEach(s =&gt; print(s.name + &quot;: &quot; + s.marks + &quot; -&gt; &quot; + getGrade(s.marks)))</code></pre></div><div class="os-term"><p class="os-term-t">mongosh</p><pre>schoolDB&gt; db.students.insertMany([
+...   { name: &quot;Ali&quot;, marks: 85 },
+...   { name: &quot;Sara&quot;, marks: 72 },
+...   { name: &quot;Usman&quot;, marks: 58 },
+...   { name: &quot;Hina&quot;, marks: 45 },
+...   { name: &quot;Bilal&quot;, marks: 91 }
+... ])
+{
+  acknowledged: true,
+  insertedIds: {
+    &#x27;0&#x27;: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b90001&#x27;),
+    &#x27;1&#x27;: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b90002&#x27;),
+    &#x27;2&#x27;: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b90003&#x27;),
+    &#x27;3&#x27;: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b90004&#x27;),
+    &#x27;4&#x27;: ObjectId(&#x27;65f1a2b3c4d5e6f7a8b90005&#x27;)
+  }
+}
+schoolDB&gt; function getGrade(marks) {
+...   if (marks &gt;= 80) return &quot;A&quot;;
+...   if (marks &gt;= 65) return &quot;B&quot;;
+...   if (marks &gt;= 50) return &quot;C&quot;;
+...   return &quot;F&quot;;
+... }
+schoolDB&gt; db.students.find().forEach(s =&gt; print(s.name + &quot;: &quot; + s.marks + &quot; -&gt; &quot; + getGrade(s.marks)))
+Ali: 85 -&gt; A
+Sara: 72 -&gt; B
+Usman: 58 -&gt; C
+Hina: 45 -&gt; F
+Bilal: 91 -&gt; A</pre></div><div class="mongo-actions"><button type="button" class="btn ghost mongo-play-btn" data-key="adbms-l09-g2" data-setup="" data-db="schoolDB">Try it in the MongoDB shell</button></div><div class="mongo-host" data-host="adbms-l09-g2"></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p><code>forEach()</code> runs the arrow function once for every document the cursor returns, like a loop over the result set.</p></div></details>
+</section>
+<section id="task-12" class="task">
+  <h2>Exercise 12: Graded task 3: addStudent(name, marks) with a check</h2>
+  <div class="stmt"><p>Write a function <code>addStudent(name, marks)</code> that inserts a student only if marks are between 0 and 100; otherwise it returns an error message.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="mongosh" data-mongo="adbms-l09-g3"><pre><code class="language-javascript">function addStudent(name, marks) {
+  if (typeof marks !== &quot;number&quot; || marks &lt; 0 || marks &gt; 100) {
+    return &quot;Not added: marks must be a number between 0 and 100&quot;;
+  }
+  db.students.insertOne({ name: name, marks: marks });
+  return &quot;Student &quot; + name + &quot; added&quot;;
+}
+   addStudent(&quot;Ayesha&quot;, 77)
+   addStudent(&quot;Hamza&quot;, 120)
+   addStudent(&quot;Zara&quot;, -5)
+   db.students.countDocuments()</code></pre></div><div class="os-term"><p class="os-term-t">mongosh</p><pre>schoolDB&gt; function addStudent(name, marks) {
+...   if (typeof marks !== &quot;number&quot; || marks &lt; 0 || marks &gt; 100) {
+...     return &quot;Not added: marks must be a number between 0 and 100&quot;;
+...   }
+...   db.students.insertOne({ name: name, marks: marks });
+...   return &quot;Student &quot; + name + &quot; added&quot;;
+... }
+schoolDB&gt; addStudent(&quot;Ayesha&quot;, 77)
+Student Ayesha added
+schoolDB&gt; addStudent(&quot;Hamza&quot;, 120)
+Not added: marks must be a number between 0 and 100
+schoolDB&gt; addStudent(&quot;Zara&quot;, -5)
+Not added: marks must be a number between 0 and 100
+schoolDB&gt; db.students.countDocuments()
+6</pre></div><div class="mongo-actions"><button type="button" class="btn ghost mongo-play-btn" data-key="adbms-l09-g3" data-setup="../assets/data/mongo/lab09-students.js" data-db="schoolDB">Try it in the MongoDB shell</button></div><div class="mongo-host" data-host="adbms-l09-g3"></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>The check runs before the insert, so invalid data never reaches the collection. <code>typeof</code> also rejects a value like <code>"90"</code> typed as text. This is application-side validation; Lab 10 shows how the database itself can enforce the same rule with a validator.</p></div></details>
+</section>
+<section id="task-13" class="task">
+  <h2>Exercise 13: Graded task 4: save both functions in a file and load them</h2>
+  <div class="stmt"><p>Save both functions in a file and load them with <code>load()</code>.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="C:\lab9\school.js"><pre><code class="language-javascript">// C:\lab9\school.js
+function getGrade(marks) {
+  if (marks &gt;= 80) return &quot;A&quot;;
+  if (marks &gt;= 65) return &quot;B&quot;;
+  if (marks &gt;= 50) return &quot;C&quot;;
+  return &quot;F&quot;;
+}
+function addStudent(name, marks) {
+  if (typeof marks !== &quot;number&quot; || marks &lt; 0 || marks &gt; 100) {
+    return &quot;Not added: marks must be a number between 0 and 100&quot;;
+  }
+  db.students.insertOne({ name: name, marks: marks });
+  return &quot;Student &quot; + name + &quot; added&quot;;
+}</code></pre></div><div class="codeblock" data-name="mongosh" data-mongo="adbms-l09-g4"><pre><code class="language-javascript">use schoolDB
+load(&quot;C:/lab9/school.js&quot;)
+getGrade(66)
+addStudent(&quot;Kashif&quot;, 64)</code></pre></div><div class="os-term"><p class="os-term-t">What you should see (real MongoDB server):</p><pre>true
+B
+Student Kashif added</pre></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p><code>load()</code> returns <code>true</code> when the file ran without errors; after that both functions can be called. Use forward slashes in the Windows path (or double backslashes), because a single backslash starts an escape sequence in a JavaScript string.</p></div></details>
+</section>
+<section id="task-14" class="task">
+  <h2>Exercise 14: Graded task 5: a passedStudents view</h2>
+  <div class="stmt"><p>Create a view <code>passedStudents</code> that shows only students with marks of 50 or more.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="mongosh" data-mongo="adbms-l09-g5-view"><pre><code class="language-javascript">db.createView(&quot;passedStudents&quot;, &quot;students&quot;, [
+  { $match: { marks: { $gte: 50 } } },
+  { $project: { _id: 0, name: 1, marks: 1 } }
+])
+db.passedStudents.find()</code></pre></div><p class="sol-note">The browser shell has no <code>db.createView()</code>, so the view itself is shown as code. A view is only a stored pipeline, so the runnable block below runs exactly the same pipeline with <code>aggregate()</code> and gives the rows the view would show.</p><div class="codeblock" data-name="mongosh" data-mongo="adbms-l09-g5"><pre><code class="language-javascript">db.students.aggregate([
+  { $match: { marks: { $gte: 50 } } },
+  { $project: { _id: 0, name: 1, marks: 1 } }
+])</code></pre></div><div class="os-term"><p class="os-term-t">mongosh</p><pre>schoolDB&gt; db.students.aggregate([
+...   { $match: { marks: { $gte: 50 } } },
+...   { $project: { _id: 0, name: 1, marks: 1 } }
+... ])
+[
+  { name: &#x27;Ali&#x27;, marks: 85 },
+  { name: &#x27;Sara&#x27;, marks: 72 },
+  { name: &#x27;Usman&#x27;, marks: 58 },
+  { name: &#x27;Bilal&#x27;, marks: 91 }
+]</pre></div><div class="mongo-actions"><button type="button" class="btn ghost mongo-play-btn" data-key="adbms-l09-g5" data-setup="../assets/data/mongo/lab09-students.js" data-db="schoolDB">Try it in the MongoDB shell</button></div><div class="mongo-host" data-host="adbms-l09-g5"></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>Hina (45) is left out. If a new student with 50 or more marks is inserted later, the view shows them at once, because the pipeline runs every time the view is read.</p></div></details>
+</section>
+<section id="task-15" class="task">
+  <h2>Exercise 15: Graded task 6: change-stream trigger on students</h2>
+  <div class="stmt"><p>Write a change-stream trigger on <code>students</code> that prints "New student added: &lt;name&gt;" whenever a student is inserted.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="mongosh" data-mongo="adbms-l09-g6"><pre><code class="language-javascript">use schoolDB
+const w = db.students.watch([ { $match: { operationType: &quot;insert&quot; } } ])
+print(&quot;Watching students...&quot;)
+while (!w.isClosed()) {
+  const c = w.tryNext()
+  if (c == null) { sleep(500); continue }
+  print(&quot;New student added: &quot; + c.fullDocument.name)
+}</code></pre></div><div class="os-term"><p class="os-term-t">What window 1 shows after addStudent(&quot;Ayesha&quot;, 77) in window 2:</p><pre>Watching students...
+New student added: Ayesha</pre></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>Passing a <code>$match</code> stage to <code>watch()</code> filters the events on the server, so the loop receives only inserts. Insert events always carry <code>fullDocument</code>, so no lookup option is needed. Run it on your replica set.</p></div></details>
+</section>
+<section id="home-task" class="task">
+  <h2>Home task</h2>
+  <div class="stmt"><p>Project work: add one function, one view and one trigger to your project. The function should change data safely (check before writing), the view should hide a join, and the trigger should keep an audit log.</p></div>
+  <details class="sol"><summary>How to approach it</summary><p>Examples on the sample store project. The view is shown as its pipeline, which is what <code>db.createView("orderDetails", "orders", pipeline)</code> would store.</p><div class="codeblock" data-name="mongosh" data-mongo="adbms-l09-home"><pre><code class="language-javascript">function cancelOrder(orderId) {
+  const o = db.orders.findOne({ _id: orderId })
+  if (o == null) return &quot;No such order&quot;
+  if (o.status !== &quot;Pending&quot;) return &quot;Only pending orders can be cancelled&quot;
+  o.items.forEach(it =&gt; db.products.updateOne({ _id: it.product_id }, { $inc: { stock: it.qty } }))
+  db.orders.updateOne({ _id: orderId }, { $set: { status: &quot;Cancelled&quot; } })
+  return &quot;Order &quot; + orderId + &quot; cancelled, stock returned&quot;
+}
+cancelOrder(1001)
+cancelOrder(1003)
+db.products.find({ _id: { $in: [103, 105] } }, { _id: 0, name: 1, stock: 1 })
+// pipeline for an orderDetails view
+db.orders.aggregate([
+  { $lookup: { from: &quot;customers&quot;, localField: &quot;customer_id&quot;, foreignField: &quot;_id&quot;, as: &quot;c&quot; } },
+  { $project: { _id: 1, status: 1, total: 1, customer: { $first: &quot;$c.name&quot; } } }
+])</code></pre></div><div class="os-term"><p class="os-term-t">mongosh</p><pre>projectDB&gt; function cancelOrder(orderId) {
+...   const o = db.orders.findOne({ _id: orderId })
+...   if (o == null) return &quot;No such order&quot;
+...   if (o.status !== &quot;Pending&quot;) return &quot;Only pending orders can be cancelled&quot;
+...   o.items.forEach(it =&gt; db.products.updateOne({ _id: it.product_id }, { $inc: { stock: it.qty } }))
+...   db.orders.updateOne({ _id: orderId }, { $set: { status: &quot;Cancelled&quot; } })
+...   return &quot;Order &quot; + orderId + &quot; cancelled, stock returned&quot;
+... }
+projectDB&gt; cancelOrder(1001)
+Only pending orders can be cancelled
+projectDB&gt; cancelOrder(1003)
+Order 1003 cancelled, stock returned
+projectDB&gt; db.products.find({ _id: { $in: [103, 105] } }, { _id: 0, name: 1, stock: 1 })
+[ { name: &#x27;Keyboard&#x27;, stock: 41 }, { name: &#x27;Desk Lamp&#x27;, stock: 27 } ]
+projectDB&gt; db.orders.aggregate([
+...   { $lookup: { from: &quot;customers&quot;, localField: &quot;customer_id&quot;, foreignField: &quot;_id&quot;, as: &quot;c&quot; } },
+...   { $project: { _id: 1, status: 1, total: 1, customer: { $first: &quot;$c.name&quot; } } }
+... ])
+[
+  {
+    _id: 1001,
+    status: &#x27;Delivered&#x27;,
+    total: 153000,
+    customer: &#x27;Ayesha Khan&#x27;
+  },
+  {
+    _id: 1002,
+    status: &#x27;Shipped&#x27;,
+    total: 25000,
+    customer: &#x27;Bilal Ahmed&#x27;
+  },
+  {
+    _id: 1003,
+    status: &#x27;Cancelled&#x27;,
+    total: 12000,
+    customer: &#x27;Ayesha Khan&#x27;
+  },
+  { _id: 1004, status: &#x27;Delivered&#x27;, total: 4500, customer: &#x27;Hina Raza&#x27; },
+  {
+    _id: 1005,
+    status: &#x27;Cancelled&#x27;,
+    total: 3500,
+    customer: &#x27;Omar Farooq&#x27;
+  }
+]</pre></div><div class="mongo-actions"><button type="button" class="btn ghost mongo-play-btn" data-key="adbms-l09-home" data-setup="../assets/data/mongo/project-store.js" data-db="projectDB">Try it in the MongoDB shell</button></div><div class="mongo-host" data-host="adbms-l09-home"></div></details>
+</section>
+<section id="viva" class="task">
+  <h2>Viva questions</h2>
+  <div class="stmt"><ol><li>What is the difference between a function, a stored procedure and a trigger?</li><li>Does MongoDB Community Server have CREATE PROCEDURE or CREATE TRIGGER? What do we use instead?</li><li>How do you load a JavaScript file in mongosh?</li><li>What is a view? Can you insert data into a view?</li><li>What does $cond do?</li><li>What is a Change Stream?</li><li>Why do Change Streams need a replica set?</li><li>Which operation types did your trigger detect?</li></ol></div>
+  <details class="sol"><summary>Show the answers</summary><ol class="answers"><li><p><b>What is the difference between a function, a stored procedure and a trigger?</b></p><p>A function takes input and returns a value. A stored procedure is a saved set of steps, usually changing data, that you call. A trigger is not called; it runs automatically when data is inserted, updated or deleted.</p></li><li><p><b>Does MongoDB Community Server have CREATE PROCEDURE or CREATE TRIGGER? What do we use instead?</b></p><p>No. We use JavaScript functions in mongosh (saved in .js files and loaded with load()) for procedures, views for saved queries, and change streams (or Atlas Triggers) for triggers.</p></li><li><p><b>How do you load a JavaScript file in mongosh?</b></p><p>With <code>load("C:/lab9/shop.js")</code>; the file runs in the current session and its functions become available.</p></li><li><p><b>What is a view? Can you insert data into a view?</b></p><p>A view is a read-only virtual collection defined by an aggregation pipeline on another collection; it shows current data every time it is read. You cannot insert, update or delete through a view.</p></li><li><p><b>What does $cond do?</b></p><p>It is an if/else expression: <code>{ $cond: [condition, valueIfTrue, valueIfFalse] }</code>.</p></li><li><p><b>What is a Change Stream?</b></p><p>A cursor that delivers a real-time stream of change events (insert, update, replace, delete and others) for a collection, database or whole deployment, so a program can react to each change.</p></li><li><p><b>Why do Change Streams need a replica set?</b></p><p>Change streams are built on the oplog, which exists only on replica set members (and sharded clusters).</p></li><li><p><b>Which operation types did your trigger detect?</b></p><p>update (the Bag's stock set to 3, which also raised the low-stock alert), insert (the Pen) and delete (the Pen removed).</p></li></ol></details>
+</section>
+
+<nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-08-query-optimization.html"><small>Previous: Lab 08</small>Query Optimization with Indexes, explain() and the ESR Rule</a><a class="next" href="lab-10-schema-validation.html"><small>Next: Lab 10</small>Schema Design with JSON Schema Validation</a></nav>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© Muhammad Amjad Raza</span>
+    <span><a href="../labs/">Information Security Labs</a> and <a href="../oop/">Object Oriented Programming Labs</a> are free to use for learning and teaching.</span>
+  </div>
+</footer>
+
+<script src="../assets/vendor/prism.js"></script>
+<script src="../assets/vendor/prism-sql.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/steps.js"></script>
+<script src="../assets/js/fx.js"></script>
+<script src="../assets/js/walk/trace.js"></script>
+<script src="../assets/js/walk/sqlrun.js"></script>
+<script src="../assets/js/mongolab.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{"play": "CREATE TABLE Department (\n  Dept_ID INT PRIMARY KEY,\n  Dept_Name VARCHAR(50) NOT NULL\n);\nINSERT INTO Department VALUES (1, 'Computer Science');\nSELECT * FROM Department;\n-- Now try: INSERT INTO Department (Dept_ID) VALUES (3);", "setup": "", "stmts": []}

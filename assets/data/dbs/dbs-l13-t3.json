@@ -1,0 +1,1 @@
+{"play": "SELECT e.emp_id, e.emp_name, d.dept_name, e.salary\nFROM Employees e\nLEFT JOIN Departments d ON e.department_id = d.dept_id;", "setup": "", "stmts": []}

@@ -1,0 +1,17 @@
+CREATE TABLE employees (emp_id INT PRIMARY KEY, first_name VARCHAR(30), last_name VARCHAR(30), department VARCHAR(20), job_title VARCHAR(30), salary INT);
+INSERT INTO employees VALUES (1, 'Ayesha', 'Khan', 'IT', 'Developer', 65000);
+INSERT INTO employees VALUES (2, 'Bilal', 'Ahmed', 'HR', 'Recruiter', 42000);
+INSERT INTO employees VALUES (3, 'Sara', 'Malik', 'IT', 'Developer', 58000);
+INSERT INTO employees VALUES (4, 'Usman', 'Tariq', 'Finance', 'Accountant', 52000);
+INSERT INTO employees VALUES (5, 'Hina', 'Raza', 'IT', 'Team Lead', 90000);
+INSERT INTO employees VALUES (6, 'Ali', 'Hassan', 'HR', 'HR Manager', 75000);
+INSERT INTO employees VALUES (7, 'Nimra', 'Aslam', 'Finance', 'Accountant', 52000);
+INSERT INTO employees VALUES (8, 'Ahmed', 'Butt', 'IT', 'Tester', 48000);
+INSERT INTO employees VALUES (9, 'Zara', 'Noor', 'Marketing', 'Designer', 50000);
+CREATE TABLE students (id INT PRIMARY KEY, name VARCHAR(30), age INT, city VARCHAR(30));
+INSERT INTO students VALUES (1, 'Ali', 19, 'Lahore');
+INSERT INTO students VALUES (2, 'Amna', 22, 'Karachi');
+INSERT INTO students VALUES (3, 'Bilal', 21, 'Lahore');
+INSERT INTO students VALUES (4, 'Hira', 20, 'Multan');
+INSERT INTO students VALUES (5, 'Ahsan', 23, 'Lahore');
+INSERT INTO students VALUES (6, 'Sana', 18, 'Islamabad');

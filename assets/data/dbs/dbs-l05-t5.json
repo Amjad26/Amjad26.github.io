@@ -1,0 +1,1 @@
+{"play": "CREATE TABLE Marks (\n  Student_ID INT,\n  Subject_ID INT,\n  Marks INT,\n  PRIMARY KEY (Student_ID, Subject_ID)\n);\nINSERT INTO Marks VALUES (1, 101, 78);\nINSERT INTO Marks VALUES (1, 102, 85);\nINSERT INTO Marks VALUES (2, 101, 91);\nSELECT * FROM Marks;\n-- Now try: INSERT INTO Marks VALUES (1, 101, 90);", "setup": "", "stmts": []}

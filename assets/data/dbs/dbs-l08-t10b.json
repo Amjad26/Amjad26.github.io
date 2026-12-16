@@ -1,0 +1,1 @@
+{"play": "SELECT id, FirstName, LastName, City, StateProvinceCode, PostalCode\nFROM (\n    SELECT *, ROW_NUMBER() OVER (PARTITION BY City ORDER BY id) AS rn\n    FROM Profile_info\n) AS t\nWHERE rn = 1;", "setup": "", "stmts": []}

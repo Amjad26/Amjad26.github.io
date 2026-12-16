@@ -1,0 +1,1 @@
+{"play": "SELECT dept_id, SUM(salary) AS total_salary\nFROM employees\nGROUP BY dept_id;", "setup": "", "stmts": []}

@@ -1,0 +1,1 @@
+{"play": "CREATE TABLE employees (\n  emp_id INT PRIMARY KEY,\n  emp_name VARCHAR(50),\n  dept_id INT,\n  salary INT,\n  experience INT\n);\nINSERT INTO employees VALUES\n(1, 'Ali', 10, 40000, 3),\n(2, 'Sara', 20, 55000, 5),\n(3, 'Ahmed', 10, 30000, 2),\n(4, 'Hina', 30, 70000, 6),\n(5, 'Usman', 20, 45000, 4);\nSELECT * FROM employees;", "setup": "", "stmts": []}

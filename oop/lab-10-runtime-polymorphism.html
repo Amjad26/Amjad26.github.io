@@ -3,28 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OOP Lab 10: Runtime Polymorphism in C++ | Object Oriented Programming Lab Manual</title>
-<meta name="description" content="Virtual functions, overriding, base class pointers, final, dynamic memory, dangling pointers and virtual destructors. Lab 10 of the Object Oriented Programming lab manual: 9 C++ tasks with tested solutions and output, and a step-by-step walkthrough.">
+<title>OOP Lab 10: Run-time Polymorphism, Virtual Functions and Abstract Classes | Object Oriented Programming Lab Manual (CS02203)</title>
+<meta name="description" content="Allocate objects with new and delete, call the right overridden function through a base pointer with virtual, and force a common interface with pure virtual functions and abstract classes. Lab 10 of the Object Oriented Programming Lab Manual (CS02203): 19 tasks with tested solutions, line-by-line replays and the viva questions answered.">
 <meta name="theme-color" content="#15202c">
-<meta name="keywords" content="Runtime Polymorphism in C++, Runtime Polymorphism C++ lab tasks, Object Oriented Programming lab manual, OOP lab manual, OOP lab tasks with solutions, C++ lab tasks with solutions, object oriented programming in C++, OOP Lab 10, virtual, override · final, delete · nullptr">
+<meta name="keywords" content="Run-time Polymorphism, Virtual Functions and Abstract Classes, Run-time Polymorphism, Virtual Functions and Abstract Classes lab, Object Oriented Programming Lab Manual (CS02203), Object Oriented Programming lab tasks with solutions, Object Oriented Programming Lab 10, object oriented programming lab manual, runtime polymorphism c++ lab, virtual function c++ example, abstract class pure virtual function c++, virtual destructor c++ example, new delete array of objects c++, base class pointer derived object c++">
 <meta name="author" content="Muhammad Amjad Raza">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://amjad26.github.io/oop/lab-10-runtime-polymorphism.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Amjad Raza">
-<meta property="og:title" content="OOP Lab 10: Runtime Polymorphism in C++ | Object Oriented Programming Lab Manual">
-<meta property="og:description" content="Virtual functions, overriding, base class pointers, final, dynamic memory, dangling pointers and virtual destructors. Lab 10 of the Object Oriented Programming lab manual: 9 C++ tasks with tested solutions and output, and a step-by-step walkthrough.">
+<meta property="og:title" content="OOP Lab 10: Run-time Polymorphism, Virtual Functions and Abstract Classes | Object Oriented Programming Lab Manual (CS02203)">
+<meta property="og:description" content="Allocate objects with new and delete, call the right overridden function through a base pointer with virtual, and force a common interface with pure virtual functions and abstract classes. Lab 10 of the Object Oriented Programming Lab Manual (CS02203): 19 tasks with tested solutions, line-by-line replays and the viva questions answered.">
 <meta property="og:url" content="https://amjad26.github.io/oop/lab-10-runtime-polymorphism.html">
 <meta property="og:image" content="https://amjad26.github.io/assets/img/amjad-raza.jpg">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "OOP Lab 10: Runtime Polymorphism in C++ | Object Oriented Programming Lab Manual", "description": "Virtual functions, overriding, base class pointers, final, dynamic memory, dangling pointers and virtual destructors. Lab 10 of the Object Oriented Programming lab manual: 9 C++ tasks with tested solutions and output, and a step-by-step walkthrough.", "url": "https://amjad26.github.io/oop/lab-10-runtime-polymorphism.html", "learningResourceType": "Lab manual", "educationalLevel": "Undergraduate", "inLanguage": "en", "programmingLanguage": "C++", "author": {"@type": "Person", "name": "Muhammad Amjad Raza", "url": "https://amjad26.github.io/", "jobTitle": "Lecturer in Computer Science"}, "isPartOf": {"@type": "Course", "name": "Object Oriented Programming Lab", "url": "https://amjad26.github.io/oop/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "OOP Lab 10: Run-time Polymorphism, Virtual Functions and Abstract Classes | Object Oriented Programming Lab Manual (CS02203)", "description": "Allocate objects with new and delete, call the right overridden function through a base pointer with virtual, and force a common interface with pure virtual functions and abstract classes. Lab 10 of the Object Oriented Programming Lab Manual (CS02203): 19 tasks with tested solutions, line-by-line replays and the viva questions answered.", "url": "https://amjad26.github.io/oop/lab-10-runtime-polymorphism.html", "learningResourceType": "Lab manual", "educationalLevel": "Undergraduate", "inLanguage": "en", "author": {"@type": "Person", "name": "Muhammad Amjad Raza", "url": "https://amjad26.github.io/", "jobTitle": "Lecturer in Computer Science"}, "isPartOf": {"@type": "Course", "name": "Object Oriented Programming Lab", "url": "https://amjad26.github.io/oop/"}}</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
+<link rel="stylesheet" href="../assets/css/codelab.css">
+<link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
 </head>
+
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
@@ -36,46 +39,464 @@
       <a href="../#collab">Teaching</a>
       <a href="../#contact">Contact</a>
     </nav>
-    <div class="labsmenu "><button type="button" class="lm-btn" aria-expanded="false" aria-haspopup="true"><svg class="lm-grid" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" opacity=".55"/></svg>Labs<svg class="lm-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="lm-panel" role="menu"><div class="lm-head"><span class="lm-title">Lab manuals</span><span class="lm-count">11 subjects · 165 labs</span></div><div class="lm-grid2"><a class="lm-item" role="menuitem" href="../we/" title="Web Engineering Labs: HTML, CSS, responsive design, JavaScript, React, Firebase, Node.js and Express, with code you can edit and run in the page."><span class="lm-ic" style="--c1:#d9480f;--c2:#7048e8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8h20M9 12l-2.5 2.5L9 17M15 12l2.5 2.5L15 17"/></svg></span><span class="lm-txt"><b>Web Engineering</b><small>16 labs<span class="lm-sub"> · HTML to React and Node</span></small></span></a><a class="lm-item" role="menuitem" href="../cn/" title="Computer Networks Labs: cables, VLANs, spanning tree, static routes, RIP, OSPF, EIGRP, frame relay, ACLs and NAT, each with a network you can edit and watch."><span class="lm-ic" style="--c1:#0e8a7c;--c2:#1f86c8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-3h14v3"/></svg></span><span class="lm-txt"><b>Computer Networks</b><small>14 labs<span class="lm-sub"> · Packet Tracer</span></small></span></a><a class="lm-item" role="menuitem" href="../sna/" title="Systems and Network Administration Labs: Red Hat Linux servers: RPM, GRUB, Samba, DHCP, DNS, NFS, a Squid proxy, mail, FTP, Apache, users and sudo, checked on a real server."><span class="lm-ic" style="--c1:#1d5f8f;--c2:#2bb3a0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg></span><span class="lm-txt"><b>Network Administration</b><small>16 labs<span class="lm-sub"> · Red Hat Linux</span></small></span></a><a class="lm-item" role="menuitem" href="../coal/" title="Computer Organization & Assembly Language Labs: 8086 and 8051 assembly: DEBUG, INT 21h programs, loops and the stack, the 8086 trainer kit, 7-segment and dot-matrix displays, and 8051 ports."><span class="lm-ic" style="--c1:#5b3fa8;--c2:#d0743c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/><path d="M9.5 10h5v4h-5z"/></svg></span><span class="lm-txt"><b>Assembly Language</b><small>15 labs<span class="lm-sub"> · 8086 and 8051</span></small></span></a><a class="lm-item" role="menuitem" href="../os/" title="Operating Systems Labs: Linux shell, system calls, CPU scheduling, fork, pipes, threads, semaphores and kernel modules, with real Ubuntu output."><span class="lm-ic" style="--c1:#3d4a5c;--c2:#4f9d6f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="m7 9 2.5 2L7 13M12 13h4M9 20h6M12 16.5V20"/></svg></span><span class="lm-txt"><b>Operating Systems</b><small>15 labs<span class="lm-sub"> · C and Bash</span></small></span></a><a class="lm-item" role="menuitem" href="../dba/" title="Database Administration Labs: Oracle and SQL*Plus: relational algebra, normalization, ER diagrams, scripts, reports, subqueries and the data dictionary."><span class="lm-ic" style="--c1:#b4442f;--c2:#d98a2b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5"/><path d="m15 15 2.5 2.5L15 20M19 20h2"/></svg></span><span class="lm-txt"><b>Database Administration</b><small>19 labs<span class="lm-sub"> · Oracle SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dbs/" title="Database Systems Labs: SQL Server: tables, queries, joins, views, triggers, procedures, backup and recovery, with a SQL playground."><span class="lm-ic" style="--c1:#0d8f6f;--c2:#2f9bd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></svg></span><span class="lm-txt"><b>Database Systems</b><small>16 labs<span class="lm-sub"> · T-SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dsa/" title="Data Structures and Algorithms Labs: Sorting, linked lists, stacks, queues, trees and graphs in Java, C++ and Python, animated step by step."><span class="lm-ic" style="--c1:#2f6fd6;--c2:#7b5cd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="13" width="3.5" height="7" rx="1"/><rect x="10.25" y="8" width="3.5" height="12" rx="1"/><rect x="16.5" y="4" width="3.5" height="16" rx="1"/></svg></span><span class="lm-txt"><b>Data Structures & Algorithms</b><small>16 labs<span class="lm-sub"> · Java, C++, Python</span></small></span></a><a class="lm-item" role="menuitem" href="../pf/" title="Programming Fundamentals Labs: Your first C++ programs: variables, if-else, switch, loops, arrays, functions, files and pointers."><span class="lm-ic" style="--c1:#d97a1e;--c2:#e0b13c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m15 15 3 3-3 3"/></svg></span><span class="lm-txt"><b>Programming Fundamentals</b><small>11 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../oop/" title="Object Oriented Programming Labs: Classes, inheritance, polymorphism, templates and files, traced line by line." aria-current="page"><span class="lm-ic" style="--c1:#0e8a7c;--c2:#3b82c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7 3.5 12 8 17M16 7l4.5 5-4.5 5M13.5 5l-3 14"/></svg></span><span class="lm-txt"><b>Object Oriented Programming</b><small>13 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../labs/" title="Information Security Labs: Ciphers, DES, RSA, Diffie–Hellman, Wireshark, firewalls and media encryption."><span class="lm-ic" style="--c1:#6a4cc2;--c2:#c2559a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="lm-txt"><b>Information Security</b><small>14 labs<span class="lm-sub"> · Python</span></small></span></a></div><p class="lm-more"><span aria-hidden="true">✦</span> More subjects on the way</p></div></div>
+    <div class="labsmenu "><button type="button" class="lm-btn" aria-expanded="false" aria-haspopup="true"><svg class="lm-grid" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" opacity=".55"/></svg>Labs<svg class="lm-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="lm-panel" role="menu"><div class="lm-head"><span class="lm-title">Lab manuals</span><span class="lm-count">18 subjects · 297 labs</span></div><div class="lm-grid2"><a class="lm-item" role="menuitem" href="../ai/" title="Artificial Intelligence Labs: Python, search, games, genetic algorithms, machine learning, neural networks, NLP, vision, LLM apps and RAG"><span class="lm-ic" style="--c1:#7c3aed;--c2:#06b6d4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2L19 19M5 19l2.8-2.8M16.2 7.8L19 5"/></svg></span><span class="lm-txt"><b>Artificial Intelligence</b><small>16 labs<span class="lm-sub"> · search, ML, LLMs, RAG</span></small></span></a><a class="lm-item" role="menuitem" href="../adbms/" title="Advanced Database Management Systems Labs: MongoDB data models, transactions, aggregation, indexing, security, replication and NoSQL"><span class="lm-ic" style="--c1:#13aa52;--c2:#0b6e4f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c3 3.5 4.5 7 4.5 10.5S15 19 12 22c-3-3-4.5-6-4.5-9.5S9 5.5 12 2z"/><path d="M12 2v20"/></svg></span><span class="lm-txt"><b>Advanced Databases</b><small>16 labs<span class="lm-sub"> · MongoDB, NoSQL, tuning</span></small></span></a><a class="lm-item" role="menuitem" href="../mad/" title="Mobile Application Development Labs: Flutter and Dart widgets, layouts, gestures, state, animation, platform code, REST APIs, SQLite, testing and deployment"><span class="lm-ic" style="--c1:#13b9fd;--c2:#02569b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 18.5h3"/><path d="M9 7l3-2 3 2v4l-3 2-3-2z"/></svg></span><span class="lm-txt"><b>Mobile App Development</b><small>15 labs<span class="lm-sub"> · Flutter, Dart, Android, iOS</span></small></span></a><a class="lm-item" role="menuitem" href="../hci/" title="Human Computer Interaction Labs: usability metrics, SUS, Nielsen's heuristics, sensors and user-centred design"><span class="lm-ic" style="--c1:#f76707;--c2:#d6336c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M9 10l2 2 4-4"/></svg></span><span class="lm-txt"><b>Human Computer Interaction</b><small>12 labs<span class="lm-sub"> · usability, heuristics, UCD</span></small></span></a><a class="lm-item" role="menuitem" href="../dld/" title="Digital Logic Design Labs: gates, code converters, adders, decoders, multiplexers, latches and flip-flops with live circuits"><span class="lm-ic" style="--c1:#0f9d8a;--c2:#2a6fdb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h6a6 6 0 0 1 0 12H5z"/><path d="M1 9h4M1 15h4M17 12h6"/></svg></span><span class="lm-txt"><b>Digital Logic Design</b><small>15 labs<span class="lm-sub"> · gates to flip-flops</span></small></span></a><a class="lm-item" role="menuitem" href="../aict/" title="Applications of ICT Labs: Word, Excel and PowerPoint, AI chatbots and prompts, pseudo-code, Flowgorithm and first C++ programs"><span class="lm-ic" style="--c1:#2563eb;--c2:#f59e0b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M9 9v9M7 21h10"/></svg></span><span class="lm-txt"><b>Applications of ICT</b><small>16 labs<span class="lm-sub"> · Office, AI, flowcharts, C++</span></small></span></a><a class="lm-item" role="menuitem" href="../physics/" title="Applied Physics Labs: Kirchhoff's laws, diodes, transistors, logic gates, the CRO, vernier and screw gauge, ticker tape and pendulums"><span class="lm-ic" style="--c1:#e8590c;--c2:#1c7ed6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16"/><path d="M12 3l4.5 12"/><circle cx="17" cy="17.5" r="3"/><path d="M12 3v14" stroke-dasharray="2 2"/></svg></span><span class="lm-txt"><b>Applied Physics</b><small>15 labs<span class="lm-sub"> · circuits, electronics, mechanics</span></small></span></a><a class="lm-item" role="menuitem" href="../we/" title="Web Engineering Labs: HTML, CSS, responsive design, JavaScript, React, Firebase, Node.js and Express, with code you can edit and run in the page."><span class="lm-ic" style="--c1:#d9480f;--c2:#7048e8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8h20M9 12l-2.5 2.5L9 17M15 12l2.5 2.5L15 17"/></svg></span><span class="lm-txt"><b>Web Engineering</b><small>16 labs<span class="lm-sub"> · HTML to React and Node</span></small></span></a><a class="lm-item" role="menuitem" href="../cn/" title="Computer Networks Labs: cables, VLANs, spanning tree, static routes, RIP, OSPF, EIGRP, frame relay, ACLs and NAT, each with a network you can edit and watch."><span class="lm-ic" style="--c1:#0e8a7c;--c2:#1f86c8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-3h14v3"/></svg></span><span class="lm-txt"><b>Computer Networks</b><small>14 labs<span class="lm-sub"> · Packet Tracer</span></small></span></a><a class="lm-item" role="menuitem" href="../sna/" title="Systems and Network Administration Labs: Red Hat Linux servers: RPM, GRUB, Samba, DHCP, DNS, NFS, a Squid proxy, mail, FTP, Apache, users and sudo, checked on a real server."><span class="lm-ic" style="--c1:#1d5f8f;--c2:#2bb3a0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg></span><span class="lm-txt"><b>Network Administration</b><small>16 labs<span class="lm-sub"> · Red Hat Linux</span></small></span></a><a class="lm-item" role="menuitem" href="../coal/" title="Computer Organization & Assembly Language Labs: 8086 programming in EMU8086, from registers and flags to strings, procedures, INT 10h and INT 16h, with an 8086 simulator in the page"><span class="lm-ic" style="--c1:#5b3fa8;--c2:#d0743c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/><path d="M9.5 10h5v4h-5z"/></svg></span><span class="lm-txt"><b>Assembly Language</b><small>27 labs<span class="lm-sub"> · 8086 with EMU8086</span></small></span></a><a class="lm-item" role="menuitem" href="../os/" title="Operating Systems Labs: Linux commands, gcc and gdb, fork and exec, links and file I/O, pipes, signals, threads, semaphores, sockets and message queues, with real Ubuntu output."><span class="lm-ic" style="--c1:#3d4a5c;--c2:#4f9d6f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="m7 9 2.5 2L7 13M12 13h4M9 20h6M12 16.5V20"/></svg></span><span class="lm-txt"><b>Operating Systems</b><small>17 labs<span class="lm-sub"> · C and Bash</span></small></span></a><a class="lm-item" role="menuitem" href="../dba/" title="Database Administration Labs: Oracle and SQL*Plus: relational algebra, normalization, ER diagrams, scripts, reports, subqueries and the data dictionary."><span class="lm-ic" style="--c1:#b4442f;--c2:#d98a2b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5"/><path d="m15 15 2.5 2.5L15 20M19 20h2"/></svg></span><span class="lm-txt"><b>Database Administration</b><small>19 labs<span class="lm-sub"> · Oracle SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dbs/" title="Database Systems Labs: SQL Server: tables, keys, queries, grouping, ER diagrams, joins, the semester project and MongoDB, with a SQL playground and a MongoDB shell."><span class="lm-ic" style="--c1:#0d8f6f;--c2:#2f9bd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></svg></span><span class="lm-txt"><b>Database Systems</b><small>23 labs<span class="lm-sub"> · T-SQL and MongoDB</span></small></span></a><a class="lm-item" role="menuitem" href="../dsa/" title="Data Structures and Algorithms Labs: Sorting, linked lists, stacks, queues, trees and graphs in Java, C++ and Python, animated step by step."><span class="lm-ic" style="--c1:#2f6fd6;--c2:#7b5cd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="13" width="3.5" height="7" rx="1"/><rect x="10.25" y="8" width="3.5" height="12" rx="1"/><rect x="16.5" y="4" width="3.5" height="16" rx="1"/></svg></span><span class="lm-txt"><b>Data Structures & Algorithms</b><small>16 labs<span class="lm-sub"> · Java, C++, Python</span></small></span></a><a class="lm-item" role="menuitem" href="../pf/" title="Programming Fundamentals Labs: your first C++ programs: Dev C++, cout and cin, if-else, switch, loops, functions, arrays, pointers, strings, structures and files."><span class="lm-ic" style="--c1:#d97a1e;--c2:#e0b13c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m15 15 3 3-3 3"/></svg></span><span class="lm-txt"><b>Programming Fundamentals</b><small>15 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../oop/" title="Object Oriented Programming Labs: classes, inheritance, polymorphism, templates, exceptions, files and the STL in C++, traced line by line." aria-current="page"><span class="lm-ic" style="--c1:#0e8a7c;--c2:#3b82c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7 3.5 12 8 17M16 7l4.5 5-4.5 5M13.5 5l-3 14"/></svg></span><span class="lm-txt"><b>Object Oriented Programming</b><small>15 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../labs/" title="Information Security Labs: Ciphers, DES, RSA, Diffie–Hellman, Wireshark, firewalls and media encryption."><span class="lm-ic" style="--c1:#6a4cc2;--c2:#c2559a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="lm-txt"><b>Information Security</b><small>14 labs<span class="lm-sub"> · Python</span></small></span></a></div><p class="lm-more"><span aria-hidden="true">✦</span> More subjects on the way</p></div></div>
     <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Switch theme">
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
     </button>
   </div>
 </header>
+
 <main id="main">
 <div class="lab-head">
   <div class="wrap">
-    <span class="eyebrow"><a href="./">Object oriented programming</a> · Interactive lab · Polymorphism · Lab 10</span>
-    <h1>Runtime Polymorphism</h1>
-    <p class="summary">Virtual functions, overriding, base class pointers, final, dynamic memory, dangling pointers and virtual destructors.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (9)</a></nav>
+    <span class="eyebrow"><a href="./">Object Oriented Programming Labs</a> · Polymorphism and generic code · Lab 10</span>
+    <h1>Run-time Polymorphism, Virtual Functions and Abstract Classes</h1>
+    <p class="summary">Allocate objects with new and delete, call the right overridden function through a base pointer with virtual, and force a common interface with pure virtual functions and abstract classes.</p>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (19)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
 <li><a href="#overview">What this lab covers</a></li>
-<li><a href="#task-1">Task 1</a></li>
-<li><a href="#task-2">Task 2</a></li>
-<li><a href="#task-3">Task 3</a></li>
-<li><a href="#task-4">Task 4</a></li>
-<li><a href="#task-5">Task 5</a></li>
-<li><a href="#task-6">Task 6</a></li>
-<li><a href="#task-7">Task 7</a></li>
-<li><a href="#task-8">Task 8</a></li>
-<li><a href="#task-9">Task 9</a></li>
+<li><a href="#ideas">The ideas</a></li>
+<li><a href="#task-1">Dynamic memory allocation for a single object</a></li>
+<li><a href="#task-2">Dynamic memory allocation for an array of objects</a></li>
+<li><a href="#task-3">Virtual function demonstration</a></li>
+<li><a href="#task-4">Virtual functions with dynamic memory</a></li>
+<li><a href="#task-5">Dynamic memory, virtual functions and arrays combined</a></li>
+<li><a href="#task-6">Virtual function with different device types</a></li>
+<li><a href="#task-7">Abstract class with a pure virtual function</a></li>
+<li><a href="#task-8">Abstract class with mixed virtual functions</a></li>
+<li><a href="#task-9">Vehicle display() through a base pointer</a></li>
+<li><a href="#task-10">Overriding without pointers: Account</a></li>
+<li><a href="#task-11">Movie object through a pointer</a></li>
+<li><a href="#task-12">Employee, Manager and Worker</a></li>
+<li><a href="#task-13">Stopping overriding with final</a></li>
+<li><a href="#task-14">BankAccount created with new</a></li>
+<li><a href="#task-15">Dangling pointer and nullptr</a></li>
+<li><a href="#task-16">Virtual destructor with dynamic memory</a></li>
+<li><a href="#task-17">Online course management system</a></li>
+<li><a href="#task-18">Sensor readings within range</a></li>
+<li><a href="#task-19">Delivery vehicle fuel cost</a></li>
+<li><a href="#home-task">Home task</a></li>
+<li><a href="#viva">Viva questions</a></li>
   </ol></nav>
   <div class="lab-main oop-main">
 <section id="overview">
   <h2>What this lab covers</h2>
-  <p>With a <b>virtual function</b>, a call through a base class pointer or reference reaches the version in the actual object's class. This is decided while the program runs, so it is called <b>runtime polymorphism</b>.</p><p>Objects made with <code>new</code> must be released with <code>delete</code>. After deleting, set the pointer to <code>nullptr</code> so it does not dangle. When derived objects are deleted through a base pointer, the base destructor must be <b>virtual</b> so both destructors run. <code>final</code> stops a function from being overridden again.</p>
-  <div class="chips" style="margin-top:1rem"><span>virtual</span><span>override · final</span><span>delete · nullptr</span></div>
-  <p class="sol-note" style="margin-top:1.25rem">Each task shows the exercise from the lab sheet. Try it yourself first, then open <b>Show the solution</b> for a tested C++ program and its output. Every solution was compiled with g++ (C++17) and run with the sample input shown.</p>
+  <p>Lab 9 showed <b>static</b> polymorphism, where the compiler picks the function. This lab is about <b>dynamic</b> (run-time) polymorphism: a pointer of base type can point to any derived object, and with the keyword <code>virtual</code> the call runs the version that belongs to the object, decided while the program runs. Because such objects are often created while the program runs, the lab starts with <code>new</code> and <code>delete</code>. It ends with <b>abstract classes</b>, which declare a function every derived class must provide.</p><p><b>Aim of the lab:</b> Implement run-time polymorphism with virtual functions, use dynamic memory allocation for objects, and apply abstraction with abstract classes, pure virtual functions and concrete derived classes.</p><p><b>You need:</b> A C++ compiler (g++ in C++17 mode was used here).</p>
+  <div class="chips" style="margin-top:1rem"><span>Dynamic memory</span><span>Virtual functions</span><span>Late binding</span><span>Virtual destructor</span><span>Abstract classes</span></div>
+  <p class="sol-note" style="margin-top:1.25rem">Every C++ program on this page was compiled with g++ (C++17) and run on this site; the output shown is the real output, with the sample input shown where it was typed. Compiler errors shown on purpose are real g++ messages.</p>
+</section>
+<section id="ideas">
+  <h2>The ideas</h2>
+<div class="we-concept"><h3>new and delete</h3><p><code>new T</code> creates an object on the heap, runs its constructor and returns its address. It lives until you call <code>delete</code> on that address, which runs the destructor and frees the memory. Arrays use the pair <code>new T[n]</code> and <code>delete[]</code>. Forgetting <code>delete</code> is a <b>memory leak</b>; using a pointer after <code>delete</code> (a <b>dangling pointer</b>) or deleting twice is undefined behaviour. Setting the pointer to <code>nullptr</code> after deleting is a good habit, and smart pointers such as <code>unique_ptr</code> do the delete for you.</p><div class="codeblock" data-name="heap.cpp"><pre><code class="language-cpp">Book *b = new Book;          // one object
+b-&gt;title = &quot;C++&quot;;            // -&gt; reaches members through a pointer
+delete b;  b = nullptr;
+
+Book *shelf = new Book[5];   // an array of 5 objects
+shelf[2].title = &quot;OOP&quot;;
+delete[] shelf;              // [] must match new[]</code></pre></div></div>
+<div class="we-concept"><h3>Virtual functions and late binding</h3><p>A base pointer may hold the address of a derived object. Without <code>virtual</code>, <code>p-&gt;f()</code> calls the base version, because the compiler only knows the pointer's type (early binding). With <code>virtual</code>, each object carries a hidden pointer to its class's table of virtual functions, and the call looks up the object's own version at run time (late binding). Mark overriding functions with <code>override</code> so the compiler checks that the signature really matches.</p></div>
+<div class="we-concept"><h3>Virtual destructors</h3><p>If you <code>delete</code> a derived object through a base pointer, the base class must have a virtual destructor. Then the derived destructor runs first and the base destructor after it. Without it the behaviour is undefined, and in practice the derived part is not cleaned up. Rule of thumb: a class with any virtual function should have a virtual destructor.</p></div>
+<div class="we-concept"><h3>Abstract classes and pure virtual functions</h3><p>A <b>pure virtual function</b> is declared with <code>= 0</code> and says "every derived class must provide this". A class with at least one pure virtual function is <b>abstract</b>: you cannot create objects of it, but you can have pointers and references to it. A derived class that overrides all of them is <b>concrete</b>. An abstract class can still have data members, constructors and ordinary functions.</p><div class="codeblock" data-name="abstract.cpp"><pre><code class="language-cpp">class Shape {                       // abstract
+public:
+    virtual double area() const = 0;  // pure virtual
+    virtual ~Shape() {}
+};
+class Square : public Shape {       // concrete
+    double s;
+public:
+    Square(double s) : s(s) {}
+    double area() const override { return s * s; }
+};</code></pre></div></div>
 </section>
 <section id="task-1" class="task">
-  <h2>Task 1</h2>
-  <div class="stmt"><p>Write a base class Vehicle with a virtual function display().</p>
+  <h2>Task 1: Dynamic memory allocation for a single object</h2>
+  <div class="stmt"><p>Create a class <code>StudentRecord</code> with data members <code>name</code> and <code>marks</code>. In <code>main()</code>, allocate a <code>StudentRecord</code> with <code>new</code>, assign values to its data members, display the details, and free the memory with <code>delete</code>.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="n10_t1.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class StudentRecord {
+public:
+    string name;
+    float marks;
+    StudentRecord() : name(&quot;&quot;), marks(0) { cout &lt;&lt; &quot;StudentRecord created on the heap&quot; &lt;&lt; endl; }
+    ~StudentRecord() { cout &lt;&lt; &quot;StudentRecord destroyed&quot; &lt;&lt; endl; }
+    void display() const { cout &lt;&lt; &quot;Name: &quot; &lt;&lt; name &lt;&lt; &quot;, Marks: &quot; &lt;&lt; marks &lt;&lt; endl; }
+};
+
+int main() {
+    StudentRecord *p = new StudentRecord;   // allocate one object
+    p-&gt;name = &quot;Laiba Asif&quot;;                 // -&gt; reaches members through the pointer
+    p-&gt;marks = 86.5;
+    p-&gt;display();
+    (*p).display();                         // the same thing, written with * and .
+    delete p;                               // runs the destructor, frees the memory
+    p = nullptr;                            // do not leave a dangling pointer
+    return 0;
+}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">StudentRecord created on the heap
+Name: Laiba Asif, Marks: 86.5
+Name: Laiba Asif, Marks: 86.5
+StudentRecord destroyed</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p><code>new StudentRecord</code> runs the constructor and gives back an address, which is why "created" prints first. Members are reached with <code>p-&gt;name</code>, which is short for <code>(*p).name</code>. <code>delete p</code> runs the destructor and frees the memory; the pointer is then set to <code>nullptr</code> so it cannot be used by mistake.</p></div></details>
+</section>
+<section id="task-2" class="task">
+  <h2>Task 2: Dynamic memory allocation for an array of objects</h2>
+  <div class="stmt"><p>Create a class <code>BookInfo</code> with data members <code>title</code> and <code>price</code>. Allocate an array of <code>BookInfo</code> objects with <code>new</code>, assign values to each object, display all book details, and release the memory with <code>delete[]</code>.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="n10_t2.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class BookInfo {
+public:
+    string title;
+    double price;
+    BookInfo() : title(&quot;(none)&quot;), price(0) {}      // new[] needs a default constructor
+};
+
+int main() {
+    int n;
+    cout &lt;&lt; &quot;How many books? &quot;;
+    cin &gt;&gt; n;
+    cin.ignore();
+    BookInfo *books = new BookInfo[n];             // n objects in one block
+
+    for (int i = 0; i &lt; n; i++) {
+        cout &lt;&lt; &quot;Title of book &quot; &lt;&lt; i + 1 &lt;&lt; &quot;: &quot;;
+        getline(cin, books[i].title);
+        cout &lt;&lt; &quot;Price: &quot;;
+        cin &gt;&gt; books[i].price;
+        cin.ignore();
+    }
+
+    cout &lt;&lt; &quot;\nBooks:\n&quot;;
+    double total = 0;
+    for (BookInfo *p = books; p &lt; books + n; p++) {   // walk with a pointer
+        cout &lt;&lt; &quot;  &quot; &lt;&lt; p-&gt;title &lt;&lt; &quot; - Rs. &quot; &lt;&lt; p-&gt;price &lt;&lt; endl;
+        total += p-&gt;price;
+    }
+    cout &lt;&lt; &quot;Total: Rs. &quot; &lt;&lt; total &lt;&lt; endl;
+
+    delete[] books;                                // [] because new[] was used
+    return 0;
+}</code></pre></div><p class="sol-note">Output with the sample input typed in:</p><pre class="sol-out">How many books? 3
+Title of book 1: Clean Code
+Price: 2950
+Title of book 2: The Pragmatic Programmer
+Price: 3400
+Title of book 3: Head First C++
+Price: 1800
+
+Books:
+  Clean Code - Rs. 2950
+  The Pragmatic Programmer - Rs. 3400
+  Head First C++ - Rs. 1800
+Total: Rs. 8150</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>The size comes from the user, so the array cannot be a normal fixed array; <code>new BookInfo[n]</code> makes <code>n</code> objects with the default constructor. The display loop walks a pointer from <code>books</code> to <code>books + n</code>, using <code>p-&gt;</code>. Memory from <code>new[]</code> must be freed with <code>delete[]</code>, which calls every object's destructor.</p></div></details>
+</section>
+<section id="task-3" class="task">
+  <h2>Task 3: Virtual function demonstration</h2>
+  <div class="stmt"><p>Create a base class <code>Shape</code> with a virtual function <code>area()</code>. Derive <code>Triangle</code> and <code>Rectangle</code> and override <code>area()</code>. In <code>main()</code>, make a <code>Shape*</code> point to derived objects and call <code>area()</code> to show run-time polymorphism.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="n10_t3.cpp" data-trace="n10_t3"><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Shape {
+public:
+    virtual double area() const {          // virtual: the call is decided at run time
+        return 0;
+    }
+    virtual ~Shape() {}
+};
+
+class Triangle : public Shape {
+    double base, height;
+public:
+    Triangle(double b, double h) : base(b), height(h) {}
+    double area() const override { return 0.5 * base * height; }
+};
+
+class Rectangle : public Shape {
+    double length, width;
+public:
+    Rectangle(double l, double w) : length(l), width(w) {}
+    double area() const override { return length * width; }
+};
+
+int main() {
+    Triangle t(10, 6);
+    Rectangle r(4, 8.5);
+    Shape *s;
+
+    s = &amp;t;
+    cout &lt;&lt; &quot;Shape* -&gt; Triangle,  area = &quot; &lt;&lt; s-&gt;area() &lt;&lt; endl;
+    s = &amp;r;
+    cout &lt;&lt; &quot;Shape* -&gt; Rectangle, area = &quot; &lt;&lt; s-&gt;area() &lt;&lt; endl;
+    return 0;
+}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Shape* -&gt; Triangle,  area = 30
+Shape* -&gt; Rectangle, area = 34</pre><div class="sol-anim" data-trace="n10_t3" data-dir="oop"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>The same line <code>s-&gt;area()</code> gives 30 and then 34 for two different shapes because each call runs the function of the object <code>s</code> points to at that moment. If <code>virtual</code> were removed from <code>Shape::area</code>, both calls would run the base version and print 0.</p></div></details>
+</section>
+<section id="task-4" class="task">
+  <h2>Task 4: Virtual functions with dynamic memory</h2>
+  <div class="stmt"><p>Create a base class <code>Employee</code> with a virtual function <code>displayDetails()</code>. Derive <code>Manager</code> and <code>Developer</code> and override it. In <code>main()</code>, create <code>Manager</code> and <code>Developer</code> objects with <code>new</code>, call the function through a base class pointer, and release the memory with <code>delete</code>.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="n10_t4.cpp" data-trace="n10_t4"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Employee {
+protected:
+    string name;
+public:
+    Employee(string n) : name(n) {}
+    virtual void displayDetails() const { cout &lt;&lt; &quot;Employee: &quot; &lt;&lt; name &lt;&lt; endl; }
+    virtual ~Employee() { cout &lt;&lt; &quot;  ~Employee(&quot; &lt;&lt; name &lt;&lt; &quot;)&quot; &lt;&lt; endl; }
+};
+
+class Manager : public Employee {
+    int teamSize;
+public:
+    Manager(string n, int t) : Employee(n), teamSize(t) {}
+    void displayDetails() const override {
+        cout &lt;&lt; &quot;Manager: &quot; &lt;&lt; name &lt;&lt; &quot;, manages &quot; &lt;&lt; teamSize &lt;&lt; &quot; people&quot; &lt;&lt; endl;
+    }
+    ~Manager() { cout &lt;&lt; &quot;  ~Manager()&quot; &lt;&lt; endl; }
+};
+
+class Developer : public Employee {
+    string language;
+public:
+    Developer(string n, string l) : Employee(n), language(l) {}
+    void displayDetails() const override {
+        cout &lt;&lt; &quot;Developer: &quot; &lt;&lt; name &lt;&lt; &quot;, writes &quot; &lt;&lt; language &lt;&lt; endl;
+    }
+    ~Developer() { cout &lt;&lt; &quot;  ~Developer()&quot; &lt;&lt; endl; }
+};
+
+int main() {
+    Employee *e1 = new Manager(&quot;Adeel Shah&quot;, 12);
+    Employee *e2 = new Developer(&quot;Mariam Zahid&quot;, &quot;C++&quot;);
+
+    e1-&gt;displayDetails();      // Manager&#x27;s version
+    e2-&gt;displayDetails();      // Developer&#x27;s version
+
+    cout &lt;&lt; &quot;Deleting:&quot; &lt;&lt; endl;
+    delete e1;                 // virtual destructor: derived part freed first
+    delete e2;
+    return 0;
+}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Manager: Adeel Shah, manages 12 people
+Developer: Mariam Zahid, writes C++
+Deleting:
+  ~Manager()
+  ~Employee(Adeel Shah)
+  ~Developer()
+  ~Employee(Mariam Zahid)</pre><div class="sol-anim" data-trace="n10_t4" data-dir="oop"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>Both pointers have type <code>Employee*</code>, yet each call prints the right details. Because <code>~Employee</code> is virtual, <code>delete e1</code> first runs <code>~Manager</code> and then <code>~Employee</code>, as the output shows: derived part first, base part last, the reverse of construction.</p></div></details>
+</section>
+<section id="task-5" class="task">
+  <h2>Task 5: Dynamic memory, virtual functions and arrays combined</h2>
+  <div class="stmt"><p>Create a base class <code>Vehicle</code> with a virtual function <code>showType()</code>. Derive <code>Car</code> and <code>Truck</code> and override it. Allocate an array of <code>Vehicle*</code> pointers dynamically, assign derived objects, call <code>showType()</code> on each through the base pointer, and release all memory properly.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="n10_t5.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Vehicle {
+public:
+    virtual void showType() const { cout &lt;&lt; &quot;Generic vehicle&quot; &lt;&lt; endl; }
+    virtual ~Vehicle() {}
+};
+
+class Car : public Vehicle {
+public:
+    void showType() const override { cout &lt;&lt; &quot;Car: carries passengers&quot; &lt;&lt; endl; }
+};
+
+class Truck : public Vehicle {
+public:
+    void showType() const override { cout &lt;&lt; &quot;Truck: carries cargo&quot; &lt;&lt; endl; }
+};
+
+int main() {
+    const int n = 4;
+    Vehicle **fleet = new Vehicle*[n];   // a dynamic array of base pointers
+
+    fleet[0] = new Car;
+    fleet[1] = new Truck;
+    fleet[2] = new Car;
+    fleet[3] = new Vehicle;
+
+    for (int i = 0; i &lt; n; i++) {
+        cout &lt;&lt; &quot;fleet[&quot; &lt;&lt; i &lt;&lt; &quot;] -&gt; &quot;;
+        fleet[i]-&gt;showType();
+    }
+
+    for (int i = 0; i &lt; n; i++)
+        delete fleet[i];                 // each object
+    delete[] fleet;                      // then the array of pointers
+    cout &lt;&lt; &quot;All memory released&quot; &lt;&lt; endl;
+    return 0;
+}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">fleet[0] -&gt; Car: carries passengers
+fleet[1] -&gt; Truck: carries cargo
+fleet[2] -&gt; Car: carries passengers
+fleet[3] -&gt; Generic vehicle
+All memory released</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p><code>new Vehicle*[n]</code> makes an array of pointers, and each element then gets its own <code>new</code> object. One loop calls <code>showType()</code> on every element and each object answers in its own way. Cleanup has two levels: <code>delete</code> each object, then <code>delete[]</code> the array of pointers.</p></div></details>
+</section>
+<section id="task-6" class="task">
+  <h2>Task 6: Virtual function with different device types</h2>
+  <div class="stmt"><p>Create a base class <code>Device</code> with a virtual function <code>start()</code>. Derive <code>Printer</code> and <code>Scanner</code> and override <code>start()</code> in each. In <code>main()</code>, create <code>Printer</code> and <code>Scanner</code> objects through base class pointers and call the overridden function.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="n10_t6.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Device {
+public:
+    virtual void start() const { cout &lt;&lt; &quot;Device starting&quot; &lt;&lt; endl; }
+    virtual ~Device() {}
+};
+
+class Printer : public Device {
+public:
+    void start() const override { cout &lt;&lt; &quot;Printer: warming up the fuser, ready to print&quot; &lt;&lt; endl; }
+};
+
+class Scanner : public Device {
+public:
+    void start() const override { cout &lt;&lt; &quot;Scanner: calibrating the sensor, ready to scan&quot; &lt;&lt; endl; }
+};
+
+void powerOn(const Device &amp;d) {   // works through a reference too
+    d.start();
+}
+
+int main() {
+    Device *d1 = new Printer;
+    Device *d2 = new Scanner;
+    d1-&gt;start();
+    d2-&gt;start();
+    cout &lt;&lt; &quot;Through a reference: &quot;;
+    powerOn(*d2);
+    delete d1;
+    delete d2;
+    return 0;
+}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Printer: warming up the fuser, ready to print
+Scanner: calibrating the sensor, ready to scan
+Through a reference: Scanner: calibrating the sensor, ready to scan</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>Each device starts in its own way behind the same call. The function <code>powerOn</code> shows that a base class <b>reference</b> works just like a pointer: passing a <code>Scanner</code> runs <code>Scanner::start</code>. Passing the object <b>by value</b> would copy only the <code>Device</code> part (object slicing) and lose this behaviour.</p></div></details>
+</section>
+<section id="task-7" class="task">
+  <h2>Task 7: Abstract class with a pure virtual function</h2>
+  <div class="stmt"><p>Create an abstract class <code>Sensor</code> with a pure virtual function <code>readValue()</code>. Derive concrete classes <code>TemperatureSensor</code> and <code>PressureSensor</code>, each implementing <code>readValue()</code>. In <code>main()</code>, store objects of both classes in an array of <code>Sensor*</code> and call <code>readValue()</code> through each pointer.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="n10_t7.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Sensor {                                  // abstract: has a pure virtual function
+protected:
+    string id;
+public:
+    Sensor(string i) : id(i) {}
+    virtual void readValue() const = 0;         // pure virtual: no body here
+    virtual ~Sensor() {}
+};
+
+class TemperatureSensor : public Sensor {
+    double celsius;
+public:
+    TemperatureSensor(string i, double c) : Sensor(i), celsius(c) {}
+    void readValue() const override {
+        cout &lt;&lt; id &lt;&lt; &quot; (temperature): &quot; &lt;&lt; celsius &lt;&lt; &quot; C&quot; &lt;&lt; endl;
+    }
+};
+
+class PressureSensor : public Sensor {
+    double kPa;
+public:
+    PressureSensor(string i, double p) : Sensor(i), kPa(p) {}
+    void readValue() const override {
+        cout &lt;&lt; id &lt;&lt; &quot; (pressure): &quot; &lt;&lt; kPa &lt;&lt; &quot; kPa&quot; &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Sensor *sensors[] = {
+        new TemperatureSensor(&quot;T-01&quot;, 36.6),
+        new PressureSensor(&quot;P-01&quot;, 101.3),
+        new TemperatureSensor(&quot;T-02&quot;, -4.5)
+    };
+    for (Sensor *s : sensors) s-&gt;readValue();   // dynamic binding
+    for (Sensor *s : sensors) delete s;
+    return 0;
+}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">T-01 (temperature): 36.6 C
+P-01 (pressure): 101.3 kPa
+T-02 (temperature): -4.5 C</pre><p>Trying to create a <code>Sensor</code> object directly is a compile error:</p><div class="codeblock" data-name="n10_t7b.cpp"><pre><code class="language-cpp">class Sensor {
+public:
+    virtual void readValue() const = 0;
+};
+int main() {
+    Sensor s;          // an abstract class cannot be instantiated
+}</code></pre></div><p class="sol-note">What g++ says (real compiler output):</p><pre class="sol-out">n10_t7b.cpp: In function ‘int main()’:
+n10_t7b.cpp:6:12: error: cannot declare variable ‘s’ to be of abstract type ‘Sensor’
+    6 |     Sensor s;          // an abstract class cannot be instantiated
+      |            ^
+n10_t7b.cpp:1:7: note:   because the following virtual functions are pure within ‘Sensor’:
+    1 | class Sensor {
+      |       ^~~~~~
+n10_t7b.cpp:3:18: note:     ‘virtual void Sensor::readValue() const’
+    3 |     virtual void readValue() const = 0;
+      |                  ^~~~~~~~~</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p><code>= 0</code> makes <code>readValue</code> pure virtual, so <code>Sensor</code> only describes what every sensor can do. The derived classes are concrete because they implement it, and an array of <code>Sensor*</code> can hold both kinds. The compiler names the pure function that stops <code>Sensor</code> from being instantiated.</p></div></details>
+</section>
+<section id="task-8" class="task">
+  <h2>Task 8: Abstract class with mixed virtual functions</h2>
+  <div class="stmt"><p>Create an abstract class <code>Notification</code> with a pure virtual function <code>send()</code> and a normal virtual function <code>showHeader()</code> that prints "Notification Header". Derive <code>EmailNotification</code> and <code>SMSNotification</code> and override both functions. In <code>main()</code>, allocate objects of both classes dynamically, call <code>showHeader()</code> and <code>send()</code> through base class pointers, and free the memory.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="n10_t8.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Notification {
+protected:
+    string to, text;
+public:
+    Notification(string t, string m) : to(t), text(m) {}
+    virtual void showHeader() const { cout &lt;&lt; &quot;Notification Header&quot; &lt;&lt; endl; }   // normal virtual
+    virtual void send() const = 0;                                              // pure virtual
+    virtual ~Notification() {}
+};
+
+class EmailNotification : public Notification {
+public:
+    using Notification::Notification;     // reuse the base constructor
+    void showHeader() const override { cout &lt;&lt; &quot;=== Email Notification ===&quot; &lt;&lt; endl; }
+    void send() const override { cout &lt;&lt; &quot;Emailing &quot; &lt;&lt; to &lt;&lt; &quot;: &quot; &lt;&lt; text &lt;&lt; endl; }
+};
+
+class SMSNotification : public Notification {
+public:
+    using Notification::Notification;
+    void showHeader() const override {
+        Notification::showHeader();       // keep the base header, then add to it
+        cout &lt;&lt; &quot;(SMS, max 160 characters)&quot; &lt;&lt; endl;
+    }
+    void send() const override { cout &lt;&lt; &quot;Texting &quot; &lt;&lt; to &lt;&lt; &quot;: &quot; &lt;&lt; text.substr(0, 160) &lt;&lt; endl; }
+};
+
+int main() {
+    Notification *n1 = new EmailNotification(&quot;student@uni.edu.pk&quot;, &quot;Your lab is due on Friday.&quot;);
+    Notification *n2 = new SMSNotification(&quot;+92-300-0000000&quot;, &quot;Lab 10 marks are uploaded.&quot;);
+    Notification *all[] = {n1, n2};
+    for (Notification *n : all) {
+        n-&gt;showHeader();
+        n-&gt;send();
+        cout &lt;&lt; endl;
+    }
+    delete n1;
+    delete n2;
+    return 0;
+}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">=== Email Notification ===
+Emailing student@uni.edu.pk: Your lab is due on Friday.
+
+Notification Header
+(SMS, max 160 characters)
+Texting +92-300-0000000: Lab 10 marks are uploaded.</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>A class with one pure virtual function is abstract even if its other functions have bodies. <code>showHeader</code> has a default, so a derived class may override it or not; <code>SMSNotification</code> calls the base version with <code>Notification::showHeader()</code> and then adds a line. <code>send</code> has no default, so both classes must write it. <code>using Notification::Notification;</code> reuses the base constructor.</p></div></details>
+</section>
+<section id="task-9" class="task">
+  <h2>Extra practice 9: Vehicle display() through a base pointer</h2>
+  <div class="stmt"><p class="sol-note">From the earlier edition of this lab. Not in the current manual, kept for practice.</p><p>Write a base class Vehicle with a virtual function display().</p>
 <p>Create two derived classes Car and Bike that override display().</p>
 <p>Demonstrate Run Time Polymorphism by calling display() using a base class pointer.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab10_t1" data-name="lab10_task1.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
@@ -110,9 +531,9 @@ int main() {
 }</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">This is a car
 This is a bike</pre><div class="sol-anim" data-trace="lab10_t1"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the call stack, variables and console at every step.</span></div></details>
 </section>
-<section id="task-2" class="task">
-  <h2>Task 2</h2>
-  <div class="stmt"><p>Create a base class Account with a function showDetails().</p>
+<section id="task-10" class="task">
+  <h2>Extra practice 10: Overriding without pointers: Account</h2>
+  <div class="stmt"><p class="sol-note">From the earlier edition of this lab. Not in the current manual, kept for practice.</p><p>Create a base class Account with a function showDetails().</p>
 <p>Create a derived class SavingsAccount that overrides showDetails().</p>
 <p>Demonstrate function overriding without using pointers.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab10_t2" data-name="lab10_task2.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
@@ -141,9 +562,9 @@ int main() {
 SavingsAccount: profit rate 7.5%, minimum balance Rs. 5000
 Account: general account details</pre><div class="sol-anim" data-trace="lab10_t2"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the call stack, variables and console at every step.</span></div></details>
 </section>
-<section id="task-3" class="task">
-  <h2>Task 3</h2>
-  <div class="stmt"><p>Write a class Movie that has attributes title and rating.</p>
+<section id="task-11" class="task">
+  <h2>Extra practice 11: Movie object through a pointer</h2>
+  <div class="stmt"><p class="sol-note">From the earlier edition of this lab. Not in the current manual, kept for practice.</p><p>Write a class Movie that has attributes title and rating.</p>
 <p>Declare a pointer to a Movie object, allocate memory dynamically, assign values through pointer, and display the movie details.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab10_t3" data-name="lab10_task3.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
 #include &lt;string&gt;
@@ -165,9 +586,9 @@ int main() {
     return 0;
 }</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Movie: Inception, Rating: 8.8</pre><div class="sol-anim" data-trace="lab10_t3"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the call stack, variables and console at every step.</span></div></details>
 </section>
-<section id="task-4" class="task">
-  <h2>Task 4</h2>
-  <div class="stmt"><p>Create a base class Employee and derived classes Manager and Worker.</p>
+<section id="task-12" class="task">
+  <h2>Extra practice 12: Employee, Manager and Worker</h2>
+  <div class="stmt"><p class="sol-note">From the earlier edition of this lab. Not in the current manual, kept for practice.</p><p>Create a base class Employee and derived classes Manager and Worker.</p>
 <p>Create a base class pointer and make it point to derived class objects to call overridden functions.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab10_t4" data-name="lab10_task4.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
 using namespace std;
@@ -204,9 +625,9 @@ int main() {
 Worker is building the product
 Employee is working</pre><div class="sol-anim" data-trace="lab10_t4"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the call stack, variables and console at every step.</span></div></details>
 </section>
-<section id="task-5" class="task">
-  <h2>Task 5</h2>
-  <div class="stmt"><p>Write a base class Device with a virtual function specs().</p>
+<section id="task-13" class="task">
+  <h2>Extra practice 13: Stopping overriding with final</h2>
+  <div class="stmt"><p class="sol-note">From the earlier edition of this lab. Not in the current manual, kept for practice.</p><p>Write a base class Device with a virtual function specs().</p>
 <p>Create a derived class Smartphone that overrides specs() and mark it as final.</p>
 <p>Observe compile-time error if overridden further.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab10_t5" data-name="lab10_task5.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
@@ -246,9 +667,9 @@ t5b.cpp:2:49: note: overridden function is ‘virtual void Smartphone::specs()�
     2 | class Smartphone : public Device { public: void specs() final {} };
       |                                                 ^~~~~</pre></details>
 </section>
-<section id="task-6" class="task">
-  <h2>Task 6</h2>
-  <div class="stmt"><p>Create a class BankAccount having accountNumber and balance.</p>
+<section id="task-14" class="task">
+  <h2>Extra practice 14: BankAccount created with new</h2>
+  <div class="stmt"><p class="sol-note">From the earlier edition of this lab. Not in the current manual, kept for practice.</p><p>Create a class BankAccount having accountNumber and balance.</p>
 <p>Use dynamic memory allocation (new) to create an object, input values, display, and delete memory.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab10_t6" data-name="lab10_task6.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
 using namespace std;
@@ -276,9 +697,9 @@ Enter balance: 150000
 Account 7788, balance 150000
 Memory released.</pre><div class="sol-anim" data-trace="lab10_t6"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the call stack, variables and console at every step.</span></div></details>
 </section>
-<section id="task-7" class="task">
-  <h2>Task 7</h2>
-  <div class="stmt"><p>Create a class Person with name and age.</p>
+<section id="task-15" class="task">
+  <h2>Extra practice 15: Dangling pointer and nullptr</h2>
+  <div class="stmt"><p class="sol-note">From the earlier edition of this lab. Not in the current manual, kept for practice.</p><p>Create a class Person with name and age.</p>
 <p>Dynamically allocate a Person object, delete it, and demonstrate dangling pointer condition.</p>
 <p>Fix it by setting pointer to nullptr.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab10_t7" data-name="lab10_task7.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
@@ -311,9 +732,9 @@ Person Zara deleted
 After delete, p still points to the freed address (dangling).
 p is nullptr now, so the program can safely check it before use.</pre><div class="sol-anim" data-trace="lab10_t7"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the call stack, variables and console at every step.</span></div></details>
 </section>
-<section id="task-8" class="task">
-  <h2>Task 8</h2>
-  <div class="stmt"><p>Create a base class Shape with a virtual destructor.</p>
+<section id="task-16" class="task">
+  <h2>Extra practice 16: Virtual destructor with dynamic memory</h2>
+  <div class="stmt"><p class="sol-note">From the earlier edition of this lab. Not in the current manual, kept for practice.</p><p>Create a base class Shape with a virtual destructor.</p>
 <p>Create a derived class Triangle that dynamically allocates memory.</p>
 <p>Show that destructors of both classes are called when base pointer is deleted.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab10_t8" data-name="lab10_task8.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
@@ -347,9 +768,9 @@ Triangle constructor (allocated 3 sides)
 Triangle destructor (freed the sides)
 Shape destructor</pre><div class="sol-anim" data-trace="lab10_t8"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the call stack, variables and console at every step.</span></div></details>
 </section>
-<section id="task-9" class="task">
-  <h2>Task 9</h2>
-  <div class="stmt"><p>Imagine you are building a simple Online Course Management System in C++.</p>
+<section id="task-17" class="task">
+  <h2>Extra practice 17: Online course management system</h2>
+  <div class="stmt"><p class="sol-note">From the earlier edition of this lab. Not in the current manual, kept for practice.</p><p>Imagine you are building a simple Online Course Management System in C++.</p>
 <p class="tlabel"><b>This system will involve:</b></p>
 <ul>
 <li>A base class User (for all users)</li>
@@ -420,8 +841,386 @@ User destructor for Ms. Rida
 Student destructor for Maryam
 User destructor for Maryam</pre><div class="sol-anim" data-trace="lab10_t9"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the call stack, variables and console at every step.</span></div></details>
 </section>
+<section id="task-18" class="task">
+  <h2>Extra practice 18: Sensor readings within range</h2>
+  <div class="stmt"><p class="sol-note">From the earlier edition, where abstract classes were in the lab with templates. Not in the current manual, kept for practice.</p><p>Create an abstract class Sensor with data members sensorName, currentReading, and a pure virtual function analyzeData().</p>
+<p>Derive TemperatureSensor and PressureSensor to check if readings are within acceptable ranges (e.g., temperature between 0-100°C, pressure between 10-200 psi).</p>
+<p>Display an alert if the reading exceeds limits.Use an array of pointers to simulate data from multiple sensors.</p><p class="sol-note">Sample output on the lab sheet:</p><pre class="sol-out sheet">=== Sensor Data Analysis ===
+Sensor: TempSensor_1 (Temperature)
+Current Reading: 25.5°C
+Status: Temperature is within safe range.
+Sensor: TempSensor_2 (Temperature)
+Current Reading: 105°C
+Status: ALERT! Temperature out of range (0-100°C).
+Sensor: PressureSensor_1 (Pressure)
+Current Reading: 50 psi
+Status: Pressure is within safe range.
+Sensor: PressureSensor_2 (Pressure)
+Current Reading: 250 psi
+Status: ALERT! Pressure out of range (10-200 psi).</pre></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab11_t1" data-name="lab11_task1.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
 
-<nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-09-operator-overloading.html"><small>Previous: Lab 09</small>Polymorphism: Operator Overloading</a><a class="next" href="lab-11-abstract-classes-templates.html"><small>Next: Lab 11</small>Abstract Classes and Templates</a></nav>
+class Sensor {                                   // abstract class
+protected:
+    string sensorName;
+    double currentReading;
+public:
+    Sensor(string n, double r) : sensorName(n), currentReading(r) {}
+    virtual void analyzeData() = 0;              // pure virtual function
+    virtual ~Sensor() {}
+};
+
+class TemperatureSensor : public Sensor {
+public:
+    TemperatureSensor(string n, double r) : Sensor(n, r) {}
+    void analyzeData() override {
+        cout &lt;&lt; &quot;Sensor: &quot; &lt;&lt; sensorName &lt;&lt; &quot; (Temperature)&quot; &lt;&lt; endl;
+        cout &lt;&lt; &quot;Current Reading: &quot; &lt;&lt; currentReading &lt;&lt; &quot;°C&quot; &lt;&lt; endl;
+        if (currentReading &gt;= 0 &amp;&amp; currentReading &lt;= 100)
+            cout &lt;&lt; &quot;Status: Temperature is within safe range.&quot; &lt;&lt; endl;
+        else
+            cout &lt;&lt; &quot;Status: ALERT! Temperature out of range (0-100°C).&quot; &lt;&lt; endl;
+    }
+};
+
+class PressureSensor : public Sensor {
+public:
+    PressureSensor(string n, double r) : Sensor(n, r) {}
+    void analyzeData() override {
+        cout &lt;&lt; &quot;Sensor: &quot; &lt;&lt; sensorName &lt;&lt; &quot; (Pressure)&quot; &lt;&lt; endl;
+        cout &lt;&lt; &quot;Current Reading: &quot; &lt;&lt; currentReading &lt;&lt; &quot; psi&quot; &lt;&lt; endl;
+        if (currentReading &gt;= 10 &amp;&amp; currentReading &lt;= 200)
+            cout &lt;&lt; &quot;Status: Pressure is within safe range.&quot; &lt;&lt; endl;
+        else
+            cout &lt;&lt; &quot;Status: ALERT! Pressure out of range (10-200 psi).&quot; &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Sensor* sensors[4] = {                       // array of pointers to the abstract base
+        new TemperatureSensor(&quot;TempSensor_1&quot;, 25.5),
+        new TemperatureSensor(&quot;TempSensor_2&quot;, 105),
+        new PressureSensor(&quot;PressureSensor_1&quot;, 50),
+        new PressureSensor(&quot;PressureSensor_2&quot;, 250)
+    };
+    cout &lt;&lt; &quot;=== Sensor Data Analysis ===&quot; &lt;&lt; endl;
+    for (Sensor* s : sensors) {
+        s-&gt;analyzeData();
+        cout &lt;&lt; endl;
+    }
+    for (Sensor* s : sensors) delete s;
+    return 0;
+}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">=== Sensor Data Analysis ===
+Sensor: TempSensor_1 (Temperature)
+Current Reading: 25.5°C
+Status: Temperature is within safe range.
+
+Sensor: TempSensor_2 (Temperature)
+Current Reading: 105°C
+Status: ALERT! Temperature out of range (0-100°C).
+
+Sensor: PressureSensor_1 (Pressure)
+Current Reading: 50 psi
+Status: Pressure is within safe range.
+
+Sensor: PressureSensor_2 (Pressure)
+Current Reading: 250 psi
+Status: ALERT! Pressure out of range (10-200 psi).</pre><div class="sol-anim" data-trace="lab11_t1"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the call stack, variables and console at every step.</span></div></details>
+</section>
+<section id="task-19" class="task">
+  <h2>Extra practice 19: Delivery vehicle fuel cost</h2>
+  <div class="stmt"><p class="sol-note">From the earlier edition, where abstract classes were in the lab with templates. Not in the current manual, kept for practice.</p><p>Create an abstract class DeliveryVehicle with data members vehicleID, distanceTravelled, and a pure virtual function calculateFuelCost().</p>
+<p>Derive Truck and Motorcycle. Trucks consume 1 liter of fuel for every 5 km, motorcycles consume 1 liter for every 15 km.</p>
+<p>If distanceTravelled exceeds 500 km, display &quot;Maintenance Required.&quot; Use an array to process multiple vehicles.</p>
+<p>Fuel price is 1.5$ per liter</p><p class="sol-note">Sample output on the lab sheet:</p><pre class="sol-out sheet">=== Vehicle Information ===
+Truck T001 | Distance: 600 km | Fuel Cost: $180
+Vehicle T001: Maintenance Required
+Motorcycle M001 | Distance: 200 km | Fuel Cost: $20
+Truck T002 | Distance: 450 km | Fuel Cost: $135
+Motorcycle M002 | Distance: 550 km | Fuel Cost: $55
+Vehicle M002: Maintenance Required</pre></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab11_t2" data-name="lab11_task2.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+const double FUEL_PRICE = 1.5;        // $ per litre
+
+class DeliveryVehicle {
+protected:
+    string vehicleID;
+    double distanceTravelled;
+public:
+    DeliveryVehicle(string id, double d) : vehicleID(id), distanceTravelled(d) {}
+    virtual double calculateFuelCost() = 0;
+    virtual void show() = 0;
+    void checkMaintenance() {
+        if (distanceTravelled &gt; 500)
+            cout &lt;&lt; &quot;Vehicle &quot; &lt;&lt; vehicleID &lt;&lt; &quot;: Maintenance Required&quot; &lt;&lt; endl;
+    }
+    virtual ~DeliveryVehicle() {}
+};
+
+class Truck : public DeliveryVehicle {
+public:
+    Truck(string id, double d) : DeliveryVehicle(id, d) {}
+    double calculateFuelCost() override { return distanceTravelled / 5 * FUEL_PRICE; }    // 1 L per 5 km
+    void show() override { cout &lt;&lt; &quot;Truck &quot; &lt;&lt; vehicleID &lt;&lt; &quot; | Distance: &quot; &lt;&lt; distanceTravelled &lt;&lt; &quot; km | Fuel Cost: $&quot; &lt;&lt; calculateFuelCost() &lt;&lt; endl; }
+};
+
+class Motorcycle : public DeliveryVehicle {
+public:
+    Motorcycle(string id, double d) : DeliveryVehicle(id, d) {}
+    double calculateFuelCost() override { return distanceTravelled / 15 * FUEL_PRICE; }   // 1 L per 15 km
+    void show() override { cout &lt;&lt; &quot;Motorcycle &quot; &lt;&lt; vehicleID &lt;&lt; &quot; | Distance: &quot; &lt;&lt; distanceTravelled &lt;&lt; &quot; km | Fuel Cost: $&quot; &lt;&lt; calculateFuelCost() &lt;&lt; endl; }
+};
+
+int main() {
+    DeliveryVehicle* fleet[4] = {
+        new Truck(&quot;T001&quot;, 600), new Motorcycle(&quot;M001&quot;, 200),
+        new Truck(&quot;T002&quot;, 450), new Motorcycle(&quot;M002&quot;, 550)
+    };
+    cout &lt;&lt; &quot;=== Vehicle Information ===&quot; &lt;&lt; endl;
+    for (DeliveryVehicle* v : fleet) {
+        v-&gt;show();
+        v-&gt;checkMaintenance();
+    }
+    for (DeliveryVehicle* v : fleet) delete v;
+    return 0;
+}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">=== Vehicle Information ===
+Truck T001 | Distance: 600 km | Fuel Cost: $180
+Vehicle T001: Maintenance Required
+Motorcycle M001 | Distance: 200 km | Fuel Cost: $20
+Truck T002 | Distance: 450 km | Fuel Cost: $135
+Motorcycle M002 | Distance: 550 km | Fuel Cost: $55
+Vehicle M002: Maintenance Required</pre><div class="sol-anim" data-trace="lab11_t2"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the call stack, variables and console at every step.</span></div></details>
+</section>
+<section id="home-task" class="task">
+  <h2>Home task</h2>
+  <div class="stmt"><h3>Home task 1: Online payment gateway</h3><p>Write a base class <code>Payment</code> with <code>virtual void processPayment()</code> and derived classes <code>CreditCardPayment</code>, <code>PayPalPayment</code> and <code>CryptoPayment</code>. In <code>main()</code>, create a base class pointer array, allocate derived objects dynamically, call <code>processPayment()</code> for each and free the memory. Use virtual destructors and compare the behaviour with and without the <code>virtual</code> keyword.</p><h3>Home task 2: Shape drawing application</h3><p>Write a base class <code>Shape</code> with <code>virtual void draw()</code> and <code>virtual void area()</code>, and derived classes <code>Circle</code>, <code>Rectangle</code> and <code>Triangle</code> that override both. Use a base class pointer array, <code>new</code> and <code>delete</code>, and a virtual destructor.</p><h3>Home task 3: Online learning platform</h3><p>Write an abstract class <code>Course</code> with a pure virtual function <code>showContent()</code>, and concrete classes <code>VideoCourse</code> (prints "Playing video lecture...") and <code>TextCourse</code> (prints "Displaying text-based lesson..."). Store objects of both in an array or vector of base class pointers and call <code>showContent()</code>.</p><h3>Home task 4: Robotics control system</h3><p>Write an abstract class <code>RobotAction</code> with a pure virtual function <code>execute()</code>, and derived classes <code>MoveAction</code> ("Robot is moving forward...") and <code>SpeakAction</code> ("Robot says: Hello!"). Create several actions, store them in an array or vector of base class pointers and call <code>execute()</code> on each.</p></div>
+  <details class="sol"><summary>How to approach it</summary><p>All four programs are below with their real output.</p><h3>Home task 1: payment gateway</h3><div class="codeblock" data-name="n10_h1.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Payment {
+protected:
+    double amount;
+public:
+    Payment(double a) : amount(a) {}
+    virtual void processPayment() const { cout &lt;&lt; &quot;Processing a generic payment of Rs. &quot; &lt;&lt; amount &lt;&lt; endl; }
+    virtual ~Payment() { cout &lt;&lt; &quot;  ~Payment&quot; &lt;&lt; endl; }
+};
+
+class CreditCardPayment : public Payment {
+    string last4;
+public:
+    CreditCardPayment(double a, string l) : Payment(a), last4(l) {}
+    void processPayment() const override {
+        cout &lt;&lt; &quot;Charging Rs. &quot; &lt;&lt; amount &lt;&lt; &quot; to the card ending &quot; &lt;&lt; last4 &lt;&lt; endl;
+    }
+    ~CreditCardPayment() { cout &lt;&lt; &quot;  ~CreditCardPayment&quot;; cout &lt;&lt; endl; }
+};
+
+class PayPalPayment : public Payment {
+    string email;
+public:
+    PayPalPayment(double a, string e) : Payment(a), email(e) {}
+    void processPayment() const override {
+        cout &lt;&lt; &quot;Sending Rs. &quot; &lt;&lt; amount &lt;&lt; &quot; through PayPal account &quot; &lt;&lt; email &lt;&lt; endl;
+    }
+    ~PayPalPayment() { cout &lt;&lt; &quot;  ~PayPalPayment&quot; &lt;&lt; endl; }
+};
+
+class CryptoPayment : public Payment {
+    string wallet;
+public:
+    CryptoPayment(double a, string w) : Payment(a), wallet(w) {}
+    void processPayment() const override {
+        cout &lt;&lt; &quot;Transferring Rs. &quot; &lt;&lt; amount &lt;&lt; &quot; worth of crypto to wallet &quot; &lt;&lt; wallet &lt;&lt; endl;
+    }
+    ~CryptoPayment() { cout &lt;&lt; &quot;  ~CryptoPayment&quot; &lt;&lt; endl; }
+};
+
+// The same idea WITHOUT the virtual keyword, for comparison
+class PlainPayment {
+public:
+    void processPayment() const { cout &lt;&lt; &quot;PlainPayment::processPayment (base version)&quot; &lt;&lt; endl; }
+};
+class PlainCard : public PlainPayment {
+public:
+    void processPayment() const { cout &lt;&lt; &quot;PlainCard::processPayment&quot; &lt;&lt; endl; }
+};
+
+int main() {
+    const int n = 3;
+    Payment *payments[n];
+    payments[0] = new CreditCardPayment(4500, &quot;4821&quot;);
+    payments[1] = new PayPalPayment(12000, &quot;shop@example.com&quot;);
+    payments[2] = new CryptoPayment(30000, &quot;0x7A3F...91C2&quot;);
+
+    cout &lt;&lt; &quot;--- With virtual: each object&#x27;s own version runs ---&quot; &lt;&lt; endl;
+    for (int i = 0; i &lt; n; i++) payments[i]-&gt;processPayment();
+
+    cout &lt;&lt; &quot;\n--- Without virtual: the pointer&#x27;s type decides ---&quot; &lt;&lt; endl;
+    PlainPayment *pp = new PlainCard;
+    pp-&gt;processPayment();          // runs the BASE version although the object is a PlainCard
+    delete pp;
+
+    cout &lt;&lt; &quot;\n--- Cleanup (virtual destructor) ---&quot; &lt;&lt; endl;
+    for (int i = 0; i &lt; n; i++) delete payments[i];
+    return 0;
+}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">--- With virtual: each object&#x27;s own version runs ---
+Charging Rs. 4500 to the card ending 4821
+Sending Rs. 12000 through PayPal account shop@example.com
+Transferring Rs. 30000 worth of crypto to wallet 0x7A3F...91C2
+
+--- Without virtual: the pointer&#x27;s type decides ---
+PlainPayment::processPayment (base version)
+
+--- Cleanup (virtual destructor) ---
+  ~CreditCardPayment
+  ~Payment
+  ~PayPalPayment
+  ~Payment
+  ~CryptoPayment
+  ~Payment</pre><p class="sol-note">The comparison part uses two small classes without <code>virtual</code>: although <code>pp</code> points to a <code>PlainCard</code>, the base version runs, because the call is bound from the pointer's type. Deleting a derived object through a base pointer without a virtual destructor is undefined behaviour, so that case is described here rather than run.</p><h3>Home task 2: shapes</h3><div class="codeblock" data-name="n10_h2.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Shape {
+public:
+    virtual void draw() const = 0;
+    virtual void area() const = 0;       // the manual&#x27;s design: area() prints the result
+    virtual ~Shape() { cout &lt;&lt; &quot;  Shape destroyed&quot; &lt;&lt; endl; }
+};
+
+class Circle : public Shape {
+    double r;
+public:
+    Circle(double r) : r(r) {}
+    void draw() const override { cout &lt;&lt; &quot;Drawing a circle of radius &quot; &lt;&lt; r &lt;&lt; &quot; with a compass&quot; &lt;&lt; endl; }
+    void area() const override { cout &lt;&lt; &quot;  Area = 3.14159 x &quot; &lt;&lt; r &lt;&lt; &quot;^2 = &quot; &lt;&lt; 3.14159 * r * r &lt;&lt; endl; }
+    ~Circle() { cout &lt;&lt; &quot;  Circle destroyed&quot; &lt;&lt; endl; }
+};
+
+class Rectangle : public Shape {
+    double l, w;
+public:
+    Rectangle(double l, double w) : l(l), w(w) {}
+    void draw() const override { cout &lt;&lt; &quot;Drawing a &quot; &lt;&lt; l &lt;&lt; &quot; x &quot; &lt;&lt; w &lt;&lt; &quot; rectangle with a ruler&quot; &lt;&lt; endl; }
+    void area() const override { cout &lt;&lt; &quot;  Area = &quot; &lt;&lt; l &lt;&lt; &quot; x &quot; &lt;&lt; w &lt;&lt; &quot; = &quot; &lt;&lt; l * w &lt;&lt; endl; }
+    ~Rectangle() { cout &lt;&lt; &quot;  Rectangle destroyed&quot; &lt;&lt; endl; }
+};
+
+class Triangle : public Shape {
+    double b, h;
+public:
+    Triangle(double b, double h) : b(b), h(h) {}
+    void draw() const override { cout &lt;&lt; &quot;Drawing a triangle, base &quot; &lt;&lt; b &lt;&lt; &quot;, height &quot; &lt;&lt; h &lt;&lt; endl; }
+    void area() const override { cout &lt;&lt; &quot;  Area = 0.5 x &quot; &lt;&lt; b &lt;&lt; &quot; x &quot; &lt;&lt; h &lt;&lt; &quot; = &quot; &lt;&lt; 0.5 * b * h &lt;&lt; endl; }
+    ~Triangle() { cout &lt;&lt; &quot;  Triangle destroyed&quot; &lt;&lt; endl; }
+};
+
+int main() {
+    Shape *shapes[3] = { new Circle(2), new Rectangle(5, 3), new Triangle(6, 4) };
+    for (Shape *s : shapes) {
+        s-&gt;draw();
+        s-&gt;area();
+    }
+    cout &lt;&lt; &quot;\nFreeing memory:&quot; &lt;&lt; endl;
+    for (Shape *s : shapes) delete s;
+    return 0;
+}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Drawing a circle of radius 2 with a compass
+  Area = 3.14159 x 2^2 = 12.5664
+Drawing a 5 x 3 rectangle with a ruler
+  Area = 5 x 3 = 15
+Drawing a triangle, base 6, height 4
+  Area = 0.5 x 6 x 4 = 12
+
+Freeing memory:
+  Circle destroyed
+  Shape destroyed
+  Rectangle destroyed
+  Shape destroyed
+  Triangle destroyed
+  Shape destroyed</pre><p class="sol-note">The manual declares <code>area()</code> as <code>void</code>, so it prints the area. Returning a <code>double</code> instead, as in lab task 3, is usually better because the caller can then use the value.</p><h3>Home task 3: online learning platform</h3><div class="codeblock" data-name="n10_h3.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+class Course {
+public:
+    virtual void showContent() const = 0;
+    virtual ~Course() {}
+};
+
+class VideoCourse : public Course {
+public:
+    void showContent() const override { cout &lt;&lt; &quot;Playing video lecture...&quot; &lt;&lt; endl; }
+};
+
+class TextCourse : public Course {
+public:
+    void showContent() const override { cout &lt;&lt; &quot;Displaying text-based lesson...&quot; &lt;&lt; endl; }
+};
+
+int main() {
+    vector&lt;Course*&gt; courses = { new VideoCourse, new TextCourse, new VideoCourse };
+    for (Course *c : courses)
+        c-&gt;showContent();            // one call, behaviour depends on the object
+    for (Course *c : courses)
+        delete c;
+    return 0;
+}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Playing video lecture...
+Displaying text-based lesson...
+Playing video lecture...</pre><h3>Home task 4: robotics control system</h3><div class="codeblock" data-name="n10_h4.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;memory&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class RobotAction {
+public:
+    virtual void execute() const = 0;
+    virtual ~RobotAction() = default;
+};
+
+class MoveAction : public RobotAction {
+    int steps;
+public:
+    MoveAction(int s) : steps(s) {}
+    void execute() const override { cout &lt;&lt; &quot;Robot is moving forward &quot; &lt;&lt; steps &lt;&lt; &quot; steps...&quot; &lt;&lt; endl; }
+};
+
+class SpeakAction : public RobotAction {
+    string words;
+public:
+    SpeakAction(string w) : words(w) {}
+    void execute() const override { cout &lt;&lt; &quot;Robot says: &quot; &lt;&lt; words &lt;&lt; endl; }
+};
+
+int main() {
+    // unique_ptr deletes each action automatically at the end
+    vector&lt;unique_ptr&lt;RobotAction&gt;&gt; program;
+    program.push_back(make_unique&lt;SpeakAction&gt;(&quot;Hello!&quot;));
+    program.push_back(make_unique&lt;MoveAction&gt;(3));
+    program.push_back(make_unique&lt;SpeakAction&gt;(&quot;Obstacle ahead.&quot;));
+    program.push_back(make_unique&lt;MoveAction&gt;(1));
+
+    for (const auto &amp;action : program)
+        action-&gt;execute();           // same interface, different behaviour
+    return 0;
+}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Robot says: Hello!
+Robot is moving forward 3 steps...
+Robot says: Obstacle ahead.
+Robot is moving forward 1 steps...</pre><p class="sol-note">This version stores <code>unique_ptr&lt;RobotAction&gt;</code> in the vector, so each action is deleted automatically when the vector goes away. A vector of raw <code>RobotAction*</code> with a delete loop, as in home task 3, works the same way.</p></details>
+</section>
+<section id="viva" class="task">
+  <h2>Viva questions</h2>
+  <div class="stmt"><ol><li>Define run-time polymorphism and explain how it differs from compile-time polymorphism.</li><li>What is the role of the virtual keyword in achieving dynamic binding?</li><li>Why are destructors often declared as virtual in base classes?</li><li>Explain how the override keyword improves program safety in polymorphic classes.</li><li>What happens if a base class pointer points to a derived object but the base function is not virtual?</li><li>How is dynamic memory managed in C++ and what are the consequences of not using delete?</li><li>How can memory leaks occur in programs using dynamic memory allocation?</li><li>Explain the sequence of destructor calls when deleting a base class pointer that points to a derived class object.</li><li>What is an abstract class?</li><li>Define a pure virtual function.</li><li>Why can't an abstract class be instantiated?</li><li>What makes a class "concrete"?</li><li>How does abstraction improve software design?</li><li>What is the role of base class pointers in polymorphism?</li><li>Can a class contain both pure and non-pure virtual functions?</li><li>What happens if a derived class fails to implement a pure virtual function?</li></ol></div>
+  <details class="sol"><summary>Show the answers</summary><ol class="answers"><li><p><b>Define run-time polymorphism and explain how it differs from compile-time polymorphism.</b></p><p>Run-time polymorphism is when the function a call runs is chosen while the program runs, from the actual type of the object, through virtual functions and base pointers or references. Compile-time polymorphism (overloading, templates) is resolved by the compiler from the static types.</p></li><li><p><b>What is the role of the virtual keyword in achieving dynamic binding?</b></p><p>It tells the compiler to call the function through the object's virtual table instead of fixing the call from the pointer type. So a call through a base pointer or reference runs the most derived override.</p></li><li><p><b>Why are destructors often declared as virtual in base classes?</b></p><p>So that deleting a derived object through a base pointer runs the derived destructor first and then the base one. Without a virtual destructor this is undefined behaviour and the derived part's resources usually leak.</p></li><li><p><b>Explain how the override keyword improves program safety in polymorphic classes.</b></p><code>override</code> asks the compiler to check that the function really overrides a virtual function of a base class. A typo in the name, a missing <code>const</code> or a different parameter type then becomes a compile error instead of a silent new function.</li><li><p><b>What happens if a base class pointer points to a derived object but the base function is not virtual?</b></p><p>The call is bound at compile time from the pointer type, so the base class version runs even though the object is derived. Home task 1 shows this with <code>PlainPayment</code>.</p></li><li><p><b>How is dynamic memory managed in C++ and what are the consequences of not using delete?</b></p><p>Memory from <code>new</code> stays allocated until <code>delete</code> (or <code>delete[]</code> for arrays) frees it; nothing frees it automatically. Without <code>delete</code> the memory leaks and destructors never run, so files, locks and other resources may stay held.</p></li><li><p><b>How can memory leaks occur in programs using dynamic memory allocation?</b></p><p>By losing the last pointer to a block (overwriting it or letting it go out of scope), by returning early or throwing an exception before <code>delete</code>, and by deleting through a base pointer without a virtual destructor. Smart pointers and RAII prevent most of these.</p></li><li><p><b>Explain the sequence of destructor calls when deleting a base class pointer that points to a derived class object.</b></p><p>With a virtual destructor, the derived class destructor runs first, then the destructors of its members, then the base class destructor: the reverse of construction. Lab task 4 shows ~Manager before ~Employee.</p></li><li><p><b>What is an abstract class?</b></p><p>A class that has at least one pure virtual function. It cannot be instantiated; it serves as a common interface and base for derived classes, used through pointers or references.</p></li><li><p><b>Define a pure virtual function.</b></p><p>A virtual function declared with <code>= 0</code>, for example <code>virtual void send() = 0;</code>. It means derived classes must override it before objects can be created.</p></li><li><p><b>Why can't an abstract class be instantiated?</b></p><p>It has at least one function with no implementation for that class, so an object of it would have a function that cannot be called. The compiler therefore forbids creating such objects.</p></li><li><p><b>What makes a class "concrete"?</b></p><p>It has no pure virtual functions left, either declared or inherited, because it or a base class overrides all of them. Objects of a concrete class can be created.</p></li><li><p><b>How does abstraction improve software design?</b></p><p>Code is written against the abstract interface instead of concrete classes, so new types can be added without changing that code. It also hides implementation details and forces every derived class to provide the required operations.</p></li><li><p><b>What is the role of base class pointers in polymorphism?</b></p><p>A base pointer or reference can refer to any derived object, which lets one piece of code, such as a loop over an array of <code>Shape*</code>, handle many types. Virtual calls through it reach each object's own implementation.</p></li><li><p><b>Can a class contain both pure and non-pure virtual functions?</b></p><p>Yes. <code>Notification</code> in lab task 8 has a pure <code>send()</code> and an ordinary virtual <code>showHeader()</code> with a default body that derived classes may override.</p></li><li><p><b>What happens if a derived class fails to implement a pure virtual function?</b></p><p>The derived class is also abstract, so trying to create an object of it is a compile error. It can still be used as a base for further classes that implement the function.</p></li></ol></details>
+</section>
+
+<nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-09-operator-overloading.html"><small>Previous: Lab 09</small>Static Polymorphism: Unary and Binary Operator Overloading</a><a class="next" href="lab-11-exception-handling.html"><small>Next: Lab 11</small>Exception Handling with Pre-defined and User-defined Exception Classes</a></nav>
   </div>
 </div>
 </main>
@@ -431,14 +1230,14 @@ User destructor for Maryam</pre><div class="sol-anim" data-trace="lab10_t9"><but
     <span><a href="../labs/">Information Security Labs</a> and <a href="../oop/">Object Oriented Programming Labs</a> are free to use for learning and teaching.</span>
   </div>
 </footer>
+
 <script src="../assets/vendor/prism.js"></script>
-<script src="../assets/js/site.js"></script>
 <script src="../assets/vendor/prism-cpp.js"></script>
+<script src="../assets/js/site.js"></script>
 <script src="../assets/js/steps.js"></script>
 <script src="../assets/js/fx.js"></script>
 <script src="../assets/js/walk/trace.js"></script>
 <script src="../assets/js/walk/oop10.js"></script>
 <script src="../assets/js/walk/oopsol.js"></script>
-
 </body>
 </html>

@@ -1,0 +1,1 @@
+{"play": "SELECT e.emp_id, e.emp_name, e.salary, sg.grade_name\nFROM Employees e\nJOIN SalaryGrades sg ON e.salary BETWEEN sg.min_salary AND sg.max_salary\nORDER BY e.salary DESC;", "setup": "", "stmts": []}

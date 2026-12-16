@@ -1,0 +1,1 @@
+{"play": "INSERT INTO Employee VALUES (1, 'Amit', 'IT', 45000.00);\nINSERT INTO Employee VALUES (2, 'Riya', 'HR', 40000.00);\nINSERT INTO Employee VALUES (3, 'Karan', 'Finance', 55000.00);\nSELECT * FROM Employee;", "setup": "CREATE TABLE Employee (\n    EmpID INT PRIMARY KEY,\n    EmpName VARCHAR(50),\n    Department VARCHAR(30),\n    Salary DECIMAL(10,2)\n);", "stmts": []}

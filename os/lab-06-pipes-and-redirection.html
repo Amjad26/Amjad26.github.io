@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OS Lab 06: Pipes and Redirection | Operating Systems Lab Manual (CS-3534)</title>
+<meta name="description" content="Pass data from a parent to a child through a pipe, build ls -l | sort and a three-command pipeline in C with pipe, fork, dup2 and exec, redirect output to a file, and practise &gt;, &gt;&gt;, &lt; and | at the shell. Lab 06 of the Operating Systems Lab Manual (CS-3534): 8 tasks with tested solutions, real Ubuntu output and the viva questions answered.">
+<meta name="theme-color" content="#15202c">
+<meta name="keywords" content="Pipes and Redirection, Pipes and Redirection lab, Operating Systems Lab Manual (CS-3534), Operating Systems lab tasks with solutions, Operating Systems Lab 6, operating systems lab manual, pipe system call example in c, ls -l | sort using pipe in c, dup2 redirect stdout to file, tail grep sort pipeline c program, input output redirection linux cat, pipe buffer size linux, close unused pipe ends">
+<meta name="author" content="Muhammad Amjad Raza">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://amjad26.github.io/os/lab-06-pipes-and-redirection.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Amjad Raza">
+<meta property="og:title" content="OS Lab 06: Pipes and Redirection | Operating Systems Lab Manual (CS-3534)">
+<meta property="og:description" content="Pass data from a parent to a child through a pipe, build ls -l | sort and a three-command pipeline in C with pipe, fork, dup2 and exec, redirect output to a file, and practise &gt;, &gt;&gt;, &lt; and | at the shell. Lab 06 of the Operating Systems Lab Manual (CS-3534): 8 tasks with tested solutions, real Ubuntu output and the viva questions answered.">
+<meta property="og:url" content="https://amjad26.github.io/os/lab-06-pipes-and-redirection.html">
+<meta property="og:image" content="https://amjad26.github.io/assets/img/amjad-raza.jpg">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "OS Lab 06: Pipes and Redirection | Operating Systems Lab Manual (CS-3534)", "description": "Pass data from a parent to a child through a pipe, build ls -l | sort and a three-command pipeline in C with pipe, fork, dup2 and exec, redirect output to a file, and practise >, >>, < and | at the shell. Lab 06 of the Operating Systems Lab Manual (CS-3534): 8 tasks with tested solutions, real Ubuntu output and the viva questions answered.", "url": "https://amjad26.github.io/os/lab-06-pipes-and-redirection.html", "learningResourceType": "Lab manual", "educationalLevel": "Undergraduate", "inLanguage": "en", "author": {"@type": "Person", "name": "Muhammad Amjad Raza", "url": "https://amjad26.github.io/", "jobTitle": "Lecturer in Computer Science"}, "isPartOf": {"@type": "Course", "name": "Operating Systems Lab", "url": "https://amjad26.github.io/os/"}}</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/labs.css">
+<link rel="stylesheet" href="../assets/css/codelab.css">
+<link rel="stylesheet" href="../assets/css/genlab.css">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+</head>
+
+<body class="labs">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><svg class="logo" width="30" height="30" viewBox="0 0 512 509" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M129.5 491.5C126.8 488.9 126.2 484.4 128.2 481.8C128.9 481.0 135.6 475.1 143.0 468.8C158.0 456.0 161.6 452.0 165.8 443.4C170.2 434.6 171.3 428.9 171.4 416.3L171.5 405.0L113.0 405.0C80.8 405.0 51.6 404.6 48.1 404.0C34.8 402.1 23.7 394.0 18.2 382.2L15.5 376.5L15.5 235.5C15.5 101.0 15.6 94.3 17.3 90.0C21.7 79.3 31.2 70.7 41.9 67.6C46.0 66.4 52.0 66.0 65.2 66.0L83.0 66.0L83.0 52.2C83.0 32.1 86.1 25.1 98.1 18.5L103.5 15.5L189.4 15.2C286.6 14.9 282.0 14.6 290.8 22.5C298.6 29.6 300.4 34.6 300.8 51.8L301.2 66.0L383.0 66.0C460.3 66.0 465.2 66.1 470.9 67.9C478.6 70.3 485.8 75.6 490.3 82.2C497.5 92.8 497.1 83.1 496.8 237.6L496.5 376.5L493.3 383.0C491.6 386.6 488.6 391.0 486.7 392.9L483.2 396.2L484.8 399.9C485.7 402.0 486.4 406.5 486.4 410.5C486.5 419.7 483.5 426.5 476.9 432.4C471.0 437.7 464.8 440.0 456.4 440.0C445.9 440.0 440.4 436.3 425.2 419.2L412.5 404.8L376.5 404.9L340.5 404.9L340.2 412.1C340.0 416.1 340.4 422.4 341.0 426.2C343.6 443.4 349.0 451.6 368.3 468.2C376.1 474.9 383.1 481.0 383.8 481.9C385.8 484.3 385.2 488.9 382.5 491.5L380.1 494.0L256.0 494.0L131.9 494.0L129.5 491.5ZM356.0 478.5C356.0 478.2 352.4 474.6 348.0 470.4C331.7 454.8 325.0 438.5 325.0 414.3C325.0 409.1 324.6 405.0 324.0 404.8C323.5 404.6 292.4 404.6 255.0 404.8L187.0 405.0L187.0 414.3C187.0 438.4 180.4 454.6 164.2 470.1C159.7 474.5 156.0 478.3 156.0 478.5C156.0 478.8 201.0 479.0 256.0 479.0C311.0 479.0 356.0 478.8 356.0 478.5ZM464.8 423.0C471.2 419.1 473.4 409.6 469.5 403.4C468.7 402.2 453.9 388.8 436.5 373.5L405.0 345.8L398.6 352.1L392.3 358.5L419.5 389.5C434.5 406.6 448.2 421.5 450.0 422.8C454.2 425.6 460.3 425.7 464.8 423.0ZM398.0 388.5C398.0 387.7 379.8 367.0 379.1 367.0C378.9 367.0 375.8 368.2 372.2 369.6C350.2 378.4 324.6 376.2 303.5 363.8C299.7 361.5 293.0 356.1 288.6 351.8L280.8 344.0L165.0 344.0L49.1 344.0L47.1 341.4C45.0 338.7 45.0 338.6 45.0 219.8L45.0 100.9L47.5 98.5C49.9 96.0 50.2 96.0 66.5 96.0L83.0 96.0L83.0 88.5L83.0 81.0L66.4 81.0C56.2 81.0 48.1 81.5 45.6 82.2C40.2 83.8 32.8 91.2 31.2 96.6C29.7 101.9 29.4 367.5 31.0 372.9C32.6 378.7 36.9 383.8 42.3 386.5L47.4 389.0L222.7 389.0C319.1 389.0 398.0 388.8 398.0 388.5ZM477.8 379.5C479.1 377.7 480.5 374.8 481.0 372.9C482.6 367.5 482.3 101.8 480.8 96.6C479.2 91.2 471.8 83.8 466.4 82.2C463.3 81.3 442.3 81.0 381.6 81.0L301.0 81.0L301.0 88.5L301.0 96.0L381.5 96.0L462.1 96.0L464.5 98.5L467.0 100.9L467.0 219.8C467.0 338.3 467.0 338.7 464.9 341.3L462.9 344.0L444.7 344.2L426.5 344.5L449.5 364.6C474.4 386.5 473.4 386.0 477.8 379.5ZM238.6 372.9C235.3 370.3 235.0 365.0 238.0 362.0C239.8 360.2 241.3 360.0 256.0 360.0C270.7 360.0 272.2 360.2 274.0 362.0C275.2 363.2 276.0 365.3 276.0 367.2C276.0 374.1 273.5 375.0 255.7 375.0C242.6 375.0 241.0 374.8 238.6 372.9ZM356.5 358.5C377.4 354.1 395.6 338.2 402.7 317.8C406.2 308.1 407.0 292.4 404.6 283.0C399.6 263.6 387.3 248.6 369.7 240.5C360.6 236.3 354.1 235.0 343.2 235.0C326.2 235.0 312.3 240.8 299.9 253.0C281.0 271.6 275.9 299.3 286.8 323.1C299.0 349.7 328.0 364.5 356.5 358.5ZM336.0 345.3C328.0 344.1 314.2 337.2 309.7 332.2C305.0 327.0 307.9 319.0 314.5 319.0C316.9 319.0 319.1 320.1 322.6 323.0C330.3 329.3 340.3 331.9 349.6 330.0C356.6 328.5 360.1 326.9 365.7 322.4C370.5 318.5 375.0 318.0 378.0 321.0C381.0 324.0 380.6 328.4 376.8 332.5C367.7 342.2 350.4 347.6 336.0 345.3ZM272.0 328.2C272.0 327.8 271.1 325.0 270.1 321.9C266.9 312.9 265.7 303.4 266.3 292.5C268.3 258.8 291.7 230.4 324.5 221.9C334.7 219.3 351.5 219.1 361.5 221.5C389.8 228.3 411.7 249.9 419.0 278.5C422.6 292.4 421.5 312.7 416.5 324.6C415.7 326.6 415.0 328.4 415.0 328.6C415.0 328.8 423.3 329.0 433.5 329.0L452.0 329.0L452.0 220.0L452.0 111.0L376.5 111.0L301.1 111.0L300.8 161.3C300.5 218.0 300.9 215.0 292.5 223.9C289.3 227.4 286.1 229.6 282.4 231.0C277.1 233.0 274.9 233.0 191.6 233.0C94.3 233.0 100.4 233.5 91.4 224.6C82.8 216.0 83.0 217.2 83.0 160.3L83.0 111.0L71.5 111.0L60.0 111.0L60.0 220.0L60.0 329.0L166.0 329.0C224.3 329.0 272.0 328.6 272.0 328.2ZM85.5 300.5C82.4 297.5 82.2 292.8 85.0 290.0C87.0 288.0 88.3 288.0 163.4 288.0L239.9 288.0L241.9 290.6C245.3 294.9 244.5 299.2 239.9 301.5C237.5 302.8 226.0 303.0 162.5 303.0L87.9 303.0L85.5 300.5ZM88.0 268.7C83.9 267.3 82.1 263.5 83.6 259.3C85.4 254.1 86.2 254.0 130.2 254.2C170.7 254.5 171.0 254.5 173.1 256.7C176.0 259.6 176.0 264.4 173.1 267.3C171.0 269.5 170.7 269.5 131.2 269.7C102.5 269.8 90.5 269.6 88.0 268.7ZM277.9 216.2C279.8 215.3 282.3 213.2 283.4 211.7C285.5 208.9 285.5 208.2 285.5 125.2C285.5 33.6 285.7 37.1 279.6 32.7L276.5 30.5L194.0 30.2C139.5 30.0 110.3 30.2 108.0 30.9C106.0 31.5 103.1 33.3 101.5 35.0L98.5 38.1L98.2 123.2C98.0 207.0 98.0 208.3 100.0 211.5C104.2 218.3 99.6 218.0 191.5 218.0C268.6 218.0 274.7 217.9 277.9 216.2ZM319.0 205.0C317.9 203.9 316.8 202.0 316.5 200.8C316.2 199.5 316.0 183.1 316.2 164.4C316.5 132.4 316.6 130.1 318.4 128.1C321.0 125.2 327.0 125.2 329.6 128.1C331.4 130.1 331.5 132.4 331.8 161.1L332.1 192.0L381.1 192.0L430.1 192.0L432.5 194.5C433.9 195.8 435.0 198.1 435.0 199.5C435.0 200.9 433.9 203.2 432.5 204.5L430.1 207.0L375.5 207.0C322.6 207.0 320.9 206.9 319.0 205.0ZM146.5 200.5C144.3 198.3 144.0 197.3 144.0 190.1L144.0 182.1L139.0 177.0L133.9 172.0L126.1 172.0C116.6 172.0 113.0 170.0 113.0 164.6C113.0 159.4 116.3 157.0 123.8 157.0L130.0 157.0L130.0 151.0L130.0 145.0L123.7 145.0C118.4 145.0 117.0 144.6 115.2 142.7C112.3 139.6 112.3 135.0 115.3 132.2C117.2 130.4 118.8 130.0 123.8 130.0L130.0 130.0L130.0 124.0L130.0 118.0L123.7 118.0C118.4 118.0 117.0 117.6 115.2 115.7C112.3 112.6 112.4 108.5 115.5 105.5C117.5 103.4 118.9 103.0 124.0 103.0L130.0 103.0L130.0 97.0L130.0 91.0L123.5 91.0C118.3 91.0 116.6 90.6 115.0 89.0C112.5 86.5 112.4 81.9 114.9 78.9C116.6 76.8 117.8 76.5 125.6 76.1L134.3 75.8L139.2 70.9L144.0 66.1L144.0 58.0C144.0 50.7 144.3 49.7 146.5 47.5C147.8 46.1 150.1 45.0 151.5 45.0C152.9 45.0 155.2 46.1 156.5 47.5C158.7 49.6 159.0 50.8 159.0 56.5L159.0 63.1L164.8 62.8L170.5 62.5L170.8 55.8C171.1 49.9 171.4 48.8 173.8 47.0C175.7 45.4 177.3 45.0 179.5 45.4C184.3 46.4 186.0 49.3 186.0 56.7L186.0 63.1L191.8 62.8L197.5 62.5L197.8 55.8C198.1 49.9 198.4 48.8 200.7 47.0C203.6 44.7 204.9 44.6 208.3 46.1C211.6 47.6 213.0 51.0 213.0 57.6L213.0 63.1L218.8 62.8L224.5 62.5L224.8 55.8C225.1 49.9 225.4 48.8 227.7 47.0C231.2 44.3 233.6 44.5 237.1 47.9C239.8 50.7 240.0 51.3 240.0 58.8L240.0 66.7L244.6 71.4L249.3 76.0L257.2 76.0C264.7 76.0 265.3 76.2 268.2 79.0C270.6 81.5 271.1 82.6 270.5 84.8C269.3 89.7 267.3 90.9 260.1 91.2L253.5 91.5L253.2 97.2L252.9 103.0L258.4 103.0C265.2 103.0 268.5 104.4 270.0 107.9C271.3 111.2 270.0 115.4 267.1 116.9C266.0 117.5 262.4 118.0 259.1 118.0L253.0 118.0L253.0 124.0L253.0 130.0L259.1 130.0C266.3 130.0 268.3 130.9 269.9 134.9C270.9 137.3 270.9 138.3 269.6 140.8C267.7 144.5 266.4 145.0 258.9 145.0L253.0 145.0L253.0 151.0L253.0 157.0L259.1 157.0C266.3 157.0 268.3 157.9 269.9 161.9C270.9 164.2 270.9 165.3 269.9 167.2C267.8 171.2 265.9 171.9 257.3 172.0L249.1 172.0L244.6 176.8C240.1 181.5 240.0 181.5 240.0 188.8C240.0 193.2 239.4 197.2 238.5 198.9C236.1 203.6 231.7 204.3 227.5 200.7C225.1 198.7 224.8 197.6 224.7 192.0L224.5 185.5L218.8 185.2L213.0 184.9L213.0 190.5C213.0 201.4 207.3 206.2 200.7 201.0C198.4 199.2 198.1 198.1 197.8 192.2L197.5 185.5L191.8 185.2L186.0 184.9L186.0 191.5C186.0 197.2 185.7 198.4 183.5 200.5C180.6 203.5 177.1 203.7 173.7 201.0C171.4 199.2 171.1 198.1 170.8 192.2L170.5 185.5L165.0 185.5L159.5 185.5L159.0 192.3C158.6 198.0 158.1 199.5 156.1 201.1C152.9 203.7 149.4 203.5 146.5 200.5ZM346.3 176.2C343.4 175.8 341.0 172.3 341.0 168.6C341.0 166.3 342.9 163.8 350.2 156.4C358.3 148.1 359.8 147.0 362.9 147.0C365.7 147.0 367.3 147.9 370.7 151.2L375.0 155.4L382.8 147.7C388.9 141.6 391.3 139.9 393.6 139.8C396.6 139.7 402.0 142.5 402.0 144.1C402.0 146.3 404.8 144.5 411.1 138.5C416.2 133.6 418.5 132.0 420.7 132.0C426.8 132.0 430.3 137.5 427.6 142.8C426.8 144.3 421.9 149.7 416.7 154.8C405.7 165.5 403.6 166.2 397.5 160.8L393.9 157.7L386.2 165.3C379.6 171.9 378.0 173.0 375.0 173.0C372.3 173.0 370.7 172.1 367.5 169.0L363.4 164.9L357.8 170.3C352.1 175.8 350.2 176.8 346.3 176.2ZM231.6 168.1C237.8 164.3 238.0 163.0 238.0 124.0C238.0 84.9 237.9 83.9 231.5 80.0C228.4 78.1 226.6 78.0 191.9 78.0C141.4 78.0 145.6 74.3 145.3 119.5C144.9 160.0 145.1 161.3 150.0 166.2L153.8 170.0L191.1 170.0C225.9 170.0 228.7 169.9 231.6 168.1ZM162.9 153.1C160.5 151.2 160.5 151.0 160.2 127.4C159.8 101.4 160.1 97.9 163.1 94.9C164.9 93.1 166.6 93.0 191.5 93.0L218.1 93.0L220.5 95.5L223.0 97.9L223.0 123.8C223.0 148.5 222.9 149.9 220.9 152.4L218.9 155.0L192.0 155.0C167.1 155.0 165.1 154.9 162.9 153.1ZM208.0 124.0L208.0 108.0L192.0 108.0L176.0 108.0L176.0 124.0L176.0 140.0L192.0 140.0L208.0 140.0L208.0 124.0Z"/></svg><span>Amjad Raza</span> <small>Operating Systems Labs</small></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../#research">Research</a>
+      <a href="../#experience">Experience</a>
+      <a href="../#collab">Teaching</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+    <div class="labsmenu "><button type="button" class="lm-btn" aria-expanded="false" aria-haspopup="true"><svg class="lm-grid" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" opacity=".55"/></svg>Labs<svg class="lm-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="lm-panel" role="menu"><div class="lm-head"><span class="lm-title">Lab manuals</span><span class="lm-count">18 subjects · 297 labs</span></div><div class="lm-grid2"><a class="lm-item" role="menuitem" href="../ai/" title="Artificial Intelligence Labs: Python, search, games, genetic algorithms, machine learning, neural networks, NLP, vision, LLM apps and RAG"><span class="lm-ic" style="--c1:#7c3aed;--c2:#06b6d4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2L19 19M5 19l2.8-2.8M16.2 7.8L19 5"/></svg></span><span class="lm-txt"><b>Artificial Intelligence</b><small>16 labs<span class="lm-sub"> · search, ML, LLMs, RAG</span></small></span></a><a class="lm-item" role="menuitem" href="../adbms/" title="Advanced Database Management Systems Labs: MongoDB data models, transactions, aggregation, indexing, security, replication and NoSQL"><span class="lm-ic" style="--c1:#13aa52;--c2:#0b6e4f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c3 3.5 4.5 7 4.5 10.5S15 19 12 22c-3-3-4.5-6-4.5-9.5S9 5.5 12 2z"/><path d="M12 2v20"/></svg></span><span class="lm-txt"><b>Advanced Databases</b><small>16 labs<span class="lm-sub"> · MongoDB, NoSQL, tuning</span></small></span></a><a class="lm-item" role="menuitem" href="../mad/" title="Mobile Application Development Labs: Flutter and Dart widgets, layouts, gestures, state, animation, platform code, REST APIs, SQLite, testing and deployment"><span class="lm-ic" style="--c1:#13b9fd;--c2:#02569b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 18.5h3"/><path d="M9 7l3-2 3 2v4l-3 2-3-2z"/></svg></span><span class="lm-txt"><b>Mobile App Development</b><small>15 labs<span class="lm-sub"> · Flutter, Dart, Android, iOS</span></small></span></a><a class="lm-item" role="menuitem" href="../hci/" title="Human Computer Interaction Labs: usability metrics, SUS, Nielsen's heuristics, sensors and user-centred design"><span class="lm-ic" style="--c1:#f76707;--c2:#d6336c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M9 10l2 2 4-4"/></svg></span><span class="lm-txt"><b>Human Computer Interaction</b><small>12 labs<span class="lm-sub"> · usability, heuristics, UCD</span></small></span></a><a class="lm-item" role="menuitem" href="../dld/" title="Digital Logic Design Labs: gates, code converters, adders, decoders, multiplexers, latches and flip-flops with live circuits"><span class="lm-ic" style="--c1:#0f9d8a;--c2:#2a6fdb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h6a6 6 0 0 1 0 12H5z"/><path d="M1 9h4M1 15h4M17 12h6"/></svg></span><span class="lm-txt"><b>Digital Logic Design</b><small>15 labs<span class="lm-sub"> · gates to flip-flops</span></small></span></a><a class="lm-item" role="menuitem" href="../aict/" title="Applications of ICT Labs: Word, Excel and PowerPoint, AI chatbots and prompts, pseudo-code, Flowgorithm and first C++ programs"><span class="lm-ic" style="--c1:#2563eb;--c2:#f59e0b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M9 9v9M7 21h10"/></svg></span><span class="lm-txt"><b>Applications of ICT</b><small>16 labs<span class="lm-sub"> · Office, AI, flowcharts, C++</span></small></span></a><a class="lm-item" role="menuitem" href="../physics/" title="Applied Physics Labs: Kirchhoff's laws, diodes, transistors, logic gates, the CRO, vernier and screw gauge, ticker tape and pendulums"><span class="lm-ic" style="--c1:#e8590c;--c2:#1c7ed6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16"/><path d="M12 3l4.5 12"/><circle cx="17" cy="17.5" r="3"/><path d="M12 3v14" stroke-dasharray="2 2"/></svg></span><span class="lm-txt"><b>Applied Physics</b><small>15 labs<span class="lm-sub"> · circuits, electronics, mechanics</span></small></span></a><a class="lm-item" role="menuitem" href="../we/" title="Web Engineering Labs: HTML, CSS, responsive design, JavaScript, React, Firebase, Node.js and Express, with code you can edit and run in the page."><span class="lm-ic" style="--c1:#d9480f;--c2:#7048e8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8h20M9 12l-2.5 2.5L9 17M15 12l2.5 2.5L15 17"/></svg></span><span class="lm-txt"><b>Web Engineering</b><small>16 labs<span class="lm-sub"> · HTML to React and Node</span></small></span></a><a class="lm-item" role="menuitem" href="../cn/" title="Computer Networks Labs: cables, VLANs, spanning tree, static routes, RIP, OSPF, EIGRP, frame relay, ACLs and NAT, each with a network you can edit and watch."><span class="lm-ic" style="--c1:#0e8a7c;--c2:#1f86c8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-3h14v3"/></svg></span><span class="lm-txt"><b>Computer Networks</b><small>14 labs<span class="lm-sub"> · Packet Tracer</span></small></span></a><a class="lm-item" role="menuitem" href="../sna/" title="Systems and Network Administration Labs: Red Hat Linux servers: RPM, GRUB, Samba, DHCP, DNS, NFS, a Squid proxy, mail, FTP, Apache, users and sudo, checked on a real server."><span class="lm-ic" style="--c1:#1d5f8f;--c2:#2bb3a0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg></span><span class="lm-txt"><b>Network Administration</b><small>16 labs<span class="lm-sub"> · Red Hat Linux</span></small></span></a><a class="lm-item" role="menuitem" href="../coal/" title="Computer Organization & Assembly Language Labs: 8086 programming in EMU8086, from registers and flags to strings, procedures, INT 10h and INT 16h, with an 8086 simulator in the page"><span class="lm-ic" style="--c1:#5b3fa8;--c2:#d0743c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/><path d="M9.5 10h5v4h-5z"/></svg></span><span class="lm-txt"><b>Assembly Language</b><small>27 labs<span class="lm-sub"> · 8086 with EMU8086</span></small></span></a><a class="lm-item" role="menuitem" href="../os/" title="Operating Systems Labs: Linux commands, gcc and gdb, fork and exec, links and file I/O, pipes, signals, threads, semaphores, sockets and message queues, with real Ubuntu output." aria-current="page"><span class="lm-ic" style="--c1:#3d4a5c;--c2:#4f9d6f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="m7 9 2.5 2L7 13M12 13h4M9 20h6M12 16.5V20"/></svg></span><span class="lm-txt"><b>Operating Systems</b><small>17 labs<span class="lm-sub"> · C and Bash</span></small></span></a><a class="lm-item" role="menuitem" href="../dba/" title="Database Administration Labs: Oracle and SQL*Plus: relational algebra, normalization, ER diagrams, scripts, reports, subqueries and the data dictionary."><span class="lm-ic" style="--c1:#b4442f;--c2:#d98a2b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5"/><path d="m15 15 2.5 2.5L15 20M19 20h2"/></svg></span><span class="lm-txt"><b>Database Administration</b><small>19 labs<span class="lm-sub"> · Oracle SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dbs/" title="Database Systems Labs: SQL Server: tables, keys, queries, grouping, ER diagrams, joins, the semester project and MongoDB, with a SQL playground and a MongoDB shell."><span class="lm-ic" style="--c1:#0d8f6f;--c2:#2f9bd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></svg></span><span class="lm-txt"><b>Database Systems</b><small>23 labs<span class="lm-sub"> · T-SQL and MongoDB</span></small></span></a><a class="lm-item" role="menuitem" href="../dsa/" title="Data Structures and Algorithms Labs: Sorting, linked lists, stacks, queues, trees and graphs in Java, C++ and Python, animated step by step."><span class="lm-ic" style="--c1:#2f6fd6;--c2:#7b5cd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="13" width="3.5" height="7" rx="1"/><rect x="10.25" y="8" width="3.5" height="12" rx="1"/><rect x="16.5" y="4" width="3.5" height="16" rx="1"/></svg></span><span class="lm-txt"><b>Data Structures & Algorithms</b><small>16 labs<span class="lm-sub"> · Java, C++, Python</span></small></span></a><a class="lm-item" role="menuitem" href="../pf/" title="Programming Fundamentals Labs: your first C++ programs: Dev C++, cout and cin, if-else, switch, loops, functions, arrays, pointers, strings, structures and files."><span class="lm-ic" style="--c1:#d97a1e;--c2:#e0b13c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m15 15 3 3-3 3"/></svg></span><span class="lm-txt"><b>Programming Fundamentals</b><small>15 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../oop/" title="Object Oriented Programming Labs: classes, inheritance, polymorphism, templates, exceptions, files and the STL in C++, traced line by line."><span class="lm-ic" style="--c1:#0e8a7c;--c2:#3b82c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7 3.5 12 8 17M16 7l4.5 5-4.5 5M13.5 5l-3 14"/></svg></span><span class="lm-txt"><b>Object Oriented Programming</b><small>15 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../labs/" title="Information Security Labs: Ciphers, DES, RSA, Diffie–Hellman, Wireshark, firewalls and media encryption."><span class="lm-ic" style="--c1:#6a4cc2;--c2:#c2559a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="lm-txt"><b>Information Security</b><small>14 labs<span class="lm-sub"> · Python</span></small></span></a></div><p class="lm-more"><span aria-hidden="true">✦</span> More subjects on the way</p></div></div>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Switch theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<div class="lab-head">
+  <div class="wrap">
+    <span class="eyebrow"><a href="./">Operating Systems</a> · Pipes, signals, threads and semaphores · Lab 06</span>
+    <h1>Pipes and Redirection</h1>
+    <p class="summary">Pass data from a parent to a child through a pipe, build ls -l | sort and a three-command pipeline in C with pipe, fork, dup2 and exec, redirect output to a file, and practise &gt;, &gt;&gt;, &lt; and | at the shell.</p>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (8)</a><a href="#viva">Questions</a></nav>
+  </div>
+</div>
+<section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
+<div class="wrap lab-layout">
+  <nav class="toc" aria-label="On this page"><ol>
+<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#ideas">The ideas</a></li>
+<li><a href="#task-1">Exercise 1: The parent writes to a pipe, the child reads</a></li>
+<li><a href="#task-2">Exercise 2: Implement ls -l | sort -n +4</a></li>
+<li><a href="#task-3">Exercise 3: Redirect STDOUT to a file and append later</a></li>
+<li><a href="#task-4">Exercise 4: Implement tail -5 alpha.txt | grep ee | sort</a></li>
+<li><a href="#task-5">Exercise 5: Redirection practice with cat</a></li>
+<li><a href="#task-6">What happens when a pipe is full</a></li>
+<li><a href="#task-7">From the earlier manual: how the shell builds ls | wc -l</a></li>
+<li><a href="#task-8">From the earlier manual: a named pipe (FIFO)</a></li>
+<li><a href="#viva">Viva questions</a></li>
+  </ol></nav>
+  <div class="lab-main oop-main">
+<section id="overview">
+  <h2>What this lab covers</h2>
+  <p>This page covers <b>Lab Experiments 6 and 7</b> of the manual. A <b>pipe</b> is a one-way channel in the kernel: what one process writes into one end, another reads from the other end. With <code>fork()</code> the two ends are shared by parent and child, with <code>dup2()</code> they can stand in for standard input and output, and with <code>exec()</code> any program can be put at either end. That is exactly how the shell runs <code>ls -l | sort</code>. The last exercise practises the shell's redirection operators with <code>cat</code>.</p><p><b>Aim of the lab:</b> To understand and implement inter-process communication with pipes, and to use input/output redirection in Linux.</p><p><b>You need:</b> Ubuntu Linux, gcc, bash. System calls: <code>pipe</code>, <code>fork</code>, <code>dup2</code>, <code>execl</code>/<code>execlp</code>, <code>open</code>, <code>close</code>, <code>wait</code>.</p>
+  <div class="chips" style="margin-top:1rem"><span>pipe()</span><span>dup2()</span><span>&gt; &gt;&gt; &lt; |</span><span>file descriptors 0 1 2</span></div>
+  <p class="sol-note" style="margin-top:1.25rem">Every command and C program on this page was run on Ubuntu 24.04 (gcc 13.3) and the output shown is what the terminal really printed. Process IDs, times and the order of lines from parallel processes or threads change from run to run.</p>
+  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The theory says a pipe's buffer is about 10 KB. On Linux a pipe holds 64 KB (65536 bytes) by default; the last task measures it. What POSIX does guarantee is that a write of up to <code>PIPE_BUF</code> (4096 bytes on Linux) is never mixed with another writer's data.</p></div>
+  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The row for <code>|</code> in the theory's table of redirection operators is empty (only a stray backtick is printed). <code>a | b</code> connects the standard output of <code>a</code> to the standard input of <code>b</code>, as in <code>ls -l | more</code>.</p></div>
+</section>
+<section id="ideas">
+  <h2>The ideas</h2>
+<div class="we-concept"><h3>File descriptors 0, 1 and 2</h3><p>A process reaches every open file, pipe and terminal through a small number, its <b>file descriptor</b>. Three are open from the start: <b>0</b> standard input (the keyboard), <b>1</b> standard output (the screen) and <b>2</b> standard error (also the screen). Programs such as <code>ls</code> and <code>sort</code> just read 0 and write 1; they do not care what those numbers are connected to. Redirection changes the connection before the program starts.</p><div class="tablewrap we-extra"><table><thead><tr><th>Shell</th><th>Meaning</th><th>In C</th></tr></thead><tbody><tr><td><code>cmd &gt; f</code></td><td>stdout to file f, emptied first</td><td><code>open(f, O_WRONLY|O_CREAT|O_TRUNC)</code> then <code>dup2(fd, 1)</code></td></tr><tr><td><code>cmd &gt;&gt; f</code></td><td>stdout appended to f</td><td><code>open(f, O_WRONLY|O_CREAT|O_APPEND)</code> then <code>dup2(fd, 1)</code></td></tr><tr><td><code>cmd &lt; f</code></td><td>stdin read from f</td><td><code>open(f, O_RDONLY)</code> then <code>dup2(fd, 0)</code></td></tr><tr><td><code>a | b</code></td><td>stdout of a into stdin of b</td><td><code>pipe(p)</code>; in a: <code>dup2(p[1], 1)</code>; in b: <code>dup2(p[0], 0)</code></td></tr></tbody></table></div></div>
+<div class="we-concept"><h3>pipe(), fork() and dup2()</h3><p><code>pipe(fd)</code> fills <code>fd[0]</code> with the read end and <code>fd[1]</code> with the write end. Data comes out in the order it went in. A reader waits while the pipe is empty, a writer waits while it is full, and a reader gets end of file (read returns 0) only when <b>every</b> write end in every process is closed. After <code>fork()</code> both processes hold both ends, so each closes the end it does not use. <code>dup2(old, new)</code> makes descriptor <code>new</code> refer to the same thing as <code>old</code>; <code>dup2(fd[1], STDOUT_FILENO)</code> makes the screen output go into the pipe.</p></div>
+</section>
+<section id="task-1" class="task">
+  <h2>Task 1: Exercise 1: The parent writes to a pipe, the child reads</h2>
+  <div class="stmt"><p>Run the manual's program. The parent writes <code>hello</code> into the pipe and the child reads it. Explain the two lines it prints.</p><div class="codeblock" data-name="pipe1.c"><pre><code class="language-cpp">#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;sys/types.h&gt;
+#define BUFSIZE 10
+
+int main(void) {
+   char bufin[BUFSIZE] = &quot;empty&quot;;
+   char bufout[] = &quot;hello&quot;;
+   int bytesin;
+   pid_t childpid;
+   int fd[2];
+
+    if (pipe(fd) == -1) {
+       perror(&quot;Failed to create the pipe&quot;);
+       return 1;
+    }
+    bytesin = strlen(bufin);
+    childpid = fork();
+    if (childpid == -1) {
+       perror(&quot;Failed to fork&quot;);
+       return 1;
+    }
+    if (childpid) /* parent */
+       write(fd[1], bufout, strlen(bufout)+1);
+    else           /* child */
+       bytesin = read(fd[0], bufin, BUFSIZE);
+
+    fprintf(stderr, &quot;[%ld]:my bufin is {%.*s}, my bufout is {%s}\n&quot;,
+            (long)getpid(), bytesin, bufin, bufout);
+    return 0;
+}</code></pre></div></div>
+  <details class="sol"><summary>Show the solution</summary><div class="os-term"><p class="os-term-t">Terminal</p><pre><span class="tp">$</span> <span class="tc">gcc -Wall pipe1.c -o pipe1</span>
+<span class="tp">$</span> <span class="tc">./pipe1</span>
+[23244]:my bufin is {empty}, my bufout is {hello}
+[23245]:my bufin is {hello}, my bufout is {hello}
+<span class="tp">$</span> <span class="tc">./pipe1</span>
+[23247]:my bufin is {empty}, my bufout is {hello}
+[23248]:my bufin is {hello}, my bufout is {hello}</pre></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>Both processes print their own <code>bufin</code> and <code>bufout</code>. In the parent <code>bufin</code> was never changed, so it still says <code>empty</code>. The child's <code>read</code> got 6 bytes, <code>hello</code> and its terminating <code>'\0'</code>, so its <code>bufin</code> says <code>hello</code>. <code>%.*s</code> prints exactly <code>bytesin</code> characters. If the child reaches <code>read</code> first it simply waits until the parent has written. The order of the two lines is up to the scheduler; the process IDs show which line is whose.</p></div></details>
+</section>
+<section id="task-2" class="task">
+  <h2>Task 2: Exercise 2: Implement ls -l | sort -n +4</h2>
+  <div class="stmt"><p>Run the manual's program, in which the child runs <code>ls -l</code> with its output going into a pipe and the parent becomes <code>sort</code> reading from it.</p><div class="codeblock" data-name="lssort.c"><pre><code class="language-cpp">#include &lt;errno.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;sys/types.h&gt;
+
+int main(void) {
+   pid_t childpid;
+   int fd[2];
+     if ((pipe(fd) == -1) || ((childpid = fork()) == -1)) {
+        perror(&quot;Failed to setup pipeline&quot;);
+        return 1;
+     }
+
+     if (childpid == 0) { /* child: ls */
+        if (dup2(fd[1], STDOUT_FILENO) == -1)
+            perror(&quot;Failed to redirect stdout of ls&quot;);
+        else if ((close(fd[0]) == -1) || (close(fd[1]) == -1))
+            perror(&quot;Failed to close extra pipe descriptors on ls&quot;);
+        else {
+            execl(&quot;/bin/ls&quot;, &quot;ls&quot;, &quot;-l&quot;, NULL);
+            perror(&quot;Failed to exec ls&quot;);
+        }
+        return 1;
+     }
+     /* parent: sort */
+     if (dup2(fd[0], STDIN_FILENO) == -1)
+          perror(&quot;Failed to redirect stdin of sort&quot;);
+     else if ((close(fd[0]) == -1) || (close(fd[1]) == -1))
+          perror(&quot;Failed to close extra pipe file descriptors on sort&quot;);
+     else {
+        execl(&quot;/bin/sort&quot;, &quot;sort&quot;, &quot;-n&quot;, &quot;+4&quot;, NULL);
+        perror(&quot;Failed to exec sort&quot;);
+     }
+     return 1;
+}</code></pre></div></div>
+  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p><code>sort -n +4</code> uses the old key syntax. GNU sort still accepts it, but it is no longer in the POSIX standard and some systems reject it; write <code>sort -n -k5</code>. Also, <code>/bin/sort</code> exists on Ubuntu only because <code>/bin</code> is a link to <code>/usr/bin</code>; <code>execlp("sort", ...)</code> works on every system.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="os-term"><p class="os-term-t">Terminal</p><pre><span class="tp">$</span> <span class="tc">gcc -Wall ../lssort.c -o ../lssort</span>
+<span class="tp">$</span> <span class="tc">../lssort</span>
+total 28
+-rw-r--r-- 1 root root   35 Dec 16 15:24 b.txt
+-rw-r--r-- 1 root root  210 Dec 16 15:24 e.txt
+-rw-r--r-- 1 root root  560 Dec 16 15:24 c.txt
+-rw-r--r-- 1 root root 1200 Dec 16 15:24 a.txt
+-rw-r--r-- 1 root root 9000 Dec 16 15:24 d.txt
+<span class="tp">$</span> <span class="tc">ls -l | sort -n -k5</span>
+total 28
+-rw-r--r-- 1 root root   35 Dec 16 15:24 b.txt
+-rw-r--r-- 1 root root  210 Dec 16 15:24 e.txt
+-rw-r--r-- 1 root root  560 Dec 16 15:24 c.txt
+-rw-r--r-- 1 root root 1200 Dec 16 15:24 a.txt
+-rw-r--r-- 1 root root 9000 Dec 16 15:24 d.txt</pre></div><p class="sol-note">The same program with the modern key option <code>-k5</code> and <code>execlp</code>, which finds the programs through <code>$PATH</code>:</p><div class="os-term"><p class="os-term-t">Terminal</p><pre><span class="tp">$</span> <span class="tc">gcc -Wall ../lssort2.c -o ../lssort2</span>
+<span class="tp">$</span> <span class="tc">../lssort2</span>
+total 28
+-rw-r--r-- 1 root root   35 Dec 16 15:24 b.txt
+-rw-r--r-- 1 root root  210 Dec 16 15:24 e.txt
+-rw-r--r-- 1 root root  560 Dec 16 15:24 c.txt
+-rw-r--r-- 1 root root 1200 Dec 16 15:24 a.txt
+-rw-r--r-- 1 root root 9000 Dec 16 15:24 d.txt</pre></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>The child points its standard output at the pipe's write end with <code>dup2</code>, closes both original descriptors and becomes <code>ls -l</code>. The parent points its standard input at the read end and becomes <code>sort</code>. <code>-n +4</code> means sort numerically, skipping 4 fields, so the 5th field (the size) is the key: the files come out smallest to largest, the same as the shell's <code>ls -l | sort -n -k5</code>. The <code>total</code> line has no 5th field, counts as 0 and comes first. Closing the extra descriptors matters: if the parent kept <code>fd[1]</code> open, <code>sort</code> would never see end of file and would wait forever.</p></div></details>
+</section>
+<section id="task-3" class="task">
+  <h2>Task 3: Exercise 3: Redirect STDOUT to a file and append later</h2>
+  <div class="stmt"><p>Write a program that sends its standard output to a file with <code>open()</code> and <code>dup2()</code>, goes back to the screen, and later appends more lines to the same file.</p></div>
+  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual gives no program for this exercise, only the hint to use <code>dup2()</code> and <code>open()</code> and the sentence "I can write the full program if needed.", which looks like text pasted from a chat. The complete program is above.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="redir.c"><pre><code class="language-cpp">/* redir.c: send printf output to a file with dup2(), then append more later */
+#include &lt;stdio.h&gt;
+#include &lt;fcntl.h&gt;
+#include &lt;unistd.h&gt;
+
+int main(void) {
+    int saved = dup(STDOUT_FILENO);              /* keep a copy of the terminal */
+
+    int fd = open(&quot;log.txt&quot;, O_WRONLY | O_CREAT | O_TRUNC, 0644);   /* like &gt; */
+    if (fd == -1) { perror(&quot;open&quot;); return 1; }
+    dup2(fd, STDOUT_FILENO);                     /* descriptor 1 now means log.txt */
+    close(fd);
+    printf(&quot;first run: line 1\n&quot;);
+    printf(&quot;first run: line 2\n&quot;);
+    fflush(stdout);                              /* write the buffer before switching */
+
+    dup2(saved, STDOUT_FILENO);                  /* back to the terminal */
+    printf(&quot;written 2 lines to log.txt\n&quot;);
+    fflush(stdout);
+
+    fd = open(&quot;log.txt&quot;, O_WRONLY | O_APPEND);   /* like &gt;&gt; */
+    if (fd == -1) { perror(&quot;open&quot;); return 1; }
+    dup2(fd, STDOUT_FILENO);
+    close(fd);
+    printf(&quot;appended later: line 3\n&quot;);
+    fflush(stdout);
+
+    dup2(saved, STDOUT_FILENO);
+    close(saved);
+    printf(&quot;appended 1 line to log.txt\n&quot;);
+    return 0;
+}</code></pre></div><div class="os-term"><p class="os-term-t">Terminal</p><pre><span class="tp">$</span> <span class="tc">gcc -Wall redir.c -o redir</span>
+<span class="tp">$</span> <span class="tc">./redir</span>
+written 2 lines to log.txt
+appended 1 line to log.txt
+<span class="tp">$</span> <span class="tc">cat log.txt</span>
+first run: line 1
+first run: line 2
+appended later: line 3
+<span class="tp">$</span> <span class="tc">./redir</span>
+written 2 lines to log.txt
+appended 1 line to log.txt
+<span class="tp">$</span> <span class="tc">cat log.txt</span>
+first run: line 1
+first run: line 2
+appended later: line 3</pre></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p><code>dup(1)</code> keeps a copy of the terminal so the program can come back to it. The first <code>open</code> uses <code>O_TRUNC</code>, which empties the file like <code>&gt;</code>; after <code>dup2(fd, 1)</code> every <code>printf</code> goes to <code>log.txt</code>. The second <code>open</code> uses <code>O_APPEND</code>, so the new line goes at the end like <code>&gt;&gt;</code>. <code>fflush(stdout)</code> before each switch matters, because <code>printf</code> keeps text in a buffer and would otherwise write it to whatever descriptor 1 means later. Running the program twice shows the file is emptied at each start and then appended to.</p></div></details>
+</section>
+<section id="task-4" class="task">
+  <h2>Task 4: Exercise 4: Implement tail -5 alpha.txt | grep ee | sort</h2>
+  <div class="stmt"><p>Build the three-command pipeline <code>tail -5 alpha.txt | grep ee | sort</code> with pipes and <code>fork()</code>.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="pipe3.c"><pre><code class="language-cpp">/* pipe3.c: tail -5 alpha.txt | grep ee | sort, built with two pipes and three children */
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;sys/wait.h&gt;
+
+int main(void) {
+    int p1[2], p2[2];                        /* p1: tail -&gt; grep, p2: grep -&gt; sort */
+    if (pipe(p1) == -1 || pipe(p2) == -1) { perror(&quot;pipe&quot;); return 1; }
+
+    if (fork() == 0) {                       /* child 1: tail, writes into p1 */
+        dup2(p1[1], STDOUT_FILENO);
+        close(p1[0]); close(p1[1]); close(p2[0]); close(p2[1]);
+        execlp(&quot;tail&quot;, &quot;tail&quot;, &quot;-5&quot;, &quot;alpha.txt&quot;, NULL);
+        perror(&quot;exec tail&quot;); exit(1);
+    }
+    if (fork() == 0) {                       /* child 2: grep, reads p1, writes p2 */
+        dup2(p1[0], STDIN_FILENO);
+        dup2(p2[1], STDOUT_FILENO);
+        close(p1[0]); close(p1[1]); close(p2[0]); close(p2[1]);
+        execlp(&quot;grep&quot;, &quot;grep&quot;, &quot;ee&quot;, NULL);
+        perror(&quot;exec grep&quot;); exit(1);
+    }
+    if (fork() == 0) {                       /* child 3: sort, reads p2, writes the terminal */
+        dup2(p2[0], STDIN_FILENO);
+        close(p1[0]); close(p1[1]); close(p2[0]); close(p2[1]);
+        execlp(&quot;sort&quot;, &quot;sort&quot;, NULL);
+        perror(&quot;exec sort&quot;); exit(1);
+    }
+    /* the parent must close every pipe end, or grep and sort never see end of file */
+    close(p1[0]); close(p1[1]); close(p2[0]); close(p2[1]);
+    for (int i = 0; i &lt; 3; i++)
+        wait(NULL);
+    return 0;
+}</code></pre></div><div class="os-term"><p class="os-term-t">Terminal</p><pre><span class="tp">$</span> <span class="tc">cat alpha.txt</span>
+apple
+banana
+cherry
+date
+elderberry
+fig
+green tea
+sheep
+kiwi
+lemon
+coffee
+bee
+<span class="tp">$</span> <span class="tc">tail -5 alpha.txt</span>
+sheep
+kiwi
+lemon
+coffee
+bee
+<span class="tp">$</span> <span class="tc">gcc -Wall pipe3.c -o pipe3</span>
+<span class="tp">$</span> <span class="tc">./pipe3</span>
+bee
+coffee
+sheep
+<span class="tp">$</span> <span class="tc">tail -5 alpha.txt | grep ee | sort</span>
+bee
+coffee
+sheep</pre></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>Three commands need two pipes. <code>tail</code> writes into the first, <code>grep</code> reads the first and writes the second, and <code>sort</code> reads the second and writes to the screen. Each child keeps only the two ends it needs (through <code>dup2</code>) and closes all four originals; the parent closes all four too. That is essential: <code>sort</code> prints only after its input ends, and its input ends only when no process holds a write end of the second pipe. The result matches the shell's own pipeline.</p></div></details>
+</section>
+<section id="task-5" class="task">
+  <h2>Task 5: Exercise 5: Redirection practice with cat</h2>
+  <div class="stmt"><p>Run the commands a) to j) of the manual: <code>echo "a b c" &gt; tmp.txt</code>, <code>cat tmp.txt</code>, <code>cat &gt; tmp.txt</code> (type 1, 2, 3 and Ctrl+D), <code>cat tmp.txt</code>, <code>cat &gt;&gt; tmp.txt</code> (type a, b, c and Ctrl+D), <code>cat &lt; tmp.txt</code>, <code>cat &lt; tmp.txt &gt; tmp2.txt</code>, <code>cat tmp2.txt</code>, <code>ps &gt; file1.txt</code> and <code>ps | more</code>.</p><p>You can also try these in the browser terminal (it understands <code>&gt;</code>, <code>&gt;&gt;</code>, <code>|</code> and <code>cat &gt; file</code> with Ctrl+D):</p><div class="osshell" data-start="ls"></div></div>
+  <details class="sol"><summary>Show the solution</summary><div class="os-term"><p class="os-term-t">Terminal</p><pre><span class="tp">$</span> <span class="tc">echo &quot;a b c&quot; &gt; tmp.txt</span>
+<span class="tp">$</span> <span class="tc">cat tmp.txt</span>
+a b c
+<span class="tp">$</span> <span class="tc">cat &gt; tmp.txt</span>
+1
+2
+3
+<span class="tp">$</span> <span class="tc">cat tmp.txt</span>
+1
+2
+3
+<span class="tp">$</span> <span class="tc">cat &gt;&gt; tmp.txt</span>
+a
+b
+c
+<span class="tp">$</span> <span class="tc">cat &lt; tmp.txt</span>
+1
+2
+3
+a
+b
+c
+<span class="tp">$</span> <span class="tc">cat &lt; tmp.txt &gt; tmp2.txt</span>
+<span class="tp">$</span> <span class="tc">cat tmp2.txt</span>
+1
+2
+3
+a
+b
+c
+<span class="tp">$</span> <span class="tc">ps &gt; file1.txt</span>
+<span class="tp">$</span> <span class="tc">cat file1.txt</span>
+  PID TTY          TIME CMD
+23314 pts/15   00:00:00 bash
+23322 pts/15   00:00:00 ps
+<span class="tp">$</span> <span class="tc">ps | more</span>
+  PID TTY          TIME CMD
+23314 pts/15   00:00:00 bash
+23324 pts/15   00:00:00 ps
+23325 pts/15   00:00:00 more</pre></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p><code>&gt;</code> replaces the file's contents, so after c) the <code>a b c</code> line is gone; <code>&gt;&gt;</code> adds to the end. With no file name, <code>cat</code> copies its standard input, so <code>cat &gt; tmp.txt</code> writes what you type until Ctrl+D (end of input). <code>cat &lt; tmp.txt</code> gives the same output as <code>cat tmp.txt</code>, but here the shell opens the file, not cat. <code>cat &lt; tmp.txt &gt; tmp2.txt</code> redirects both at once, which copies the file. <code>ps &gt; file1.txt</code> saves the process list (note that <code>ps</code> itself is in it), and <code>ps | more</code> pages the output one screen at a time; this one fits on one screen.</p></div></details>
+</section>
+<section id="task-6" class="task">
+  <h2>Task 6: What happens when a pipe is full</h2>
+  <div class="stmt"><p>Measure how many bytes a pipe holds before a writer would have to wait, and show that reading makes room again.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="pipecap.c"><pre><code class="language-cpp">/* pipecap.c: how much does a pipe hold before a writer has to wait? */
+#define _GNU_SOURCE
+#include &lt;stdio.h&gt;
+#include &lt;errno.h&gt;
+#include &lt;fcntl.h&gt;
+#include &lt;unistd.h&gt;
+
+int main(void) {
+    int fd[2];
+    if (pipe(fd) == -1) { perror(&quot;pipe&quot;); return 1; }
+    printf(&quot;pipe size reported by the kernel: %d bytes\n&quot;, fcntl(fd[1], F_GETPIPE_SZ));
+
+    /* make write() return an error instead of blocking when the pipe is full */
+    fcntl(fd[1], F_SETFL, fcntl(fd[1], F_GETFL) | O_NONBLOCK);
+    long total = 0;
+    char c = &#x27;x&#x27;;
+    while (write(fd[1], &amp;c, 1) == 1)       /* nobody reads, so the pipe fills up */
+        total++;
+    if (errno == EAGAIN)
+        printf(&quot;wrote %ld bytes, then write() said: pipe full (EAGAIN)\n&quot;, total);
+
+    char buf[4096];
+    long n = read(fd[0], buf, sizeof buf);   /* a reader makes room again */
+    printf(&quot;read %ld bytes; write() now %s\n&quot;, n, write(fd[1], &amp;c, 1) == 1 ? &quot;works again&quot; : &quot;still fails&quot;);
+    return 0;
+}</code></pre></div><div class="os-term"><p class="os-term-t">Terminal</p><pre><span class="tp">$</span> <span class="tc">gcc -Wall pipecap.c -o pipecap</span>
+<span class="tp">$</span> <span class="tc">./pipecap</span>
+pipe size reported by the kernel: 65536 bytes
+wrote 65536 bytes, then write() said: pipe full (EAGAIN)
+read 4096 bytes; write() now works again</pre></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>Normally a <code>write</code> into a full pipe blocks until a reader takes data out. With <code>O_NONBLOCK</code> set, it returns -1 with <code>errno</code> set to <code>EAGAIN</code> instead, so the program can count how much fitted: 65536 bytes, the 64 KB default on Linux. After reading 4096 bytes there is room again and the next write succeeds.</p></div></details>
+</section>
+<section id="task-7" class="task">
+  <h2>Task 7: From the earlier manual: how the shell builds ls | wc -l</h2>
+  <div class="stmt"><p>Use <code>pipe()</code>, <code>fork()</code>, <code>dup2()</code> and <code>execlp()</code> to run <code>ls /usr/include | wc -l</code> without the shell.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="shellpipe.c"><pre><code class="language-c">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;sys/wait.h&gt;
+
+/* Runs &quot;ls /usr/include | wc -l&quot; the way the shell does */
+int main(void)
+{
+    int fd[2];
+    pipe(fd);
+    if (fork() == 0) {                  /* first child: ls */
+        dup2(fd[1], 1);                 /* its standard output becomes the pipe&#x27;s write end */
+        close(fd[0]); close(fd[1]);
+        execlp(&quot;ls&quot;, &quot;ls&quot;, &quot;/usr/include&quot;, NULL);
+        perror(&quot;ls&quot;); exit(1);
+    }
+    if (fork() == 0) {                  /* second child: wc */
+        dup2(fd[0], 0);                 /* its standard input becomes the read end */
+        close(fd[0]); close(fd[1]);
+        execlp(&quot;wc&quot;, &quot;wc&quot;, &quot;-l&quot;, NULL);
+        perror(&quot;wc&quot;); exit(1);
+    }
+    close(fd[0]); close(fd[1]);         /* the parent must close both, or wc never sees the end */
+    wait(NULL); wait(NULL);
+    printf(&quot;both children finished\n&quot;);
+    return 0;
+}</code></pre></div><p class="sol-note">Compiled and run on Ubuntu:</p><div class="os-term"><p class="os-term-t">Terminal</p><pre><span class="tp">me@vm:~$ </span><span class="tc">gcc -o shellpipe shellpipe.c</span>
+<span class="tp">me@vm:~$ </span><span class="tc">./shellpipe</span>
+206
+both children finished
+<span class="tp">me@vm:~$ </span><span class="tc">ls /usr/include | wc -l</span>
+206</pre></div><div class="sol-answer"><p>dup2(old, new) makes descriptor <i>new</i> refer to the same pipe end as <i>old</i>, so ls writes to the pipe thinking it writes to the screen, and wc reads from it thinking it reads the keyboard. The last command shows the shell gets the same count.</p></div></details>
+</section>
+<section id="task-8" class="task">
+  <h2>Task 8: From the earlier manual: a named pipe (FIFO)</h2>
+  <div class="stmt"><p>Create a named pipe with <code>mkfifo</code>, look at it with <code>ls</code>, and pass a line through it from one command to another.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="os-term"><p class="os-term-t">Terminal</p><pre><span class="tp">me@vm:~$ </span><span class="tc">mkfifo -m a=rw MYFIFO</span>
+<span class="tp">me@vm:~$ </span><span class="tc">ls -l MYFIFO</span>
+prw-rw-rw- 1 me me 0 Dec 13 23:10 MYFIFO
+<span class="tp">me@vm:~$ </span><span class="tc">ls -F</span>
+MYFIFO|
+<span class="tp">me@vm:~$ </span><span class="tc">(echo &#x27;hello through the FIFO&#x27; &gt; MYFIFO &amp;)</span>
+<span class="tp">me@vm:~$ </span><span class="tc">cat MYFIFO</span>
+hello through the FIFO
+<span class="tp">me@vm:~$ </span><span class="tc">rm MYFIFO</span></pre></div><div class="sol-answer"><p>The <b>p</b> at the start of the permissions and the <b>|</b> that <code>ls -F</code> adds mark a FIFO. It is a file name in the directory, but its data never goes to the disk: the kernel passes it from writer to reader. The writer (in the background) waits until cat opens the FIFO to read.</p></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>This is the difference asked about in the viva: a <code>pipe()</code> has no name and can only be shared by related processes that inherit it through fork, while a FIFO has a name in the file system, so any two processes that know the name can open it.</p></div></details>
+</section>
+<section id="viva" class="task">
+  <h2>Viva questions</h2>
+  <div class="stmt"><ol><li>What is a pipe?</li><li>Why is pipe unidirectional?</li><li>What is the difference between pipe and FIFO?</li><li>What does dup2() do?</li><li>What happens when pipe buffer is full?</li><li>How does ls -l | sort work internally?</li><li>Why do we close unused pipe ends?</li><li>Can two unrelated processes use pipe()?</li><li>What is STDIN, STDOUT, STDERR?</li><li>What is the purpose of file descriptors 0,1,2?</li></ol></div>
+  <details class="sol"><summary>Show the answers</summary><ol class="answers"><li><p><b>What is a pipe?</b></p><p>A one-way channel kept in kernel memory: bytes written into its write end come out of its read end in the same order. It is created with pipe(fd), which gives fd[0] for reading and fd[1] for writing, and is used to pass data between related processes.</p></li><li><p><b>Why is pipe unidirectional?</b></p><p>It is one buffer with one read position and one write position, so data can only flow from the write end to the read end. For two-way talk you need two pipes (or a socket).</p></li><li><p><b>What is the difference between pipe and FIFO?</b></p><p>A pipe has no name and exists only while processes hold its descriptors, so only related processes (parent and child) can share it. A FIFO (named pipe, made with mkfifo) has a name in the file system, so unrelated processes can open it by that name; the data still passes through the kernel, not the disk.</p></li><li><p><b>What does dup2() do?</b></p><p>dup2(oldfd, newfd) makes newfd refer to the same open file or pipe as oldfd, closing newfd first if needed. dup2(fd[1], STDOUT_FILENO) sends everything the program writes to standard output into the pipe.</p></li><li><p><b>What happens when pipe buffer is full?</b></p><p>A write blocks (waits) until a reader removes some data. If the write end is non-blocking, write returns -1 with errno EAGAIN instead. On Linux a pipe holds 64 KB by default.</p></li><li><p><b>How does ls -l | sort work internally?</b></p><p>The shell calls pipe(), then forks two children. The first does dup2(fd[1], 1), closes the pipe descriptors and execs ls -l; the second does dup2(fd[0], 0), closes them and execs sort. The shell closes both ends and waits for the two children.</p></li><li><p><b>Why do we close unused pipe ends?</b></p><p>A reader gets end of file only when every write end is closed; if any process still holds one, the reader (like sort or wc) waits forever. Closing unused ends also frees descriptors, and a writer gets SIGPIPE only when all read ends are closed.</p></li><li><p><b>Can two unrelated processes use pipe()?</b></p><p>No. A pipe has no name, so the only way to get its descriptors is to inherit them through fork (or receive them over a UNIX socket). Unrelated processes use a FIFO, a socket or another IPC mechanism instead.</p></li><li><p><b>What is STDIN, STDOUT, STDERR?</b></p><p>The three standard streams every process starts with: STDIN, where it reads input (normally the keyboard); STDOUT, where it writes normal output; and STDERR, where it writes error messages. Both output streams go to the screen unless redirected.</p></li><li><p><b>What is the purpose of file descriptors 0,1,2?</b></p><p>They are the numbers of STDIN (0), STDOUT (1) and STDERR (2). Because every program uses these fixed numbers, the shell can redirect a program's input and output just by changing what 0, 1 and 2 refer to before running it.</p></li></ol></details>
+</section>
+
+<nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-04-links-and-file-io.html"><small>Previous: Lab 04</small>Links and File I/O</a><a class="next" href="lab-08-signals-and-threads.html"><small>Next: Lab 08</small>Signals and Threads</a></nav>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© Muhammad Amjad Raza</span>
+    <span><a href="../labs/">Information Security Labs</a> and <a href="../oop/">Object Oriented Programming Labs</a> are free to use for learning and teaching.</span>
+  </div>
+</footer>
+
+<script src="../assets/vendor/prism.js"></script>
+<script src="../assets/vendor/prism-cpp.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/steps.js"></script>
+<script src="../assets/js/fx.js"></script>
+<script src="../assets/js/walk/trace.js"></script>
+<script src="../assets/js/walk/pfkit.js"></script>
+<script src="../assets/js/walk/dsakit.js"></script>
+<script src="../assets/js/walk/oskit.js"></script>
+<script src="../assets/js/walk/os11.js"></script>
+<script src="../assets/js/walk/osshell.js"></script>
+</body>
+</html>

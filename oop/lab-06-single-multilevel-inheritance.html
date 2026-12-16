@@ -3,28 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OOP Lab 06: Single and Multilevel Inheritance in C++ | Object Oriented Programming Lab Manual</title>
-<meta name="description" content="Derive classes from a base class, call base constructors and see the order of constructors and destructors. Lab 06 of the Object Oriented Programming lab manual: 6 C++ tasks with tested solutions and output, and a step-by-step walkthrough.">
+<title>OOP Lab 06: Single and Multilevel Inheritance | Object Oriented Programming Lab Manual (CS02203)</title>
+<meta name="description" content="Build a new class on top of an existing one, chain classes over several levels, see what each access specifier lets a derived class touch, and call a hidden base function. Lab 06 of the Object Oriented Programming Lab Manual (CS02203): 10 tasks with tested solutions, line-by-line replays and the viva questions answered.">
 <meta name="theme-color" content="#15202c">
-<meta name="keywords" content="Single and Multilevel Inheritance in C++, Single and Multilevel Inheritance C++ lab tasks, Object Oriented Programming lab manual, OOP lab manual, OOP lab tasks with solutions, C++ lab tasks with solutions, object oriented programming in C++, OOP Lab 6, : public Base, protected, multilevel">
+<meta name="keywords" content="Single and Multilevel Inheritance, Single and Multilevel Inheritance lab, Object Oriented Programming Lab Manual (CS02203), Object Oriented Programming lab tasks with solutions, Object Oriented Programming Lab 6, object oriented programming lab manual, single inheritance c++ example, multilevel inheritance c++ program, access specifiers in inheritance c++, name hiding c++ base class function, constructor order multilevel inheritance">
 <meta name="author" content="Muhammad Amjad Raza">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://amjad26.github.io/oop/lab-06-single-multilevel-inheritance.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Amjad Raza">
-<meta property="og:title" content="OOP Lab 06: Single and Multilevel Inheritance in C++ | Object Oriented Programming Lab Manual">
-<meta property="og:description" content="Derive classes from a base class, call base constructors and see the order of constructors and destructors. Lab 06 of the Object Oriented Programming lab manual: 6 C++ tasks with tested solutions and output, and a step-by-step walkthrough.">
+<meta property="og:title" content="OOP Lab 06: Single and Multilevel Inheritance | Object Oriented Programming Lab Manual (CS02203)">
+<meta property="og:description" content="Build a new class on top of an existing one, chain classes over several levels, see what each access specifier lets a derived class touch, and call a hidden base function. Lab 06 of the Object Oriented Programming Lab Manual (CS02203): 10 tasks with tested solutions, line-by-line replays and the viva questions answered.">
 <meta property="og:url" content="https://amjad26.github.io/oop/lab-06-single-multilevel-inheritance.html">
 <meta property="og:image" content="https://amjad26.github.io/assets/img/amjad-raza.jpg">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "OOP Lab 06: Single and Multilevel Inheritance in C++ | Object Oriented Programming Lab Manual", "description": "Derive classes from a base class, call base constructors and see the order of constructors and destructors. Lab 06 of the Object Oriented Programming lab manual: 6 C++ tasks with tested solutions and output, and a step-by-step walkthrough.", "url": "https://amjad26.github.io/oop/lab-06-single-multilevel-inheritance.html", "learningResourceType": "Lab manual", "educationalLevel": "Undergraduate", "inLanguage": "en", "programmingLanguage": "C++", "author": {"@type": "Person", "name": "Muhammad Amjad Raza", "url": "https://amjad26.github.io/", "jobTitle": "Lecturer in Computer Science"}, "isPartOf": {"@type": "Course", "name": "Object Oriented Programming Lab", "url": "https://amjad26.github.io/oop/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "OOP Lab 06: Single and Multilevel Inheritance | Object Oriented Programming Lab Manual (CS02203)", "description": "Build a new class on top of an existing one, chain classes over several levels, see what each access specifier lets a derived class touch, and call a hidden base function. Lab 06 of the Object Oriented Programming Lab Manual (CS02203): 10 tasks with tested solutions, line-by-line replays and the viva questions answered.", "url": "https://amjad26.github.io/oop/lab-06-single-multilevel-inheritance.html", "learningResourceType": "Lab manual", "educationalLevel": "Undergraduate", "inLanguage": "en", "author": {"@type": "Person", "name": "Muhammad Amjad Raza", "url": "https://amjad26.github.io/", "jobTitle": "Lecturer in Computer Science"}, "isPartOf": {"@type": "Course", "name": "Object Oriented Programming Lab", "url": "https://amjad26.github.io/oop/"}}</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
+<link rel="stylesheet" href="../assets/css/codelab.css">
+<link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
 </head>
+
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
@@ -36,43 +39,289 @@
       <a href="../#collab">Teaching</a>
       <a href="../#contact">Contact</a>
     </nav>
-    <div class="labsmenu "><button type="button" class="lm-btn" aria-expanded="false" aria-haspopup="true"><svg class="lm-grid" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" opacity=".55"/></svg>Labs<svg class="lm-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="lm-panel" role="menu"><div class="lm-head"><span class="lm-title">Lab manuals</span><span class="lm-count">11 subjects · 165 labs</span></div><div class="lm-grid2"><a class="lm-item" role="menuitem" href="../we/" title="Web Engineering Labs: HTML, CSS, responsive design, JavaScript, React, Firebase, Node.js and Express, with code you can edit and run in the page."><span class="lm-ic" style="--c1:#d9480f;--c2:#7048e8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8h20M9 12l-2.5 2.5L9 17M15 12l2.5 2.5L15 17"/></svg></span><span class="lm-txt"><b>Web Engineering</b><small>16 labs<span class="lm-sub"> · HTML to React and Node</span></small></span></a><a class="lm-item" role="menuitem" href="../cn/" title="Computer Networks Labs: cables, VLANs, spanning tree, static routes, RIP, OSPF, EIGRP, frame relay, ACLs and NAT, each with a network you can edit and watch."><span class="lm-ic" style="--c1:#0e8a7c;--c2:#1f86c8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-3h14v3"/></svg></span><span class="lm-txt"><b>Computer Networks</b><small>14 labs<span class="lm-sub"> · Packet Tracer</span></small></span></a><a class="lm-item" role="menuitem" href="../sna/" title="Systems and Network Administration Labs: Red Hat Linux servers: RPM, GRUB, Samba, DHCP, DNS, NFS, a Squid proxy, mail, FTP, Apache, users and sudo, checked on a real server."><span class="lm-ic" style="--c1:#1d5f8f;--c2:#2bb3a0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg></span><span class="lm-txt"><b>Network Administration</b><small>16 labs<span class="lm-sub"> · Red Hat Linux</span></small></span></a><a class="lm-item" role="menuitem" href="../coal/" title="Computer Organization & Assembly Language Labs: 8086 and 8051 assembly: DEBUG, INT 21h programs, loops and the stack, the 8086 trainer kit, 7-segment and dot-matrix displays, and 8051 ports."><span class="lm-ic" style="--c1:#5b3fa8;--c2:#d0743c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/><path d="M9.5 10h5v4h-5z"/></svg></span><span class="lm-txt"><b>Assembly Language</b><small>15 labs<span class="lm-sub"> · 8086 and 8051</span></small></span></a><a class="lm-item" role="menuitem" href="../os/" title="Operating Systems Labs: Linux shell, system calls, CPU scheduling, fork, pipes, threads, semaphores and kernel modules, with real Ubuntu output."><span class="lm-ic" style="--c1:#3d4a5c;--c2:#4f9d6f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="m7 9 2.5 2L7 13M12 13h4M9 20h6M12 16.5V20"/></svg></span><span class="lm-txt"><b>Operating Systems</b><small>15 labs<span class="lm-sub"> · C and Bash</span></small></span></a><a class="lm-item" role="menuitem" href="../dba/" title="Database Administration Labs: Oracle and SQL*Plus: relational algebra, normalization, ER diagrams, scripts, reports, subqueries and the data dictionary."><span class="lm-ic" style="--c1:#b4442f;--c2:#d98a2b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5"/><path d="m15 15 2.5 2.5L15 20M19 20h2"/></svg></span><span class="lm-txt"><b>Database Administration</b><small>19 labs<span class="lm-sub"> · Oracle SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dbs/" title="Database Systems Labs: SQL Server: tables, queries, joins, views, triggers, procedures, backup and recovery, with a SQL playground."><span class="lm-ic" style="--c1:#0d8f6f;--c2:#2f9bd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></svg></span><span class="lm-txt"><b>Database Systems</b><small>16 labs<span class="lm-sub"> · T-SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dsa/" title="Data Structures and Algorithms Labs: Sorting, linked lists, stacks, queues, trees and graphs in Java, C++ and Python, animated step by step."><span class="lm-ic" style="--c1:#2f6fd6;--c2:#7b5cd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="13" width="3.5" height="7" rx="1"/><rect x="10.25" y="8" width="3.5" height="12" rx="1"/><rect x="16.5" y="4" width="3.5" height="16" rx="1"/></svg></span><span class="lm-txt"><b>Data Structures & Algorithms</b><small>16 labs<span class="lm-sub"> · Java, C++, Python</span></small></span></a><a class="lm-item" role="menuitem" href="../pf/" title="Programming Fundamentals Labs: Your first C++ programs: variables, if-else, switch, loops, arrays, functions, files and pointers."><span class="lm-ic" style="--c1:#d97a1e;--c2:#e0b13c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m15 15 3 3-3 3"/></svg></span><span class="lm-txt"><b>Programming Fundamentals</b><small>11 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../oop/" title="Object Oriented Programming Labs: Classes, inheritance, polymorphism, templates and files, traced line by line." aria-current="page"><span class="lm-ic" style="--c1:#0e8a7c;--c2:#3b82c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7 3.5 12 8 17M16 7l4.5 5-4.5 5M13.5 5l-3 14"/></svg></span><span class="lm-txt"><b>Object Oriented Programming</b><small>13 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../labs/" title="Information Security Labs: Ciphers, DES, RSA, Diffie–Hellman, Wireshark, firewalls and media encryption."><span class="lm-ic" style="--c1:#6a4cc2;--c2:#c2559a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="lm-txt"><b>Information Security</b><small>14 labs<span class="lm-sub"> · Python</span></small></span></a></div><p class="lm-more"><span aria-hidden="true">✦</span> More subjects on the way</p></div></div>
+    <div class="labsmenu "><button type="button" class="lm-btn" aria-expanded="false" aria-haspopup="true"><svg class="lm-grid" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" opacity=".55"/></svg>Labs<svg class="lm-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="lm-panel" role="menu"><div class="lm-head"><span class="lm-title">Lab manuals</span><span class="lm-count">18 subjects · 297 labs</span></div><div class="lm-grid2"><a class="lm-item" role="menuitem" href="../ai/" title="Artificial Intelligence Labs: Python, search, games, genetic algorithms, machine learning, neural networks, NLP, vision, LLM apps and RAG"><span class="lm-ic" style="--c1:#7c3aed;--c2:#06b6d4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2L19 19M5 19l2.8-2.8M16.2 7.8L19 5"/></svg></span><span class="lm-txt"><b>Artificial Intelligence</b><small>16 labs<span class="lm-sub"> · search, ML, LLMs, RAG</span></small></span></a><a class="lm-item" role="menuitem" href="../adbms/" title="Advanced Database Management Systems Labs: MongoDB data models, transactions, aggregation, indexing, security, replication and NoSQL"><span class="lm-ic" style="--c1:#13aa52;--c2:#0b6e4f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c3 3.5 4.5 7 4.5 10.5S15 19 12 22c-3-3-4.5-6-4.5-9.5S9 5.5 12 2z"/><path d="M12 2v20"/></svg></span><span class="lm-txt"><b>Advanced Databases</b><small>16 labs<span class="lm-sub"> · MongoDB, NoSQL, tuning</span></small></span></a><a class="lm-item" role="menuitem" href="../mad/" title="Mobile Application Development Labs: Flutter and Dart widgets, layouts, gestures, state, animation, platform code, REST APIs, SQLite, testing and deployment"><span class="lm-ic" style="--c1:#13b9fd;--c2:#02569b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 18.5h3"/><path d="M9 7l3-2 3 2v4l-3 2-3-2z"/></svg></span><span class="lm-txt"><b>Mobile App Development</b><small>15 labs<span class="lm-sub"> · Flutter, Dart, Android, iOS</span></small></span></a><a class="lm-item" role="menuitem" href="../hci/" title="Human Computer Interaction Labs: usability metrics, SUS, Nielsen's heuristics, sensors and user-centred design"><span class="lm-ic" style="--c1:#f76707;--c2:#d6336c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M9 10l2 2 4-4"/></svg></span><span class="lm-txt"><b>Human Computer Interaction</b><small>12 labs<span class="lm-sub"> · usability, heuristics, UCD</span></small></span></a><a class="lm-item" role="menuitem" href="../dld/" title="Digital Logic Design Labs: gates, code converters, adders, decoders, multiplexers, latches and flip-flops with live circuits"><span class="lm-ic" style="--c1:#0f9d8a;--c2:#2a6fdb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h6a6 6 0 0 1 0 12H5z"/><path d="M1 9h4M1 15h4M17 12h6"/></svg></span><span class="lm-txt"><b>Digital Logic Design</b><small>15 labs<span class="lm-sub"> · gates to flip-flops</span></small></span></a><a class="lm-item" role="menuitem" href="../aict/" title="Applications of ICT Labs: Word, Excel and PowerPoint, AI chatbots and prompts, pseudo-code, Flowgorithm and first C++ programs"><span class="lm-ic" style="--c1:#2563eb;--c2:#f59e0b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M9 9v9M7 21h10"/></svg></span><span class="lm-txt"><b>Applications of ICT</b><small>16 labs<span class="lm-sub"> · Office, AI, flowcharts, C++</span></small></span></a><a class="lm-item" role="menuitem" href="../physics/" title="Applied Physics Labs: Kirchhoff's laws, diodes, transistors, logic gates, the CRO, vernier and screw gauge, ticker tape and pendulums"><span class="lm-ic" style="--c1:#e8590c;--c2:#1c7ed6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16"/><path d="M12 3l4.5 12"/><circle cx="17" cy="17.5" r="3"/><path d="M12 3v14" stroke-dasharray="2 2"/></svg></span><span class="lm-txt"><b>Applied Physics</b><small>15 labs<span class="lm-sub"> · circuits, electronics, mechanics</span></small></span></a><a class="lm-item" role="menuitem" href="../we/" title="Web Engineering Labs: HTML, CSS, responsive design, JavaScript, React, Firebase, Node.js and Express, with code you can edit and run in the page."><span class="lm-ic" style="--c1:#d9480f;--c2:#7048e8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8h20M9 12l-2.5 2.5L9 17M15 12l2.5 2.5L15 17"/></svg></span><span class="lm-txt"><b>Web Engineering</b><small>16 labs<span class="lm-sub"> · HTML to React and Node</span></small></span></a><a class="lm-item" role="menuitem" href="../cn/" title="Computer Networks Labs: cables, VLANs, spanning tree, static routes, RIP, OSPF, EIGRP, frame relay, ACLs and NAT, each with a network you can edit and watch."><span class="lm-ic" style="--c1:#0e8a7c;--c2:#1f86c8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-3h14v3"/></svg></span><span class="lm-txt"><b>Computer Networks</b><small>14 labs<span class="lm-sub"> · Packet Tracer</span></small></span></a><a class="lm-item" role="menuitem" href="../sna/" title="Systems and Network Administration Labs: Red Hat Linux servers: RPM, GRUB, Samba, DHCP, DNS, NFS, a Squid proxy, mail, FTP, Apache, users and sudo, checked on a real server."><span class="lm-ic" style="--c1:#1d5f8f;--c2:#2bb3a0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg></span><span class="lm-txt"><b>Network Administration</b><small>16 labs<span class="lm-sub"> · Red Hat Linux</span></small></span></a><a class="lm-item" role="menuitem" href="../coal/" title="Computer Organization & Assembly Language Labs: 8086 programming in EMU8086, from registers and flags to strings, procedures, INT 10h and INT 16h, with an 8086 simulator in the page"><span class="lm-ic" style="--c1:#5b3fa8;--c2:#d0743c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/><path d="M9.5 10h5v4h-5z"/></svg></span><span class="lm-txt"><b>Assembly Language</b><small>27 labs<span class="lm-sub"> · 8086 with EMU8086</span></small></span></a><a class="lm-item" role="menuitem" href="../os/" title="Operating Systems Labs: Linux commands, gcc and gdb, fork and exec, links and file I/O, pipes, signals, threads, semaphores, sockets and message queues, with real Ubuntu output."><span class="lm-ic" style="--c1:#3d4a5c;--c2:#4f9d6f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="m7 9 2.5 2L7 13M12 13h4M9 20h6M12 16.5V20"/></svg></span><span class="lm-txt"><b>Operating Systems</b><small>17 labs<span class="lm-sub"> · C and Bash</span></small></span></a><a class="lm-item" role="menuitem" href="../dba/" title="Database Administration Labs: Oracle and SQL*Plus: relational algebra, normalization, ER diagrams, scripts, reports, subqueries and the data dictionary."><span class="lm-ic" style="--c1:#b4442f;--c2:#d98a2b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5"/><path d="m15 15 2.5 2.5L15 20M19 20h2"/></svg></span><span class="lm-txt"><b>Database Administration</b><small>19 labs<span class="lm-sub"> · Oracle SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dbs/" title="Database Systems Labs: SQL Server: tables, keys, queries, grouping, ER diagrams, joins, the semester project and MongoDB, with a SQL playground and a MongoDB shell."><span class="lm-ic" style="--c1:#0d8f6f;--c2:#2f9bd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></svg></span><span class="lm-txt"><b>Database Systems</b><small>23 labs<span class="lm-sub"> · T-SQL and MongoDB</span></small></span></a><a class="lm-item" role="menuitem" href="../dsa/" title="Data Structures and Algorithms Labs: Sorting, linked lists, stacks, queues, trees and graphs in Java, C++ and Python, animated step by step."><span class="lm-ic" style="--c1:#2f6fd6;--c2:#7b5cd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="13" width="3.5" height="7" rx="1"/><rect x="10.25" y="8" width="3.5" height="12" rx="1"/><rect x="16.5" y="4" width="3.5" height="16" rx="1"/></svg></span><span class="lm-txt"><b>Data Structures & Algorithms</b><small>16 labs<span class="lm-sub"> · Java, C++, Python</span></small></span></a><a class="lm-item" role="menuitem" href="../pf/" title="Programming Fundamentals Labs: your first C++ programs: Dev C++, cout and cin, if-else, switch, loops, functions, arrays, pointers, strings, structures and files."><span class="lm-ic" style="--c1:#d97a1e;--c2:#e0b13c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m15 15 3 3-3 3"/></svg></span><span class="lm-txt"><b>Programming Fundamentals</b><small>15 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../oop/" title="Object Oriented Programming Labs: classes, inheritance, polymorphism, templates, exceptions, files and the STL in C++, traced line by line." aria-current="page"><span class="lm-ic" style="--c1:#0e8a7c;--c2:#3b82c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7 3.5 12 8 17M16 7l4.5 5-4.5 5M13.5 5l-3 14"/></svg></span><span class="lm-txt"><b>Object Oriented Programming</b><small>15 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../labs/" title="Information Security Labs: Ciphers, DES, RSA, Diffie–Hellman, Wireshark, firewalls and media encryption."><span class="lm-ic" style="--c1:#6a4cc2;--c2:#c2559a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="lm-txt"><b>Information Security</b><small>14 labs<span class="lm-sub"> · Python</span></small></span></a></div><p class="lm-more"><span aria-hidden="true">✦</span> More subjects on the way</p></div></div>
     <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Switch theme">
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
     </button>
   </div>
 </header>
+
 <main id="main">
 <div class="lab-head">
   <div class="wrap">
-    <span class="eyebrow"><a href="./">Object oriented programming</a> · Interactive lab · Inheritance · Lab 06</span>
+    <span class="eyebrow"><a href="./">Object Oriented Programming Labs</a> · Inheritance · Lab 06</span>
     <h1>Single and Multilevel Inheritance</h1>
-    <p class="summary">Derive classes from a base class, call base constructors and see the order of constructors and destructors.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (6)</a></nav>
+    <p class="summary">Build a new class on top of an existing one, chain classes over several levels, see what each access specifier lets a derived class touch, and call a hidden base function.</p>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (10)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
 <li><a href="#overview">What this lab covers</a></li>
-<li><a href="#task-1">Task 1</a></li>
-<li><a href="#task-2">Task 2</a></li>
-<li><a href="#task-3">Task 3</a></li>
-<li><a href="#task-4">Task 4</a></li>
-<li><a href="#task-5">Task 5</a></li>
-<li><a href="#task-6">Task 6: Hospital records</a></li>
+<li><a href="#ideas">The ideas</a></li>
+<li><a href="#task-1">Single inheritance</a></li>
+<li><a href="#task-2">Multilevel inheritance</a></li>
+<li><a href="#task-3">Access specifiers in inheritance</a></li>
+<li><a href="#task-4">Method overriding, name hiding and using the base implementation</a></li>
+<li><a href="#task-5">Teacher and HeadTeacher</a></li>
+<li><a href="#task-6">Personal expense tracker</a></li>
+<li><a href="#task-7">Staff, KitchenStaff and HeadChef</a></li>
+<li><a href="#task-8">Travel itinerary</a></li>
+<li><a href="#task-9">Vehicle rental costs</a></li>
+<li><a href="#task-10">Hospital records</a></li>
+<li><a href="#home-task">Home task</a></li>
+<li><a href="#viva">Viva questions</a></li>
   </ol></nav>
   <div class="lab-main oop-main">
 <section id="overview">
   <h2>What this lab covers</h2>
-  <p><b>Inheritance</b> lets a derived class reuse the members of a base class and add its own. In single inheritance a class has one parent; in multilevel inheritance the chain continues (Staff → KitchenStaff → HeadChef).</p><p>When a derived object is created, the base constructor runs first, then the derived one. Destructors run in the reverse order. A derived constructor passes values to the base constructor in its initializer list.</p>
-  <div class="chips" style="margin-top:1rem"><span>: public Base</span><span>protected</span><span>multilevel</span></div>
-  <p class="sol-note" style="margin-top:1.25rem">Each task shows the exercise from the lab sheet. Try it yourself first, then open <b>Show the solution</b> for a tested C++ program and its output. Every solution was compiled with g++ (C++17) and run with the sample input shown.</p>
+  <p>Inheritance lets a new class (the derived class) start with everything an existing class (the base class) has, and then add or change what it needs. It fits an <b>is-a</b> relationship: a gaming laptop is a laptop, a project manager is a team lead. In <b>single</b> inheritance a class has one direct base; in <b>multilevel</b> inheritance that base itself has a base, forming a chain. This lab also shows exactly which base members a derived class can reach, and what happens when a derived class reuses a base function's name.</p><p><b>Aim of the lab:</b> Implement single and multilevel inheritance, understand access rules for inherited members and the constructor chain, and use method overriding, name hiding and qualified base calls.</p><p><b>You need:</b> A C++ compiler (g++ in C++17 mode was used here).</p>
+  <div class="chips" style="margin-top:1rem"><span>Single inheritance</span><span>Multilevel inheritance</span><span>Protected members</span><span>Name hiding</span></div>
+  <p class="sol-note" style="margin-top:1.25rem">Every C++ program on this page was compiled with g++ (C++17) and run on this site; the output shown is the real output, with the sample input shown where it was typed. Compiler errors shown on purpose are real g++ messages.</p>
+</section>
+<section id="ideas">
+  <h2>The ideas</h2>
+<div class="we-concept"><h3>Deriving a class</h3><p><code>class Book : public Author { ... };</code> makes <code>Book</code> a derived class of <code>Author</code>. A <code>Book</code> object contains an <code>Author</code> part plus its own members, and can use <code>Author</code>'s public and protected members as if they were its own. The derived constructor passes values up to the base constructor in its initializer list: <code>Book(...) : Author(n, nat), title(t) {}</code>.</p></div>
+<div class="we-concept"><h3>Access to inherited members</h3><div class="tablewrap we-extra"><table><thead><tr><th>Member in base</th><th>Inside the derived class</th><th>From main() through a derived object (public inheritance)</th></tr></thead><tbody><tr><td>public</td><td>yes</td><td>yes</td></tr><tr><td>protected</td><td>yes</td><td>no</td></tr><tr><td>private</td><td>no (use a public or protected base function)</td><td>no</td></tr></tbody></table></div><p class="sol-note">With <code>protected</code> inheritance, public base members become protected in the derived class; with <code>private</code> inheritance, public and protected base members become private. Public inheritance is the one used for is-a relationships.</p></div>
+<div class="we-concept"><h3>Constructor and destructor order</h3><p>Constructors run from the top of the chain down: base first, then each derived class. Destructors run in exactly the reverse order, most derived first. A derived object cannot be built before the part it stands on exists, and the base must not be destroyed while the derived part might still use it. The walkthrough at the top shows a three-level chain.</p></div>
+<div class="we-concept"><h3>Overriding, name hiding and Base::</h3><p>If a derived class declares a function with the same name as a base function, the derived one is used for derived objects (here without <code>virtual</code>, so the choice is made at compile time from the object's type). It also <b>hides</b> every base function of that name, even ones with different parameters. The base version is still reachable with a qualified name: <code>Device::specs()</code> inside the derived class or <code>phone.Device::specs()</code> outside. Writing <code>using Device::specs;</code> in the derived class brings the hidden overloads back.</p></div>
 </section>
 <section id="task-1" class="task">
-  <h2>Task 1</h2>
-  <div class="stmt"><p>Develop a Teacher base class with attributes name, subject, and salary. Derive a class HeadTeacher with additional attributes like responsibilityAllowance and department. Include parameterized constructors in both classes and create a function in child class to calculate total earnings(salary + responsibility allowance) with the allowance for head teachers and then display.</p></div>
+  <h2>Task 1: Single inheritance</h2>
+  <div class="stmt"><p>Create a base class <code>Author</code> with data members <code>authorName</code> and <code>nationality</code> and a member function <code>displayAuthor()</code>. Derive a class <code>Book</code> from <code>Author</code> with a data member <code>title</code> and a function <code>displayBook()</code>. Create <code>Book</code> objects and display all details including inherited data.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="n06_t1.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Author {
+protected:
+    string authorName;
+    string nationality;
+public:
+    Author(string n, string nat) : authorName(n), nationality(nat) {}
+    void displayAuthor() const {
+        cout &lt;&lt; &quot;Author: &quot; &lt;&lt; authorName &lt;&lt; &quot; (&quot; &lt;&lt; nationality &lt;&lt; &quot;)&quot; &lt;&lt; endl;
+    }
+};
+
+class Book : public Author {          // Book IS-A Author&#x27;s work: single inheritance
+    string title;
+public:
+    Book(string t, string n, string nat) : Author(n, nat), title(t) {}
+    void displayBook() const {
+        cout &lt;&lt; &quot;Title: &quot; &lt;&lt; title &lt;&lt; endl;
+        displayAuthor();              // inherited member function
+    }
+};
+
+int main() {
+    Book b1(&quot;Aag Ka Darya&quot;, &quot;Qurratulain Hyder&quot;, &quot;Pakistani&quot;);
+    Book b2(&quot;The Old Man and the Sea&quot;, &quot;Ernest Hemingway&quot;, &quot;American&quot;);
+    b1.displayBook();
+    cout &lt;&lt; endl;
+    b2.displayBook();
+    cout &lt;&lt; endl;
+    b2.displayAuthor();               // also callable directly on a Book object
+    return 0;
+}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Title: Aag Ka Darya
+Author: Qurratulain Hyder (Pakistani)
+
+Title: The Old Man and the Sea
+Author: Ernest Hemingway (American)
+
+Author: Ernest Hemingway (American)</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p><code>Book</code> inherits <code>authorName</code>, <code>nationality</code> and <code>displayAuthor()</code>. Its constructor hands the author's details to <code>Author</code>'s constructor, then sets its own title. <code>displayBook()</code> calls the inherited <code>displayAuthor()</code> directly, and <code>main()</code> can call it on a <code>Book</code> too because it is public in <code>Author</code>.</p></div></details>
+</section>
+<section id="task-2" class="task">
+  <h2>Task 2: Multilevel inheritance</h2>
+  <div class="stmt"><p>Create a class <code>Country</code> with <code>countryName</code> and <code>continent</code>. Derive <code>City</code> from <code>Country</code> with <code>cityName</code>, and derive <code>Landmark</code> from <code>City</code> with <code>landmarkName</code>. In <code>main()</code>, create a <code>Landmark</code> object and display all inherited and own details.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="n06_t2.cpp" data-trace="n06_t2"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Country {
+protected:
+    string countryName, continent;
+public:
+    Country(string c, string cont) : countryName(c), continent(cont) {}
+};
+
+class City : public Country {
+protected:
+    string cityName;
+public:
+    City(string city, string c, string cont) : Country(c, cont), cityName(city) {}
+};
+
+class Landmark : public City {        // Country -&gt; City -&gt; Landmark
+    string landmarkName;
+public:
+    Landmark(string l, string city, string c, string cont)
+        : City(city, c, cont), landmarkName(l) {}
+    void display() const {
+        cout &lt;&lt; &quot;Landmark:  &quot; &lt;&lt; landmarkName &lt;&lt; endl;   // own member
+        cout &lt;&lt; &quot;City:      &quot; &lt;&lt; cityName &lt;&lt; endl;       // from City
+        cout &lt;&lt; &quot;Country:   &quot; &lt;&lt; countryName &lt;&lt; endl;    // from Country, two levels up
+        cout &lt;&lt; &quot;Continent: &quot; &lt;&lt; continent &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Landmark l(&quot;Badshahi Mosque&quot;, &quot;Lahore&quot;, &quot;Pakistan&quot;, &quot;Asia&quot;);
+    l.display();
+    return 0;
+}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Landmark:  Badshahi Mosque
+City:      Lahore
+Country:   Pakistan
+Continent: Asia</pre><div class="sol-anim" data-trace="n06_t2" data-dir="oop"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p><code>Landmark</code> inherits from <code>City</code>, which inherits from <code>Country</code>, so a <code>Landmark</code> object has all four strings. Each constructor passes the rest of the values one level up. Because the members are protected, <code>Landmark::display()</code> can read <code>countryName</code> even though it is two levels up.</p></div></details>
+</section>
+<section id="task-3" class="task">
+  <h2>Task 3: Access specifiers in inheritance</h2>
+  <div class="stmt"><p>Create a base class <code>Laptop</code> with <code>serialNumber</code> (private), <code>brandName</code> (protected) and <code>model</code> (public). Derive <code>GamingLaptop</code> and try to access all base class members. Show which members are accessible in the derived class and which need public functions.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="n06_t3.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Laptop {
+private:
+    string serialNumber;           // only Laptop&#x27;s own functions can use it
+protected:
+    string brandName;              // Laptop and classes derived from it
+public:
+    string model;                  // everyone
+    Laptop(string s, string b, string m) : serialNumber(s), brandName(b), model(m) {}
+    string getSerialNumber() const { return serialNumber; }   // public door to the private member
+};
+
+class GamingLaptop : public Laptop {
+    int gpuMemory;
+public:
+    GamingLaptop(string s, string b, string m, int g) : Laptop(s, b, m), gpuMemory(g) {}
+    void show() const {
+        // cout &lt;&lt; serialNumber;              // error: private in Laptop
+        cout &lt;&lt; &quot;Serial (via public getter): &quot; &lt;&lt; getSerialNumber() &lt;&lt; endl;
+        cout &lt;&lt; &quot;Brand (protected, direct):  &quot; &lt;&lt; brandName &lt;&lt; endl;
+        cout &lt;&lt; &quot;Model (public, direct):     &quot; &lt;&lt; model &lt;&lt; endl;
+        cout &lt;&lt; &quot;GPU memory:                 &quot; &lt;&lt; gpuMemory &lt;&lt; &quot; GB&quot; &lt;&lt; endl;
+    }
+};
+
+int main() {
+    GamingLaptop g(&quot;SN-7781-XQ&quot;, &quot;ASUS&quot;, &quot;ROG Strix G16&quot;, 8);
+    g.show();
+    cout &lt;&lt; &quot;\nFrom main(): model = &quot; &lt;&lt; g.model &lt;&lt; endl;   // public: fine
+    // cout &lt;&lt; g.brandName;                                // error: protected
+    return 0;
+}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Serial (via public getter): SN-7781-XQ
+Brand (protected, direct):  ASUS
+Model (public, direct):     ROG Strix G16
+GPU memory:                 8 GB
+
+From main(): model = ROG Strix G16</pre><p>The lines left as comments above, put back in, give these errors:</p><div class="codeblock" data-name="n06_t3b.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+class Laptop {
+private:   string serialNumber;
+protected: string brandName;
+public:    string model;
+};
+class GamingLaptop : public Laptop {
+public:
+    void show() { cout &lt;&lt; serialNumber &lt;&lt; brandName &lt;&lt; model; }   // serialNumber is private
+};
+int main() {
+    GamingLaptop g;
+    cout &lt;&lt; g.brandName;      // protected: not from main()
+}</code></pre></div><p class="sol-note">What g++ says (real compiler output):</p><pre class="sol-out">n06_t3b.cpp: In member function ‘void GamingLaptop::show()’:
+n06_t3b.cpp:11:27: error: ‘std::string Laptop::serialNumber’ is private within this context
+   11 |     void show() { cout &lt;&lt; serialNumber &lt;&lt; brandName &lt;&lt; model; }   // serialNumber is private
+      |                           ^~~~~~~~~~~~
+n06_t3b.cpp:5:19: note: declared private here
+    5 | private:   string serialNumber;
+      |                   ^~~~~~~~~~~~
+n06_t3b.cpp: In function ‘int main()’:
+n06_t3b.cpp:15:15: error: ‘std::string Laptop::brandName’ is protected within this context
+   15 |     cout &lt;&lt; g.brandName;      // protected: not from main()
+      |               ^~~~~~~~~
+n06_t3b.cpp:6:19: note: declared protected here
+    6 | protected: string brandName;
+      |                   ^~~~~~~~~</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>The derived class can use <code>brandName</code> (protected) and <code>model</code> (public) directly. <code>serialNumber</code> is private to <code>Laptop</code>: it is inside every <code>GamingLaptop</code> object, but <code>GamingLaptop</code>'s code cannot name it, so the base provides <code>getSerialNumber()</code>. From <code>main()</code> only the public <code>model</code> is reachable. The compiler errors name the rule broken in each case.</p></div></details>
+</section>
+<section id="task-4" class="task">
+  <h2>Task 4: Method overriding, name hiding and using the base implementation</h2>
+  <div class="stmt"><p>Create a base class <code>Device</code> with a function <code>specs()</code> that prints "General Device Specs". Derive <code>Smartphone</code> and override <code>specs()</code> to print smartphone details. In <code>main()</code>, demonstrate name hiding by calling the base implementation explicitly with <code>Device::specs()</code> along with the overridden function.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="n06_t4.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Device {
+public:
+    void specs() const {
+        cout &lt;&lt; &quot;General Device Specs&quot; &lt;&lt; endl;
+    }
+    void specs(string part) const {            // an overload in the base
+        cout &lt;&lt; &quot;General specs of the &quot; &lt;&lt; part &lt;&lt; endl;
+    }
+};
+
+class Smartphone : public Device {
+public:
+    // Same name in the derived class: overrides (redefines) specs()
+    // and HIDES every Device::specs, including specs(string)
+    void specs() const {
+        cout &lt;&lt; &quot;Smartphone Specs: 6.7\&quot; OLED, 8 GB RAM, 5000 mAh&quot; &lt;&lt; endl;
+    }
+    void fullSpecs() const {
+        Device::specs();                       // call the base version from inside
+        specs();
+    }
+};
+
+int main() {
+    Smartphone phone;
+    cout &lt;&lt; &quot;phone.specs():          &quot;;
+    phone.specs();                             // derived version
+    cout &lt;&lt; &quot;phone.Device::specs():  &quot;;
+    phone.Device::specs();                     // base version, named explicitly
+    cout &lt;&lt; &quot;phone.Device::specs(\&quot;camera\&quot;): &quot;;
+    phone.Device::specs(&quot;camera&quot;);             // hidden overload, reached with Device::
+    // phone.specs(&quot;camera&quot;);                  // error: hidden by Smartphone::specs()
+    cout &lt;&lt; &quot;\nfullSpecs():\n&quot;;
+    phone.fullSpecs();
+    return 0;
+}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">phone.specs():          Smartphone Specs: 6.7&quot; OLED, 8 GB RAM, 5000 mAh
+phone.Device::specs():  General Device Specs
+phone.Device::specs(&quot;camera&quot;): General specs of the camera
+
+fullSpecs():
+General Device Specs
+Smartphone Specs: 6.7&quot; OLED, 8 GB RAM, 5000 mAh</pre><p>The hidden overload cannot be called without <code>Device::</code>:</p><div class="codeblock" data-name="n06_t4b.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+class Device {
+public:
+    void specs() const { std::cout &lt;&lt; &quot;General Device Specs\n&quot;; }
+    void specs(std::string part) const { std::cout &lt;&lt; part &lt;&lt; &quot;\n&quot;; }
+};
+class Smartphone : public Device {
+public:
+    void specs() const { std::cout &lt;&lt; &quot;Smartphone Specs\n&quot;; }
+};
+int main() {
+    Smartphone phone;
+    phone.specs(&quot;camera&quot;);     // name hiding: Device::specs(string) is not visible here
+}</code></pre></div><p class="sol-note">What g++ says (real compiler output):</p><pre class="sol-out">n06_t4b.cpp: In function ‘int main()’:
+n06_t4b.cpp:14:16: error: no matching function for call to ‘Smartphone::specs(const char [7])’
+   14 |     phone.specs(&quot;camera&quot;);     // name hiding: Device::specs(string) is not visible here
+      |     ~~~~~~~~~~~^~~~~~~~~~
+n06_t4b.cpp:10:10: note: candidate: ‘void Smartphone::specs() const’
+   10 |     void specs() const { std::cout &lt;&lt; &quot;Smartphone Specs\n&quot;; }
+      |          ^~~~~
+n06_t4b.cpp:10:10: note:   candidate expects 0 arguments, 1 provided</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p><code>phone.specs()</code> runs <code>Smartphone::specs()</code>. <code>phone.Device::specs()</code> names the base version explicitly, and <code>fullSpecs()</code> does the same from inside the class. The base also has <code>specs(string)</code>; because <code>Smartphone</code> declares its own <code>specs</code>, that overload is hidden, so <code>phone.specs("camera")</code> fails to compile ("candidate expects 0 arguments"), although <code>phone.Device::specs("camera")</code> works. Adding <code>using Device::specs;</code> inside <code>Smartphone</code> would make both base overloads visible again.</p></div></details>
+</section>
+<section id="task-5" class="task">
+  <h2>Extra practice 5: Teacher and HeadTeacher</h2>
+  <div class="stmt"><p class="sol-note">From the earlier edition of this lab. Not in the current manual, kept for practice.</p><p>Develop a Teacher base class with attributes name, subject, and salary. Derive a class HeadTeacher with additional attributes like responsibilityAllowance and department. Include parameterized constructors in both classes and create a function in child class to calculate total earnings(salary + responsibility allowance) with the allowance for head teachers and then display.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab06_t1" data-name="lab06_task1.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
@@ -109,9 +358,9 @@ Subject: Mathematics, Department: Science
 Salary: 120000, Allowance: 25000
 Total earnings: 145000</pre><div class="sol-anim" data-trace="lab06_t1"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the call stack, variables and console at every step.</span></div></details>
 </section>
-<section id="task-2" class="task">
-  <h2>Task 2</h2>
-  <div class="stmt"><p>Ahmed is trying to manage his personal finances better and needs a program to help him track different categories of expenses. Create a base class Expense with attributes like amount, date(string), and description (e.g Lunch with Friends). Then, derive a FoodExpense class, adding attributes mealType (like breakfast, lunch, dinner) and location (whether it was eaten at home or a restaurant). Ahmed would like to initialize his expense entries with a parameterized constructor and have a method that displays expense details. This system should help him track his food expenses easily and differentiate between categories.</p></div>
+<section id="task-6" class="task">
+  <h2>Extra practice 6: Personal expense tracker</h2>
+  <div class="stmt"><p class="sol-note">From the earlier edition of this lab. Not in the current manual, kept for practice.</p><p>Ahmed is trying to manage his personal finances better and needs a program to help him track different categories of expenses. Create a base class Expense with attributes like amount, date(string), and description (e.g Lunch with Friends). Then, derive a FoodExpense class, adding attributes mealType (like breakfast, lunch, dinner) and location (whether it was eaten at home or a restaurant). Ahmed would like to initialize his expense entries with a parameterized constructor and have a method that displays expense details. This system should help him track his food expenses easily and differentiate between categories.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab06_t2" data-name="lab06_task2.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
@@ -151,9 +400,9 @@ int main() {
 03-03-2025 | Breakfast | Rs. 350
    Meal: Breakfast, Eaten at: Home</pre><div class="sol-anim" data-trace="lab06_t2"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the call stack, variables and console at every step.</span></div></details>
 </section>
-<section id="task-3" class="task">
-  <h2>Task 3</h2>
-  <div class="stmt"><p>Create a Staff base class with attributes name and role, derive a KitchenStaff class with additional attributes shift(Morning, Evening) and section(Grilled, Bread), and then further derive a HeadChef class with specialty(Italian, Chinese) and yearsOfExperience. Use constructors to initialize the classes and use functions to display the details in each class.</p></div>
+<section id="task-7" class="task">
+  <h2>Extra practice 7: Staff, KitchenStaff and HeadChef</h2>
+  <div class="stmt"><p class="sol-note">From the earlier edition of this lab. Not in the current manual, kept for practice.</p><p>Create a Staff base class with attributes name and role, derive a KitchenStaff class with additional attributes shift(Morning, Evening) and section(Grilled, Bread), and then further derive a HeadChef class with specialty(Italian, Chinese) and yearsOfExperience. Use constructors to initialize the classes and use functions to display the details in each class.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab06_t3" data-name="lab06_task3.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
@@ -197,9 +446,9 @@ int main() {
 Shift: Evening, Section: Grilled
 Specialty: Italian, Experience: 12 years</pre><div class="sol-anim" data-trace="lab06_t3"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the call stack, variables and console at every step.</span></div></details>
 </section>
-<section id="task-4" class="task">
-  <h2>Task 4</h2>
-  <div class="stmt"><p>Noman is planning a complex trip involving flights, train rides, and hotel stays, and he needs a program to manage his travel itinerary. Create a base class Trip with attributes such as destination and travelDate(string). Derive a Transport class that adds transportType (flight or train) and ticketNumber. Further derive a Flight class that includes attributes seatNumber, airlineName, and baggageWeight. Implement parameterized constructors for each class. In the Flight class, add a method to calculate baggage fees if Noman’s baggage weight exceeds the allowed 35 kg. If the ExcessBaggageWeight is above 0 kg, apply a charge of Rs.20 per kg. This itinerary manager will allow Noman to keep track of each leg of his journey in an organized way.</p></div>
+<section id="task-8" class="task">
+  <h2>Extra practice 8: Travel itinerary</h2>
+  <div class="stmt"><p class="sol-note">From the earlier edition of this lab. Not in the current manual, kept for practice.</p><p>Noman is planning a complex trip involving flights, train rides, and hotel stays, and he needs a program to manage his travel itinerary. Create a base class Trip with attributes such as destination and travelDate(string). Derive a Transport class that adds transportType (flight or train) and ticketNumber. Further derive a Flight class that includes attributes seatNumber, airlineName, and baggageWeight. Implement parameterized constructors for each class. In the Flight class, add a method to calculate baggage fees if Noman’s baggage weight exceeds the allowed 35 kg. If the ExcessBaggageWeight is above 0 kg, apply a charge of Rs.20 per kg. This itinerary manager will allow Noman to keep track of each leg of his journey in an organized way.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab06_t4" data-name="lab06_task4.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
@@ -246,9 +495,9 @@ int main() {
 Flight PIA, ticket PK302-7781, seat 14C
 Baggage: 42 kg, extra fee: Rs. 140</pre><div class="sol-anim" data-trace="lab06_t4"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the call stack, variables and console at every step.</span></div></details>
 </section>
-<section id="task-5" class="task">
-  <h2>Task 5</h2>
-  <div class="stmt"><p>Kashif owns a vehicle rental service and needs a system to manage different types of vehicles and rental costs. Create a base class Vehicle with attributes such as vehicleID, model, and baseRate. Derive a Car class that includes additional attributes carType (e.g., SUV, Sedan) and seatingCapacity. Further derive a LuxuryCar class that includes luxuryTax and chauffeurAvailability. Use parameterized constructors to initialize the attributes and add a method to calculate the total rental cost, including luxury tax and chauffeur charges if applicable. This rental management system will help Kashif calculate accurate rental costs and keep track of each vehicle type in his fleet.</p></div>
+<section id="task-9" class="task">
+  <h2>Extra practice 9: Vehicle rental costs</h2>
+  <div class="stmt"><p class="sol-note">From the earlier edition of this lab. Not in the current manual, kept for practice.</p><p>Kashif owns a vehicle rental service and needs a system to manage different types of vehicles and rental costs. Create a base class Vehicle with attributes such as vehicleID, model, and baseRate. Derive a Car class that includes additional attributes carType (e.g., SUV, Sedan) and seatingCapacity. Further derive a LuxuryCar class that includes luxuryTax and chauffeurAvailability. Use parameterized constructors to initialize the attributes and add a method to calculate the total rental cost, including luxury tax and chauffeur charges if applicable. This rental management system will help Kashif calculate accurate rental costs and keep track of each vehicle type in his fleet.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab06_t5" data-name="lab06_task5.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;
@@ -297,9 +546,9 @@ int main() {
 }</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">LX-09 Mercedes E-Class (Sedan, 5 seats)
 Rental for 3 days: Rs. 78000</pre><div class="sol-anim" data-trace="lab06_t5"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the call stack, variables and console at every step.</span></div></details>
 </section>
-<section id="task-6" class="task">
-  <h2>Task 6: Hospital records</h2>
-  <div class="stmt"><p>Dr. Ahmed manages a hospital and needs a system to keep track of patients and staff members. Each person in the hospital should have general information recorded, while additional details are needed for specific roles such as patients, doctors, and staff. The system should initialize both general details and role-specific information, and it should free resources when a person leaves the hospital.</p>
+<section id="task-10" class="task">
+  <h2>Extra practice 10: Hospital records</h2>
+  <div class="stmt"><p class="sol-note">From the earlier edition of this lab. Not in the current manual, kept for practice.</p><p>Dr. Ahmed manages a hospital and needs a system to keep track of patients and staff members. Each person in the hospital should have general information recorded, while additional details are needed for specific roles such as patients, doctors, and staff. The system should initialize both general details and role-specific information, and it should free resources when a person leaves the hospital.</p>
 <p class="tlabel"><b>Create a base class &quot;Person&quot; with the following private attributes:</b></p>
 <ul>
 <li>name (string): The name of the person (e.g., &quot;Asad&quot;).</li>
@@ -452,8 +701,147 @@ Person Record Deleted!
 Patient Record Deleted!
 Person Record Deleted!</pre><div class="sol-anim" data-trace="lab06_t6"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the call stack, variables and console at every step.</span></div></details>
 </section>
+<section id="home-task" class="task">
+  <h2>Home task</h2>
+  <div class="stmt"><h3>Home task 1: Employee promotion hierarchy</h3><p>At TechVerse Ltd. employees move from developer to team lead to project manager. Model it with multilevel inheritance: <code>Employee</code> (name, id), <code>TeamLead</code> (adds teamSize) and <code>ProjectManager</code> (adds budget), with constructors for all fields and <code>displayInfo()</code> overridden in each class. Create a <code>ProjectManager</code>, call <code>displayInfo()</code> and show the constructor and destructor order.</p><h3>Home task 2: E-commerce product catalogue</h3><p>Products are organised as Product, then Electronics, then Mobile. <code>Product</code> has name and price, <code>Electronics</code> adds warranty and <code>Mobile</code> adds brand and storage. Give every class a constructor and an overridden <code>showDetails()</code>, create <code>Mobile</code> objects and display all details, and observe the constructor calls.</p></div>
+  <details class="sol"><summary>How to approach it</summary><p>Both programs are below. Each <code>displayInfo()</code> or <code>showDetails()</code> calls the version one level up with <code>Base::</code> and then adds its own line, so no code is repeated.</p><h3>Home task 1: promotion hierarchy</h3><div class="codeblock" data-name="n06_h1.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
 
-<nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-05-copy-constructors-relationships.html"><small>Previous: Lab 05</small>Copy Constructors and Object Relationships</a><a class="next" href="lab-07-multiple-hybrid-inheritance.html"><small>Next: Lab 07</small>Multiple, Hierarchical and Hybrid Inheritance</a></nav>
+class Employee {
+protected:
+    string name;
+    int id;
+public:
+    Employee(string n, int i) : name(n), id(i) { cout &lt;&lt; &quot;Employee constructor&quot; &lt;&lt; endl; }
+    ~Employee() { cout &lt;&lt; &quot;Employee destructor&quot; &lt;&lt; endl; }
+    void displayInfo() const {
+        cout &lt;&lt; &quot;Name: &quot; &lt;&lt; name &lt;&lt; &quot;, ID: &quot; &lt;&lt; id &lt;&lt; endl;
+    }
+};
+
+class TeamLead : public Employee {
+protected:
+    int teamSize;
+public:
+    TeamLead(string n, int i, int t) : Employee(n, i), teamSize(t) { cout &lt;&lt; &quot;TeamLead constructor&quot; &lt;&lt; endl; }
+    ~TeamLead() { cout &lt;&lt; &quot;TeamLead destructor&quot; &lt;&lt; endl; }
+    void displayInfo() const {
+        Employee::displayInfo();
+        cout &lt;&lt; &quot;Team size: &quot; &lt;&lt; teamSize &lt;&lt; endl;
+    }
+};
+
+class ProjectManager : public TeamLead {
+    long budget;
+public:
+    ProjectManager(string n, int i, int t, long b) : TeamLead(n, i, t), budget(b) {
+        cout &lt;&lt; &quot;ProjectManager constructor&quot; &lt;&lt; endl;
+    }
+    ~ProjectManager() { cout &lt;&lt; &quot;ProjectManager destructor&quot; &lt;&lt; endl; }
+    void displayInfo() const {
+        TeamLead::displayInfo();
+        cout &lt;&lt; &quot;Budget: Rs. &quot; &lt;&lt; budget &lt;&lt; endl;
+    }
+};
+
+int main() {
+    cout &lt;&lt; &quot;Creating a ProjectManager:&quot; &lt;&lt; endl;
+    {
+        ProjectManager pm(&quot;Saima Rafiq&quot;, 4521, 9, 2500000);
+        cout &lt;&lt; &quot;\n--- displayInfo() ---&quot; &lt;&lt; endl;
+        pm.displayInfo();
+        cout &lt;&lt; &quot;\nLeaving the block:&quot; &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Creating a ProjectManager:
+Employee constructor
+TeamLead constructor
+ProjectManager constructor
+
+--- displayInfo() ---
+Name: Saima Rafiq, ID: 4521
+Team size: 9
+Budget: Rs. 2500000
+
+Leaving the block:
+ProjectManager destructor
+TeamLead destructor
+Employee destructor</pre><p class="sol-note">Constructors: Employee, TeamLead, ProjectManager (top down). Destructors at the end of the block: ProjectManager, TeamLead, Employee (bottom up).</p><h3>Home task 2: product catalogue</h3><div class="codeblock" data-name="n06_h2.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Product {
+protected:
+    string name;
+    double price;
+public:
+    Product(string n, double p) : name(n), price(p) { cout &lt;&lt; &quot;[Product constructor]&quot; &lt;&lt; endl; }
+    void showDetails() const {
+        cout &lt;&lt; &quot;Product: &quot; &lt;&lt; name &lt;&lt; &quot;, Price: Rs. &quot; &lt;&lt; price &lt;&lt; endl;
+    }
+};
+
+class Electronics : public Product {
+protected:
+    int warranty;        // months
+public:
+    Electronics(string n, double p, int w) : Product(n, p), warranty(w) { cout &lt;&lt; &quot;[Electronics constructor]&quot; &lt;&lt; endl; }
+    void showDetails() const {
+        Product::showDetails();                   // reuse the level above
+        cout &lt;&lt; &quot;Warranty: &quot; &lt;&lt; warranty &lt;&lt; &quot; months&quot; &lt;&lt; endl;
+    }
+};
+
+class Mobile : public Electronics {
+    string brand;
+    int storage;         // GB
+public:
+    Mobile(string n, double p, int w, string b, int s) : Electronics(n, p, w), brand(b), storage(s) {
+        cout &lt;&lt; &quot;[Mobile constructor]&quot; &lt;&lt; endl;
+    }
+    void showDetails() const {
+        Electronics::showDetails();
+        cout &lt;&lt; &quot;Brand: &quot; &lt;&lt; brand &lt;&lt; &quot;, Storage: &quot; &lt;&lt; storage &lt;&lt; &quot; GB&quot; &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Mobile m1(&quot;Galaxy S24&quot;, 289999, 12, &quot;Samsung&quot;, 256);
+    m1.showDetails();
+    cout &lt;&lt; endl;
+    Mobile m2(&quot;Redmi Note 13&quot;, 64999, 12, &quot;Xiaomi&quot;, 128);
+    m2.showDetails();
+    cout &lt;&lt; endl;
+    Electronics e(&quot;LED TV 43\&quot;&quot;, 95000, 24);      // single inheritance level on its own
+    e.showDetails();
+    return 0;
+}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">[Product constructor]
+[Electronics constructor]
+[Mobile constructor]
+Product: Galaxy S24, Price: Rs. 289999
+Warranty: 12 months
+Brand: Samsung, Storage: 256 GB
+
+[Product constructor]
+[Electronics constructor]
+[Mobile constructor]
+Product: Redmi Note 13, Price: Rs. 64999
+Warranty: 12 months
+Brand: Xiaomi, Storage: 128 GB
+
+[Product constructor]
+[Electronics constructor]
+Product: LED TV 43&quot;, Price: Rs. 95000
+Warranty: 24 months</pre><p class="sol-note">Every <code>Mobile</code> prints three constructor lines, one per level. The <code>Electronics</code> object on its own shows the single inheritance step Product to Electronics.</p></details>
+</section>
+<section id="viva" class="task">
+  <h2>Viva questions</h2>
+  <div class="stmt"><ol><li>What is the order of construction/destruction in multilevel inheritance?</li><li>How do access specifiers affect inherited members?</li><li>When should you choose composition instead of inheritance?</li><li>How do you call a hidden base method from derived?</li><li>What changes if functions are declared `virtual`? (preview for runtime polymorphism)</li></ol></div>
+  <details class="sol"><summary>Show the answers</summary><ol class="answers"><li><p><b>What is the order of construction/destruction in multilevel inheritance?</b></p><p>Construction goes from the topmost base down to the most derived class (A, then B, then C). Destruction is the exact reverse (C, then B, then A).</p></li><li><p><b>How do access specifiers affect inherited members?</b></p><p>Private base members are never accessible in the derived class. Protected and public members are accessible inside it. With public inheritance they keep their access level for outside code; protected inheritance makes public members protected; private inheritance makes both private.</p></li><li><p><b>When should you choose composition instead of inheritance?</b></p><p>When the relationship is has-a rather than is-a (a car has an engine, it is not an engine), when you only want to reuse some behaviour, or when the part might be swapped at run time. Composition keeps classes less tightly coupled.</p></li><li><p><b>How do you call a hidden base method from derived?</b></p><p>Qualify it with the base class name: <code>Base::method()</code> inside the derived class, or <code>obj.Base::method()</code> from outside. A <code>using Base::method;</code> declaration in the derived class makes hidden overloads visible again.</p></li><li><p><b>What changes if functions are declared `virtual`? (preview for runtime polymorphism)</b></p><p>The function to run is then chosen at run time from the actual type of the object, not from the type of the pointer or reference. A <code>Base*</code> pointing to a <code>Derived</code> object would call <code>Derived</code>'s version. This is covered in Lab 10.</p></li></ol></details>
+</section>
+
+<nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-05-copy-constructors-relationships.html"><small>Previous: Lab 05</small>Copy Constructors, Shallow and Deep Copy, and Object Relationships</a><a class="next" href="lab-07-multiple-hybrid-inheritance.html"><small>Next: Lab 07</small>Multiple, Hierarchical and Hybrid Inheritance</a></nav>
   </div>
 </div>
 </main>
@@ -463,14 +851,14 @@ Person Record Deleted!</pre><div class="sol-anim" data-trace="lab06_t6"><button 
     <span><a href="../labs/">Information Security Labs</a> and <a href="../oop/">Object Oriented Programming Labs</a> are free to use for learning and teaching.</span>
   </div>
 </footer>
+
 <script src="../assets/vendor/prism.js"></script>
-<script src="../assets/js/site.js"></script>
 <script src="../assets/vendor/prism-cpp.js"></script>
+<script src="../assets/js/site.js"></script>
 <script src="../assets/js/steps.js"></script>
 <script src="../assets/js/fx.js"></script>
 <script src="../assets/js/walk/trace.js"></script>
 <script src="../assets/js/walk/oop06.js"></script>
 <script src="../assets/js/walk/oopsol.js"></script>
-
 </body>
 </html>

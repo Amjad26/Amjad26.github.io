@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PF Lab 05: Decision (selection) control structures | Programming Fundamentals Lab Manual</title>
+<meta name="description" content="Make a program choose what to do with if, if-else, the if-else-if ladder and switch, planned first as Flowgorithm decision shapes. Lab 05 of the Programming Fundamentals Lab Manual: 24 tasks with tested solutions, real outputs and line-by-line replays and the viva questions answered.">
+<meta name="theme-color" content="#15202c">
+<meta name="keywords" content="Decision (selection) control structures, Decision (selection) control structures lab, Programming Fundamentals Lab Manual, Programming Fundamentals lab tasks with solutions, Programming Fundamentals Lab 5, programming fundamentals lab manual, if else in C++, switch statement in C++, grade program C++, largest of five numbers C++, vowel or consonant switch C++, Flowgorithm decision">
+<meta name="author" content="Muhammad Amjad Raza">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://amjad26.github.io/pf/lab-05-decision-control.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Amjad Raza">
+<meta property="og:title" content="PF Lab 05: Decision (selection) control structures | Programming Fundamentals Lab Manual">
+<meta property="og:description" content="Make a program choose what to do with if, if-else, the if-else-if ladder and switch, planned first as Flowgorithm decision shapes. Lab 05 of the Programming Fundamentals Lab Manual: 24 tasks with tested solutions, real outputs and line-by-line replays and the viva questions answered.">
+<meta property="og:url" content="https://amjad26.github.io/pf/lab-05-decision-control.html">
+<meta property="og:image" content="https://amjad26.github.io/assets/img/amjad-raza.jpg">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "PF Lab 05: Decision (selection) control structures | Programming Fundamentals Lab Manual", "description": "Make a program choose what to do with if, if-else, the if-else-if ladder and switch, planned first as Flowgorithm decision shapes. Lab 05 of the Programming Fundamentals Lab Manual: 24 tasks with tested solutions, real outputs and line-by-line replays and the viva questions answered.", "url": "https://amjad26.github.io/pf/lab-05-decision-control.html", "learningResourceType": "Lab manual", "educationalLevel": "Undergraduate", "inLanguage": "en", "author": {"@type": "Person", "name": "Muhammad Amjad Raza", "url": "https://amjad26.github.io/", "jobTitle": "Lecturer in Computer Science"}, "isPartOf": {"@type": "Course", "name": "Programming Fundamentals Lab", "url": "https://amjad26.github.io/pf/"}}</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/labs.css">
+<link rel="stylesheet" href="../assets/css/codelab.css">
+<link rel="stylesheet" href="../assets/css/genlab.css">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+</head>
+
+<body class="labs">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><svg class="logo" width="30" height="30" viewBox="0 0 512 509" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M129.5 491.5C126.8 488.9 126.2 484.4 128.2 481.8C128.9 481.0 135.6 475.1 143.0 468.8C158.0 456.0 161.6 452.0 165.8 443.4C170.2 434.6 171.3 428.9 171.4 416.3L171.5 405.0L113.0 405.0C80.8 405.0 51.6 404.6 48.1 404.0C34.8 402.1 23.7 394.0 18.2 382.2L15.5 376.5L15.5 235.5C15.5 101.0 15.6 94.3 17.3 90.0C21.7 79.3 31.2 70.7 41.9 67.6C46.0 66.4 52.0 66.0 65.2 66.0L83.0 66.0L83.0 52.2C83.0 32.1 86.1 25.1 98.1 18.5L103.5 15.5L189.4 15.2C286.6 14.9 282.0 14.6 290.8 22.5C298.6 29.6 300.4 34.6 300.8 51.8L301.2 66.0L383.0 66.0C460.3 66.0 465.2 66.1 470.9 67.9C478.6 70.3 485.8 75.6 490.3 82.2C497.5 92.8 497.1 83.1 496.8 237.6L496.5 376.5L493.3 383.0C491.6 386.6 488.6 391.0 486.7 392.9L483.2 396.2L484.8 399.9C485.7 402.0 486.4 406.5 486.4 410.5C486.5 419.7 483.5 426.5 476.9 432.4C471.0 437.7 464.8 440.0 456.4 440.0C445.9 440.0 440.4 436.3 425.2 419.2L412.5 404.8L376.5 404.9L340.5 404.9L340.2 412.1C340.0 416.1 340.4 422.4 341.0 426.2C343.6 443.4 349.0 451.6 368.3 468.2C376.1 474.9 383.1 481.0 383.8 481.9C385.8 484.3 385.2 488.9 382.5 491.5L380.1 494.0L256.0 494.0L131.9 494.0L129.5 491.5ZM356.0 478.5C356.0 478.2 352.4 474.6 348.0 470.4C331.7 454.8 325.0 438.5 325.0 414.3C325.0 409.1 324.6 405.0 324.0 404.8C323.5 404.6 292.4 404.6 255.0 404.8L187.0 405.0L187.0 414.3C187.0 438.4 180.4 454.6 164.2 470.1C159.7 474.5 156.0 478.3 156.0 478.5C156.0 478.8 201.0 479.0 256.0 479.0C311.0 479.0 356.0 478.8 356.0 478.5ZM464.8 423.0C471.2 419.1 473.4 409.6 469.5 403.4C468.7 402.2 453.9 388.8 436.5 373.5L405.0 345.8L398.6 352.1L392.3 358.5L419.5 389.5C434.5 406.6 448.2 421.5 450.0 422.8C454.2 425.6 460.3 425.7 464.8 423.0ZM398.0 388.5C398.0 387.7 379.8 367.0 379.1 367.0C378.9 367.0 375.8 368.2 372.2 369.6C350.2 378.4 324.6 376.2 303.5 363.8C299.7 361.5 293.0 356.1 288.6 351.8L280.8 344.0L165.0 344.0L49.1 344.0L47.1 341.4C45.0 338.7 45.0 338.6 45.0 219.8L45.0 100.9L47.5 98.5C49.9 96.0 50.2 96.0 66.5 96.0L83.0 96.0L83.0 88.5L83.0 81.0L66.4 81.0C56.2 81.0 48.1 81.5 45.6 82.2C40.2 83.8 32.8 91.2 31.2 96.6C29.7 101.9 29.4 367.5 31.0 372.9C32.6 378.7 36.9 383.8 42.3 386.5L47.4 389.0L222.7 389.0C319.1 389.0 398.0 388.8 398.0 388.5ZM477.8 379.5C479.1 377.7 480.5 374.8 481.0 372.9C482.6 367.5 482.3 101.8 480.8 96.6C479.2 91.2 471.8 83.8 466.4 82.2C463.3 81.3 442.3 81.0 381.6 81.0L301.0 81.0L301.0 88.5L301.0 96.0L381.5 96.0L462.1 96.0L464.5 98.5L467.0 100.9L467.0 219.8C467.0 338.3 467.0 338.7 464.9 341.3L462.9 344.0L444.7 344.2L426.5 344.5L449.5 364.6C474.4 386.5 473.4 386.0 477.8 379.5ZM238.6 372.9C235.3 370.3 235.0 365.0 238.0 362.0C239.8 360.2 241.3 360.0 256.0 360.0C270.7 360.0 272.2 360.2 274.0 362.0C275.2 363.2 276.0 365.3 276.0 367.2C276.0 374.1 273.5 375.0 255.7 375.0C242.6 375.0 241.0 374.8 238.6 372.9ZM356.5 358.5C377.4 354.1 395.6 338.2 402.7 317.8C406.2 308.1 407.0 292.4 404.6 283.0C399.6 263.6 387.3 248.6 369.7 240.5C360.6 236.3 354.1 235.0 343.2 235.0C326.2 235.0 312.3 240.8 299.9 253.0C281.0 271.6 275.9 299.3 286.8 323.1C299.0 349.7 328.0 364.5 356.5 358.5ZM336.0 345.3C328.0 344.1 314.2 337.2 309.7 332.2C305.0 327.0 307.9 319.0 314.5 319.0C316.9 319.0 319.1 320.1 322.6 323.0C330.3 329.3 340.3 331.9 349.6 330.0C356.6 328.5 360.1 326.9 365.7 322.4C370.5 318.5 375.0 318.0 378.0 321.0C381.0 324.0 380.6 328.4 376.8 332.5C367.7 342.2 350.4 347.6 336.0 345.3ZM272.0 328.2C272.0 327.8 271.1 325.0 270.1 321.9C266.9 312.9 265.7 303.4 266.3 292.5C268.3 258.8 291.7 230.4 324.5 221.9C334.7 219.3 351.5 219.1 361.5 221.5C389.8 228.3 411.7 249.9 419.0 278.5C422.6 292.4 421.5 312.7 416.5 324.6C415.7 326.6 415.0 328.4 415.0 328.6C415.0 328.8 423.3 329.0 433.5 329.0L452.0 329.0L452.0 220.0L452.0 111.0L376.5 111.0L301.1 111.0L300.8 161.3C300.5 218.0 300.9 215.0 292.5 223.9C289.3 227.4 286.1 229.6 282.4 231.0C277.1 233.0 274.9 233.0 191.6 233.0C94.3 233.0 100.4 233.5 91.4 224.6C82.8 216.0 83.0 217.2 83.0 160.3L83.0 111.0L71.5 111.0L60.0 111.0L60.0 220.0L60.0 329.0L166.0 329.0C224.3 329.0 272.0 328.6 272.0 328.2ZM85.5 300.5C82.4 297.5 82.2 292.8 85.0 290.0C87.0 288.0 88.3 288.0 163.4 288.0L239.9 288.0L241.9 290.6C245.3 294.9 244.5 299.2 239.9 301.5C237.5 302.8 226.0 303.0 162.5 303.0L87.9 303.0L85.5 300.5ZM88.0 268.7C83.9 267.3 82.1 263.5 83.6 259.3C85.4 254.1 86.2 254.0 130.2 254.2C170.7 254.5 171.0 254.5 173.1 256.7C176.0 259.6 176.0 264.4 173.1 267.3C171.0 269.5 170.7 269.5 131.2 269.7C102.5 269.8 90.5 269.6 88.0 268.7ZM277.9 216.2C279.8 215.3 282.3 213.2 283.4 211.7C285.5 208.9 285.5 208.2 285.5 125.2C285.5 33.6 285.7 37.1 279.6 32.7L276.5 30.5L194.0 30.2C139.5 30.0 110.3 30.2 108.0 30.9C106.0 31.5 103.1 33.3 101.5 35.0L98.5 38.1L98.2 123.2C98.0 207.0 98.0 208.3 100.0 211.5C104.2 218.3 99.6 218.0 191.5 218.0C268.6 218.0 274.7 217.9 277.9 216.2ZM319.0 205.0C317.9 203.9 316.8 202.0 316.5 200.8C316.2 199.5 316.0 183.1 316.2 164.4C316.5 132.4 316.6 130.1 318.4 128.1C321.0 125.2 327.0 125.2 329.6 128.1C331.4 130.1 331.5 132.4 331.8 161.1L332.1 192.0L381.1 192.0L430.1 192.0L432.5 194.5C433.9 195.8 435.0 198.1 435.0 199.5C435.0 200.9 433.9 203.2 432.5 204.5L430.1 207.0L375.5 207.0C322.6 207.0 320.9 206.9 319.0 205.0ZM146.5 200.5C144.3 198.3 144.0 197.3 144.0 190.1L144.0 182.1L139.0 177.0L133.9 172.0L126.1 172.0C116.6 172.0 113.0 170.0 113.0 164.6C113.0 159.4 116.3 157.0 123.8 157.0L130.0 157.0L130.0 151.0L130.0 145.0L123.7 145.0C118.4 145.0 117.0 144.6 115.2 142.7C112.3 139.6 112.3 135.0 115.3 132.2C117.2 130.4 118.8 130.0 123.8 130.0L130.0 130.0L130.0 124.0L130.0 118.0L123.7 118.0C118.4 118.0 117.0 117.6 115.2 115.7C112.3 112.6 112.4 108.5 115.5 105.5C117.5 103.4 118.9 103.0 124.0 103.0L130.0 103.0L130.0 97.0L130.0 91.0L123.5 91.0C118.3 91.0 116.6 90.6 115.0 89.0C112.5 86.5 112.4 81.9 114.9 78.9C116.6 76.8 117.8 76.5 125.6 76.1L134.3 75.8L139.2 70.9L144.0 66.1L144.0 58.0C144.0 50.7 144.3 49.7 146.5 47.5C147.8 46.1 150.1 45.0 151.5 45.0C152.9 45.0 155.2 46.1 156.5 47.5C158.7 49.6 159.0 50.8 159.0 56.5L159.0 63.1L164.8 62.8L170.5 62.5L170.8 55.8C171.1 49.9 171.4 48.8 173.8 47.0C175.7 45.4 177.3 45.0 179.5 45.4C184.3 46.4 186.0 49.3 186.0 56.7L186.0 63.1L191.8 62.8L197.5 62.5L197.8 55.8C198.1 49.9 198.4 48.8 200.7 47.0C203.6 44.7 204.9 44.6 208.3 46.1C211.6 47.6 213.0 51.0 213.0 57.6L213.0 63.1L218.8 62.8L224.5 62.5L224.8 55.8C225.1 49.9 225.4 48.8 227.7 47.0C231.2 44.3 233.6 44.5 237.1 47.9C239.8 50.7 240.0 51.3 240.0 58.8L240.0 66.7L244.6 71.4L249.3 76.0L257.2 76.0C264.7 76.0 265.3 76.2 268.2 79.0C270.6 81.5 271.1 82.6 270.5 84.8C269.3 89.7 267.3 90.9 260.1 91.2L253.5 91.5L253.2 97.2L252.9 103.0L258.4 103.0C265.2 103.0 268.5 104.4 270.0 107.9C271.3 111.2 270.0 115.4 267.1 116.9C266.0 117.5 262.4 118.0 259.1 118.0L253.0 118.0L253.0 124.0L253.0 130.0L259.1 130.0C266.3 130.0 268.3 130.9 269.9 134.9C270.9 137.3 270.9 138.3 269.6 140.8C267.7 144.5 266.4 145.0 258.9 145.0L253.0 145.0L253.0 151.0L253.0 157.0L259.1 157.0C266.3 157.0 268.3 157.9 269.9 161.9C270.9 164.2 270.9 165.3 269.9 167.2C267.8 171.2 265.9 171.9 257.3 172.0L249.1 172.0L244.6 176.8C240.1 181.5 240.0 181.5 240.0 188.8C240.0 193.2 239.4 197.2 238.5 198.9C236.1 203.6 231.7 204.3 227.5 200.7C225.1 198.7 224.8 197.6 224.7 192.0L224.5 185.5L218.8 185.2L213.0 184.9L213.0 190.5C213.0 201.4 207.3 206.2 200.7 201.0C198.4 199.2 198.1 198.1 197.8 192.2L197.5 185.5L191.8 185.2L186.0 184.9L186.0 191.5C186.0 197.2 185.7 198.4 183.5 200.5C180.6 203.5 177.1 203.7 173.7 201.0C171.4 199.2 171.1 198.1 170.8 192.2L170.5 185.5L165.0 185.5L159.5 185.5L159.0 192.3C158.6 198.0 158.1 199.5 156.1 201.1C152.9 203.7 149.4 203.5 146.5 200.5ZM346.3 176.2C343.4 175.8 341.0 172.3 341.0 168.6C341.0 166.3 342.9 163.8 350.2 156.4C358.3 148.1 359.8 147.0 362.9 147.0C365.7 147.0 367.3 147.9 370.7 151.2L375.0 155.4L382.8 147.7C388.9 141.6 391.3 139.9 393.6 139.8C396.6 139.7 402.0 142.5 402.0 144.1C402.0 146.3 404.8 144.5 411.1 138.5C416.2 133.6 418.5 132.0 420.7 132.0C426.8 132.0 430.3 137.5 427.6 142.8C426.8 144.3 421.9 149.7 416.7 154.8C405.7 165.5 403.6 166.2 397.5 160.8L393.9 157.7L386.2 165.3C379.6 171.9 378.0 173.0 375.0 173.0C372.3 173.0 370.7 172.1 367.5 169.0L363.4 164.9L357.8 170.3C352.1 175.8 350.2 176.8 346.3 176.2ZM231.6 168.1C237.8 164.3 238.0 163.0 238.0 124.0C238.0 84.9 237.9 83.9 231.5 80.0C228.4 78.1 226.6 78.0 191.9 78.0C141.4 78.0 145.6 74.3 145.3 119.5C144.9 160.0 145.1 161.3 150.0 166.2L153.8 170.0L191.1 170.0C225.9 170.0 228.7 169.9 231.6 168.1ZM162.9 153.1C160.5 151.2 160.5 151.0 160.2 127.4C159.8 101.4 160.1 97.9 163.1 94.9C164.9 93.1 166.6 93.0 191.5 93.0L218.1 93.0L220.5 95.5L223.0 97.9L223.0 123.8C223.0 148.5 222.9 149.9 220.9 152.4L218.9 155.0L192.0 155.0C167.1 155.0 165.1 154.9 162.9 153.1ZM208.0 124.0L208.0 108.0L192.0 108.0L176.0 108.0L176.0 124.0L176.0 140.0L192.0 140.0L208.0 140.0L208.0 124.0Z"/></svg><span>Amjad Raza</span> <small>Programming Fundamentals Labs</small></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../#research">Research</a>
+      <a href="../#experience">Experience</a>
+      <a href="../#collab">Teaching</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+    <div class="labsmenu "><button type="button" class="lm-btn" aria-expanded="false" aria-haspopup="true"><svg class="lm-grid" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" opacity=".55"/></svg>Labs<svg class="lm-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="lm-panel" role="menu"><div class="lm-head"><span class="lm-title">Lab manuals</span><span class="lm-count">18 subjects · 297 labs</span></div><div class="lm-grid2"><a class="lm-item" role="menuitem" href="../ai/" title="Artificial Intelligence Labs: Python, search, games, genetic algorithms, machine learning, neural networks, NLP, vision, LLM apps and RAG"><span class="lm-ic" style="--c1:#7c3aed;--c2:#06b6d4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2L19 19M5 19l2.8-2.8M16.2 7.8L19 5"/></svg></span><span class="lm-txt"><b>Artificial Intelligence</b><small>16 labs<span class="lm-sub"> · search, ML, LLMs, RAG</span></small></span></a><a class="lm-item" role="menuitem" href="../adbms/" title="Advanced Database Management Systems Labs: MongoDB data models, transactions, aggregation, indexing, security, replication and NoSQL"><span class="lm-ic" style="--c1:#13aa52;--c2:#0b6e4f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c3 3.5 4.5 7 4.5 10.5S15 19 12 22c-3-3-4.5-6-4.5-9.5S9 5.5 12 2z"/><path d="M12 2v20"/></svg></span><span class="lm-txt"><b>Advanced Databases</b><small>16 labs<span class="lm-sub"> · MongoDB, NoSQL, tuning</span></small></span></a><a class="lm-item" role="menuitem" href="../mad/" title="Mobile Application Development Labs: Flutter and Dart widgets, layouts, gestures, state, animation, platform code, REST APIs, SQLite, testing and deployment"><span class="lm-ic" style="--c1:#13b9fd;--c2:#02569b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 18.5h3"/><path d="M9 7l3-2 3 2v4l-3 2-3-2z"/></svg></span><span class="lm-txt"><b>Mobile App Development</b><small>15 labs<span class="lm-sub"> · Flutter, Dart, Android, iOS</span></small></span></a><a class="lm-item" role="menuitem" href="../hci/" title="Human Computer Interaction Labs: usability metrics, SUS, Nielsen's heuristics, sensors and user-centred design"><span class="lm-ic" style="--c1:#f76707;--c2:#d6336c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M9 10l2 2 4-4"/></svg></span><span class="lm-txt"><b>Human Computer Interaction</b><small>12 labs<span class="lm-sub"> · usability, heuristics, UCD</span></small></span></a><a class="lm-item" role="menuitem" href="../dld/" title="Digital Logic Design Labs: gates, code converters, adders, decoders, multiplexers, latches and flip-flops with live circuits"><span class="lm-ic" style="--c1:#0f9d8a;--c2:#2a6fdb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h6a6 6 0 0 1 0 12H5z"/><path d="M1 9h4M1 15h4M17 12h6"/></svg></span><span class="lm-txt"><b>Digital Logic Design</b><small>15 labs<span class="lm-sub"> · gates to flip-flops</span></small></span></a><a class="lm-item" role="menuitem" href="../aict/" title="Applications of ICT Labs: Word, Excel and PowerPoint, AI chatbots and prompts, pseudo-code, Flowgorithm and first C++ programs"><span class="lm-ic" style="--c1:#2563eb;--c2:#f59e0b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M9 9v9M7 21h10"/></svg></span><span class="lm-txt"><b>Applications of ICT</b><small>16 labs<span class="lm-sub"> · Office, AI, flowcharts, C++</span></small></span></a><a class="lm-item" role="menuitem" href="../physics/" title="Applied Physics Labs: Kirchhoff's laws, diodes, transistors, logic gates, the CRO, vernier and screw gauge, ticker tape and pendulums"><span class="lm-ic" style="--c1:#e8590c;--c2:#1c7ed6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16"/><path d="M12 3l4.5 12"/><circle cx="17" cy="17.5" r="3"/><path d="M12 3v14" stroke-dasharray="2 2"/></svg></span><span class="lm-txt"><b>Applied Physics</b><small>15 labs<span class="lm-sub"> · circuits, electronics, mechanics</span></small></span></a><a class="lm-item" role="menuitem" href="../we/" title="Web Engineering Labs: HTML, CSS, responsive design, JavaScript, React, Firebase, Node.js and Express, with code you can edit and run in the page."><span class="lm-ic" style="--c1:#d9480f;--c2:#7048e8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8h20M9 12l-2.5 2.5L9 17M15 12l2.5 2.5L15 17"/></svg></span><span class="lm-txt"><b>Web Engineering</b><small>16 labs<span class="lm-sub"> · HTML to React and Node</span></small></span></a><a class="lm-item" role="menuitem" href="../cn/" title="Computer Networks Labs: cables, VLANs, spanning tree, static routes, RIP, OSPF, EIGRP, frame relay, ACLs and NAT, each with a network you can edit and watch."><span class="lm-ic" style="--c1:#0e8a7c;--c2:#1f86c8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-3h14v3"/></svg></span><span class="lm-txt"><b>Computer Networks</b><small>14 labs<span class="lm-sub"> · Packet Tracer</span></small></span></a><a class="lm-item" role="menuitem" href="../sna/" title="Systems and Network Administration Labs: Red Hat Linux servers: RPM, GRUB, Samba, DHCP, DNS, NFS, a Squid proxy, mail, FTP, Apache, users and sudo, checked on a real server."><span class="lm-ic" style="--c1:#1d5f8f;--c2:#2bb3a0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg></span><span class="lm-txt"><b>Network Administration</b><small>16 labs<span class="lm-sub"> · Red Hat Linux</span></small></span></a><a class="lm-item" role="menuitem" href="../coal/" title="Computer Organization & Assembly Language Labs: 8086 programming in EMU8086, from registers and flags to strings, procedures, INT 10h and INT 16h, with an 8086 simulator in the page"><span class="lm-ic" style="--c1:#5b3fa8;--c2:#d0743c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/><path d="M9.5 10h5v4h-5z"/></svg></span><span class="lm-txt"><b>Assembly Language</b><small>27 labs<span class="lm-sub"> · 8086 with EMU8086</span></small></span></a><a class="lm-item" role="menuitem" href="../os/" title="Operating Systems Labs: Linux commands, gcc and gdb, fork and exec, links and file I/O, pipes, signals, threads, semaphores, sockets and message queues, with real Ubuntu output."><span class="lm-ic" style="--c1:#3d4a5c;--c2:#4f9d6f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="m7 9 2.5 2L7 13M12 13h4M9 20h6M12 16.5V20"/></svg></span><span class="lm-txt"><b>Operating Systems</b><small>17 labs<span class="lm-sub"> · C and Bash</span></small></span></a><a class="lm-item" role="menuitem" href="../dba/" title="Database Administration Labs: Oracle and SQL*Plus: relational algebra, normalization, ER diagrams, scripts, reports, subqueries and the data dictionary."><span class="lm-ic" style="--c1:#b4442f;--c2:#d98a2b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5"/><path d="m15 15 2.5 2.5L15 20M19 20h2"/></svg></span><span class="lm-txt"><b>Database Administration</b><small>19 labs<span class="lm-sub"> · Oracle SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dbs/" title="Database Systems Labs: SQL Server: tables, keys, queries, grouping, ER diagrams, joins, the semester project and MongoDB, with a SQL playground and a MongoDB shell."><span class="lm-ic" style="--c1:#0d8f6f;--c2:#2f9bd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></svg></span><span class="lm-txt"><b>Database Systems</b><small>23 labs<span class="lm-sub"> · T-SQL and MongoDB</span></small></span></a><a class="lm-item" role="menuitem" href="../dsa/" title="Data Structures and Algorithms Labs: Sorting, linked lists, stacks, queues, trees and graphs in Java, C++ and Python, animated step by step."><span class="lm-ic" style="--c1:#2f6fd6;--c2:#7b5cd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="13" width="3.5" height="7" rx="1"/><rect x="10.25" y="8" width="3.5" height="12" rx="1"/><rect x="16.5" y="4" width="3.5" height="16" rx="1"/></svg></span><span class="lm-txt"><b>Data Structures & Algorithms</b><small>16 labs<span class="lm-sub"> · Java, C++, Python</span></small></span></a><a class="lm-item" role="menuitem" href="../pf/" title="Programming Fundamentals Labs: your first C++ programs: Dev C++, cout and cin, if-else, switch, loops, functions, arrays, pointers, strings, structures and files." aria-current="page"><span class="lm-ic" style="--c1:#d97a1e;--c2:#e0b13c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m15 15 3 3-3 3"/></svg></span><span class="lm-txt"><b>Programming Fundamentals</b><small>15 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../oop/" title="Object Oriented Programming Labs: classes, inheritance, polymorphism, templates, exceptions, files and the STL in C++, traced line by line."><span class="lm-ic" style="--c1:#0e8a7c;--c2:#3b82c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7 3.5 12 8 17M16 7l4.5 5-4.5 5M13.5 5l-3 14"/></svg></span><span class="lm-txt"><b>Object Oriented Programming</b><small>15 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../labs/" title="Information Security Labs: Ciphers, DES, RSA, Diffie–Hellman, Wireshark, firewalls and media encryption."><span class="lm-ic" style="--c1:#6a4cc2;--c2:#c2559a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="lm-txt"><b>Information Security</b><small>14 labs<span class="lm-sub"> · Python</span></small></span></a></div><p class="lm-more"><span aria-hidden="true">✦</span> More subjects on the way</p></div></div>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Switch theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<div class="lab-head">
+  <div class="wrap">
+    <span class="eyebrow"><a href="./">Programming Fundamentals Labs</a> · Decisions and repetition · Lab 05</span>
+    <h1>Decision (selection) control structures</h1>
+    <p class="summary">Make a program choose what to do with if, if-else, the if-else-if ladder and switch, planned first as Flowgorithm decision shapes.</p>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (24)</a><a href="#viva">Questions</a></nav>
+  </div>
+</div>
+<section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
+<div class="wrap lab-layout">
+  <nav class="toc" aria-label="On this page"><ol>
+<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#ideas">The ideas</a></li>
+<li><a href="#task-1">Flowgorithm Task 1: positive or negative</a></li>
+<li><a href="#task-2">Flowgorithm Task 2: grade from marks</a></li>
+<li><a href="#task-3">Example 5.1: the if statement</a></li>
+<li><a href="#task-4">Example 5.2: if with a block of statements</a></li>
+<li><a href="#task-5">Example 5.3: the if-else statement</a></li>
+<li><a href="#task-6">Example 5.4: is the number positive?</a></li>
+<li><a href="#task-7">Example 5.5: the greatest of five numbers</a></li>
+<li><a href="#task-8">Example 5.6: salary with a bonus</a></li>
+<li><a href="#task-9">Example 5.7: the switch statement</a></li>
+<li><a href="#task-10">Exercise 5.1: the minimum of five values</a></li>
+<li><a href="#task-11">Exercise 5.2: count positives, negatives and zeros</a></li>
+<li><a href="#task-12">Exercise 5.3: vowel or consonant with switch</a></li>
+<li><a href="#task-13">From the earlier manual: is the second number the square of the first?</a></li>
+<li><a href="#task-14">From the earlier manual: above average</a></li>
+<li><a href="#task-15">From the earlier manual: largest of three</a></li>
+<li><a href="#task-16">From the earlier manual: even or odd</a></li>
+<li><a href="#task-17">From the earlier manual: grade from marks (another scale)</a></li>
+<li><a href="#task-18">From the earlier manual: a small calculator with if-else</a></li>
+<li><a href="#task-19">From the earlier manual: are three numbers equal?</a></li>
+<li><a href="#task-20">From the earlier manual: name of the day with switch</a></li>
+<li><a href="#task-21">From the earlier manual: calculator with switch</a></li>
+<li><a href="#task-22">From the earlier manual: divisible by 3 with the conditional operator</a></li>
+<li><a href="#task-23">From the earlier manual: goto</a></li>
+<li><a href="#task-24">From the earlier manual: a menu of four tools</a></li>
+<li><a href="#home-task">Home task</a></li>
+<li><a href="#viva">Viva questions</a></li>
+  </ol></nav>
+  <div class="lab-main oop-main">
+<section id="overview">
+  <h2>What this lab covers</h2>
+  <p>So far every statement ran once, top to bottom. Decision structures let a program choose: run a statement only when a condition is true, pick one of two blocks, or one of many. This lab covers <code>if</code>, <code>if-else</code>, the <code>if-else-if</code> ladder and <code>switch</code>, with the relational operators (<code>&lt; &gt; &lt;= &gt;= == !=</code>) and logical operators (<code>&amp;&amp; || !</code>) that build conditions.</p><p><b>Aim of the lab:</b> Practise the if, if-else and switch statements.</p><p><b>You need:</b> Flowgorithm for the flowcharts, and Dev C++ 5.11 or any C++ compiler.</p>
+  <div class="chips" style="margin-top:1rem"><span>if</span><span>if-else</span><span>else if</span><span>switch</span><span>&amp;&amp; and ||</span></div>
+  <p class="sol-note" style="margin-top:1.25rem">Every C++ program on this page was compiled with g++ and run here; the outputs are the real outputs, with the sample input shown as it was typed. Flowgorithm and Dev C++ screens cannot run here, so those steps are described instead. The programs also run in Dev C++.</p>
+</section>
+<section id="ideas">
+  <h2>The ideas</h2>
+<div class="we-concept"><h3>if and if-else</h3><p><code>if (condition) statement;</code> runs the statement only when the condition is true. For more than one statement, put them in braces <code>{ }</code>; without braces the <code>if</code> controls only the next statement. <code>if (condition) statement1; else statement2;</code> runs exactly one of the two.</p><div class="codeblock" data-name="if_forms.cpp"><pre><code class="language-cpp">if (percent &gt;= 50)
+{
+    cout &lt;&lt; &quot;Passed&quot; &lt;&lt; endl;
+    cout &lt;&lt; &quot;WELL DONE!&quot; &lt;&lt; endl;
+}
+else
+    cout &lt;&lt; &quot;Failed&quot; &lt;&lt; endl;</code></pre></div></div>
+<div class="we-concept"><h3>The if-else-if ladder</h3><p>When there are many options and only one should run, chain the tests: <code>if ... else if ... else if ... else</code>. The conditions are tested from the top; the first true one runs its block and the rest are skipped. The final <code>else</code> runs when none is true.</p></div>
+<div class="we-concept"><h3>switch</h3><p><code>switch (expression)</code> compares an integer or character value with constant <code>case</code> labels and jumps to the one that matches. <code>break</code> leaves the switch; without it, execution falls through into the next case. <code>default</code> is optional and runs when no case matches. A switch cannot test ranges such as <code>marks &gt;= 80</code> or compare strings; use an if-else-if ladder for those.</p></div>
+<div class="we-concept"><h3>Building conditions</h3><p>Relational operators compare: <code>&lt; &gt; &lt;= &gt;= == !=</code>. Logical operators combine: <code>&amp;&amp;</code> (and: both true), <code>||</code> (or: at least one true), <code>!</code> (not). Do not confuse <code>==</code> (compare) with <code>=</code> (assign): <code>if (x = 5)</code> stores 5 in x and is always true.</p></div>
+</section>
+<section id="task-1" class="task">
+  <h2>Task 1: Flowgorithm Task 1: positive or negative <span class="we-lvl we-easy">Easy</span></h2>
+  <div class="stmt"><p>Write a program that takes an integer from the user and determines whether the number is positive or negative. Create the solution in Flowgorithm using a decision structure, test it with positive and negative values, generate the C++ code, and run it.</p></div>
+  <details class="sol"><summary>Show the solution</summary><p>Flowgorithm cannot run on this page, so the flowchart is drawn here with the same shapes and the C++ program follows it. In Flowgorithm, a Decision (If) shape has a True and a False branch; test the chart with several values, then compare the code shown by <b>Tools → Source Code Viewer</b> (language C++) with the program below.</p><figure class="gen-fig"><svg viewBox="0 0 632 560" width="632" role="img" aria-label="Two Decision shapes: the second one is on the False branch of the first."><style>.fc-s{stroke:currentColor;stroke-width:1.6}.fc-se{fill:color-mix(in srgb,var(--accent) 22%,transparent)}.fc-io{fill:color-mix(in srgb,var(--teal) 22%,transparent)}.fc-o{fill:color-mix(in srgb,var(--brass) 25%,transparent)}.fc-a,.fc-dc{fill:color-mix(in srgb,var(--paper-dim) 12%,transparent)}.fc-d{fill:color-mix(in srgb,var(--violet) 20%,transparent)}.fc-l{stroke:currentColor;stroke-width:1.5;fill:none}.fc-t{fill:currentColor;font-family:var(--mono);font-size:12px}.fc-k{fill:currentColor;opacity:.7;font-family:var(--mono);font-size:11px}</style><defs><marker id="fca1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs><rect x="261" y="15" width="110" height="38" rx="19" class="fc-s fc-se"/><text x="316" y="34" class="fc-t" text-anchor="middle" dominant-baseline="central">Main</text><path d="M316 53L316 75" class="fc-l" marker-end="url(#fca1)"/><rect x="261" y="75" width="110" height="38" class="fc-s fc-dc"/><path d="M269 75V113" class="fc-l"/><text x="320" y="94" class="fc-t" text-anchor="middle" dominant-baseline="central">Integer num</text><path d="M316 113L316 135" class="fc-l" marker-end="url(#fca1)"/><path d="M273 135H383L359 173H249Z" class="fc-s fc-io"/><text x="316" y="154" class="fc-t" text-anchor="middle" dominant-baseline="central">Input num</text><path d="M316 173L316 195" class="fc-l" marker-end="url(#fca1)"/><path d="M315.9 195L376 223.0L315.9 251L256 223.0Z" class="fc-s fc-d"/><text x="316" y="223" class="fc-t" text-anchor="middle" dominant-baseline="central">num &gt; 0</text><path d="M256 223L209 223L209 281" class="fc-l" fill="none" marker-end="url(#fca1)"/><path d="M376 223L525 223L525 281" class="fc-l" fill="none" marker-end="url(#fca1)"/><text x="238" y="213" class="fc-k" text-anchor="middle" dominant-baseline="central">False</text><text x="392" y="213" class="fc-k" text-anchor="middle" dominant-baseline="central">True</text><path d="M209.0 281L269 309.0L209.0 337L149 309.0Z" class="fc-s fc-d"/><text x="209" y="309" class="fc-t" text-anchor="middle" dominant-baseline="central">num &lt; 0</text><path d="M149 309L102 309L102 367" class="fc-l" fill="none" marker-end="url(#fca1)"/><path d="M269 309L301 309L301 367" class="fc-l" fill="none" marker-end="url(#fca1)"/><text x="131" y="299" class="fc-k" text-anchor="middle" dominant-baseline="central">False</text><text x="285" y="299" class="fc-k" text-anchor="middle" dominant-baseline="central">True</text><path d="M52 367H176L152 405H28Z" class="fc-s fc-o"/><text x="102" y="386" class="fc-t" text-anchor="middle" dominant-baseline="central">Output &quot;zero&quot;</text><path d="M236 367H390L366 405H212Z" class="fc-s fc-o"/><text x="301" y="386" class="fc-t" text-anchor="middle" dominant-baseline="central">Output &quot;negative&quot;</text><path d="M102 405L102 425L203 425" class="fc-l" fill="none"/><path d="M301 405L301 425L215 425" class="fc-l" fill="none"/><circle cx="209.0" cy="425" r="6" class="fc-s fc-a"/><path d="M209 431L209 445" class="fc-l" fill="none"/><path d="M460 281H614L590 319H436Z" class="fc-s fc-o"/><text x="525" y="300" class="fc-t" text-anchor="middle" dominant-baseline="central">Output &quot;positive&quot;</text><path d="M209 445L209 465L310 465" class="fc-l" fill="none"/><path d="M525 319L525 465L322 465" class="fc-l" fill="none"/><circle cx="315.9" cy="465" r="6" class="fc-s fc-a"/><path d="M316 471L316 485" class="fc-l" fill="none"/><path d="M316 485L316 507" class="fc-l" marker-end="url(#fca1)"/><rect x="261" y="507" width="110" height="38" rx="19" class="fc-s fc-se"/><text x="316" y="526" class="fc-t" text-anchor="middle" dominant-baseline="central">End</text></svg><figcaption>Two Decision shapes: the second one is on the False branch of the first.</figcaption></figure><div class="codeblock" data-name="pos_neg.cpp"><pre><code class="language-cpp">// Flowgorithm Task 1: positive or negative
+#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int num;
+    cout &lt;&lt; &quot;Enter an integer: &quot;;
+    cin &gt;&gt; num;
+    if (num &gt; 0)
+        cout &lt;&lt; num &lt;&lt; &quot; is positive&quot; &lt;&lt; endl;
+    else if (num &lt; 0)
+        cout &lt;&lt; num &lt;&lt; &quot; is negative&quot; &lt;&lt; endl;
+    else
+        cout &lt;&lt; &quot;The number is zero&quot; &lt;&lt; endl;
+    return 0;
+}</code></pre></div><p class="sol-note">Run 1, with the input typed in:</p><pre class="sol-out">Enter an integer: 25
+25 is positive</pre><p class="sol-note">Run 2, with the input typed in:</p><pre class="sol-out">Enter an integer: -8
+-8 is negative</pre><p class="sol-note">Run 3, with the input typed in:</p><pre class="sol-out">Enter an integer: 0
+The number is zero</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>The first test splits off the positive numbers. Only when it is false does the program ask the second question, <code>num &lt; 0</code>. A number that fails both tests must be 0, which the task does not mention but a program has to handle, otherwise 0 would be reported as negative by a plain if-else.</p></div></details>
+</section>
+<section id="task-2" class="task">
+  <h2>Task 2: Flowgorithm Task 2: grade from marks <span class="we-lvl we-easy">Easy</span></h2>
+  <div class="stmt"><p>Write a program that takes a student's marks (0 to 100) and displays the grade: 80 to 100 A, 70 to 79 B, 60 to 69 C, 50 to 59 D, below 50 F. Design it as a Flowgorithm flowchart, test marks from every range, generate the C++ code and run it.</p></div>
+  <details class="sol"><summary>Show the solution</summary><figure class="gen-fig"><svg viewBox="0 0 910 812" width="910" role="img" aria-label="A chain of Decision shapes. Each False branch holds the next test."><style>.fc-s{stroke:currentColor;stroke-width:1.6}.fc-se{fill:color-mix(in srgb,var(--accent) 22%,transparent)}.fc-io{fill:color-mix(in srgb,var(--teal) 22%,transparent)}.fc-o{fill:color-mix(in srgb,var(--brass) 25%,transparent)}.fc-a,.fc-dc{fill:color-mix(in srgb,var(--paper-dim) 12%,transparent)}.fc-d{fill:color-mix(in srgb,var(--violet) 20%,transparent)}.fc-l{stroke:currentColor;stroke-width:1.5;fill:none}.fc-t{fill:currentColor;font-family:var(--mono);font-size:12px}.fc-k{fill:currentColor;opacity:.7;font-family:var(--mono);font-size:11px}</style><defs><marker id="fca2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs><rect x="400" y="15" width="110" height="38" rx="19" class="fc-s fc-se"/><text x="455" y="34" class="fc-t" text-anchor="middle" dominant-baseline="central">Main</text><path d="M455 53L455 75" class="fc-l" marker-end="url(#fca2)"/><rect x="393" y="75" width="124" height="38" class="fc-s fc-dc"/><path d="M401 75V113" class="fc-l"/><text x="459" y="94" class="fc-t" text-anchor="middle" dominant-baseline="central">Integer marks</text><path d="M455 113L455 135" class="fc-l" marker-end="url(#fca2)"/><path d="M412 135H522L498 173H388Z" class="fc-s fc-io"/><text x="455" y="154" class="fc-t" text-anchor="middle" dominant-baseline="central">Input marks</text><path d="M455 173L455 195" class="fc-l" marker-end="url(#fca2)"/><path d="M455.0 195L525 223.0L455.0 251L385 223.0Z" class="fc-s fc-d"/><text x="455" y="223" class="fc-t" text-anchor="middle" dominant-baseline="central">marks &gt;= 80</text><path d="M385 223L370 223L370 281" class="fc-l" fill="none" marker-end="url(#fca2)"/><path d="M525 223L825 223L825 281" class="fc-l" fill="none" marker-end="url(#fca2)"/><text x="367" y="213" class="fc-k" text-anchor="middle" dominant-baseline="central">False</text><text x="541" y="213" class="fc-k" text-anchor="middle" dominant-baseline="central">True</text><path d="M370.0 281L440 309.0L370.0 337L300 309.0Z" class="fc-s fc-d"/><text x="370" y="309" class="fc-t" text-anchor="middle" dominant-baseline="central">marks &gt;= 70</text><path d="M300 309L285 309L285 367" class="fc-l" fill="none" marker-end="url(#fca2)"/><path d="M440 309L645 309L645 367" class="fc-l" fill="none" marker-end="url(#fca2)"/><text x="282" y="299" class="fc-k" text-anchor="middle" dominant-baseline="central">False</text><text x="456" y="299" class="fc-k" text-anchor="middle" dominant-baseline="central">True</text><path d="M285.0 367L355 395.0L285.0 423L215 395.0Z" class="fc-s fc-d"/><text x="285" y="395" class="fc-t" text-anchor="middle" dominant-baseline="central">marks &gt;= 60</text><path d="M215 395L200 395L200 453" class="fc-l" fill="none" marker-end="url(#fca2)"/><path d="M355 395L465 395L465 453" class="fc-l" fill="none" marker-end="url(#fca2)"/><text x="197" y="385" class="fc-k" text-anchor="middle" dominant-baseline="central">False</text><text x="371" y="385" class="fc-k" text-anchor="middle" dominant-baseline="central">True</text><path d="M200.0 453L270 481.0L200.0 509L130 481.0Z" class="fc-s fc-d"/><text x="200" y="481" class="fc-t" text-anchor="middle" dominant-baseline="central">marks &gt;= 50</text><path d="M130 481L115 481L115 539" class="fc-l" fill="none" marker-end="url(#fca2)"/><path d="M270 481L285 481L285 539" class="fc-l" fill="none" marker-end="url(#fca2)"/><text x="112" y="471" class="fc-k" text-anchor="middle" dominant-baseline="central">False</text><text x="286" y="471" class="fc-k" text-anchor="middle" dominant-baseline="central">True</text><path d="M72 539H182L158 577H48Z" class="fc-s fc-o"/><text x="115" y="558" class="fc-t" text-anchor="middle" dominant-baseline="central">Output &quot;F&quot;</text><path d="M242 539H352L328 577H218Z" class="fc-s fc-o"/><text x="285" y="558" class="fc-t" text-anchor="middle" dominant-baseline="central">Output &quot;D&quot;</text><path d="M115 577L115 597L194 597" class="fc-l" fill="none"/><path d="M285 577L285 597L206 597" class="fc-l" fill="none"/><circle cx="200.0" cy="597" r="6" class="fc-s fc-a"/><path d="M200 603L200 617" class="fc-l" fill="none"/><path d="M422 453H532L508 491H398Z" class="fc-s fc-o"/><text x="465" y="472" class="fc-t" text-anchor="middle" dominant-baseline="central">Output &quot;C&quot;</text><path d="M200 617L200 637L279 637" class="fc-l" fill="none"/><path d="M465 491L465 637L291 637" class="fc-l" fill="none"/><circle cx="285.0" cy="637" r="6" class="fc-s fc-a"/><path d="M285 643L285 657" class="fc-l" fill="none"/><path d="M602 367H712L688 405H578Z" class="fc-s fc-o"/><text x="645" y="386" class="fc-t" text-anchor="middle" dominant-baseline="central">Output &quot;B&quot;</text><path d="M285 657L285 677L364 677" class="fc-l" fill="none"/><path d="M645 405L645 677L376 677" class="fc-l" fill="none"/><circle cx="370.0" cy="677" r="6" class="fc-s fc-a"/><path d="M370 683L370 697" class="fc-l" fill="none"/><path d="M782 281H892L868 319H758Z" class="fc-s fc-o"/><text x="825" y="300" class="fc-t" text-anchor="middle" dominant-baseline="central">Output &quot;A&quot;</text><path d="M370 697L370 717L449 717" class="fc-l" fill="none"/><path d="M825 319L825 717L461 717" class="fc-l" fill="none"/><circle cx="455.0" cy="717" r="6" class="fc-s fc-a"/><path d="M455 723L455 737" class="fc-l" fill="none"/><path d="M455 737L455 759" class="fc-l" marker-end="url(#fca2)"/><rect x="400" y="759" width="110" height="38" rx="19" class="fc-s fc-se"/><text x="455" y="778" class="fc-t" text-anchor="middle" dominant-baseline="central">End</text></svg><figcaption>A chain of Decision shapes. Each False branch holds the next test.</figcaption></figure><div class="codeblock" data-name="grade.cpp" data-trace="pf2_l05_grade"><pre><code class="language-cpp">// Flowgorithm Task 2: grade from marks
+#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int marks;
+    cout &lt;&lt; &quot;Enter marks (0-100): &quot;;
+    cin &gt;&gt; marks;
+    if (marks &lt; 0 || marks &gt; 100)
+        cout &lt;&lt; &quot;Invalid marks&quot; &lt;&lt; endl;
+    else if (marks &gt;= 80)
+        cout &lt;&lt; &quot;Grade A&quot; &lt;&lt; endl;
+    else if (marks &gt;= 70)
+        cout &lt;&lt; &quot;Grade B&quot; &lt;&lt; endl;
+    else if (marks &gt;= 60)
+        cout &lt;&lt; &quot;Grade C&quot; &lt;&lt; endl;
+    else if (marks &gt;= 50)
+        cout &lt;&lt; &quot;Grade D&quot; &lt;&lt; endl;
+    else
+        cout &lt;&lt; &quot;Grade F&quot; &lt;&lt; endl;
+    return 0;
+}</code></pre></div><p class="sol-note">Run 1, with the input typed in:</p><pre class="sol-out">Enter marks (0-100): 85
+Grade A</pre><p class="sol-note">Run 2, with the input typed in:</p><pre class="sol-out">Enter marks (0-100): 72
+Grade B</pre><p class="sol-note">Run 3, with the input typed in:</p><pre class="sol-out">Enter marks (0-100): 64
+Grade C</pre><p class="sol-note">Run 4, with the input typed in:</p><pre class="sol-out">Enter marks (0-100): 50
+Grade D</pre><p class="sol-note">Run 5, with the input typed in:</p><pre class="sol-out">Enter marks (0-100): 31
+Grade F</pre><p class="sol-note">Run 6, with the input typed in:</p><pre class="sol-out">Enter marks (0-100): 105
+Invalid marks</pre><div class="sol-anim" data-trace="pf2_l05_grade" data-dir="pf"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>The tests go from the highest grade down, so each one only needs a lower limit: when the program reaches <code>marks &gt;= 70</code> it already knows the marks are below 80. Exactly one branch runs. The extra first test rejects marks outside 0 to 100, which the flowchart leaves out for simplicity.</p></div></details>
+</section>
+<section id="task-3" class="task">
+  <h2>Task 3: Example 5.1: the if statement <span class="we-lvl we-easy">Easy</span></h2>
+  <div class="stmt"><p>Display a congratulatory message if a student has passed a course. The passing marks are 50%.</p></div>
+  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's program starts with <code>include&lt;iostream&gt;</code>; the <code>#</code> is missing, so it does not compile (g++ says <code>'include' does not name a type</code>). The message also misspells "Congratulations". Both are corrected below.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="example5_1.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int marks, total, percent = 0;
+    cout &lt;&lt; &quot;Enter the marks obtained in PF: &quot;;
+    cin &gt;&gt; marks;
+    cout &lt;&lt; &quot;Enter the total marks: &quot;;
+    cin &gt;&gt; total;
+    percent = (marks * 100) / total;
+    if (percent &gt;= 50)
+        cout &lt;&lt; &quot;Congratulations you have passed the subject&quot; &lt;&lt; endl;
+    cout &lt;&lt; &quot;THANK YOU.&quot; &lt;&lt; endl;
+    return 0;
+}</code></pre></div><p class="sol-note">Run 1, with the input typed in:</p><pre class="sol-out">Enter the marks obtained in PF: 42
+Enter the total marks: 60
+Congratulations you have passed the subject
+THANK YOU.</pre><p class="sol-note">Run 2, with the input typed in:</p><pre class="sol-out">Enter the marks obtained in PF: 25
+Enter the total marks: 60
+THANK YOU.</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>Without braces, an <code>if</code> controls only the <b>one</b> statement after it. So the congratulation is printed only when <code>percent &gt;= 50</code>, but "THANK YOU." is a separate statement and is always printed, as both runs show. 42 out of 60 is 70%; 25 out of 60 is 41% (integer division drops the fraction).</p></div></details>
+</section>
+<section id="task-4" class="task">
+  <h2>Task 4: Example 5.2: if with a block of statements <span class="we-lvl we-easy">Easy</span></h2>
+  <div class="stmt"><p>The same program, with two statements to run when the student passes.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="example5_2.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int marks, total, percent = 0;
+    cout &lt;&lt; &quot;Enter the marks obtained in PF: &quot;;
+    cin &gt;&gt; marks;
+    cout &lt;&lt; &quot;Enter the total marks: &quot;;
+    cin &gt;&gt; total;
+    percent = (marks * 100) / total;
+    if (percent &gt;= 50)
+    {
+        cout &lt;&lt; &quot;Congratulations you have passed the subject&quot; &lt;&lt; endl;
+        cout &lt;&lt; &quot;WELL DONE!&quot; &lt;&lt; endl;
+    }
+    cout &lt;&lt; &quot;THANK YOU.&quot; &lt;&lt; endl;
+    return 0;
+}</code></pre></div><p class="sol-note">Output, with the input typed in:</p><pre class="sol-out">Enter the marks obtained in PF: 42
+Enter the total marks: 60
+Congratulations you have passed the subject
+WELL DONE!
+THANK YOU.</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>Braces make a compound statement (a block), so both messages belong to the <code>if</code> and are printed together or not at all. "THANK YOU." is outside the braces and runs in every case.</p></div></details>
+</section>
+<section id="task-5" class="task">
+  <h2>Task 5: Example 5.3: the if-else statement <span class="we-lvl we-easy">Easy</span></h2>
+  <div class="stmt"><p>The same program with an <code>else</code> part for students who did not pass.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="example5_3.cpp" data-trace="pf2_l05_ifelse"><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int marks, total, percent = 0;
+    cout &lt;&lt; &quot;Enter the marks obtained in PF: &quot;;
+    cin &gt;&gt; marks;
+    cout &lt;&lt; &quot;Enter the total marks: &quot;;
+    cin &gt;&gt; total;
+    percent = (marks * 100) / total;
+    if (percent &gt;= 50)
+    {
+        cout &lt;&lt; &quot;Congratulations you have passed the subject.&quot; &lt;&lt; endl;
+        cout &lt;&lt; &quot;WELL DONE!&quot; &lt;&lt; endl;
+    }
+    else
+    {
+        cout &lt;&lt; &quot;Sorry you could not pass the course.&quot; &lt;&lt; endl;
+        cout &lt;&lt; &quot;Better luck next time. &quot; &lt;&lt; endl;
+    }
+    cout &lt;&lt; &quot;THANK YOU.&quot; &lt;&lt; endl;
+    return 0;
+}</code></pre></div><p class="sol-note">Run 1, with the input typed in:</p><pre class="sol-out">Enter the marks obtained in PF: 42
+Enter the total marks: 60
+Congratulations you have passed the subject.
+WELL DONE!
+THANK YOU.</pre><p class="sol-note">Run 2, with the input typed in:</p><pre class="sol-out">Enter the marks obtained in PF: 25
+Enter the total marks: 60
+Sorry you could not pass the course.
+Better luck next time. 
+THANK YOU.</pre><div class="sol-anim" data-trace="pf2_l05_ifelse" data-dir="pf"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>With <code>if-else</code> exactly one of the two blocks runs: the first when the condition is true, the second when it is false. The statement after the whole <code>if-else</code> runs either way.</p></div></details>
+</section>
+<section id="task-6" class="task">
+  <h2>Task 6: Example 5.4: is the number positive? <span class="we-lvl we-easy">Easy</span></h2>
+  <div class="stmt"><p>Input a number from the user and display whether it is a positive number.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="example5_4.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int input;
+    cout &lt;&lt; &quot;Enter a number: &quot;;
+    cin &gt;&gt; input;
+    if (input &gt; 0)
+        cout &lt;&lt; &quot;A positive number was entered.&quot; &lt;&lt; endl;
+    cout &lt;&lt; &quot;Thank You.&quot; &lt;&lt; endl;
+    return 0;
+}</code></pre></div><p class="sol-note">Run 1, with the input typed in:</p><pre class="sol-out">Enter a number: 14
+A positive number was entered.
+Thank You.</pre><p class="sol-note">Run 2, with the input typed in:</p><pre class="sol-out">Enter a number: -3
+Thank You.</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>There is no <code>else</code>, so for -3 nothing is said about the number; only "Thank You." appears. The manual says the output "might be one of the following" for this reason. Flowgorithm Task 1 above shows the complete version with negative and zero.</p></div></details>
+</section>
+<section id="task-7" class="task">
+  <h2>Task 7: Example 5.5: the greatest of five numbers <span class="we-lvl we-medium">Medium</span></h2>
+  <div class="stmt"><p>Input five values from the user and display the maximum number from the list.</p></div>
+  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's program prints nothing when the largest value appears twice, because every test uses a strict <code>&gt;</code> against all four others (run 2 below). The corrected version keeps the largest value seen so far, needs only four comparisons and works with ties.</p></div>
+  <details class="sol"><summary>Show the solution</summary><p class="sol-note">The manual's program, with five different values and then with a tie:</p><div class="codeblock" data-name="example5_5.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int a, b, c, d, e;
+    cout &lt;&lt; &quot;enter 1st number: &quot;; cin &gt;&gt; a;
+    cout &lt;&lt; &quot;enter 2nd number: &quot;; cin &gt;&gt; b;
+    cout &lt;&lt; &quot;enter 3rd number: &quot;; cin &gt;&gt; c;
+    cout &lt;&lt; &quot;enter 4th number: &quot;; cin &gt;&gt; d;
+    cout &lt;&lt; &quot;enter 5th number: &quot;; cin &gt;&gt; e;
+    if (a &gt; b &amp;&amp; a &gt; c &amp;&amp; a &gt; d &amp;&amp; a &gt; e)
+        cout &lt;&lt; a &lt;&lt; &quot; is the greatest&quot; &lt;&lt; endl;
+    else if (b &gt; a &amp;&amp; b &gt; c &amp;&amp; b &gt; d &amp;&amp; b &gt; e)
+        cout &lt;&lt; b &lt;&lt; &quot; is the greatest&quot; &lt;&lt; endl;
+    else if (c &gt; a &amp;&amp; c &gt; b &amp;&amp; c &gt; d &amp;&amp; c &gt; e)
+        cout &lt;&lt; c &lt;&lt; &quot; is the greatest&quot; &lt;&lt; endl;
+    else if (d &gt; a &amp;&amp; d &gt; b &amp;&amp; d &gt; c &amp;&amp; d &gt; e)
+        cout &lt;&lt; d &lt;&lt; &quot; is the greatest&quot; &lt;&lt; endl;
+    else if (e &gt; a &amp;&amp; e &gt; b &amp;&amp; e &gt; c &amp;&amp; e &gt; d)
+        cout &lt;&lt; e &lt;&lt; &quot; is the greatest&quot; &lt;&lt; endl;
+    return 0;
+}</code></pre></div><p class="sol-note">Run 1, with the input typed in:</p><pre class="sol-out">enter 1st number: 12
+enter 2nd number: 45
+enter 3rd number: 7
+enter 4th number: 33
+enter 5th number: 20
+45 is the greatest</pre><p class="sol-note">Run 2, with the input typed in:</p><pre class="sol-out">enter 1st number: 9
+enter 2nd number: 4
+enter 3rd number: 9
+enter 4th number: 1
+enter 5th number: 2</pre><p class="sol-note">The corrected program, with the same tie:</p><div class="codeblock" data-name="example5_5_fixed.cpp"><pre><code class="language-cpp">// Example 5.5 corrected: keep the largest value seen so far
+#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int a, b, c, d, e, max;
+    cout &lt;&lt; &quot;enter 1st number: &quot;; cin &gt;&gt; a;
+    cout &lt;&lt; &quot;enter 2nd number: &quot;; cin &gt;&gt; b;
+    cout &lt;&lt; &quot;enter 3rd number: &quot;; cin &gt;&gt; c;
+    cout &lt;&lt; &quot;enter 4th number: &quot;; cin &gt;&gt; d;
+    cout &lt;&lt; &quot;enter 5th number: &quot;; cin &gt;&gt; e;
+    max = a;
+    if (b &gt; max) max = b;
+    if (c &gt; max) max = c;
+    if (d &gt; max) max = d;
+    if (e &gt; max) max = e;
+    cout &lt;&lt; max &lt;&lt; &quot; is the greatest&quot; &lt;&lt; endl;
+    return 0;
+}</code></pre></div><p class="sol-note">Output, with the input typed in:</p><pre class="sol-out">enter 1st number: 9
+enter 2nd number: 4
+enter 3rd number: 9
+enter 4th number: 1
+enter 5th number: 2
+9 is the greatest</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>In the manual's version, the <code>else if</code> chain stops at the first true condition, and <code>&amp;&amp;</code> needs all four comparisons to be true. With 9, 4, 9, 1, 2 no value is strictly greater than all the others, so no branch runs. The "largest so far" method starts with <code>max = a</code> and replaces it whenever a bigger value turns up.</p></div></details>
+</section>
+<section id="task-8" class="task">
+  <h2>Task 8: Example 5.6: salary with a bonus <span class="we-lvl we-easy">Easy</span></h2>
+  <div class="stmt"><p>Prompt the user to enter the salary and grade of an employee. If the grade is greater than 15, add a 50% bonus to the salary; otherwise add a 25% bonus.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="example5_6.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int grad;
+    double sal, bonus;
+    cout &lt;&lt; &quot;Enter salary: &quot;;
+    cin &gt;&gt; sal;
+    cout &lt;&lt; &quot;Enter grade: &quot;;
+    cin &gt;&gt; grad;
+    if (grad &gt; 15)
+    {
+        bonus = sal * (50.0 / 100.0);
+        cout &lt;&lt; &quot;Total salary with 50 percent bonus: &quot; &lt;&lt; (bonus + sal) &lt;&lt; endl;
+    }
+    else if (grad &lt;= 15)
+    {
+        bonus = sal * (25.0 / 100.0);
+        cout &lt;&lt; &quot;Total salary with 25 percent bonus: &quot; &lt;&lt; (bonus + sal) &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre></div><p class="sol-note">Run 1, with the input typed in:</p><pre class="sol-out">Enter salary: 40000
+Enter grade: 17
+Total salary with 50 percent bonus: 60000</pre><p class="sol-note">Run 2, with the input typed in:</p><pre class="sol-out">Enter salary: 40000
+Enter grade: 15
+Total salary with 25 percent bonus: 50000</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>The conditions are tested one by one from the first. For grade 17 the first is true, the bonus is 50% and the second test is skipped. The manual's wording says "less than 15" for the 25% bonus, but its code uses <code>&lt;= 15</code>, so grade 15 also gets 25%. Since the second condition is always true when the first is false, a plain <code>else</code> would do the same.</p></div></details>
+</section>
+<section id="task-9" class="task">
+  <h2>Task 9: Example 5.7: the switch statement <span class="we-lvl we-easy">Easy</span></h2>
+  <div class="stmt"><p>Demonstration of the <code>switch</code> statement: input a grade letter in capitals and display the marks it stands for.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="example5_7.cpp" data-trace="pf2_l05_switch"><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    char grade;
+    cout &lt;&lt; &quot;Enter a grade in capital letters: &quot;;
+    cin &gt;&gt; grade;
+    switch (grade)
+    {
+        case &#x27;A&#x27;:
+            cout &lt;&lt; &quot;You have scored 90% marks.&quot; &lt;&lt; endl;
+            break;
+        case &#x27;B&#x27;:
+            cout &lt;&lt; &quot;You have scored 80% marks.&quot; &lt;&lt; endl;
+            break;
+        case &#x27;C&#x27;:
+            cout &lt;&lt; &quot;You have scored 70% marks.&quot; &lt;&lt; endl;
+            break;
+        case &#x27;D&#x27;:
+            cout &lt;&lt; &quot;You have scored 60% marks.&quot; &lt;&lt; endl;
+            break;
+        case &#x27;F&#x27;:
+            cout &lt;&lt; &quot;You have scored less than 50%.&quot; &lt;&lt; endl;
+            break;
+        default:
+            cout &lt;&lt; &quot;You have entered an invalid grade.&quot; &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre></div><p class="sol-note">Run 1, with the input typed in:</p><pre class="sol-out">Enter a grade in capital letters: B
+You have scored 80% marks.</pre><p class="sol-note">Run 2, with the input typed in:</p><pre class="sol-out">Enter a grade in capital letters: F
+You have scored less than 50%.</pre><p class="sol-note">Run 3, with the input typed in:</p><pre class="sol-out">Enter a grade in capital letters: b
+You have entered an invalid grade.</pre><div class="sol-anim" data-trace="pf2_l05_switch" data-dir="pf"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p><code>switch</code> compares <code>grade</code> with each <code>case</code> constant and jumps to the match. <code>break</code> leaves the switch; without it, execution would run on into the next case's statements. A lower case <code>b</code> matches no case, so the <code>default</code> part runs. (The program as printed in the manual has its lines out of order; this is the program it describes.)</p></div></details>
+  <div class="we-try"><b class="lbl">Try it yourself</b><ol><li>Remove the <code>break</code> after case 'B' and enter B. What is printed?</li></ol></div>
+  <details class="sol"><summary>Show the answers</summary><ol class="answers"><li><p><b>Remove the <code>break</code> after case 'B' and enter B. What is printed?</b></p><p>Both "You have scored 80% marks." and "You have scored 70% marks.", because execution falls through into case 'C' until it reaches that case's <code>break</code>.</p></li></ol></details>
+</section>
+<section id="task-10" class="task">
+  <h2>Task 10: Exercise 5.1: the minimum of five values <span class="we-lvl we-easy">Easy</span></h2>
+  <div class="stmt"><p>Prompt the user to input 5 values and display the minimum number among them.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="minimum.cpp" data-trace="pf2_l05_min"><pre><code class="language-cpp">// Exercise 5.1: the minimum of five values
+#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int a, b, c, d, e, min;
+    cout &lt;&lt; &quot;Enter five values: &quot;;
+    cin &gt;&gt; a &gt;&gt; b &gt;&gt; c &gt;&gt; d &gt;&gt; e;
+    min = a;                 // assume the first is the smallest
+    if (b &lt; min) min = b;    // then compare each of the others with it
+    if (c &lt; min) min = c;
+    if (d &lt; min) min = d;
+    if (e &lt; min) min = e;
+    cout &lt;&lt; &quot;The minimum is &quot; &lt;&lt; min &lt;&lt; endl;
+    return 0;
+}</code></pre></div><p class="sol-note">Output, with the input typed in:</p><pre class="sol-out">Enter five values: 14 -2 8 -9 3
+The minimum is -9</pre><div class="sol-anim" data-trace="pf2_l05_min" data-dir="pf"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>The program assumes the first value is the smallest, then compares each other value with the smallest so far and replaces it when a smaller one appears. After four comparisons <code>min</code> holds the smallest of all five. This also works when values repeat.</p></div></details>
+</section>
+<section id="task-11" class="task">
+  <h2>Task 11: Exercise 5.2: count positives, negatives and zeros <span class="we-lvl we-easy">Easy</span></h2>
+  <div class="stmt"><p>Input five values from the user and display the number of positives, the number of negatives and the number of zeros among them.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="count_signs.cpp"><pre><code class="language-cpp">// Exercise 5.2: count positives, negatives and zeros among five values
+#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int n, pos = 0, neg = 0, zero = 0;
+    cout &lt;&lt; &quot;Enter five values: &quot;;
+    cin &gt;&gt; n;  if (n &gt; 0) pos++;  else if (n &lt; 0) neg++;  else zero++;
+    cin &gt;&gt; n;  if (n &gt; 0) pos++;  else if (n &lt; 0) neg++;  else zero++;
+    cin &gt;&gt; n;  if (n &gt; 0) pos++;  else if (n &lt; 0) neg++;  else zero++;
+    cin &gt;&gt; n;  if (n &gt; 0) pos++;  else if (n &lt; 0) neg++;  else zero++;
+    cin &gt;&gt; n;  if (n &gt; 0) pos++;  else if (n &lt; 0) neg++;  else zero++;
+    cout &lt;&lt; &quot;Positives: &quot; &lt;&lt; pos &lt;&lt; endl;
+    cout &lt;&lt; &quot;Negatives: &quot; &lt;&lt; neg &lt;&lt; endl;
+    cout &lt;&lt; &quot;Zeros:     &quot; &lt;&lt; zero &lt;&lt; endl;
+    return 0;
+}</code></pre></div><p class="sol-note">Output, with the input typed in:</p><pre class="sol-out">Enter five values: 4 -7 0 12 -1
+Positives: 2
+Negatives: 2
+Zeros:     1</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>Three counters start at 0. Each value goes through the same <code>if-else if-else</code>, so exactly one counter goes up per value. The same line is written five times; in Lab 6 a loop does this with one copy of the line.</p></div></details>
+</section>
+<section id="task-12" class="task">
+  <h2>Task 12: Exercise 5.3: vowel or consonant with switch <span class="we-lvl we-easy">Easy</span></h2>
+  <div class="stmt"><p>Prompt the user to input a character and display whether it is a vowel or a consonant, using a <code>switch</code> statement.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab05_t2" data-name="pf_lab05_program2.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    char ch;
+    cout &lt;&lt; &quot;Enter a letter: &quot;;
+    cin &gt;&gt; ch;
+    switch (ch)
+    {
+        case &#x27;a&#x27;: case &#x27;e&#x27;: case &#x27;i&#x27;: case &#x27;o&#x27;: case &#x27;u&#x27;:
+        case &#x27;A&#x27;: case &#x27;E&#x27;: case &#x27;I&#x27;: case &#x27;O&#x27;: case &#x27;U&#x27;:
+            cout &lt;&lt; ch &lt;&lt; &quot; is a vowel&quot; &lt;&lt; endl;
+            break;
+        default:
+            if ((ch &gt;= &#x27;a&#x27; &amp;&amp; ch &lt;= &#x27;z&#x27;) || (ch &gt;= &#x27;A&#x27; &amp;&amp; ch &lt;= &#x27;Z&#x27;))
+                cout &lt;&lt; ch &lt;&lt; &quot; is a consonant&quot; &lt;&lt; endl;
+            else
+                cout &lt;&lt; ch &lt;&lt; &quot; is not a letter&quot; &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre></div><p class="sol-note">Output with the sample input typed in:</p><pre class="sol-out">Enter a letter: e
+e is a vowel</pre><div class="sol-anim" data-trace="lab05_t2" data-dir="pf"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>Several <code>case</code> labels can share one set of statements: all ten vowel letters (small and capital) fall through to the same <code>cout</code>. Anything else goes to <code>default</code>, where an <code>if</code> checks whether it is a letter at all, so a digit or symbol is not called a consonant. This solution is kept from the earlier edition of these labs, which had the same task.</p></div></details>
+</section>
+<section id="task-13" class="task">
+  <h2>Task 13: From the earlier manual: is the second number the square of the first?</h2>
+  <div class="stmt"><p>Write a program to input two numbers and check whether the second number is the square of the first or not (i.e. a² = b).</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab04_t1" data-name="pf_lab04_program1.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int a, b;
+    cout &lt;&lt; &quot;Enter two numbers: &quot;;
+    cin &gt;&gt; a &gt;&gt; b;
+    if (a * a == b)
+        cout &lt;&lt; b &lt;&lt; &quot; is the square of &quot; &lt;&lt; a &lt;&lt; endl;
+    else
+        cout &lt;&lt; b &lt;&lt; &quot; is not the square of &quot; &lt;&lt; a &lt;&lt; endl;
+    return 0;
+}</code></pre></div><p class="sol-note">Output with the sample input typed in:</p><pre class="sol-out">Enter two numbers: 7 49
+49 is the square of 7</pre><div class="sol-anim" data-trace="lab04_t1" data-dir="pf"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>The condition <code>a * a == b</code> uses <code>==</code> to compare; a single <code>=</code> would assign instead.</p></div></details>
+</section>
+<section id="task-14" class="task">
+  <h2>Task 14: From the earlier manual: above average</h2>
+  <div class="stmt"><p>Write a program that inputs three numbers and evaluates their average. If the average is greater than 80, print “You are above average”.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab04_t2" data-name="pf_lab04_program2.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    float n1, n2, n3, avg;
+    cout &lt;&lt; &quot;Enter three numbers: &quot;;
+    cin &gt;&gt; n1 &gt;&gt; n2 &gt;&gt; n3;
+    avg = (n1 + n2 + n3) / 3;
+    cout &lt;&lt; &quot;Average = &quot; &lt;&lt; avg &lt;&lt; endl;
+    if (avg &gt; 80)
+        cout &lt;&lt; &quot;You are above average&quot; &lt;&lt; endl;
+    return 0;
+}</code></pre></div><p class="sol-note">Output with the sample input typed in:</p><pre class="sol-out">Enter three numbers: 85 90 78
+Average = 84.3333
+You are above average</pre><div class="sol-anim" data-trace="lab04_t2" data-dir="pf"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>The average of three numbers is computed with a <code>double</code> so it keeps its fraction, then one <code>if</code> checks it against 80.</p></div></details>
+</section>
+<section id="task-15" class="task">
+  <h2>Task 15: From the earlier manual: largest of three</h2>
+  <div class="stmt"><p>Write a program that finds the largest of three input numbers.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab04_t3" data-name="pf_lab04_program3.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int a, b, c, largest;
+    cout &lt;&lt; &quot;Enter three numbers: &quot;;
+    cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;
+    largest = a;
+    if (b &gt; largest)
+        largest = b;
+    if (c &gt; largest)
+        largest = c;
+    cout &lt;&lt; &quot;Largest number is &quot; &lt;&lt; largest &lt;&lt; endl;
+    return 0;
+}</code></pre></div><p class="sol-note">Output with the sample input typed in:</p><pre class="sol-out">Enter three numbers: 12 45 30
+Largest number is 45</pre><div class="sol-anim" data-trace="lab04_t3" data-dir="pf"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>Each branch tests one number against the other two with <code>&amp;&amp;</code>, the same idea as Example 5.5 with three values.</p></div></details>
+</section>
+<section id="task-16" class="task">
+  <h2>Task 16: From the earlier manual: even or odd</h2>
+  <div class="stmt"><p>Write a program that inputs a number and finds whether it is even or odd.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab04_t4" data-name="pf_lab04_program4.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int n;
+    cout &lt;&lt; &quot;Enter a number: &quot;;
+    cin &gt;&gt; n;
+    if (n % 2 == 0)
+        cout &lt;&lt; n &lt;&lt; &quot; is even&quot; &lt;&lt; endl;
+    else
+        cout &lt;&lt; n &lt;&lt; &quot; is odd&quot; &lt;&lt; endl;
+    return 0;
+}</code></pre></div><p class="sol-note">Output with the sample input typed in:</p><pre class="sol-out">Enter a number: 17
+17 is odd</pre><div class="sol-anim" data-trace="lab04_t4" data-dir="pf"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>A number is even exactly when <code>n % 2 == 0</code>; otherwise it is odd.</p></div></details>
+</section>
+<section id="task-17" class="task">
+  <h2>Task 17: From the earlier manual: grade from marks (another scale)</h2>
+  <div class="stmt"><p>Write a program that inputs the test marks of a student and displays the grade: 90 and above A, 80–89 B, 70–79 C, 60–69 D, below 60 F.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab04_t6" data-name="pf_lab04_program6.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int marks;
+    cout &lt;&lt; &quot;Enter test marks: &quot;;
+    cin &gt;&gt; marks;
+    if (marks &gt;= 90)
+        cout &lt;&lt; &quot;Grade A&quot; &lt;&lt; endl;
+    else if (marks &gt;= 80)
+        cout &lt;&lt; &quot;Grade B&quot; &lt;&lt; endl;
+    else if (marks &gt;= 70)
+        cout &lt;&lt; &quot;Grade C&quot; &lt;&lt; endl;
+    else if (marks &gt;= 60)
+        cout &lt;&lt; &quot;Grade D&quot; &lt;&lt; endl;
+    else
+        cout &lt;&lt; &quot;Grade F&quot; &lt;&lt; endl;
+    return 0;
+}</code></pre></div><p class="sol-note">Output with the sample input typed in:</p><pre class="sol-out">Enter test marks: 84
+Grade B</pre><div class="sol-anim" data-trace="lab04_t6" data-dir="pf"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>The same if-else-if ladder as Flowgorithm Task 2, with the limits 90, 80, 70 and 60.</p></div></details>
+</section>
+<section id="task-18" class="task">
+  <h2>Task 18: From the earlier manual: a small calculator with if-else</h2>
+  <div class="stmt"><p>Write a program that inputs two numbers and a character operator (+, -, *, /) and performs the specified operation on the numbers.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab04_t7" data-name="pf_lab04_program7.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    float a, b;
+    char op;
+    cout &lt;&lt; &quot;Enter first number, operator (+ - * /) and second number: &quot;;
+    cin &gt;&gt; a &gt;&gt; op &gt;&gt; b;
+    if (op == &#x27;+&#x27;)
+        cout &lt;&lt; a &lt;&lt; &quot; + &quot; &lt;&lt; b &lt;&lt; &quot; = &quot; &lt;&lt; a + b &lt;&lt; endl;
+    else if (op == &#x27;-&#x27;)
+        cout &lt;&lt; a &lt;&lt; &quot; - &quot; &lt;&lt; b &lt;&lt; &quot; = &quot; &lt;&lt; a - b &lt;&lt; endl;
+    else if (op == &#x27;*&#x27;)
+        cout &lt;&lt; a &lt;&lt; &quot; * &quot; &lt;&lt; b &lt;&lt; &quot; = &quot; &lt;&lt; a * b &lt;&lt; endl;
+    else if (op == &#x27;/&#x27;)
+    {
+        if (b != 0)
+            cout &lt;&lt; a &lt;&lt; &quot; / &quot; &lt;&lt; b &lt;&lt; &quot; = &quot; &lt;&lt; a / b &lt;&lt; endl;
+        else
+            cout &lt;&lt; &quot;Division by zero is not allowed&quot; &lt;&lt; endl;
+    }
+    else
+        cout &lt;&lt; &quot;Invalid operator&quot; &lt;&lt; endl;
+    return 0;
+}</code></pre></div><p class="sol-note">Output with the sample input typed in:</p><pre class="sol-out">Enter first number, operator (+ - * /) and second number: 12 * 4
+12 * 4 = 48</pre><div class="sol-anim" data-trace="lab04_t7" data-dir="pf"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>The operator character picks one branch of the ladder; dividing checks for a zero divisor first.</p></div></details>
+</section>
+<section id="task-19" class="task">
+  <h2>Task 19: From the earlier manual: are three numbers equal?</h2>
+  <div class="stmt"><p>Write a program that inputs three numbers and checks whether they are equal or not.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab04_t9" data-name="pf_lab04_program9.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int a, b, c;
+    cout &lt;&lt; &quot;Enter three numbers: &quot;;
+    cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;
+    if (a == b &amp;&amp; b == c)
+        cout &lt;&lt; &quot;All three numbers are equal&quot; &lt;&lt; endl;
+    else
+        cout &lt;&lt; &quot;The numbers are not equal&quot; &lt;&lt; endl;
+    return 0;
+}</code></pre></div><p class="sol-note">Output with the sample input typed in:</p><pre class="sol-out">Enter three numbers: 5 5 5
+All three numbers are equal</pre><div class="sol-anim" data-trace="lab04_t9" data-dir="pf"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>Three numbers are all equal when <code>a == b &amp;&amp; b == c</code>; the home task below goes further and says which ones are equal.</p></div></details>
+</section>
+<section id="task-20" class="task">
+  <h2>Task 20: From the earlier manual: name of the day with switch</h2>
+  <div class="stmt"><p>Write a program that inputs the number of a day of the week and displays the name of the day. For example, if the user enters 1 it displays Monday, and so on (using a switch statement).</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab05_t1" data-name="pf_lab05_program1.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int day;
+    cout &lt;&lt; &quot;Enter day number (1-7): &quot;;
+    cin &gt;&gt; day;
+    switch (day)
+    {
+        case 1: cout &lt;&lt; &quot;Monday&quot; &lt;&lt; endl; break;
+        case 2: cout &lt;&lt; &quot;Tuesday&quot; &lt;&lt; endl; break;
+        case 3: cout &lt;&lt; &quot;Wednesday&quot; &lt;&lt; endl; break;
+        case 4: cout &lt;&lt; &quot;Thursday&quot; &lt;&lt; endl; break;
+        case 5: cout &lt;&lt; &quot;Friday&quot; &lt;&lt; endl; break;
+        case 6: cout &lt;&lt; &quot;Saturday&quot; &lt;&lt; endl; break;
+        case 7: cout &lt;&lt; &quot;Sunday&quot; &lt;&lt; endl; break;
+        default: cout &lt;&lt; &quot;Invalid day number&quot; &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre></div><p class="sol-note">Output with the sample input typed in:</p><pre class="sol-out">Enter day number (1-7): 5
+Friday</pre><div class="sol-anim" data-trace="lab05_t1" data-dir="pf"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>Each case constant 1 to 7 maps to one day name, and <code>default</code> catches any other number.</p></div></details>
+</section>
+<section id="task-21" class="task">
+  <h2>Task 21: From the earlier manual: calculator with switch</h2>
+  <div class="stmt"><p>Write a program that inputs two numbers and a character operator (+, -, /, *) and performs the specified operation on the numbers (using a switch statement).</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab05_t3" data-name="pf_lab05_program3.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    float a, b;
+    char op;
+    cout &lt;&lt; &quot;Enter first number, operator (+ - * /) and second number: &quot;;
+    cin &gt;&gt; a &gt;&gt; op &gt;&gt; b;
+    switch (op)
+    {
+        case &#x27;+&#x27;: cout &lt;&lt; &quot;Result = &quot; &lt;&lt; a + b &lt;&lt; endl; break;
+        case &#x27;-&#x27;: cout &lt;&lt; &quot;Result = &quot; &lt;&lt; a - b &lt;&lt; endl; break;
+        case &#x27;*&#x27;: cout &lt;&lt; &quot;Result = &quot; &lt;&lt; a * b &lt;&lt; endl; break;
+        case &#x27;/&#x27;:
+            if (b != 0) cout &lt;&lt; &quot;Result = &quot; &lt;&lt; a / b &lt;&lt; endl;
+            else cout &lt;&lt; &quot;Division by zero is not allowed&quot; &lt;&lt; endl;
+            break;
+        default: cout &lt;&lt; &quot;Invalid operator&quot; &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre></div><p class="sol-note">Output with the sample input typed in:</p><pre class="sol-out">Enter first number, operator (+ - * /) and second number: 15 / 4
+Result = 3.75</pre><div class="sol-anim" data-trace="lab05_t3" data-dir="pf"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>The operator character is the switch expression; each case does one operation and ends with <code>break</code>.</p></div></details>
+</section>
+<section id="task-22" class="task">
+  <h2>Task 22: From the earlier manual: divisible by 3 with the conditional operator</h2>
+  <div class="stmt"><p>Write a program that inputs a number and displays whether it is divisible by 3 or not, using the conditional operator.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab05_t4" data-name="pf_lab05_program4.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int n;
+    cout &lt;&lt; &quot;Enter a number: &quot;;
+    cin &gt;&gt; n;
+    cout &lt;&lt; n &lt;&lt; (n % 3 == 0 ? &quot; is divisible by 3&quot; : &quot; is not divisible by 3&quot;) &lt;&lt; endl;
+    return 0;
+}</code></pre></div><p class="sol-note">Output with the sample input typed in:</p><pre class="sol-out">Enter a number: 27
+27 is divisible by 3</pre><div class="sol-anim" data-trace="lab05_t4" data-dir="pf"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p><code>condition ? a : b</code> is a short if-else that gives a value: the message for true or for false.</p></div></details>
+</section>
+<section id="task-23" class="task">
+  <h2>Task 23: From the earlier manual: goto</h2>
+  <div class="stmt"><p>Write a program that displays your name 3 times using a goto statement.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab05_t5" data-name="pf_lab05_program5.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int count = 1;
+start:                       // a label that goto can jump to
+    cout &lt;&lt; &quot;My name is Ali&quot; &lt;&lt; endl;
+    count++;
+    if (count &lt;= 3)
+        goto start;
+    return 0;
+}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">My name is Ali
+My name is Ali
+My name is Ali</pre><div class="sol-anim" data-trace="lab05_t5" data-dir="pf"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p><code>goto</code> jumps to a label; with a counter it repeats the print three times. Loops (Lab 6) do this more clearly, which is why goto is avoided.</p></div></details>
+</section>
+<section id="task-24" class="task">
+  <h2>Task 24: From the earlier manual: a menu of four tools</h2>
+  <div class="stmt"><p>Write a program in C++ using a switch statement with these options: 1 → find the largest of three numbers; 2 → find odd or even; 3 → find the state of water (below 0 ICE, between 0 and 100 WATER, above 100 STEAM); 4 → find the grade of a student (90 and above A, 80 B, 70 C, 60 D).</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab05_t6" data-name="pf_lab05_program6.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int option;
+    cout &lt;&lt; &quot;1. Largest of three numbers\n2. Odd or even\n3. State of water\n4. Grade of student\nEnter option: &quot;;
+    cin &gt;&gt; option;
+    switch (option)
+    {
+        case 1:
+        {
+            int a, b, c;
+            cout &lt;&lt; &quot;Enter three numbers: &quot;;
+            cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;
+            int big = a;
+            if (b &gt; big) big = b;
+            if (c &gt; big) big = c;
+            cout &lt;&lt; &quot;Largest = &quot; &lt;&lt; big &lt;&lt; endl;
+            break;
+        }
+        case 2:
+        {
+            int n;
+            cout &lt;&lt; &quot;Enter a number: &quot;;
+            cin &gt;&gt; n;
+            cout &lt;&lt; (n % 2 == 0 ? &quot;EVEN&quot; : &quot;ODD&quot;) &lt;&lt; endl;
+            break;
+        }
+        case 3:
+        {
+            float t;
+            cout &lt;&lt; &quot;Enter temperature: &quot;;
+            cin &gt;&gt; t;
+            if (t &lt; 0) cout &lt;&lt; &quot;ICE&quot; &lt;&lt; endl;
+            else if (t &lt; 100) cout &lt;&lt; &quot;WATER&quot; &lt;&lt; endl;
+            else cout &lt;&lt; &quot;STEAM&quot; &lt;&lt; endl;
+            break;
+        }
+        case 4:
+        {
+            int marks;
+            cout &lt;&lt; &quot;Enter marks: &quot;;
+            cin &gt;&gt; marks;
+            if (marks &gt;= 90) cout &lt;&lt; &quot;Grade A&quot; &lt;&lt; endl;
+            else if (marks &gt;= 80) cout &lt;&lt; &quot;Grade B&quot; &lt;&lt; endl;
+            else if (marks &gt;= 70) cout &lt;&lt; &quot;Grade C&quot; &lt;&lt; endl;
+            else if (marks &gt;= 60) cout &lt;&lt; &quot;Grade D&quot; &lt;&lt; endl;
+            else cout &lt;&lt; &quot;Fail&quot; &lt;&lt; endl;
+            break;
+        }
+        default:
+            cout &lt;&lt; &quot;Invalid option&quot; &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre></div><p class="sol-note">Output with the sample input typed in:</p><pre class="sol-out">1. Largest of three numbers
+2. Odd or even
+3. State of water
+4. Grade of student
+Enter option: 3
+Enter temperature: 120
+STEAM</pre><div class="sol-anim" data-trace="lab05_t6" data-dir="pf"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>The switch chooses the tool, and each case contains its own if-else logic.</p></div></details>
+</section>
+<section id="home-task" class="task">
+  <h2>Home task</h2>
+  <div class="stmt"><p>1. Ask the user to enter the marks obtained in a course and the total marks of the course. Then display a menu: "Press 1 to calculate percentage. Press 2 to display grade." If the user presses 1 the percentage is displayed, and if 2, the grade for the marks. (Hint: use switch for the menu and else if for the grade.)</p><p>2. Prompt the user to enter 3 values. For any equal values, display which numbers are equal. (For example, for 34, 6, 34 the program displays that the 1st and 3rd values are equal.)</p></div>
+  <details class="sol"><summary>How to approach it</summary><p><b>1.</b> The grade uses the same scale as Flowgorithm Task 2:</p><div class="codeblock" data-name="menu.cpp"><pre><code class="language-cpp">// Home task 1: a menu for percentage or grade
+#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    double obtained, total, percent;
+    int choice;
+    cout &lt;&lt; &quot;Enter the marks obtained: &quot;;
+    cin &gt;&gt; obtained;
+    cout &lt;&lt; &quot;Enter the total marks: &quot;;
+    cin &gt;&gt; total;
+    percent = obtained * 100 / total;
+    cout &lt;&lt; &quot;Press 1 to calculate percentage.&quot; &lt;&lt; endl;
+    cout &lt;&lt; &quot;Press 2 to display grade.&quot; &lt;&lt; endl;
+    cin &gt;&gt; choice;
+    switch (choice)
+    {
+        case 1:
+            cout &lt;&lt; &quot;Percentage = &quot; &lt;&lt; percent &lt;&lt; &quot;%&quot; &lt;&lt; endl;
+            break;
+        case 2:
+            if (percent &gt;= 80)      cout &lt;&lt; &quot;Grade A&quot; &lt;&lt; endl;
+            else if (percent &gt;= 70) cout &lt;&lt; &quot;Grade B&quot; &lt;&lt; endl;
+            else if (percent &gt;= 60) cout &lt;&lt; &quot;Grade C&quot; &lt;&lt; endl;
+            else if (percent &gt;= 50) cout &lt;&lt; &quot;Grade D&quot; &lt;&lt; endl;
+            else                    cout &lt;&lt; &quot;Grade F&quot; &lt;&lt; endl;
+            break;
+        default:
+            cout &lt;&lt; &quot;Invalid choice&quot; &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre></div><p class="sol-note">Run 1, with the input typed in:</p><pre class="sol-out">Enter the marks obtained: 56
+Enter the total marks: 75
+Press 1 to calculate percentage.
+Press 2 to display grade.
+1
+Percentage = 74.6667%</pre><p class="sol-note">Run 2, with the input typed in:</p><pre class="sol-out">Enter the marks obtained: 56
+Enter the total marks: 75
+Press 1 to calculate percentage.
+Press 2 to display grade.
+2
+Grade B</pre><p><b>2.</b> Test "all three equal" first, otherwise the program would report only one pair:</p><div class="codeblock" data-name="equal_values.cpp"><pre><code class="language-cpp">// Home task 2: which of three values are equal
+#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int a, b, c;
+    cout &lt;&lt; &quot;Enter 3 values: &quot;;
+    cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;
+    if (a == b &amp;&amp; b == c)
+        cout &lt;&lt; &quot;All three values are equal&quot; &lt;&lt; endl;
+    else if (a == b)
+        cout &lt;&lt; &quot;The 1st and 2nd values are equal&quot; &lt;&lt; endl;
+    else if (a == c)
+        cout &lt;&lt; &quot;The 1st and 3rd values are equal&quot; &lt;&lt; endl;
+    else if (b == c)
+        cout &lt;&lt; &quot;The 2nd and 3rd values are equal&quot; &lt;&lt; endl;
+    else
+        cout &lt;&lt; &quot;No two values are equal&quot; &lt;&lt; endl;
+    return 0;
+}</code></pre></div><p class="sol-note">Run 1, with the input typed in:</p><pre class="sol-out">Enter 3 values: 34 6 34
+The 1st and 3rd values are equal</pre><p class="sol-note">Run 2, with the input typed in:</p><pre class="sol-out">Enter 3 values: 7 7 7
+All three values are equal</pre><p class="sol-note">Run 3, with the input typed in:</p><pre class="sol-out">Enter 3 values: 1 2 3
+No two values are equal</pre></details>
+</section>
+<section id="viva" class="task">
+  <h2>Viva questions</h2>
+  <div class="stmt"><ol><li>What is a decision or selection control structure in C++?</li><li>What is the syntax of a simple if statement?</li><li>Differentiate between if, if-else, and if-else-if statements.</li><li>What is the purpose of the switch statement?</li><li>Can we use a string in a switch statement in C++?</li><li>What are relational operators? Give examples.</li><li>What is the difference between == and = operators?</li><li>What are logical operators and how are they used in decision-making?</li><li>When would you prefer a switch statement over an if-else ladder?</li><li>What happens if none of the conditions in an if-else-if ladder are true?</li></ol></div>
+  <details class="sol"><summary>Show the answers</summary><ol class="answers"><li><p><b>What is a decision or selection control structure in C++?</b></p><p>A statement that chooses which statements to run based on a condition, so the program does not just run top to bottom. In C++ these are <code>if</code>, <code>if-else</code>, the if-else-if ladder, <code>switch</code> and the conditional operator <code>?:</code>.</p></li><li><p><b>What is the syntax of a simple if statement?</b></p><code>if (condition) statement;</code> or, for several statements, <code>if (condition) { statements }</code>. The statement runs only when the condition is true.</li><li><p><b>Differentiate between if, if-else, and if-else-if statements.</b></p><code>if</code> runs a block or nothing. <code>if-else</code> runs one of two blocks. <code>if-else-if</code> tests several conditions in order and runs the block of the first true one (or the final <code>else</code>), so exactly one of many blocks runs.</li><li><p><b>What is the purpose of the switch statement?</b></p><p>To choose one of many paths by matching an integer or character expression against constant case values. It is clearer than a long if-else ladder for menus and codes.</p></li><li><p><b>Can we use a string in a switch statement in C++?</b></p><p>No. The switch expression must be an integer, character or enumeration type. To choose by a string, use an if-else-if ladder with <code>==</code> on <code>std::string</code>.</p></li><li><p><b>What are relational operators? Give examples.</b></p><p>Operators that compare two values and give true or false: <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>, <code>==</code>, <code>!=</code>. Example: <code>marks &gt;= 50</code>.</p></li><li><p><b>What is the difference between == and = operators?</b></p><code>==</code> compares two values and gives true or false. <code>=</code> assigns the right value to the left variable. Writing <code>if (x = 0)</code> by mistake assigns 0 and the condition is false.</li><li><p><b>What are logical operators and how are they used in decision-making?</b></p><code>&amp;&amp;</code> (and), <code>||</code> (or) and <code>!</code> (not) join or reverse conditions, for example <code>if (age &gt;= 18 &amp;&amp; age &lt;= 60)</code>. They are short-circuit: the right side is not evaluated when the left side already decides the answer.</li><li><p><b>When would you prefer a switch statement over an if-else ladder?</b></p><p>When one variable is compared with several fixed values, such as menu choices or grade letters. For ranges, several variables or non-integer types, use if-else.</p></li><li><p><b>What happens if none of the conditions in an if-else-if ladder are true?</b></p><p>The final <code>else</code> block runs if there is one; if there is no final <code>else</code>, nothing in the ladder runs and the program continues after it.</p></li></ol></details>
+</section>
+
+<nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-04-arithmetic-math-functions.html"><small>Previous: Lab 04</small>Arithmetic operators, expressions and math functions</a><a class="next" href="lab-06-loops.html"><small>Next: Lab 06</small>Loops: for, while and do-while</a></nav>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© Muhammad Amjad Raza</span>
+    <span><a href="../labs/">Information Security Labs</a> and <a href="../oop/">Object Oriented Programming Labs</a> are free to use for learning and teaching.</span>
+  </div>
+</footer>
+
+<script src="../assets/vendor/prism.js"></script>
+<script src="../assets/vendor/prism-cpp.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/steps.js"></script>
+<script src="../assets/js/fx.js"></script>
+<script src="../assets/js/walk/trace.js"></script>
+<script src="../assets/js/walk/pfkit.js"></script>
+<script src="../assets/js/walk/pf04.js"></script>
+<script src="../assets/js/walk/oopsol.js"></script>
+</body>
+</html>

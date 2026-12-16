@@ -1,0 +1,1 @@
+{"play": "SELECT AVG(Marks) AS average_marks FROM Enrollments;", "setup": "", "stmts": []}

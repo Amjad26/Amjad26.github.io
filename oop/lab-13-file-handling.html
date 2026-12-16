@@ -3,28 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OOP Lab 13: File Handling in C++ | Object Oriented Programming Lab Manual</title>
-<meta name="description" content="Create, read and write text files, and move the file pointers with seekg, seekp and tellg. Lab 13 of the Object Oriented Programming lab manual: 5 C++ tasks with tested solutions and output, and a step-by-step walkthrough.">
+<title>OOP Lab 13: File Handling: Text Files, Binary Files and Random Access | Object Oriented Programming Lab Manual (CS02203)</title>
+<meta name="description" content="Keep data after the program ends: write, read and append text files with ofstream and ifstream, store objects in binary files, and jump to any record with seekg and seekp. Lab 13 of the Object Oriented Programming Lab Manual (CS02203): 10 tasks with tested solutions, line-by-line replays and the viva questions answered.">
 <meta name="theme-color" content="#15202c">
-<meta name="keywords" content="File Handling in C++, File Handling C++ lab tasks, Object Oriented Programming lab manual, OOP lab manual, OOP lab tasks with solutions, C++ lab tasks with solutions, object oriented programming in C++, OOP Lab 13, ofstream, ifstream, seekg · tellg">
+<meta name="keywords" content="File Handling: Text Files, Binary Files and Random Access, File Handling: Text Files, Binary Files and Random Access lab, Object Oriented Programming Lab Manual (CS02203), Object Oriented Programming lab tasks with solutions, Object Oriented Programming Lab 13, object oriented programming lab manual, file handling c++ lab, ifstream ofstream example c++, binary file read write objects c++, seekg seekp tellg tellp c++ example, c++ file crud menu program, append to file c++ ios::app">
 <meta name="author" content="Muhammad Amjad Raza">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://amjad26.github.io/oop/lab-13-file-handling.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Amjad Raza">
-<meta property="og:title" content="OOP Lab 13: File Handling in C++ | Object Oriented Programming Lab Manual">
-<meta property="og:description" content="Create, read and write text files, and move the file pointers with seekg, seekp and tellg. Lab 13 of the Object Oriented Programming lab manual: 5 C++ tasks with tested solutions and output, and a step-by-step walkthrough.">
+<meta property="og:title" content="OOP Lab 13: File Handling: Text Files, Binary Files and Random Access | Object Oriented Programming Lab Manual (CS02203)">
+<meta property="og:description" content="Keep data after the program ends: write, read and append text files with ofstream and ifstream, store objects in binary files, and jump to any record with seekg and seekp. Lab 13 of the Object Oriented Programming Lab Manual (CS02203): 10 tasks with tested solutions, line-by-line replays and the viva questions answered.">
 <meta property="og:url" content="https://amjad26.github.io/oop/lab-13-file-handling.html">
 <meta property="og:image" content="https://amjad26.github.io/assets/img/amjad-raza.jpg">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "OOP Lab 13: File Handling in C++ | Object Oriented Programming Lab Manual", "description": "Create, read and write text files, and move the file pointers with seekg, seekp and tellg. Lab 13 of the Object Oriented Programming lab manual: 5 C++ tasks with tested solutions and output, and a step-by-step walkthrough.", "url": "https://amjad26.github.io/oop/lab-13-file-handling.html", "learningResourceType": "Lab manual", "educationalLevel": "Undergraduate", "inLanguage": "en", "programmingLanguage": "C++", "author": {"@type": "Person", "name": "Muhammad Amjad Raza", "url": "https://amjad26.github.io/", "jobTitle": "Lecturer in Computer Science"}, "isPartOf": {"@type": "Course", "name": "Object Oriented Programming Lab", "url": "https://amjad26.github.io/oop/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "OOP Lab 13: File Handling: Text Files, Binary Files and Random Access | Object Oriented Programming Lab Manual (CS02203)", "description": "Keep data after the program ends: write, read and append text files with ofstream and ifstream, store objects in binary files, and jump to any record with seekg and seekp. Lab 13 of the Object Oriented Programming Lab Manual (CS02203): 10 tasks with tested solutions, line-by-line replays and the viva questions answered.", "url": "https://amjad26.github.io/oop/lab-13-file-handling.html", "learningResourceType": "Lab manual", "educationalLevel": "Undergraduate", "inLanguage": "en", "author": {"@type": "Person", "name": "Muhammad Amjad Raza", "url": "https://amjad26.github.io/", "jobTitle": "Lecturer in Computer Science"}, "isPartOf": {"@type": "Course", "name": "Object Oriented Programming Lab", "url": "https://amjad26.github.io/oop/"}}</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
+<link rel="stylesheet" href="../assets/css/codelab.css">
+<link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
 </head>
+
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
@@ -36,42 +39,294 @@
       <a href="../#collab">Teaching</a>
       <a href="../#contact">Contact</a>
     </nav>
-    <div class="labsmenu "><button type="button" class="lm-btn" aria-expanded="false" aria-haspopup="true"><svg class="lm-grid" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" opacity=".55"/></svg>Labs<svg class="lm-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="lm-panel" role="menu"><div class="lm-head"><span class="lm-title">Lab manuals</span><span class="lm-count">11 subjects · 165 labs</span></div><div class="lm-grid2"><a class="lm-item" role="menuitem" href="../we/" title="Web Engineering Labs: HTML, CSS, responsive design, JavaScript, React, Firebase, Node.js and Express, with code you can edit and run in the page."><span class="lm-ic" style="--c1:#d9480f;--c2:#7048e8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8h20M9 12l-2.5 2.5L9 17M15 12l2.5 2.5L15 17"/></svg></span><span class="lm-txt"><b>Web Engineering</b><small>16 labs<span class="lm-sub"> · HTML to React and Node</span></small></span></a><a class="lm-item" role="menuitem" href="../cn/" title="Computer Networks Labs: cables, VLANs, spanning tree, static routes, RIP, OSPF, EIGRP, frame relay, ACLs and NAT, each with a network you can edit and watch."><span class="lm-ic" style="--c1:#0e8a7c;--c2:#1f86c8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-3h14v3"/></svg></span><span class="lm-txt"><b>Computer Networks</b><small>14 labs<span class="lm-sub"> · Packet Tracer</span></small></span></a><a class="lm-item" role="menuitem" href="../sna/" title="Systems and Network Administration Labs: Red Hat Linux servers: RPM, GRUB, Samba, DHCP, DNS, NFS, a Squid proxy, mail, FTP, Apache, users and sudo, checked on a real server."><span class="lm-ic" style="--c1:#1d5f8f;--c2:#2bb3a0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg></span><span class="lm-txt"><b>Network Administration</b><small>16 labs<span class="lm-sub"> · Red Hat Linux</span></small></span></a><a class="lm-item" role="menuitem" href="../coal/" title="Computer Organization & Assembly Language Labs: 8086 and 8051 assembly: DEBUG, INT 21h programs, loops and the stack, the 8086 trainer kit, 7-segment and dot-matrix displays, and 8051 ports."><span class="lm-ic" style="--c1:#5b3fa8;--c2:#d0743c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/><path d="M9.5 10h5v4h-5z"/></svg></span><span class="lm-txt"><b>Assembly Language</b><small>15 labs<span class="lm-sub"> · 8086 and 8051</span></small></span></a><a class="lm-item" role="menuitem" href="../os/" title="Operating Systems Labs: Linux shell, system calls, CPU scheduling, fork, pipes, threads, semaphores and kernel modules, with real Ubuntu output."><span class="lm-ic" style="--c1:#3d4a5c;--c2:#4f9d6f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="m7 9 2.5 2L7 13M12 13h4M9 20h6M12 16.5V20"/></svg></span><span class="lm-txt"><b>Operating Systems</b><small>15 labs<span class="lm-sub"> · C and Bash</span></small></span></a><a class="lm-item" role="menuitem" href="../dba/" title="Database Administration Labs: Oracle and SQL*Plus: relational algebra, normalization, ER diagrams, scripts, reports, subqueries and the data dictionary."><span class="lm-ic" style="--c1:#b4442f;--c2:#d98a2b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5"/><path d="m15 15 2.5 2.5L15 20M19 20h2"/></svg></span><span class="lm-txt"><b>Database Administration</b><small>19 labs<span class="lm-sub"> · Oracle SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dbs/" title="Database Systems Labs: SQL Server: tables, queries, joins, views, triggers, procedures, backup and recovery, with a SQL playground."><span class="lm-ic" style="--c1:#0d8f6f;--c2:#2f9bd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></svg></span><span class="lm-txt"><b>Database Systems</b><small>16 labs<span class="lm-sub"> · T-SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dsa/" title="Data Structures and Algorithms Labs: Sorting, linked lists, stacks, queues, trees and graphs in Java, C++ and Python, animated step by step."><span class="lm-ic" style="--c1:#2f6fd6;--c2:#7b5cd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="13" width="3.5" height="7" rx="1"/><rect x="10.25" y="8" width="3.5" height="12" rx="1"/><rect x="16.5" y="4" width="3.5" height="16" rx="1"/></svg></span><span class="lm-txt"><b>Data Structures & Algorithms</b><small>16 labs<span class="lm-sub"> · Java, C++, Python</span></small></span></a><a class="lm-item" role="menuitem" href="../pf/" title="Programming Fundamentals Labs: Your first C++ programs: variables, if-else, switch, loops, arrays, functions, files and pointers."><span class="lm-ic" style="--c1:#d97a1e;--c2:#e0b13c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m15 15 3 3-3 3"/></svg></span><span class="lm-txt"><b>Programming Fundamentals</b><small>11 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../oop/" title="Object Oriented Programming Labs: Classes, inheritance, polymorphism, templates and files, traced line by line." aria-current="page"><span class="lm-ic" style="--c1:#0e8a7c;--c2:#3b82c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7 3.5 12 8 17M16 7l4.5 5-4.5 5M13.5 5l-3 14"/></svg></span><span class="lm-txt"><b>Object Oriented Programming</b><small>13 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../labs/" title="Information Security Labs: Ciphers, DES, RSA, Diffie–Hellman, Wireshark, firewalls and media encryption."><span class="lm-ic" style="--c1:#6a4cc2;--c2:#c2559a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="lm-txt"><b>Information Security</b><small>14 labs<span class="lm-sub"> · Python</span></small></span></a></div><p class="lm-more"><span aria-hidden="true">✦</span> More subjects on the way</p></div></div>
+    <div class="labsmenu "><button type="button" class="lm-btn" aria-expanded="false" aria-haspopup="true"><svg class="lm-grid" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" opacity=".55"/></svg>Labs<svg class="lm-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="lm-panel" role="menu"><div class="lm-head"><span class="lm-title">Lab manuals</span><span class="lm-count">18 subjects · 297 labs</span></div><div class="lm-grid2"><a class="lm-item" role="menuitem" href="../ai/" title="Artificial Intelligence Labs: Python, search, games, genetic algorithms, machine learning, neural networks, NLP, vision, LLM apps and RAG"><span class="lm-ic" style="--c1:#7c3aed;--c2:#06b6d4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2L19 19M5 19l2.8-2.8M16.2 7.8L19 5"/></svg></span><span class="lm-txt"><b>Artificial Intelligence</b><small>16 labs<span class="lm-sub"> · search, ML, LLMs, RAG</span></small></span></a><a class="lm-item" role="menuitem" href="../adbms/" title="Advanced Database Management Systems Labs: MongoDB data models, transactions, aggregation, indexing, security, replication and NoSQL"><span class="lm-ic" style="--c1:#13aa52;--c2:#0b6e4f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c3 3.5 4.5 7 4.5 10.5S15 19 12 22c-3-3-4.5-6-4.5-9.5S9 5.5 12 2z"/><path d="M12 2v20"/></svg></span><span class="lm-txt"><b>Advanced Databases</b><small>16 labs<span class="lm-sub"> · MongoDB, NoSQL, tuning</span></small></span></a><a class="lm-item" role="menuitem" href="../mad/" title="Mobile Application Development Labs: Flutter and Dart widgets, layouts, gestures, state, animation, platform code, REST APIs, SQLite, testing and deployment"><span class="lm-ic" style="--c1:#13b9fd;--c2:#02569b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 18.5h3"/><path d="M9 7l3-2 3 2v4l-3 2-3-2z"/></svg></span><span class="lm-txt"><b>Mobile App Development</b><small>15 labs<span class="lm-sub"> · Flutter, Dart, Android, iOS</span></small></span></a><a class="lm-item" role="menuitem" href="../hci/" title="Human Computer Interaction Labs: usability metrics, SUS, Nielsen's heuristics, sensors and user-centred design"><span class="lm-ic" style="--c1:#f76707;--c2:#d6336c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M9 10l2 2 4-4"/></svg></span><span class="lm-txt"><b>Human Computer Interaction</b><small>12 labs<span class="lm-sub"> · usability, heuristics, UCD</span></small></span></a><a class="lm-item" role="menuitem" href="../dld/" title="Digital Logic Design Labs: gates, code converters, adders, decoders, multiplexers, latches and flip-flops with live circuits"><span class="lm-ic" style="--c1:#0f9d8a;--c2:#2a6fdb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h6a6 6 0 0 1 0 12H5z"/><path d="M1 9h4M1 15h4M17 12h6"/></svg></span><span class="lm-txt"><b>Digital Logic Design</b><small>15 labs<span class="lm-sub"> · gates to flip-flops</span></small></span></a><a class="lm-item" role="menuitem" href="../aict/" title="Applications of ICT Labs: Word, Excel and PowerPoint, AI chatbots and prompts, pseudo-code, Flowgorithm and first C++ programs"><span class="lm-ic" style="--c1:#2563eb;--c2:#f59e0b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M9 9v9M7 21h10"/></svg></span><span class="lm-txt"><b>Applications of ICT</b><small>16 labs<span class="lm-sub"> · Office, AI, flowcharts, C++</span></small></span></a><a class="lm-item" role="menuitem" href="../physics/" title="Applied Physics Labs: Kirchhoff's laws, diodes, transistors, logic gates, the CRO, vernier and screw gauge, ticker tape and pendulums"><span class="lm-ic" style="--c1:#e8590c;--c2:#1c7ed6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16"/><path d="M12 3l4.5 12"/><circle cx="17" cy="17.5" r="3"/><path d="M12 3v14" stroke-dasharray="2 2"/></svg></span><span class="lm-txt"><b>Applied Physics</b><small>15 labs<span class="lm-sub"> · circuits, electronics, mechanics</span></small></span></a><a class="lm-item" role="menuitem" href="../we/" title="Web Engineering Labs: HTML, CSS, responsive design, JavaScript, React, Firebase, Node.js and Express, with code you can edit and run in the page."><span class="lm-ic" style="--c1:#d9480f;--c2:#7048e8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8h20M9 12l-2.5 2.5L9 17M15 12l2.5 2.5L15 17"/></svg></span><span class="lm-txt"><b>Web Engineering</b><small>16 labs<span class="lm-sub"> · HTML to React and Node</span></small></span></a><a class="lm-item" role="menuitem" href="../cn/" title="Computer Networks Labs: cables, VLANs, spanning tree, static routes, RIP, OSPF, EIGRP, frame relay, ACLs and NAT, each with a network you can edit and watch."><span class="lm-ic" style="--c1:#0e8a7c;--c2:#1f86c8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-3h14v3"/></svg></span><span class="lm-txt"><b>Computer Networks</b><small>14 labs<span class="lm-sub"> · Packet Tracer</span></small></span></a><a class="lm-item" role="menuitem" href="../sna/" title="Systems and Network Administration Labs: Red Hat Linux servers: RPM, GRUB, Samba, DHCP, DNS, NFS, a Squid proxy, mail, FTP, Apache, users and sudo, checked on a real server."><span class="lm-ic" style="--c1:#1d5f8f;--c2:#2bb3a0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg></span><span class="lm-txt"><b>Network Administration</b><small>16 labs<span class="lm-sub"> · Red Hat Linux</span></small></span></a><a class="lm-item" role="menuitem" href="../coal/" title="Computer Organization & Assembly Language Labs: 8086 programming in EMU8086, from registers and flags to strings, procedures, INT 10h and INT 16h, with an 8086 simulator in the page"><span class="lm-ic" style="--c1:#5b3fa8;--c2:#d0743c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/><path d="M9.5 10h5v4h-5z"/></svg></span><span class="lm-txt"><b>Assembly Language</b><small>27 labs<span class="lm-sub"> · 8086 with EMU8086</span></small></span></a><a class="lm-item" role="menuitem" href="../os/" title="Operating Systems Labs: Linux commands, gcc and gdb, fork and exec, links and file I/O, pipes, signals, threads, semaphores, sockets and message queues, with real Ubuntu output."><span class="lm-ic" style="--c1:#3d4a5c;--c2:#4f9d6f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="m7 9 2.5 2L7 13M12 13h4M9 20h6M12 16.5V20"/></svg></span><span class="lm-txt"><b>Operating Systems</b><small>17 labs<span class="lm-sub"> · C and Bash</span></small></span></a><a class="lm-item" role="menuitem" href="../dba/" title="Database Administration Labs: Oracle and SQL*Plus: relational algebra, normalization, ER diagrams, scripts, reports, subqueries and the data dictionary."><span class="lm-ic" style="--c1:#b4442f;--c2:#d98a2b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5"/><path d="m15 15 2.5 2.5L15 20M19 20h2"/></svg></span><span class="lm-txt"><b>Database Administration</b><small>19 labs<span class="lm-sub"> · Oracle SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dbs/" title="Database Systems Labs: SQL Server: tables, keys, queries, grouping, ER diagrams, joins, the semester project and MongoDB, with a SQL playground and a MongoDB shell."><span class="lm-ic" style="--c1:#0d8f6f;--c2:#2f9bd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></svg></span><span class="lm-txt"><b>Database Systems</b><small>23 labs<span class="lm-sub"> · T-SQL and MongoDB</span></small></span></a><a class="lm-item" role="menuitem" href="../dsa/" title="Data Structures and Algorithms Labs: Sorting, linked lists, stacks, queues, trees and graphs in Java, C++ and Python, animated step by step."><span class="lm-ic" style="--c1:#2f6fd6;--c2:#7b5cd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="13" width="3.5" height="7" rx="1"/><rect x="10.25" y="8" width="3.5" height="12" rx="1"/><rect x="16.5" y="4" width="3.5" height="16" rx="1"/></svg></span><span class="lm-txt"><b>Data Structures & Algorithms</b><small>16 labs<span class="lm-sub"> · Java, C++, Python</span></small></span></a><a class="lm-item" role="menuitem" href="../pf/" title="Programming Fundamentals Labs: your first C++ programs: Dev C++, cout and cin, if-else, switch, loops, functions, arrays, pointers, strings, structures and files."><span class="lm-ic" style="--c1:#d97a1e;--c2:#e0b13c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m15 15 3 3-3 3"/></svg></span><span class="lm-txt"><b>Programming Fundamentals</b><small>15 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../oop/" title="Object Oriented Programming Labs: classes, inheritance, polymorphism, templates, exceptions, files and the STL in C++, traced line by line." aria-current="page"><span class="lm-ic" style="--c1:#0e8a7c;--c2:#3b82c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7 3.5 12 8 17M16 7l4.5 5-4.5 5M13.5 5l-3 14"/></svg></span><span class="lm-txt"><b>Object Oriented Programming</b><small>15 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../labs/" title="Information Security Labs: Ciphers, DES, RSA, Diffie–Hellman, Wireshark, firewalls and media encryption."><span class="lm-ic" style="--c1:#6a4cc2;--c2:#c2559a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="lm-txt"><b>Information Security</b><small>14 labs<span class="lm-sub"> · Python</span></small></span></a></div><p class="lm-more"><span aria-hidden="true">✦</span> More subjects on the way</p></div></div>
     <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Switch theme">
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
     </button>
   </div>
 </header>
+
 <main id="main">
 <div class="lab-head">
   <div class="wrap">
-    <span class="eyebrow"><a href="./">Object oriented programming</a> · Interactive lab · Robust programs · Lab 13</span>
-    <h1>File Handling</h1>
-    <p class="summary">Create, read and write text files, and move the file pointers with seekg, seekp and tellg.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (5)</a></nav>
+    <span class="eyebrow"><a href="./">Object Oriented Programming Labs</a> · Exceptions, files and the STL · Lab 13</span>
+    <h1>File Handling: Text Files, Binary Files and Random Access</h1>
+    <p class="summary">Keep data after the program ends: write, read and append text files with ofstream and ifstream, store objects in binary files, and jump to any record with seekg and seekp.</p>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (10)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
 <li><a href="#overview">What this lab covers</a></li>
-<li><a href="#task-1">Task 1</a></li>
-<li><a href="#task-2">Task 2</a></li>
-<li><a href="#task-3">Task 3</a></li>
-<li><a href="#task-4">Task 4</a></li>
-<li><a href="#task-5">Task 5</a></li>
+<li><a href="#ideas">The ideas</a></li>
+<li><a href="#task-1">Writing data to a file</a></li>
+<li><a href="#task-2">Reading data from a file</a></li>
+<li><a href="#task-3">Appending data to a file</a></li>
+<li><a href="#task-4">File handling with a class and objects</a></li>
+<li><a href="#task-5">Binary file handling: storing objects</a></li>
+<li><a href="#task-6">Counting lines and words with stringstream</a></li>
+<li><a href="#task-7">Reading the second half with seekg</a></li>
+<li><a href="#task-8">Inserting a name with seekp</a></li>
+<li><a href="#task-9">Showing a diary in reverse</a></li>
+<li><a href="#task-10">Splitting a novel into two files</a></li>
+<li><a href="#home-task">Home task</a></li>
+<li><a href="#viva">Viva questions</a></li>
   </ol></nav>
   <div class="lab-main oop-main">
 <section id="overview">
   <h2>What this lab covers</h2>
-  <p><code>ofstream</code> writes files, <code>ifstream</code> reads them and <code>fstream</code> does both. Always check that a file opened before using it.</p><p>Every open file has a position. <code>seekg</code> moves the read position, <code>seekp</code> moves the write position, and <code>tellg</code> tells you where you are. Seeking to the end and calling <code>tellg</code> gives the file size.</p>
-  <div class="chips" style="margin-top:1rem"><span>ofstream</span><span>ifstream</span><span>seekg · tellg</span></div>
-  <p class="sol-note" style="margin-top:1.25rem">Each task shows the exercise from the lab sheet. Try it yourself first, then open <b>Show the solution</b> for a tested C++ program and its output. Every solution was compiled with g++ (C++17) and run with the sample input shown.</p>
+  <p>Variables disappear when a program ends. To keep data, a program writes it to a <b>file</b>. C++ treats a file as a stream, just like <code>cout</code> and <code>cin</code>: <code>ofstream</code> writes, <code>ifstream</code> reads and <code>fstream</code> does both, all from <code>&lt;fstream&gt;</code>. The same <code>&lt;&lt;</code>, <code>&gt;&gt;</code> and <code>getline</code> you already know work on files. This lab moves from text files to binary files of objects and to random access, where the program jumps straight to a record instead of reading from the start.</p><p><b>Aim of the lab:</b> Use C++ file streams to store and retrieve data in text and binary files, including objects of classes, and to update records with random access.</p><p><b>You need:</b> A C++ compiler (g++ in C++17 mode was used here). The programs create their files in the folder they are run from.</p>
+  <div class="chips" style="margin-top:1rem"><span>ofstream / ifstream</span><span>ios::app</span><span>Binary I/O</span><span>seekg / seekp</span><span>CRUD with files</span></div>
+  <p class="sol-note" style="margin-top:1.25rem">Every C++ program on this page was compiled with g++ (C++17) and run on this site; the output shown is the real output, with the sample input shown where it was typed. Compiler errors shown on purpose are real g++ messages.</p>
+</section>
+<section id="ideas">
+  <h2>The ideas</h2>
+<div class="we-concept"><h3>Opening files and modes</h3><p>A stream is connected to a file when it is created or with <code>open()</code>. The mode says how: <code>ios::in</code> to read, <code>ios::out</code> to write (an existing file is emptied), <code>ios::app</code> to add at the end, <code>ios::binary</code> for raw bytes, <code>ios::trunc</code> to empty the file and <code>ios::ate</code> to start at the end. Modes combine with <code>|</code>. Always test the stream, as in <code>if (!in)</code>, because opening can fail. The file is closed by <code>close()</code> or automatically when the stream object is destroyed.</p><div class="codeblock" data-name="modes.cpp"><pre><code class="language-cpp">ofstream out(&quot;log.txt&quot;, ios::app);                   // add to the end
+ifstream in(&quot;data.txt&quot;);                              // read
+fstream f(&quot;books.dat&quot;, ios::in | ios::out | ios::binary); // read and write bytes
+if (!in) cout &lt;&lt; &quot;data.txt could not be opened\n&quot;;</code></pre></div></div>
+<div class="we-concept"><h3>Text files versus binary files</h3><p>In a text file numbers are stored as characters: <code>out &lt;&lt; 2400</code> writes the four characters 2, 4, 0, 0, and the file can be read in any editor. In a binary file, <code>write()</code> copies the bytes of a variable or object exactly as they are in memory, and <code>read()</code> copies them back. Binary files are compact and every record of a type has the same size, but they cannot be read by people and depend on the machine and compiler.</p></div>
+<div class="we-concept"><h3>Writing objects in binary form</h3><p><code>out.write((char*)&amp;obj, sizeof(obj))</code> writes the object's bytes. This only works for objects whose data is stored inside the object itself: numbers and fixed <code>char</code> arrays. A <code>std::string</code> member, a pointer or a class with virtual functions holds addresses, and an address written to a file means nothing when the file is read later. That is why the binary examples use <code>char name[30]</code> rather than <code>string</code>. Lab 14 shows how to save such objects member by member.</p></div>
+<div class="we-concept"><h3>File positions: seekg, seekp, tellg, tellp</h3><p>Every stream has a read position (<b>g</b> for get) and a write position (<b>p</b> for put). <code>tellg()</code> and <code>tellp()</code> report them as byte offsets; <code>seekg(n)</code> and <code>seekp(n)</code> move them, optionally from <code>ios::beg</code>, <code>ios::cur</code> or <code>ios::end</code>. With fixed-size records, record <code>i</code> starts at byte <code>i * sizeof(Record)</code>, so the program can read or overwrite it directly. That is <b>random access</b>.</p></div>
 </section>
 <section id="task-1" class="task">
-  <h2>Task 1</h2>
-  <div class="stmt"><p>Write a C++ program to create a text file named sample.txt, write predefined content into it, and then read the file to count the total number of lines and words. Use a stringstream to extract words from each line and increment the word count. Implement proper error handling to ensure the file is created and opened successfully. Finally, display the number of lines and words on the screen.</p><p class="sol-note">Sample output on the lab sheet:</p><pre class="sol-out sheet">File &#x27;sample.txt&#x27; created and content added successfully.
+  <h2>Task 1: Writing data to a file</h2>
+  <div class="stmt"><p>Write a program that asks the user for details of students (name and roll number) and writes them to a text file named <code>students.txt</code>, each student on a new line.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="n13_t1.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    ofstream out(&quot;students.txt&quot;);          // creates the file (or empties an old one)
+    if (!out) {
+        cout &lt;&lt; &quot;Could not open students.txt&quot; &lt;&lt; endl;
+        return 1;
+    }
+    int n;
+    cout &lt;&lt; &quot;How many students? &quot;;
+    cin &gt;&gt; n;
+    for (int i = 1; i &lt;= n; i++) {
+        string name;
+        int roll;
+        cout &lt;&lt; &quot;Name of student &quot; &lt;&lt; i &lt;&lt; &quot;: &quot;;
+        cin.ignore();                      // drop the newline left by the previous &gt;&gt;
+        getline(cin, name);
+        cout &lt;&lt; &quot;Roll number: &quot;;
+        cin &gt;&gt; roll;
+        out &lt;&lt; roll &lt;&lt; &quot; &quot; &lt;&lt; name &lt;&lt; &quot;\n&quot;;   // one student per line
+    }
+    out.close();
+    cout &lt;&lt; n &lt;&lt; &quot; records written to students.txt&quot; &lt;&lt; endl;
+    return 0;
+}</code></pre></div><p class="sol-note">Output with the sample input typed in:</p><pre class="sol-out">How many students? 3
+Name of student 1: Ayesha Noor
+Roll number: 101
+Name of student 2: Talha Ahmed
+Roll number: 102
+Name of student 3: Zoya Rizvi
+Roll number: 103
+3 records written to students.txt</pre><p class="sol-note">Contents of students.txt after the run:</p><pre class="sol-out">101 Ayesha Noor
+102 Talha Ahmed
+103 Zoya Rizvi</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>Creating an <code>ofstream</code> with a file name opens the file for writing, creating it if needed and emptying it if it exists. <code>out &lt;&lt;</code> works exactly like <code>cout &lt;&lt;</code>, and <code>"\n"</code> ends each record's line. <code>cin.ignore()</code> skips the newline left after reading a number, so <code>getline</code> reads the full name with its space.</p></div></details>
+</section>
+<section id="task-2" class="task">
+  <h2>Task 2: Reading data from a file</h2>
+  <div class="stmt"><p>Write a program that reads the student data from <code>students.txt</code> and displays it, using <code>ifstream</code> and reading line by line until the end of the file.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="n13_t2.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    ifstream in(&quot;students.txt&quot;);
+    if (!in) {
+        cout &lt;&lt; &quot;students.txt not found&quot; &lt;&lt; endl;
+        return 1;
+    }
+    string line;
+    int count = 0;
+    cout &lt;&lt; &quot;Contents of students.txt:&quot; &lt;&lt; endl;
+    while (getline(in, line)) {            // stops when no more lines can be read
+        cout &lt;&lt; &quot;  &quot; &lt;&lt; line &lt;&lt; endl;
+        count++;
+    }
+    cout &lt;&lt; count &lt;&lt; &quot; lines read&quot; &lt;&lt; endl;
+    return 0;
+}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Contents of students.txt:
+  101 Ayesha Noor
+  102 Talha Ahmed
+  103 Zoya Rizvi
+3 lines read</pre><p class="sol-note">This program was run in the same folder right after task 1, so it reads the file task 1 wrote.</p><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p><code>getline(in, line)</code> returns the stream, which converts to <code>false</code> once nothing more can be read, so the loop ends exactly at the end of the file. Testing <code>in.eof()</code> before reading is a common mistake: it becomes true only after a read has failed, which can process the last line twice.</p></div></details>
+</section>
+<section id="task-3" class="task">
+  <h2>Task 3: Appending data to a file</h2>
+  <div class="stmt"><p>Write a program that adds new student records to the existing <code>students.txt</code> without overwriting the earlier data, using the append mode.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="n13_t3.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    ofstream out(&quot;students.txt&quot;, ios::app);   // append: keep what is there, write at the end
+    if (!out) {
+        cout &lt;&lt; &quot;Could not open students.txt&quot; &lt;&lt; endl;
+        return 1;
+    }
+    string name;
+    int roll;
+    char more = &#x27;y&#x27;;
+    while (more == &#x27;y&#x27;) {
+        cout &lt;&lt; &quot;Name: &quot;;
+        getline(cin &gt;&gt; ws, name);              // ws skips leftover spaces and newlines
+        cout &lt;&lt; &quot;Roll number: &quot;;
+        cin &gt;&gt; roll;
+        out &lt;&lt; roll &lt;&lt; &quot; &quot; &lt;&lt; name &lt;&lt; &quot;\n&quot;;
+        cout &lt;&lt; &quot;Add another (y/n)? &quot;;
+        cin &gt;&gt; more;
+    }
+    out.close();
+
+    ifstream in(&quot;students.txt&quot;);               // show the whole file again
+    string line;
+    cout &lt;&lt; &quot;\nstudents.txt now holds:&quot; &lt;&lt; endl;
+    while (getline(in, line)) cout &lt;&lt; &quot;  &quot; &lt;&lt; line &lt;&lt; endl;
+    return 0;
+}</code></pre></div><p class="sol-note">Output with the sample input typed in:</p><pre class="sol-out">Name: Hassan Raza
+Roll number: 104
+Add another (y/n)? y
+Name: Iqra Javed
+Roll number: 105
+Add another (y/n)? n
+
+students.txt now holds:
+  101 Ayesha Noor
+  102 Talha Ahmed
+  103 Zoya Rizvi
+  104 Hassan Raza
+  105 Iqra Javed</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p><code>ios::app</code> moves the write position to the end before every write, so the three records from task 1 stay and the new ones follow them. Opening with the default mode instead would have emptied the file. <code>getline(cin &gt;&gt; ws, name)</code> skips leftover whitespace first, which is another way to handle the newline left by <code>&gt;&gt;</code>.</p></div></details>
+</section>
+<section id="task-4" class="task">
+  <h2>Task 4: File handling with a class and objects</h2>
+  <div class="stmt"><p>Create a class <code>EmployeeRecord</code> with data members <code>empID</code>, <code>name</code> and <code>salary</code>, and member functions to write an object's data to a text file and read it back. In <code>main()</code>, store several objects in <code>employees.txt</code>, then read and display them.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="n13_t4.cpp" data-trace="n13_t4"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;string&gt;
+#include &lt;iomanip&gt;
+using namespace std;
+
+class EmployeeRecord {
+    int empID;
+    string name;
+    double salary;
+public:
+    EmployeeRecord(int id = 0, string n = &quot;&quot;, double s = 0) : empID(id), name(n), salary(s) {}
+
+    void writeToFile(ofstream &amp;out) const {         // one employee per line, fields separated by |
+        out &lt;&lt; empID &lt;&lt; &quot;|&quot; &lt;&lt; name &lt;&lt; &quot;|&quot; &lt;&lt; salary &lt;&lt; &quot;\n&quot;;
+    }
+    bool readFromFile(ifstream &amp;in) {               // false when nothing more to read
+        string idText, salText;
+        if (!getline(in, idText, &#x27;|&#x27;)) return false;
+        getline(in, name, &#x27;|&#x27;);
+        getline(in, salText);
+        empID = stoi(idText);
+        salary = stod(salText);
+        return true;
+    }
+    void display() const {
+        cout &lt;&lt; left &lt;&lt; setw(6) &lt;&lt; empID &lt;&lt; setw(18) &lt;&lt; name &lt;&lt; right &lt;&lt; setw(10) &lt;&lt; fixed &lt;&lt; setprecision(0) &lt;&lt; salary &lt;&lt; endl;
+    }
+};
+
+int main() {
+    EmployeeRecord staff[] = {
+        EmployeeRecord(501, &quot;Usman Ghani&quot;, 95000),
+        EmployeeRecord(502, &quot;Hira Shafiq&quot;, 120000),
+        EmployeeRecord(503, &quot;Zain ul Abideen&quot;, 87500)
+    };
+
+    ofstream out(&quot;employees.txt&quot;);
+    for (const EmployeeRecord &amp;e : staff) e.writeToFile(out);
+    out.close();
+    cout &lt;&lt; &quot;3 records written to employees.txt&quot; &lt;&lt; endl &lt;&lt; endl;
+
+    ifstream in(&quot;employees.txt&quot;);
+    EmployeeRecord e;
+    cout &lt;&lt; left &lt;&lt; setw(6) &lt;&lt; &quot;ID&quot; &lt;&lt; setw(18) &lt;&lt; &quot;Name&quot; &lt;&lt; right &lt;&lt; setw(10) &lt;&lt; &quot;Salary&quot; &lt;&lt; endl;
+    while (e.readFromFile(in))
+        e.display();
+    return 0;
+}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">3 records written to employees.txt
+
+ID    Name                  Salary
+501   Usman Ghani            95000
+502   Hira Shafiq           120000
+503   Zain ul Abideen        87500</pre><div class="sol-anim" data-trace="n13_t4" data-dir="oop"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div><p class="sol-note">Contents of employees.txt after the run:</p><pre class="sol-out">501|Usman Ghani|95000
+502|Hira Shafiq|120000
+503|Zain ul Abideen|87500</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>The class decides its own file format, so <code>main</code> only calls <code>writeToFile</code> and <code>readFromFile</code>. Fields are separated by <code>|</code> because a name such as "Zain ul Abideen" contains spaces, so <code>&gt;&gt;</code> alone could not tell where it ends. <code>readFromFile</code> returns <code>false</code> when there is no next record, which drives the reading loop.</p></div></details>
+</section>
+<section id="task-5" class="task">
+  <h2>Task 5: Binary file handling: storing objects</h2>
+  <div class="stmt"><p>Create a class <code>Product</code> with data members <code>productID</code>, <code>productName</code> and <code>price</code>, and functions to store objects in a binary file and read them back. In <code>main()</code>, write several <code>Product</code> objects to <code>products.dat</code> and read and display them.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="n13_t5.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;cstring&gt;
+using namespace std;
+
+class Product {
+    int productID;
+    char productName[24];        // fixed size array, not std::string (see below)
+    double price;
+public:
+    Product(int id = 0, const char *n = &quot;&quot;, double p = 0) : productID(id), price(p) {
+        strncpy(productName, n, sizeof(productName) - 1);
+        productName[sizeof(productName) - 1] = &#x27;\0&#x27;;
+    }
+    void display() const {
+        cout &lt;&lt; &quot;  &quot; &lt;&lt; productID &lt;&lt; &quot;  &quot; &lt;&lt; productName &lt;&lt; &quot;  Rs. &quot; &lt;&lt; price &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Product items[] = { Product(11, &quot;USB keyboard&quot;, 2400), Product(12, &quot;Optical mouse&quot;, 950),
+                        Product(13, &quot;27 inch monitor&quot;, 48500) };
+
+    ofstream out(&quot;products.dat&quot;, ios::binary);
+    for (const Product &amp;p : items)
+        out.write(reinterpret_cast&lt;const char *&gt;(&amp;p), sizeof(Product));   // raw bytes of each object
+    out.close();
+    cout &lt;&lt; &quot;sizeof(Product) = &quot; &lt;&lt; sizeof(Product) &lt;&lt; &quot; bytes, 3 objects written&quot; &lt;&lt; endl;
+
+    ifstream in(&quot;products.dat&quot;, ios::binary);
+    in.seekg(0, ios::end);
+    cout &lt;&lt; &quot;products.dat is &quot; &lt;&lt; in.tellg() &lt;&lt; &quot; bytes long&quot; &lt;&lt; endl;
+    in.seekg(0);                                                       // back to the start
+
+    Product p;
+    cout &lt;&lt; &quot;Read back:&quot; &lt;&lt; endl;
+    while (in.read(reinterpret_cast&lt;char *&gt;(&amp;p), sizeof(Product)))
+        p.display();
+    return 0;
+}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">sizeof(Product) = 40 bytes, 3 objects written
+products.dat is 120 bytes long
+Read back:
+  11  USB keyboard  Rs. 2400
+  12  Optical mouse  Rs. 950
+  13  27 inch monitor  Rs. 48500</pre><p class="sol-note">Bytes of products.dat (hex) after the run:</p><pre class="sol-out">00000000: 0b 00 00 00 55 53 42 20 6b 65 79 62 6f 61 72 64  ....USB keyboard
+00000010: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00000020: 00 00 00 00 00 c0 a2 40 0c 00 00 00 4f 70 74 69  .......@....Opti
+00000030: 63 61 6c 20 6d 6f 75 73 65 00 00 00 00 00 00 00  cal mouse.......
+00000040: 00 00 00 00 41 4c 5f 41 00 00 00 00 00 b0 8d 40  ....AL_A.......@
+00000050: 0d 00 00 00 32 37 20 69 6e 63 68 20 6d 6f 6e 69  ....27 inch moni
+00000060: 74 6f 72 00 00 00 00 00 00 00 00 00 00 00 00 00  tor.............
+00000070: 00 00 00 00 80 ae e7 40                          .......@</pre><p class="sol-note">Bytes of products.dat (size) after the run:</p><pre class="sol-out">120</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>Each object is written as its 40 raw bytes: a 4-byte int, the 24-byte name array, 4 bytes of padding so the double starts at a multiple of 8, and the 8-byte double. The dump shows the names as readable text but the numbers as bytes (0b is 11, and the price is stored in floating-point format). <code>productName</code> is a <code>char</code> array on purpose: with a <code>std::string</code> member the file would hold the string's internal pointer, not its letters.</p></div></details>
+</section>
+<section id="task-6" class="task">
+  <h2>Extra practice 6: Counting lines and words with stringstream</h2>
+  <div class="stmt"><p class="sol-note">From the earlier edition of this lab. Not in the current manual, kept for practice.</p><p>Write a C++ program to create a text file named sample.txt, write predefined content into it, and then read the file to count the total number of lines and words. Use a stringstream to extract words from each line and increment the word count. Implement proper error handling to ensure the file is created and opened successfully. Finally, display the number of lines and words on the screen.</p><p class="sol-note">Sample output on the lab sheet:</p><pre class="sol-out sheet">File &#x27;sample.txt&#x27; created and content added successfully.
 Number of lines: 3
 Number of words: 18</pre></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab13_t1" data-name="lab13_task1.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
@@ -117,9 +372,9 @@ Object oriented programming organises code into objects.
 Each object combines data with the functions that use it.
 Files let programs keep data.</pre><div class="sol-anim" data-trace="lab13_t1"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the call stack, variables and console at every step.</span></div></details>
 </section>
-<section id="task-2" class="task">
-  <h2>Task 2</h2>
-  <div class="stmt"><p>John, a content writer, has a document with multiple sections and wants to quickly review the second half of the document for errors without reading the entire file from the start. Write a C++ program that opens a file called sample.txt, uses the seekg( ) function to move the file pointer to the middle of the file, and reads the content starting from the middle to the end. The program should efficiently display the content of the second half of the document without processing the first half.</p></div>
+<section id="task-7" class="task">
+  <h2>Extra practice 7: Reading the second half with seekg</h2>
+  <div class="stmt"><p class="sol-note">From the earlier edition of this lab. Not in the current manual, kept for practice.</p><p>John, a content writer, has a document with multiple sections and wants to quickly review the second half of the document for errors without reading the entire file from the start. Write a C++ program that opens a file called sample.txt, uses the seekg( ) function to move the file pointer to the middle of the file, and reads the content starting from the middle to the end. The program should efficiently display the content of the second half of the document without processing the first half.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab13_t2" data-name="lab13_task2.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
 #include &lt;fstream&gt;
 #include &lt;string&gt;
@@ -151,9 +406,9 @@ em design overview.
 Section 4: Testing and results.
 Section 5: Conclusion and future work.</pre><div class="sol-anim" data-trace="lab13_t2"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the call stack, variables and console at every step.</span></div></details>
 </section>
-<section id="task-3" class="task">
-  <h2>Task 3</h2>
-  <div class="stmt"><p>Write a C++ program that accepts a text file name, a position, and a student name. The program should use the seekp( ) function to move the write pointer to the specified position in the file and insert the student name at the position.</p><p class="sol-note">Sample output on the lab sheet:</p><pre class="sol-out sheet">Enter the filename: sample.txt
+<section id="task-8" class="task">
+  <h2>Extra practice 8: Inserting a name with seekp</h2>
+  <div class="stmt"><p class="sol-note">From the earlier edition of this lab. Not in the current manual, kept for practice.</p><p>Write a C++ program that accepts a text file name, a position, and a student name. The program should use the seekp( ) function to move the write pointer to the specified position in the file and insert the student name at the position.</p><p class="sol-note">Sample output on the lab sheet:</p><pre class="sol-out sheet">Enter the filename: sample.txt
 Enter the position where you want to insert your name: 3
 Enter your name: Ahmad Khan
 Your name has been inserted successfully!</pre></div>
@@ -195,9 +450,9 @@ Your name has been inserted successfully!
 1. Ahmad Khan Ali
 2. Sara</pre><div class="sol-anim" data-trace="lab13_t3"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the call stack, variables and console at every step.</span></div></details>
 </section>
-<section id="task-4" class="task">
-  <h2>Task 4</h2>
-  <div class="stmt"><p>Sarah, a user of a digital diary application, wants to quickly review her diary entries in reverse order, from the most recent to the earliest, for a unique reflection experience. She wishes to open her diary.txt file and view its content starting from the last character, reading backward to the first, without modifying the file. Write a C++ program that uses seekg( ) and tellg( ) to read the file&#x27;s content in reverse order and display it on the screen, simulating a reversed diary entry viewing tool.</p></div>
+<section id="task-9" class="task">
+  <h2>Extra practice 9: Showing a diary in reverse</h2>
+  <div class="stmt"><p class="sol-note">From the earlier edition of this lab. Not in the current manual, kept for practice.</p><p>Sarah, a user of a digital diary application, wants to quickly review her diary entries in reverse order, from the most recent to the earliest, for a unique reflection experience. She wishes to open her diary.txt file and view its content starting from the last character, reading backward to the first, without modifying the file. Write a C++ program that uses seekg( ) and tellg( ) to read the file&#x27;s content in reverse order and display it on the screen, simulating a reversed diary entry viewing tool.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab13_t4" data-name="lab13_task4.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
 #include &lt;fstream&gt;
 using namespace std;
@@ -228,9 +483,9 @@ Wed: wrote the file handling part.</pre><p class="sol-note">Output:</p><pre clas
 .sessalc eht dehsinif :euT
 .tcejorp POO eht detrats :noM</pre><div class="sol-anim" data-trace="lab13_t4"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the call stack, variables and console at every step.</span></div></details>
 </section>
-<section id="task-5" class="task">
-  <h2>Task 5</h2>
-  <div class="stmt"><p>Mark, a book lover, has a long novel saved in a text file named novel.txt. He wants to divide the novel into two parts for easier reading on different devices. He needs a tool that can automatically split the content of the novel into two separate files: one containing the first half and the other containing the second half. Write a C++ program that opens the novel.txt file, calculates the midpoint using tellg(), and splits the content into two files: novel_part1.txt for the first half and novel_part2.txt for the second half. The program should ensure that the content is split accurately without altering the text.</p></div>
+<section id="task-10" class="task">
+  <h2>Extra practice 10: Splitting a novel into two files</h2>
+  <div class="stmt"><p class="sol-note">From the earlier edition of this lab. Not in the current manual, kept for practice.</p><p>Mark, a book lover, has a long novel saved in a text file named novel.txt. He wants to divide the novel into two parts for easier reading on different devices. He needs a tool that can automatically split the content of the novel into two separate files: one containing the first half and the other containing the second half. Write a C++ program that opens the novel.txt file, calculates the midpoint using tellg(), and splits the content into two files: novel_part1.txt for the first half and novel_part2.txt for the second half. The program should ensure that the content is split accurately without altering the text.</p></div>
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab13_t5" data-name="lab13_task5.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
 #include &lt;fstream&gt;
 #include &lt;string&gt;
@@ -270,8 +525,663 @@ Ch
 --- novel_part2.txt ---
 apter 2. On the fourth morning the river finally rose.</pre><div class="sol-anim" data-trace="lab13_t5"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the call stack, variables and console at every step.</span></div></details>
 </section>
+<section id="home-task" class="task">
+  <h2>Home task</h2>
+  <div class="stmt"><h3>Home task 1: Student record management with a text file</h3><p>A college administrator keeps each student's roll number, name and marks in <code>students.txt</code>. Write a menu-driven program to add a record, display all records, search by roll number, update a student's name or marks, and delete a record. Use <code>ofstream</code>, <code>ifstream</code> and <code>fstream</code>, and file position functions such as <code>seekg()</code>, <code>tellg()</code> and <code>tellp()</code>.</p><h3>Home task 2: Product inventory with a CSV file</h3><p>A shop keeps its inventory in <code>products.csv</code>: product ID, name, price and quantity. Write a menu-driven program to add products, display them neatly, update a product's price or quantity by ID, and delete a product. Show <code>tellg()</code> or <code>tellp()</code> positions and handle commas correctly.</p><h3>Home task 3: Employee management with a binary file</h3><p>An HR manager keeps employee records (ID, name, designation, salary) in the binary file <code>employee.dat</code>. Write a program with a class <code>Employee</code> to add records with <code>write()</code>, display them with <code>read()</code>, search by ID, update a salary (using <code>seekg()</code>, <code>seekp()</code> and <code>tellg()</code>), and delete a record by copying all other records to a new file.</p><h3>Home task 4: Library book management with random access</h3><p>A librarian keeps books (ID, title, author, price) in <code>library.dat</code>. Using a class or structure <code>Book</code> and a file opened with <code>ios::in | ios::out | ios::binary</code>, add books, display them, search by ID with <code>seekg()</code>, update only the price of a book with <code>seekp()</code> without rewriting the file, and delete a book by copying the other records to a temporary file. Note the advantages and disadvantages of binary I/O compared with text I/O.</p></div>
+  <details class="sol"><summary>How to approach it</summary><p>Each program below was run once from an empty folder with the menu choices shown in its output. The file it left behind is shown after the output.</p><h3>Home task 1: students in a text file</h3><div class="codeblock" data-name="n13_h1.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;sstream&gt;
+#include &lt;string&gt;
+#include &lt;cstdio&gt;
+using namespace std;
 
-<nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-12-exception-handling.html"><small>Previous: Lab 12</small>Exception Handling</a></nav>
+const char *FILE_NAME = &quot;students.txt&quot;;
+
+struct Student {
+    int roll;
+    string name;
+    double marks;
+};
+
+// One record per line: roll,name,marks
+bool parse(const string &amp;line, Student &amp;s) {
+    stringstream ss(line);
+    string r, m;
+    if (!getline(ss, r, &#x27;,&#x27;) || !getline(ss, s.name, &#x27;,&#x27;) || !getline(ss, m)) return false;
+    s.roll = stoi(r);
+    s.marks = stod(m);
+    return true;
+}
+
+void addRecord() {
+    Student s;
+    cout &lt;&lt; &quot;Roll number: &quot;; cin &gt;&gt; s.roll;
+    cout &lt;&lt; &quot;Name: &quot;;        getline(cin &gt;&gt; ws, s.name);
+    cout &lt;&lt; &quot;Marks: &quot;;       cin &gt;&gt; s.marks;
+    ofstream out(FILE_NAME, ios::app);
+    out &lt;&lt; s.roll &lt;&lt; &quot;,&quot; &lt;&lt; s.name &lt;&lt; &quot;,&quot; &lt;&lt; s.marks &lt;&lt; &quot;\n&quot;;
+    cout &lt;&lt; &quot;Record added. Write position is now byte &quot; &lt;&lt; out.tellp() &lt;&lt; endl;
+}
+
+void displayAll() {
+    ifstream in(FILE_NAME);
+    if (!in) { cout &lt;&lt; &quot;No records yet.&quot; &lt;&lt; endl; return; }
+    string line; Student s;
+    cout &lt;&lt; &quot;Roll  Name              Marks&quot; &lt;&lt; endl;
+    while (getline(in, line))
+        if (parse(line, s)) printf(&quot;%-5d %-17s %.1f\n&quot;, s.roll, s.name.c_str(), s.marks);
+    in.clear();                         // reset the end-of-file flag before using tellg
+    in.seekg(0, ios::end);
+    cout &lt;&lt; &quot;(file size: &quot; &lt;&lt; in.tellg() &lt;&lt; &quot; bytes)&quot; &lt;&lt; endl;
+}
+
+void searchRecord() {
+    int roll; cout &lt;&lt; &quot;Roll number to search: &quot;; cin &gt;&gt; roll;
+    ifstream in(FILE_NAME);
+    string line; Student s;
+    while (getline(in, line))
+        if (parse(line, s) &amp;&amp; s.roll == roll) {
+            cout &lt;&lt; &quot;Found: &quot; &lt;&lt; s.name &lt;&lt; &quot;, marks &quot; &lt;&lt; s.marks &lt;&lt; endl;
+            return;
+        }
+    cout &lt;&lt; &quot;Roll number &quot; &lt;&lt; roll &lt;&lt; &quot; not found.&quot; &lt;&lt; endl;
+}
+
+// Update and delete copy every line to a temporary file, changing or skipping one,
+// then replace the old file. Lines have different lengths, so they cannot be edited in place.
+void rewrite(int roll, bool remove_it) {
+    ifstream in(FILE_NAME);
+    ofstream tmp(&quot;students.tmp&quot;);
+    string line; Student s; bool found = false;
+    while (getline(in, line)) {
+        if (parse(line, s) &amp;&amp; s.roll == roll) {
+            found = true;
+            if (remove_it) continue;                 // skip it: deleted
+            cout &lt;&lt; &quot;New name (or - to keep \&quot;&quot; &lt;&lt; s.name &lt;&lt; &quot;\&quot;): &quot;;
+            string n; getline(cin &gt;&gt; ws, n);
+            if (n != &quot;-&quot;) s.name = n;
+            cout &lt;&lt; &quot;New marks: &quot;; cin &gt;&gt; s.marks;
+            tmp &lt;&lt; s.roll &lt;&lt; &quot;,&quot; &lt;&lt; s.name &lt;&lt; &quot;,&quot; &lt;&lt; s.marks &lt;&lt; &quot;\n&quot;;
+        } else {
+            tmp &lt;&lt; line &lt;&lt; &quot;\n&quot;;
+        }
+    }
+    in.close(); tmp.close();
+    remove(FILE_NAME);
+    rename(&quot;students.tmp&quot;, FILE_NAME);
+    cout &lt;&lt; (found ? (remove_it ? &quot;Record deleted.&quot; : &quot;Record updated.&quot;) : &quot;Roll number not found.&quot;) &lt;&lt; endl;
+}
+
+int main() {
+    int choice;
+    do {
+        cout &lt;&lt; &quot;\n1 Add  2 Display  3 Search  4 Update  5 Delete  0 Exit\nChoice: &quot;;
+        cin &gt;&gt; choice;
+        int roll;
+        switch (choice) {
+            case 1: addRecord(); break;
+            case 2: displayAll(); break;
+            case 3: searchRecord(); break;
+            case 4: cout &lt;&lt; &quot;Roll number to update: &quot;; cin &gt;&gt; roll; rewrite(roll, false); break;
+            case 5: cout &lt;&lt; &quot;Roll number to delete: &quot;; cin &gt;&gt; roll; rewrite(roll, true); break;
+            case 0: cout &lt;&lt; &quot;Goodbye&quot; &lt;&lt; endl; break;
+            default: cout &lt;&lt; &quot;Invalid choice&quot; &lt;&lt; endl;
+        }
+    } while (choice != 0);
+    return 0;
+}</code></pre></div><p class="sol-note">Output with the sample input typed in:</p><pre class="sol-out">
+1 Add  2 Display  3 Search  4 Update  5 Delete  0 Exit
+Choice: 1
+Roll number: 201
+Name: Areeba Khan
+Marks: 78.5
+Record added. Write position is now byte 21
+
+1 Add  2 Display  3 Search  4 Update  5 Delete  0 Exit
+Choice: 1
+Roll number: 202
+Name: Danish Iqbal
+Marks: 64
+Record added. Write position is now byte 41
+
+1 Add  2 Display  3 Search  4 Update  5 Delete  0 Exit
+Choice: 1
+Roll number: 203
+Name: Mehwish Ali
+Marks: 91
+Record added. Write position is now byte 60
+
+1 Add  2 Display  3 Search  4 Update  5 Delete  0 Exit
+Choice: 2
+Roll  Name              Marks
+201   Areeba Khan       78.5
+202   Danish Iqbal      64.0
+203   Mehwish Ali       91.0
+(file size: 60 bytes)
+
+1 Add  2 Display  3 Search  4 Update  5 Delete  0 Exit
+Choice: 3
+Roll number to search: 202
+Found: Danish Iqbal, marks 64
+
+1 Add  2 Display  3 Search  4 Update  5 Delete  0 Exit
+Choice: 4
+Roll number to update: 202
+New name (or - to keep &quot;Danish Iqbal&quot;): -
+New marks: 71
+Record updated.
+
+1 Add  2 Display  3 Search  4 Update  5 Delete  0 Exit
+Choice: 5
+Roll number to delete: 201
+Record deleted.
+
+1 Add  2 Display  3 Search  4 Update  5 Delete  0 Exit
+Choice: 2
+Roll  Name              Marks
+202   Danish Iqbal      71.0
+203   Mehwish Ali       91.0
+(file size: 39 bytes)
+
+1 Add  2 Display  3 Search  4 Update  5 Delete  0 Exit
+Choice: 0
+Goodbye</pre><p class="sol-note">Contents of students.txt after the run:</p><pre class="sol-out">202,Danish Iqbal,71
+203,Mehwish Ali,91</pre><p class="sol-note">Text records have different lengths, so changing "64" to "71" could be done in place but changing a name could not. The program therefore updates and deletes by copying the file to <code>students.tmp</code> with one line changed or left out, then replacing the original. Commas separate the fields so names may contain spaces. <code>tellp()</code> after each add shows the file growing, and <code>seekg(0, ios::end)</code> with <code>tellg()</code> gives the file size.</p><h3>Home task 2: products in a CSV file</h3><div class="codeblock" data-name="n13_h2.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;sstream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;iomanip&gt;
+#include &lt;cstdio&gt;
+using namespace std;
+
+const char *CSV = &quot;products.csv&quot;;
+
+struct Product {
+    int id;
+    string name;
+    double price;
+    int qty;
+};
+
+// A name may contain a comma, so it is written in double quotes: 7,&quot;Cable, 2 m&quot;,350,40
+string quoteIfNeeded(const string &amp;s) {
+    return s.find(&#x27;,&#x27;) != string::npos ? &quot;\&quot;&quot; + s + &quot;\&quot;&quot; : s;
+}
+
+bool parseCSV(const string &amp;line, Product &amp;p) {
+    vector&lt;string&gt; f;
+    string cur; bool inQuotes = false;
+    for (char c : line) {
+        if (c == &#x27;&quot;&#x27;) inQuotes = !inQuotes;
+        else if (c == &#x27;,&#x27; &amp;&amp; !inQuotes) { f.push_back(cur); cur.clear(); }
+        else cur += c;
+    }
+    f.push_back(cur);
+    if (f.size() != 4) return false;
+    p.id = stoi(f[0]); p.name = f[1]; p.price = stod(f[2]); p.qty = stoi(f[3]);
+    return true;
+}
+
+string toCSV(const Product &amp;p) {
+    ostringstream o;
+    o &lt;&lt; p.id &lt;&lt; &quot;,&quot; &lt;&lt; quoteIfNeeded(p.name) &lt;&lt; &quot;,&quot; &lt;&lt; p.price &lt;&lt; &quot;,&quot; &lt;&lt; p.qty;
+    return o.str();
+}
+
+vector&lt;Product&gt; loadAll() {
+    vector&lt;Product&gt; v; ifstream in(CSV); string line; Product p;
+    getline(in, line);                                     // skip the header line
+    while (getline(in, line)) if (parseCSV(line, p)) v.push_back(p);
+    return v;
+}
+
+void saveAll(const vector&lt;Product&gt; &amp;v) {                   // write to a temp file, then replace
+    ofstream out(&quot;products.tmp&quot;);
+    out &lt;&lt; &quot;ID,Name,Price,Quantity\n&quot;;
+    for (const Product &amp;p : v) out &lt;&lt; toCSV(p) &lt;&lt; &quot;\n&quot;;
+    out.close();
+    remove(CSV);
+    rename(&quot;products.tmp&quot;, CSV);
+}
+
+void addProduct() {
+    Product p;
+    cout &lt;&lt; &quot;ID: &quot;; cin &gt;&gt; p.id;
+    cout &lt;&lt; &quot;Name: &quot;; getline(cin &gt;&gt; ws, p.name);
+    cout &lt;&lt; &quot;Price: &quot;; cin &gt;&gt; p.price;
+    cout &lt;&lt; &quot;Quantity: &quot;; cin &gt;&gt; p.qty;
+    bool isNew = !ifstream(CSV).good();
+    ofstream out(CSV, ios::app);
+    if (isNew) out &lt;&lt; &quot;ID,Name,Price,Quantity\n&quot;;          // header only in a new file
+    out &lt;&lt; toCSV(p) &lt;&lt; &quot;\n&quot;;
+    cout &lt;&lt; &quot;Saved. tellp() = &quot; &lt;&lt; out.tellp() &lt;&lt; &quot; (bytes in the file so far)&quot; &lt;&lt; endl;
+}
+
+void display() {
+    vector&lt;Product&gt; v = loadAll();
+    cout &lt;&lt; left &lt;&lt; setw(5) &lt;&lt; &quot;ID&quot; &lt;&lt; setw(20) &lt;&lt; &quot;Name&quot; &lt;&lt; right &lt;&lt; setw(9) &lt;&lt; &quot;Price&quot; &lt;&lt; setw(6) &lt;&lt; &quot;Qty&quot; &lt;&lt; endl;
+    for (const Product &amp;p : v)
+        cout &lt;&lt; left &lt;&lt; setw(5) &lt;&lt; p.id &lt;&lt; setw(20) &lt;&lt; p.name &lt;&lt; right &lt;&lt; setw(9) &lt;&lt; p.price &lt;&lt; setw(6) &lt;&lt; p.qty &lt;&lt; endl;
+}
+
+void update() {
+    int id; cout &lt;&lt; &quot;Product ID to update: &quot;; cin &gt;&gt; id;
+    vector&lt;Product&gt; v = loadAll();
+    for (Product &amp;p : v)
+        if (p.id == id) {
+            cout &lt;&lt; &quot;New price: &quot;; cin &gt;&gt; p.price;
+            cout &lt;&lt; &quot;New quantity: &quot;; cin &gt;&gt; p.qty;
+            saveAll(v); cout &lt;&lt; &quot;Updated.&quot; &lt;&lt; endl; return;
+        }
+    cout &lt;&lt; &quot;Not found.&quot; &lt;&lt; endl;
+}
+
+void del() {
+    int id; cout &lt;&lt; &quot;Product ID to delete: &quot;; cin &gt;&gt; id;
+    vector&lt;Product&gt; v = loadAll(), keep;
+    for (const Product &amp;p : v) if (p.id != id) keep.push_back(p);
+    if (keep.size() == v.size()) { cout &lt;&lt; &quot;Not found.&quot; &lt;&lt; endl; return; }
+    saveAll(keep); cout &lt;&lt; &quot;Deleted.&quot; &lt;&lt; endl;
+}
+
+int main() {
+    int c;
+    do {
+        cout &lt;&lt; &quot;\n1 Add  2 Display  3 Update  4 Delete  0 Exit\nChoice: &quot;;
+        cin &gt;&gt; c;
+        if (c == 1) addProduct();
+        else if (c == 2) display();
+        else if (c == 3) update();
+        else if (c == 4) del();
+    } while (c != 0);
+    return 0;
+}</code></pre></div><p class="sol-note">Output with the sample input typed in:</p><pre class="sol-out">
+1 Add  2 Display  3 Update  4 Delete  0 Exit
+Choice: 1
+ID: 7
+Name: Cable, 2 m
+Price: 350
+Quantity: 40
+Saved. tellp() = 45 (bytes in the file so far)
+
+1 Add  2 Display  3 Update  4 Delete  0 Exit
+Choice: 1
+ID: 8
+Name: Power bank
+Price: 4200
+Quantity: 12
+Saved. tellp() = 66 (bytes in the file so far)
+
+1 Add  2 Display  3 Update  4 Delete  0 Exit
+Choice: 1
+ID: 9
+Name: LED bulb
+Price: 280
+Quantity: 100
+Saved. tellp() = 85 (bytes in the file so far)
+
+1 Add  2 Display  3 Update  4 Delete  0 Exit
+Choice: 2
+ID   Name                    Price   Qty
+7    Cable, 2 m                350    40
+8    Power bank               4200    12
+9    LED bulb                  280   100
+
+1 Add  2 Display  3 Update  4 Delete  0 Exit
+Choice: 3
+Product ID to update: 8
+New price: 3999
+New quantity: 10
+Updated.
+
+1 Add  2 Display  3 Update  4 Delete  0 Exit
+Choice: 4
+Product ID to delete: 9
+Deleted.
+
+1 Add  2 Display  3 Update  4 Delete  0 Exit
+Choice: 2
+ID   Name                    Price   Qty
+7    Cable, 2 m                350    40
+8    Power bank               3999    10
+
+1 Add  2 Display  3 Update  4 Delete  0 Exit
+Choice: 0</pre><p class="sol-note">Contents of products.csv after the run:</p><pre class="sol-out">ID,Name,Price,Quantity
+7,&quot;Cable, 2 m&quot;,350,40
+8,Power bank,3999,10</pre><p class="sol-note">The first line of the file is a header. A name containing a comma, such as "Cable, 2 m", is written in double quotes, the usual CSV rule, and the parser ignores commas inside quotes. Updates and deletes load all rows, change the list and write it back through a temporary file.</p><h3>Home task 3: employees in a binary file</h3><div class="codeblock" data-name="n13_h3.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;cstring&gt;
+#include &lt;cstdio&gt;
+using namespace std;
+
+const char *DAT = &quot;employee.dat&quot;;
+
+class Employee {
+    int id;
+    char name[30];
+    char designation[20];
+    double salary;
+public:
+    void input() {
+        cout &lt;&lt; &quot;ID: &quot;; cin &gt;&gt; id;
+        cout &lt;&lt; &quot;Name: &quot;; cin &gt;&gt; ws; cin.getline(name, sizeof(name));
+        cout &lt;&lt; &quot;Designation: &quot;; cin.getline(designation, sizeof(designation));
+        cout &lt;&lt; &quot;Salary: &quot;; cin &gt;&gt; salary;
+    }
+    void show() const { printf(&quot;  %-4d %-18s %-14s %9.0f\n&quot;, id, name, designation, salary); }
+    int getId() const { return id; }
+    void setSalary(double s) { salary = s; }
+};
+
+void addRecord() {
+    Employee e; e.input();
+    ofstream out(DAT, ios::binary | ios::app);
+    out.write((char *)&amp;e, sizeof(e));
+}
+
+void displayAll() {
+    ifstream in(DAT, ios::binary);
+    Employee e;
+    while (in.read((char *)&amp;e, sizeof(e))) e.show();
+}
+
+void search() {
+    int id; cout &lt;&lt; &quot;ID to search: &quot;; cin &gt;&gt; id;
+    ifstream in(DAT, ios::binary);
+    Employee e;
+    while (in.read((char *)&amp;e, sizeof(e)))
+        if (e.getId() == id) { e.show(); return; }
+    cout &lt;&lt; &quot;  not found&quot; &lt;&lt; endl;
+}
+
+void updateSalary() {
+    int id; double s;
+    cout &lt;&lt; &quot;ID to update: &quot;; cin &gt;&gt; id;
+    cout &lt;&lt; &quot;New salary: &quot;; cin &gt;&gt; s;
+    fstream f(DAT, ios::in | ios::out | ios::binary);
+    Employee e;
+    while (true) {
+        streampos pos = f.tellg();                    // where this record starts
+        if (!f.read((char *)&amp;e, sizeof(e))) break;
+        if (e.getId() == id) {
+            e.setSalary(s);
+            f.seekp(pos);                             // go back to the start of the record
+            f.write((char *)&amp;e, sizeof(e));           // overwrite just this record
+            cout &lt;&lt; &quot;  record at byte &quot; &lt;&lt; pos &lt;&lt; &quot; updated&quot; &lt;&lt; endl;
+            return;
+        }
+    }
+    cout &lt;&lt; &quot;  not found&quot; &lt;&lt; endl;
+}
+
+void deleteRecord() {
+    int id; cout &lt;&lt; &quot;ID to delete: &quot;; cin &gt;&gt; id;
+    ifstream in(DAT, ios::binary);
+    ofstream out(&quot;temp.dat&quot;, ios::binary);
+    Employee e; bool found = false;
+    while (in.read((char *)&amp;e, sizeof(e))) {
+        if (e.getId() == id) found = true;
+        else out.write((char *)&amp;e, sizeof(e));        // copy every other record
+    }
+    in.close(); out.close();
+    remove(DAT); rename(&quot;temp.dat&quot;, DAT);
+    cout &lt;&lt; (found ? &quot;  deleted&quot; : &quot;  not found&quot;) &lt;&lt; endl;
+}
+
+int main() {
+    cout &lt;&lt; &quot;Each record is &quot; &lt;&lt; sizeof(Employee) &lt;&lt; &quot; bytes&quot; &lt;&lt; endl;
+    int c;
+    do {
+        cout &lt;&lt; &quot;\n1 Add  2 Display  3 Search  4 Update salary  5 Delete  0 Exit\nChoice: &quot;;
+        cin &gt;&gt; c;
+        switch (c) {
+            case 1: addRecord(); break;
+            case 2: displayAll(); break;
+            case 3: search(); break;
+            case 4: updateSalary(); break;
+            case 5: deleteRecord(); break;
+        }
+    } while (c != 0);
+    return 0;
+}</code></pre></div><p class="sol-note">Output with the sample input typed in:</p><pre class="sol-out">Each record is 64 bytes
+
+1 Add  2 Display  3 Search  4 Update salary  5 Delete  0 Exit
+Choice: 1
+ID: 1
+Name: Saad Mahmood
+Designation: Accountant
+Salary: 85000
+
+1 Add  2 Display  3 Search  4 Update salary  5 Delete  0 Exit
+Choice: 1
+ID: 2
+Name: Nida Farooq
+Designation: HR Officer
+Salary: 78000
+
+1 Add  2 Display  3 Search  4 Update salary  5 Delete  0 Exit
+Choice: 1
+ID: 3
+Name: Waleed Anwar
+Designation: Software Engineer
+Salary: 140000
+
+1 Add  2 Display  3 Search  4 Update salary  5 Delete  0 Exit
+Choice: 2
+  1    Saad Mahmood       Accountant         85000
+  2    Nida Farooq        HR Officer         78000
+  3    Waleed Anwar       Software Engineer    140000
+
+1 Add  2 Display  3 Search  4 Update salary  5 Delete  0 Exit
+Choice: 3
+ID to search: 2
+  2    Nida Farooq        HR Officer         78000
+
+1 Add  2 Display  3 Search  4 Update salary  5 Delete  0 Exit
+Choice: 4
+ID to update: 2
+New salary: 82000
+  record at byte 64 updated
+
+1 Add  2 Display  3 Search  4 Update salary  5 Delete  0 Exit
+Choice: 5
+ID to delete: 1
+  deleted
+
+1 Add  2 Display  3 Search  4 Update salary  5 Delete  0 Exit
+Choice: 2
+  2    Nida Farooq        HR Officer         82000
+  3    Waleed Anwar       Software Engineer    140000
+
+1 Add  2 Display  3 Search  4 Update salary  5 Delete  0 Exit
+Choice: 0</pre><p class="sol-note">Bytes of employee.dat (hex) after the run:</p><pre class="sol-out">00000000: 02 00 00 00 4e 69 64 61 20 46 61 72 6f 6f 71 00  ....Nida Farooq.
+00000010: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00000020: 00 00 48 52 20 4f 66 66 69 63 65 72 00 00 00 00  ..HR Officer....
+00000030: 00 00 00 00 00 00 00 00 00 00 00 00 00 05 f4 40  ...............@
+00000040: 03 00 00 00 57 61 6c 65 65 64 20 41 6e 77 61 72  ....Waleed Anwar
+00000050: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00000060: 00 00 53 6f 66 74 77 61 72 65 20 45 6e 67 69 6e  ..Software Engin
+00000070: 65 65 72 00 00 00 00 00 00 00 00 00 00 17 01 41  eer............A</pre><p class="sol-note">Bytes of employee.dat (size) after the run:</p><pre class="sol-out">128</pre><p class="sol-note">Each record is 64 bytes (4 + 30 + 20 characters, padding, then an 8-byte double), so the second record starts at byte 64, which <code>tellg()</code> reports during the update. The update moves back with <code>seekp(pos)</code> and overwrites only that record. After deleting ID 1 the file holds two records, 128 bytes.</p><h3>Home task 4: library with random access</h3><div class="codeblock" data-name="n13_h4.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+#include &lt;cstring&gt;
+#include &lt;cstddef&gt;
+#include &lt;cstdio&gt;
+using namespace std;
+
+// Binary I/O vs text I/O:
+//  + every record has the same size, so record i starts at byte i * sizeof(Book)
+//    and can be reached directly with seekg/seekp (random access)
+//  + no conversion between numbers and text, so it is fast and exact
+//  - the file cannot be read or edited in a text editor
+//  - the layout depends on the compiler and machine (sizes, padding, byte order)
+//  - only fixed-size data works: char arrays, not std::string or pointers
+
+const char *DAT = &quot;library.dat&quot;;
+
+struct Book {
+    int bookID;
+    char title[40];
+    char author[30];
+    double price;
+};
+
+long recordCount(fstream &amp;f) {
+    f.clear();
+    f.seekg(0, ios::end);
+    return f.tellg() / (long)sizeof(Book);          // file size / record size
+}
+
+long findIndex(fstream &amp;f, int id) {                 // record number, or -1
+    Book b;
+    long n = recordCount(f);
+    for (long i = 0; i &lt; n; i++) {
+        f.seekg(i * sizeof(Book));                   // jump straight to record i
+        f.read((char *)&amp;b, sizeof(b));
+        if (b.bookID == id) return i;
+    }
+    return -1;
+}
+
+void addBook() {
+    Book b{};
+    cout &lt;&lt; &quot;Book ID: &quot;; cin &gt;&gt; b.bookID;
+    cout &lt;&lt; &quot;Title: &quot;; cin &gt;&gt; ws; cin.getline(b.title, sizeof(b.title));
+    cout &lt;&lt; &quot;Author: &quot;; cin.getline(b.author, sizeof(b.author));
+    cout &lt;&lt; &quot;Price: &quot;; cin &gt;&gt; b.price;
+    ofstream out(DAT, ios::binary | ios::app);
+    out.write((char *)&amp;b, sizeof(b));
+}
+
+void displayAll() {
+    ifstream in(DAT, ios::binary);
+    Book b;
+    while (in.read((char *)&amp;b, sizeof(b)))
+        printf(&quot;  %-4d %-30s %-18s %8.2f\n&quot;, b.bookID, b.title, b.author, b.price);
+}
+
+void searchBook() {
+    int id; cout &lt;&lt; &quot;Book ID: &quot;; cin &gt;&gt; id;
+    fstream f(DAT, ios::in | ios::out | ios::binary);
+    long i = findIndex(f, id);
+    if (i &lt; 0) { cout &lt;&lt; &quot;  not found&quot; &lt;&lt; endl; return; }
+    Book b;
+    f.seekg(i * sizeof(Book));
+    f.read((char *)&amp;b, sizeof(b));
+    cout &lt;&lt; &quot;  record &quot; &lt;&lt; i &lt;&lt; &quot; at byte &quot; &lt;&lt; i * sizeof(Book) &lt;&lt; &quot;: &quot; &lt;&lt; b.title &lt;&lt; &quot; by &quot; &lt;&lt; b.author &lt;&lt; &quot;, Rs. &quot; &lt;&lt; b.price &lt;&lt; endl;
+}
+
+void updatePrice() {
+    int id; double p;
+    cout &lt;&lt; &quot;Book ID: &quot;; cin &gt;&gt; id;
+    cout &lt;&lt; &quot;New price: &quot;; cin &gt;&gt; p;
+    fstream f(DAT, ios::in | ios::out | ios::binary);
+    long i = findIndex(f, id);
+    if (i &lt; 0) { cout &lt;&lt; &quot;  not found&quot; &lt;&lt; endl; return; }
+    // move to the price field inside record i and write only those 8 bytes
+    f.seekp(i * sizeof(Book) + offsetof(Book, price));
+    f.write((char *)&amp;p, sizeof(p));
+    cout &lt;&lt; &quot;  wrote &quot; &lt;&lt; sizeof(p) &lt;&lt; &quot; bytes at byte &quot; &lt;&lt; f.tellp() - (streamoff)sizeof(p) &lt;&lt; endl;
+}
+
+void deleteBook() {
+    int id; cout &lt;&lt; &quot;Book ID: &quot;; cin &gt;&gt; id;
+    ifstream in(DAT, ios::binary);
+    ofstream out(&quot;library.tmp&quot;, ios::binary);
+    Book b; bool found = false;
+    while (in.read((char *)&amp;b, sizeof(b)))
+        if (b.bookID == id) found = true;
+        else out.write((char *)&amp;b, sizeof(b));
+    in.close(); out.close();
+    remove(DAT); rename(&quot;library.tmp&quot;, DAT);
+    cout &lt;&lt; (found ? &quot;  deleted&quot; : &quot;  not found&quot;) &lt;&lt; endl;
+}
+
+int main() {
+    cout &lt;&lt; &quot;sizeof(Book) = &quot; &lt;&lt; sizeof(Book) &lt;&lt; &quot;, price starts at byte &quot; &lt;&lt; offsetof(Book, price) &lt;&lt; &quot; of each record&quot; &lt;&lt; endl;
+    int c;
+    do {
+        cout &lt;&lt; &quot;\n1 Add  2 Display  3 Search  4 Update price  5 Delete  0 Exit\nChoice: &quot;;
+        cin &gt;&gt; c;
+        switch (c) {
+            case 1: addBook(); break;
+            case 2: displayAll(); break;
+            case 3: searchBook(); break;
+            case 4: updatePrice(); break;
+            case 5: deleteBook(); break;
+        }
+    } while (c != 0);
+    return 0;
+}</code></pre></div><p class="sol-note">Output with the sample input typed in:</p><pre class="sol-out">sizeof(Book) = 88, price starts at byte 80 of each record
+
+1 Add  2 Display  3 Search  4 Update price  5 Delete  0 Exit
+Choice: 1
+Book ID: 301
+Title: The C++ Programming Language
+Author: Bjarne Stroustrup
+Price: 6500
+
+1 Add  2 Display  3 Search  4 Update price  5 Delete  0 Exit
+Choice: 1
+Book ID: 302
+Title: Effective Modern C++
+Author: Scott Meyers
+Price: 4800
+
+1 Add  2 Display  3 Search  4 Update price  5 Delete  0 Exit
+Choice: 1
+Book ID: 303
+Title: Code Complete
+Author: Steve McConnell
+Price: 5200
+
+1 Add  2 Display  3 Search  4 Update price  5 Delete  0 Exit
+Choice: 3
+Book ID: 302
+  record 1 at byte 88: Effective Modern C++ by Scott Meyers, Rs. 4800
+
+1 Add  2 Display  3 Search  4 Update price  5 Delete  0 Exit
+Choice: 4
+Book ID: 302
+New price: 4350
+  wrote 8 bytes at byte 168
+
+1 Add  2 Display  3 Search  4 Update price  5 Delete  0 Exit
+Choice: 2
+  301  The C++ Programming Language   Bjarne Stroustrup   6500.00
+  302  Effective Modern C++           Scott Meyers        4350.00
+  303  Code Complete                  Steve McConnell     5200.00
+
+1 Add  2 Display  3 Search  4 Update price  5 Delete  0 Exit
+Choice: 5
+Book ID: 301
+  deleted
+
+1 Add  2 Display  3 Search  4 Update price  5 Delete  0 Exit
+Choice: 2
+  302  Effective Modern C++           Scott Meyers        4350.00
+  303  Code Complete                  Steve McConnell     5200.00
+
+1 Add  2 Display  3 Search  4 Update price  5 Delete  0 Exit
+Choice: 0</pre><p class="sol-note">Bytes of library.dat (hex) after the run:</p><pre class="sol-out">00000000: 2e 01 00 00 45 66 66 65 63 74 69 76 65 20 4d 6f  ....Effective Mo
+00000010: 64 65 72 6e 20 43 2b 2b 00 00 00 00 00 00 00 00  dern C++........
+00000020: 00 00 00 00 00 00 00 00 00 00 00 00 53 63 6f 74  ............Scot
+00000030: 74 20 4d 65 79 65 72 73 00 00 00 00 00 00 00 00  t Meyers........
+00000040: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00000050: 00 00 00 00 00 fe b0 40 2f 01 00 00 43 6f 64 65  .......@/...Code
+00000060: 20 43 6f 6d 70 6c 65 74 65 00 00 00 00 00 00 00   Complete.......
+00000070: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00000080: 00 00 00 00 53 74 65 76 65 20 4d 63 43 6f 6e 6e  ....Steve McConn
+00000090: 65 6c 6c 00 00 00 00 00 00 00 00 00 00 00 00 00  ell.............
+000000a0: 00 00 00 00 00 00 00 00 00 00 00 00 00 50 b4 40  .............P.@</pre><p class="sol-note">Bytes of library.dat (size) after the run:</p><pre class="sol-out">176</pre><p class="sol-note">The comment at the top of the program lists the advantages and disadvantages of binary I/O. <code>findIndex</code> jumps to each record with <code>seekg(i * sizeof(Book))</code>. The price update uses <code>offsetof(Book, price)</code> to reach the price inside record 1 (88 + 80 = byte 168) and writes only those 8 bytes, so the rest of the file is untouched.</p></details>
+</section>
+<section id="viva" class="task">
+  <h2>Viva questions</h2>
+  <div class="stmt"><ol><li>What is file handling and why is it important in C++?</li><li>What are the differences between ifstream, ofstream, and fstream?</li><li>What are the different file opening modes in C++?</li><li>How do you check if a file opened successfully?</li><li>What is the difference between text and binary files?</li><li>Can we read and write to the same file simultaneously? How?</li><li>How do we store objects of a class into a file?</li><li>What is the difference between write() and << operators?</li><li>Explain the purpose of ios::app mode.</li><li>How is file handling used in object-oriented programming?</li></ol></div>
+  <details class="sol"><summary>Show the answers</summary><ol class="answers"><li><p><b>What is file handling and why is it important in C++?</b></p><p>File handling is reading and writing files from a program through streams. It lets data persist after the program ends and lets programs exchange data with other programs and users.</p></li><li><p><b>What are the differences between ifstream, ofstream, and fstream?</b></p><code>ifstream</code> is for input (reading), <code>ofstream</code> for output (writing), and <code>fstream</code> can do both on the same file. They derive from <code>istream</code>, <code>ostream</code> and <code>iostream</code>, so they support the same operators as <code>cin</code> and <code>cout</code>.</li><li><p><b>What are the different file opening modes in C++?</b></p><code>ios::in</code> (read), <code>ios::out</code> (write), <code>ios::app</code> (append at the end), <code>ios::ate</code> (start at the end), <code>ios::trunc</code> (empty the file) and <code>ios::binary</code> (no text translation). They are combined with <code>|</code>.</li><li><p><b>How do you check if a file opened successfully?</b></p><p>Test the stream itself, <code>if (!file)</code>, or call <code>file.is_open()</code>. A stream that failed to open is in a failed state and all reads and writes on it do nothing.</p></li><li><p><b>What is the difference between text and binary files?</b></p><p>A text file stores data as readable characters, with numbers converted to digits and line endings possibly translated. A binary file stores the raw bytes from memory: it is compact, has fixed-size records and needs no conversion, but it cannot be read by people and depends on the platform.</p></li><li><p><b>Can we read and write to the same file simultaneously? How?</b></p><p>Yes, open it with <code>fstream</code> in <code>ios::in | ios::out</code> mode. Use <code>seekg</code> and <code>seekp</code> to place the read and write positions, and seek (or flush) when switching between reading and writing, as home task 3 does before overwriting a record.</p></li><li><p><b>How do we store objects of a class into a file?</b></p><p>Either write each data member in text form, as <code>EmployeeRecord</code> does in task 4, or write the object's bytes with <code>write((char*)&amp;obj, sizeof(obj))</code>. The binary way only works for objects without pointers, <code>std::string</code> members or virtual functions.</p></li><li><p><b>What is the difference between write() and << operators?</b></p><code>&lt;&lt;</code> converts a value to its text form, so 2400 becomes four characters. <code>write()</code> copies a given number of raw bytes unchanged, so an int always takes <code>sizeof(int)</code> bytes; it is used for binary files.</li><li><p><b>Explain the purpose of ios::app mode.</b></p><p>It opens a file so that every write goes to the end, keeping the existing contents. Without it, opening an <code>ofstream</code> empties the file.</p></li><li><p><b>How is file handling used in object-oriented programming?</b></p><p>Classes are given functions or overloaded <code>&lt;&lt;</code> and <code>&gt;&gt;</code> operators to save and load themselves, so the file format stays inside the class. Programs such as record managers then work with objects while the class handles how they are stored.</p></li></ol></details>
+</section>
+
+<nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-12-templates.html"><small>Previous: Lab 12</small>Template Classes and Template Functions</a><a class="next" href="lab-14-stl-serialization.html"><small>Next: Lab 14</small>STL Containers, Algorithms and Object Serialization</a></nav>
   </div>
 </div>
 </main>
@@ -281,14 +1191,14 @@ apter 2. On the fourth morning the river finally rose.</pre><div class="sol-anim
     <span><a href="../labs/">Information Security Labs</a> and <a href="../oop/">Object Oriented Programming Labs</a> are free to use for learning and teaching.</span>
   </div>
 </footer>
+
 <script src="../assets/vendor/prism.js"></script>
-<script src="../assets/js/site.js"></script>
 <script src="../assets/vendor/prism-cpp.js"></script>
+<script src="../assets/js/site.js"></script>
 <script src="../assets/js/steps.js"></script>
 <script src="../assets/js/fx.js"></script>
 <script src="../assets/js/walk/trace.js"></script>
 <script src="../assets/js/walk/oop13.js"></script>
 <script src="../assets/js/walk/oopsol.js"></script>
-
 </body>
 </html>

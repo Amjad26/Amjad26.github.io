@@ -1,0 +1,1 @@
+{"play": "SELECT * FROM employees WHERE emp_name LIKE 'A%';", "setup": "", "stmts": []}

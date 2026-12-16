@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Lab 03: Agents and Uninformed Search | Artificial Intelligence Lab Manual (CSC-13213)</title>
+<meta name="description" content="Build a simple reflex agent, solve the water jug problem, and search the Romania road map with BFS, DFS, depth-limited search, iterative deepening and uniform cost search. Lab 03 of the Artificial Intelligence Lab Manual (CSC-13213): 10 tasks with tested solutions, runnable Python in the page and the viva questions answered.">
+<meta name="theme-color" content="#15202c">
+<meta name="keywords" content="Agents and Uninformed Search, Agents and Uninformed Search lab, Artificial Intelligence Lab Manual (CSC-13213), Artificial Intelligence lab tasks with solutions, Artificial Intelligence Lab 3, artificial intelligence lab manual, vacuum cleaner agent python, water jug problem bfs python, bfs dfs romania map python, uniform cost search python lab">
+<meta name="author" content="Muhammad Amjad Raza">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://amjad26.github.io/ai/lab-03-agents-uninformed-search.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Amjad Raza">
+<meta property="og:title" content="AI Lab 03: Agents and Uninformed Search | Artificial Intelligence Lab Manual (CSC-13213)">
+<meta property="og:description" content="Build a simple reflex agent, solve the water jug problem, and search the Romania road map with BFS, DFS, depth-limited search, iterative deepening and uniform cost search. Lab 03 of the Artificial Intelligence Lab Manual (CSC-13213): 10 tasks with tested solutions, runnable Python in the page and the viva questions answered.">
+<meta property="og:url" content="https://amjad26.github.io/ai/lab-03-agents-uninformed-search.html">
+<meta property="og:image" content="https://amjad26.github.io/assets/img/amjad-raza.jpg">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "AI Lab 03: Agents and Uninformed Search | Artificial Intelligence Lab Manual (CSC-13213)", "description": "Build a simple reflex agent, solve the water jug problem, and search the Romania road map with BFS, DFS, depth-limited search, iterative deepening and uniform cost search. Lab 03 of the Artificial Intelligence Lab Manual (CSC-13213): 10 tasks with tested solutions, runnable Python in the page and the viva questions answered.", "url": "https://amjad26.github.io/ai/lab-03-agents-uninformed-search.html", "learningResourceType": "Lab manual", "educationalLevel": "Undergraduate", "inLanguage": "en", "author": {"@type": "Person", "name": "Muhammad Amjad Raza", "url": "https://amjad26.github.io/", "jobTitle": "Lecturer in Computer Science"}, "isPartOf": {"@type": "Course", "name": "Artificial Intelligence Lab", "url": "https://amjad26.github.io/ai/"}}</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/labs.css">
+<link rel="stylesheet" href="../assets/css/codelab.css">
+<link rel="stylesheet" href="../assets/css/genlab.css">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+</head>
+
+<body class="labs">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><svg class="logo" width="30" height="30" viewBox="0 0 512 509" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M129.5 491.5C126.8 488.9 126.2 484.4 128.2 481.8C128.9 481.0 135.6 475.1 143.0 468.8C158.0 456.0 161.6 452.0 165.8 443.4C170.2 434.6 171.3 428.9 171.4 416.3L171.5 405.0L113.0 405.0C80.8 405.0 51.6 404.6 48.1 404.0C34.8 402.1 23.7 394.0 18.2 382.2L15.5 376.5L15.5 235.5C15.5 101.0 15.6 94.3 17.3 90.0C21.7 79.3 31.2 70.7 41.9 67.6C46.0 66.4 52.0 66.0 65.2 66.0L83.0 66.0L83.0 52.2C83.0 32.1 86.1 25.1 98.1 18.5L103.5 15.5L189.4 15.2C286.6 14.9 282.0 14.6 290.8 22.5C298.6 29.6 300.4 34.6 300.8 51.8L301.2 66.0L383.0 66.0C460.3 66.0 465.2 66.1 470.9 67.9C478.6 70.3 485.8 75.6 490.3 82.2C497.5 92.8 497.1 83.1 496.8 237.6L496.5 376.5L493.3 383.0C491.6 386.6 488.6 391.0 486.7 392.9L483.2 396.2L484.8 399.9C485.7 402.0 486.4 406.5 486.4 410.5C486.5 419.7 483.5 426.5 476.9 432.4C471.0 437.7 464.8 440.0 456.4 440.0C445.9 440.0 440.4 436.3 425.2 419.2L412.5 404.8L376.5 404.9L340.5 404.9L340.2 412.1C340.0 416.1 340.4 422.4 341.0 426.2C343.6 443.4 349.0 451.6 368.3 468.2C376.1 474.9 383.1 481.0 383.8 481.9C385.8 484.3 385.2 488.9 382.5 491.5L380.1 494.0L256.0 494.0L131.9 494.0L129.5 491.5ZM356.0 478.5C356.0 478.2 352.4 474.6 348.0 470.4C331.7 454.8 325.0 438.5 325.0 414.3C325.0 409.1 324.6 405.0 324.0 404.8C323.5 404.6 292.4 404.6 255.0 404.8L187.0 405.0L187.0 414.3C187.0 438.4 180.4 454.6 164.2 470.1C159.7 474.5 156.0 478.3 156.0 478.5C156.0 478.8 201.0 479.0 256.0 479.0C311.0 479.0 356.0 478.8 356.0 478.5ZM464.8 423.0C471.2 419.1 473.4 409.6 469.5 403.4C468.7 402.2 453.9 388.8 436.5 373.5L405.0 345.8L398.6 352.1L392.3 358.5L419.5 389.5C434.5 406.6 448.2 421.5 450.0 422.8C454.2 425.6 460.3 425.7 464.8 423.0ZM398.0 388.5C398.0 387.7 379.8 367.0 379.1 367.0C378.9 367.0 375.8 368.2 372.2 369.6C350.2 378.4 324.6 376.2 303.5 363.8C299.7 361.5 293.0 356.1 288.6 351.8L280.8 344.0L165.0 344.0L49.1 344.0L47.1 341.4C45.0 338.7 45.0 338.6 45.0 219.8L45.0 100.9L47.5 98.5C49.9 96.0 50.2 96.0 66.5 96.0L83.0 96.0L83.0 88.5L83.0 81.0L66.4 81.0C56.2 81.0 48.1 81.5 45.6 82.2C40.2 83.8 32.8 91.2 31.2 96.6C29.7 101.9 29.4 367.5 31.0 372.9C32.6 378.7 36.9 383.8 42.3 386.5L47.4 389.0L222.7 389.0C319.1 389.0 398.0 388.8 398.0 388.5ZM477.8 379.5C479.1 377.7 480.5 374.8 481.0 372.9C482.6 367.5 482.3 101.8 480.8 96.6C479.2 91.2 471.8 83.8 466.4 82.2C463.3 81.3 442.3 81.0 381.6 81.0L301.0 81.0L301.0 88.5L301.0 96.0L381.5 96.0L462.1 96.0L464.5 98.5L467.0 100.9L467.0 219.8C467.0 338.3 467.0 338.7 464.9 341.3L462.9 344.0L444.7 344.2L426.5 344.5L449.5 364.6C474.4 386.5 473.4 386.0 477.8 379.5ZM238.6 372.9C235.3 370.3 235.0 365.0 238.0 362.0C239.8 360.2 241.3 360.0 256.0 360.0C270.7 360.0 272.2 360.2 274.0 362.0C275.2 363.2 276.0 365.3 276.0 367.2C276.0 374.1 273.5 375.0 255.7 375.0C242.6 375.0 241.0 374.8 238.6 372.9ZM356.5 358.5C377.4 354.1 395.6 338.2 402.7 317.8C406.2 308.1 407.0 292.4 404.6 283.0C399.6 263.6 387.3 248.6 369.7 240.5C360.6 236.3 354.1 235.0 343.2 235.0C326.2 235.0 312.3 240.8 299.9 253.0C281.0 271.6 275.9 299.3 286.8 323.1C299.0 349.7 328.0 364.5 356.5 358.5ZM336.0 345.3C328.0 344.1 314.2 337.2 309.7 332.2C305.0 327.0 307.9 319.0 314.5 319.0C316.9 319.0 319.1 320.1 322.6 323.0C330.3 329.3 340.3 331.9 349.6 330.0C356.6 328.5 360.1 326.9 365.7 322.4C370.5 318.5 375.0 318.0 378.0 321.0C381.0 324.0 380.6 328.4 376.8 332.5C367.7 342.2 350.4 347.6 336.0 345.3ZM272.0 328.2C272.0 327.8 271.1 325.0 270.1 321.9C266.9 312.9 265.7 303.4 266.3 292.5C268.3 258.8 291.7 230.4 324.5 221.9C334.7 219.3 351.5 219.1 361.5 221.5C389.8 228.3 411.7 249.9 419.0 278.5C422.6 292.4 421.5 312.7 416.5 324.6C415.7 326.6 415.0 328.4 415.0 328.6C415.0 328.8 423.3 329.0 433.5 329.0L452.0 329.0L452.0 220.0L452.0 111.0L376.5 111.0L301.1 111.0L300.8 161.3C300.5 218.0 300.9 215.0 292.5 223.9C289.3 227.4 286.1 229.6 282.4 231.0C277.1 233.0 274.9 233.0 191.6 233.0C94.3 233.0 100.4 233.5 91.4 224.6C82.8 216.0 83.0 217.2 83.0 160.3L83.0 111.0L71.5 111.0L60.0 111.0L60.0 220.0L60.0 329.0L166.0 329.0C224.3 329.0 272.0 328.6 272.0 328.2ZM85.5 300.5C82.4 297.5 82.2 292.8 85.0 290.0C87.0 288.0 88.3 288.0 163.4 288.0L239.9 288.0L241.9 290.6C245.3 294.9 244.5 299.2 239.9 301.5C237.5 302.8 226.0 303.0 162.5 303.0L87.9 303.0L85.5 300.5ZM88.0 268.7C83.9 267.3 82.1 263.5 83.6 259.3C85.4 254.1 86.2 254.0 130.2 254.2C170.7 254.5 171.0 254.5 173.1 256.7C176.0 259.6 176.0 264.4 173.1 267.3C171.0 269.5 170.7 269.5 131.2 269.7C102.5 269.8 90.5 269.6 88.0 268.7ZM277.9 216.2C279.8 215.3 282.3 213.2 283.4 211.7C285.5 208.9 285.5 208.2 285.5 125.2C285.5 33.6 285.7 37.1 279.6 32.7L276.5 30.5L194.0 30.2C139.5 30.0 110.3 30.2 108.0 30.9C106.0 31.5 103.1 33.3 101.5 35.0L98.5 38.1L98.2 123.2C98.0 207.0 98.0 208.3 100.0 211.5C104.2 218.3 99.6 218.0 191.5 218.0C268.6 218.0 274.7 217.9 277.9 216.2ZM319.0 205.0C317.9 203.9 316.8 202.0 316.5 200.8C316.2 199.5 316.0 183.1 316.2 164.4C316.5 132.4 316.6 130.1 318.4 128.1C321.0 125.2 327.0 125.2 329.6 128.1C331.4 130.1 331.5 132.4 331.8 161.1L332.1 192.0L381.1 192.0L430.1 192.0L432.5 194.5C433.9 195.8 435.0 198.1 435.0 199.5C435.0 200.9 433.9 203.2 432.5 204.5L430.1 207.0L375.5 207.0C322.6 207.0 320.9 206.9 319.0 205.0ZM146.5 200.5C144.3 198.3 144.0 197.3 144.0 190.1L144.0 182.1L139.0 177.0L133.9 172.0L126.1 172.0C116.6 172.0 113.0 170.0 113.0 164.6C113.0 159.4 116.3 157.0 123.8 157.0L130.0 157.0L130.0 151.0L130.0 145.0L123.7 145.0C118.4 145.0 117.0 144.6 115.2 142.7C112.3 139.6 112.3 135.0 115.3 132.2C117.2 130.4 118.8 130.0 123.8 130.0L130.0 130.0L130.0 124.0L130.0 118.0L123.7 118.0C118.4 118.0 117.0 117.6 115.2 115.7C112.3 112.6 112.4 108.5 115.5 105.5C117.5 103.4 118.9 103.0 124.0 103.0L130.0 103.0L130.0 97.0L130.0 91.0L123.5 91.0C118.3 91.0 116.6 90.6 115.0 89.0C112.5 86.5 112.4 81.9 114.9 78.9C116.6 76.8 117.8 76.5 125.6 76.1L134.3 75.8L139.2 70.9L144.0 66.1L144.0 58.0C144.0 50.7 144.3 49.7 146.5 47.5C147.8 46.1 150.1 45.0 151.5 45.0C152.9 45.0 155.2 46.1 156.5 47.5C158.7 49.6 159.0 50.8 159.0 56.5L159.0 63.1L164.8 62.8L170.5 62.5L170.8 55.8C171.1 49.9 171.4 48.8 173.8 47.0C175.7 45.4 177.3 45.0 179.5 45.4C184.3 46.4 186.0 49.3 186.0 56.7L186.0 63.1L191.8 62.8L197.5 62.5L197.8 55.8C198.1 49.9 198.4 48.8 200.7 47.0C203.6 44.7 204.9 44.6 208.3 46.1C211.6 47.6 213.0 51.0 213.0 57.6L213.0 63.1L218.8 62.8L224.5 62.5L224.8 55.8C225.1 49.9 225.4 48.8 227.7 47.0C231.2 44.3 233.6 44.5 237.1 47.9C239.8 50.7 240.0 51.3 240.0 58.8L240.0 66.7L244.6 71.4L249.3 76.0L257.2 76.0C264.7 76.0 265.3 76.2 268.2 79.0C270.6 81.5 271.1 82.6 270.5 84.8C269.3 89.7 267.3 90.9 260.1 91.2L253.5 91.5L253.2 97.2L252.9 103.0L258.4 103.0C265.2 103.0 268.5 104.4 270.0 107.9C271.3 111.2 270.0 115.4 267.1 116.9C266.0 117.5 262.4 118.0 259.1 118.0L253.0 118.0L253.0 124.0L253.0 130.0L259.1 130.0C266.3 130.0 268.3 130.9 269.9 134.9C270.9 137.3 270.9 138.3 269.6 140.8C267.7 144.5 266.4 145.0 258.9 145.0L253.0 145.0L253.0 151.0L253.0 157.0L259.1 157.0C266.3 157.0 268.3 157.9 269.9 161.9C270.9 164.2 270.9 165.3 269.9 167.2C267.8 171.2 265.9 171.9 257.3 172.0L249.1 172.0L244.6 176.8C240.1 181.5 240.0 181.5 240.0 188.8C240.0 193.2 239.4 197.2 238.5 198.9C236.1 203.6 231.7 204.3 227.5 200.7C225.1 198.7 224.8 197.6 224.7 192.0L224.5 185.5L218.8 185.2L213.0 184.9L213.0 190.5C213.0 201.4 207.3 206.2 200.7 201.0C198.4 199.2 198.1 198.1 197.8 192.2L197.5 185.5L191.8 185.2L186.0 184.9L186.0 191.5C186.0 197.2 185.7 198.4 183.5 200.5C180.6 203.5 177.1 203.7 173.7 201.0C171.4 199.2 171.1 198.1 170.8 192.2L170.5 185.5L165.0 185.5L159.5 185.5L159.0 192.3C158.6 198.0 158.1 199.5 156.1 201.1C152.9 203.7 149.4 203.5 146.5 200.5ZM346.3 176.2C343.4 175.8 341.0 172.3 341.0 168.6C341.0 166.3 342.9 163.8 350.2 156.4C358.3 148.1 359.8 147.0 362.9 147.0C365.7 147.0 367.3 147.9 370.7 151.2L375.0 155.4L382.8 147.7C388.9 141.6 391.3 139.9 393.6 139.8C396.6 139.7 402.0 142.5 402.0 144.1C402.0 146.3 404.8 144.5 411.1 138.5C416.2 133.6 418.5 132.0 420.7 132.0C426.8 132.0 430.3 137.5 427.6 142.8C426.8 144.3 421.9 149.7 416.7 154.8C405.7 165.5 403.6 166.2 397.5 160.8L393.9 157.7L386.2 165.3C379.6 171.9 378.0 173.0 375.0 173.0C372.3 173.0 370.7 172.1 367.5 169.0L363.4 164.9L357.8 170.3C352.1 175.8 350.2 176.8 346.3 176.2ZM231.6 168.1C237.8 164.3 238.0 163.0 238.0 124.0C238.0 84.9 237.9 83.9 231.5 80.0C228.4 78.1 226.6 78.0 191.9 78.0C141.4 78.0 145.6 74.3 145.3 119.5C144.9 160.0 145.1 161.3 150.0 166.2L153.8 170.0L191.1 170.0C225.9 170.0 228.7 169.9 231.6 168.1ZM162.9 153.1C160.5 151.2 160.5 151.0 160.2 127.4C159.8 101.4 160.1 97.9 163.1 94.9C164.9 93.1 166.6 93.0 191.5 93.0L218.1 93.0L220.5 95.5L223.0 97.9L223.0 123.8C223.0 148.5 222.9 149.9 220.9 152.4L218.9 155.0L192.0 155.0C167.1 155.0 165.1 154.9 162.9 153.1ZM208.0 124.0L208.0 108.0L192.0 108.0L176.0 108.0L176.0 124.0L176.0 140.0L192.0 140.0L208.0 140.0L208.0 124.0Z"/></svg><span>Amjad Raza</span> <small>Artificial Intelligence Labs</small></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../#research">Research</a>
+      <a href="../#experience">Experience</a>
+      <a href="../#collab">Teaching</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+    <div class="labsmenu "><button type="button" class="lm-btn" aria-expanded="false" aria-haspopup="true"><svg class="lm-grid" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" opacity=".55"/></svg>Labs<svg class="lm-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="lm-panel" role="menu"><div class="lm-head"><span class="lm-title">Lab manuals</span><span class="lm-count">18 subjects · 297 labs</span></div><div class="lm-grid2"><a class="lm-item" role="menuitem" href="../ai/" title="Artificial Intelligence Labs: Python, search, games, genetic algorithms, machine learning, neural networks, NLP, vision, LLM apps and RAG" aria-current="page"><span class="lm-ic" style="--c1:#7c3aed;--c2:#06b6d4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2L19 19M5 19l2.8-2.8M16.2 7.8L19 5"/></svg></span><span class="lm-txt"><b>Artificial Intelligence</b><small>16 labs<span class="lm-sub"> · search, ML, LLMs, RAG</span></small></span></a><a class="lm-item" role="menuitem" href="../adbms/" title="Advanced Database Management Systems Labs: MongoDB data models, transactions, aggregation, indexing, security, replication and NoSQL"><span class="lm-ic" style="--c1:#13aa52;--c2:#0b6e4f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c3 3.5 4.5 7 4.5 10.5S15 19 12 22c-3-3-4.5-6-4.5-9.5S9 5.5 12 2z"/><path d="M12 2v20"/></svg></span><span class="lm-txt"><b>Advanced Databases</b><small>16 labs<span class="lm-sub"> · MongoDB, NoSQL, tuning</span></small></span></a><a class="lm-item" role="menuitem" href="../mad/" title="Mobile Application Development Labs: Flutter and Dart widgets, layouts, gestures, state, animation, platform code, REST APIs, SQLite, testing and deployment"><span class="lm-ic" style="--c1:#13b9fd;--c2:#02569b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 18.5h3"/><path d="M9 7l3-2 3 2v4l-3 2-3-2z"/></svg></span><span class="lm-txt"><b>Mobile App Development</b><small>15 labs<span class="lm-sub"> · Flutter, Dart, Android, iOS</span></small></span></a><a class="lm-item" role="menuitem" href="../hci/" title="Human Computer Interaction Labs: usability metrics, SUS, Nielsen's heuristics, sensors and user-centred design"><span class="lm-ic" style="--c1:#f76707;--c2:#d6336c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M9 10l2 2 4-4"/></svg></span><span class="lm-txt"><b>Human Computer Interaction</b><small>12 labs<span class="lm-sub"> · usability, heuristics, UCD</span></small></span></a><a class="lm-item" role="menuitem" href="../dld/" title="Digital Logic Design Labs: gates, code converters, adders, decoders, multiplexers, latches and flip-flops with live circuits"><span class="lm-ic" style="--c1:#0f9d8a;--c2:#2a6fdb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h6a6 6 0 0 1 0 12H5z"/><path d="M1 9h4M1 15h4M17 12h6"/></svg></span><span class="lm-txt"><b>Digital Logic Design</b><small>15 labs<span class="lm-sub"> · gates to flip-flops</span></small></span></a><a class="lm-item" role="menuitem" href="../aict/" title="Applications of ICT Labs: Word, Excel and PowerPoint, AI chatbots and prompts, pseudo-code, Flowgorithm and first C++ programs"><span class="lm-ic" style="--c1:#2563eb;--c2:#f59e0b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M9 9v9M7 21h10"/></svg></span><span class="lm-txt"><b>Applications of ICT</b><small>16 labs<span class="lm-sub"> · Office, AI, flowcharts, C++</span></small></span></a><a class="lm-item" role="menuitem" href="../physics/" title="Applied Physics Labs: Kirchhoff's laws, diodes, transistors, logic gates, the CRO, vernier and screw gauge, ticker tape and pendulums"><span class="lm-ic" style="--c1:#e8590c;--c2:#1c7ed6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16"/><path d="M12 3l4.5 12"/><circle cx="17" cy="17.5" r="3"/><path d="M12 3v14" stroke-dasharray="2 2"/></svg></span><span class="lm-txt"><b>Applied Physics</b><small>15 labs<span class="lm-sub"> · circuits, electronics, mechanics</span></small></span></a><a class="lm-item" role="menuitem" href="../we/" title="Web Engineering Labs: HTML, CSS, responsive design, JavaScript, React, Firebase, Node.js and Express, with code you can edit and run in the page."><span class="lm-ic" style="--c1:#d9480f;--c2:#7048e8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8h20M9 12l-2.5 2.5L9 17M15 12l2.5 2.5L15 17"/></svg></span><span class="lm-txt"><b>Web Engineering</b><small>16 labs<span class="lm-sub"> · HTML to React and Node</span></small></span></a><a class="lm-item" role="menuitem" href="../cn/" title="Computer Networks Labs: cables, VLANs, spanning tree, static routes, RIP, OSPF, EIGRP, frame relay, ACLs and NAT, each with a network you can edit and watch."><span class="lm-ic" style="--c1:#0e8a7c;--c2:#1f86c8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-3h14v3"/></svg></span><span class="lm-txt"><b>Computer Networks</b><small>14 labs<span class="lm-sub"> · Packet Tracer</span></small></span></a><a class="lm-item" role="menuitem" href="../sna/" title="Systems and Network Administration Labs: Red Hat Linux servers: RPM, GRUB, Samba, DHCP, DNS, NFS, a Squid proxy, mail, FTP, Apache, users and sudo, checked on a real server."><span class="lm-ic" style="--c1:#1d5f8f;--c2:#2bb3a0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg></span><span class="lm-txt"><b>Network Administration</b><small>16 labs<span class="lm-sub"> · Red Hat Linux</span></small></span></a><a class="lm-item" role="menuitem" href="../coal/" title="Computer Organization & Assembly Language Labs: 8086 programming in EMU8086, from registers and flags to strings, procedures, INT 10h and INT 16h, with an 8086 simulator in the page"><span class="lm-ic" style="--c1:#5b3fa8;--c2:#d0743c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/><path d="M9.5 10h5v4h-5z"/></svg></span><span class="lm-txt"><b>Assembly Language</b><small>27 labs<span class="lm-sub"> · 8086 with EMU8086</span></small></span></a><a class="lm-item" role="menuitem" href="../os/" title="Operating Systems Labs: Linux commands, gcc and gdb, fork and exec, links and file I/O, pipes, signals, threads, semaphores, sockets and message queues, with real Ubuntu output."><span class="lm-ic" style="--c1:#3d4a5c;--c2:#4f9d6f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="m7 9 2.5 2L7 13M12 13h4M9 20h6M12 16.5V20"/></svg></span><span class="lm-txt"><b>Operating Systems</b><small>17 labs<span class="lm-sub"> · C and Bash</span></small></span></a><a class="lm-item" role="menuitem" href="../dba/" title="Database Administration Labs: Oracle and SQL*Plus: relational algebra, normalization, ER diagrams, scripts, reports, subqueries and the data dictionary."><span class="lm-ic" style="--c1:#b4442f;--c2:#d98a2b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5"/><path d="m15 15 2.5 2.5L15 20M19 20h2"/></svg></span><span class="lm-txt"><b>Database Administration</b><small>19 labs<span class="lm-sub"> · Oracle SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dbs/" title="Database Systems Labs: SQL Server: tables, keys, queries, grouping, ER diagrams, joins, the semester project and MongoDB, with a SQL playground and a MongoDB shell."><span class="lm-ic" style="--c1:#0d8f6f;--c2:#2f9bd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></svg></span><span class="lm-txt"><b>Database Systems</b><small>23 labs<span class="lm-sub"> · T-SQL and MongoDB</span></small></span></a><a class="lm-item" role="menuitem" href="../dsa/" title="Data Structures and Algorithms Labs: Sorting, linked lists, stacks, queues, trees and graphs in Java, C++ and Python, animated step by step."><span class="lm-ic" style="--c1:#2f6fd6;--c2:#7b5cd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="13" width="3.5" height="7" rx="1"/><rect x="10.25" y="8" width="3.5" height="12" rx="1"/><rect x="16.5" y="4" width="3.5" height="16" rx="1"/></svg></span><span class="lm-txt"><b>Data Structures & Algorithms</b><small>16 labs<span class="lm-sub"> · Java, C++, Python</span></small></span></a><a class="lm-item" role="menuitem" href="../pf/" title="Programming Fundamentals Labs: your first C++ programs: Dev C++, cout and cin, if-else, switch, loops, functions, arrays, pointers, strings, structures and files."><span class="lm-ic" style="--c1:#d97a1e;--c2:#e0b13c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m15 15 3 3-3 3"/></svg></span><span class="lm-txt"><b>Programming Fundamentals</b><small>15 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../oop/" title="Object Oriented Programming Labs: classes, inheritance, polymorphism, templates, exceptions, files and the STL in C++, traced line by line."><span class="lm-ic" style="--c1:#0e8a7c;--c2:#3b82c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7 3.5 12 8 17M16 7l4.5 5-4.5 5M13.5 5l-3 14"/></svg></span><span class="lm-txt"><b>Object Oriented Programming</b><small>15 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../labs/" title="Information Security Labs: Ciphers, DES, RSA, Diffie–Hellman, Wireshark, firewalls and media encryption."><span class="lm-ic" style="--c1:#6a4cc2;--c2:#c2559a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="lm-txt"><b>Information Security</b><small>14 labs<span class="lm-sub"> · Python</span></small></span></a></div><p class="lm-more"><span aria-hidden="true">✦</span> More subjects on the way</p></div></div>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Switch theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<div class="lab-head">
+  <div class="wrap">
+    <span class="eyebrow"><a href="./">Artificial Intelligence Labs</a> · Search and games · Lab 03</span>
+    <h1>Agents and Uninformed Search</h1>
+    <p class="summary">Build a simple reflex agent, solve the water jug problem, and search the Romania road map with BFS, DFS, depth-limited search, iterative deepening and uniform cost search.</p>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (10)</a><a href="#viva">Questions</a></nav>
+  </div>
+</div>
+<div class="wrap lab-layout">
+  <nav class="toc" aria-label="On this page"><ol>
+<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#ideas">The ideas</a></li>
+<li><a href="#task-1">Simple reflex agent for the vacuum-cleaner world</a></li>
+<li><a href="#task-2">Water jug problem: the rules, applied by hand</a></li>
+<li><a href="#task-3">Water jug problem: minimum steps with breadth-first search</a></li>
+<li><a href="#task-4">Remove punctuation from a string</a></li>
+<li><a href="#task-5">Sort the words of a sentence alphabetically</a></li>
+<li><a href="#task-6">Exercise 1: breadth-first search on the Romania map</a></li>
+<li><a href="#task-7">Exercise 2: depth-first search on the Romania map</a></li>
+<li><a href="#task-8">Depth-limited search and iterative deepening</a></li>
+<li><a href="#task-9">Uniform cost search for the shortest distance</a></li>
+<li><a href="#task-10">The manual&#x27;s BFS example and its observation</a></li>
+<li><a href="#home-task">Home task</a></li>
+<li><a href="#viva">Viva questions</a></li>
+  </ol></nav>
+  <div class="lab-main oop-main">
+<section id="overview">
+  <h2>What this lab covers</h2>
+  <p>An agent senses its world and acts on it. Many agent problems can be written as a <b>search problem</b>: a start state, actions that change the state, a goal test and a cost for each action. This lab builds a reflex agent first, then solves search problems with the blind (uninformed) algorithms, which know nothing about where the goal is.</p><p><b>Aim of the lab:</b> Implement simple AI agents and the uninformed search algorithms BFS, DFS, depth-limited search, iterative deepening and uniform cost search, and compare their behaviour on graph problems.</p><p><b>You need:</b> Python 3 (standard library only: random, collections, heapq). Every block can be run in your browser.</p>
+  <div class="chips" style="margin-top:1rem"><span>Reflex agent</span><span>State space</span><span>BFS and DFS</span><span>Uniform cost search</span></div>
+  <p class="sol-note" style="margin-top:1.25rem">Python that uses only the standard library, NumPy or Pandas was run on this site and its real output is shown. Code that needs scikit-learn, Matplotlib, SciPy, NetworkX, OpenCV or NLTK has a Run button and runs in your browser. Code that needs TensorFlow, PyTorch, Transformers, Ollama or a GPU is given in full with a clearly labelled description of what you should see, never a made-up run.</p>
+  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's theory says agents are grouped into five classes but then describes only two. All five are summarised in The ideas above.</p></div>
+  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual describes Romania exercises but the map is only a picture. The full map is given above as a figure and as a Python dictionary inside every program.</p></div>
+</section>
+<section id="ideas">
+  <h2>The ideas</h2>
+<div class="we-concept"><h3>Agents</h3><p>An agent maps percepts to actions. A <b>simple reflex agent</b> uses only the current percept ("if dirty then suck"). A <b>model-based reflex agent</b> keeps an internal state for what it cannot see. A <b>goal-based agent</b> plans actions that reach a goal, a <b>utility-based agent</b> prefers better outcomes, and a <b>learning agent</b> improves from experience.</p></div>
+<div class="we-concept"><h3>Search problems and the frontier</h3><p>A search algorithm keeps a <b>frontier</b> of nodes it has generated but not yet expanded, and a record of explored states. The only thing that changes between the blind algorithms is the order in which the frontier hands out nodes:</p><div class="tablewrap we-extra"><table><thead><tr><th>Algorithm</th><th>Frontier</th><th>Complete?</th><th>Optimal?</th></tr></thead><tbody><tr><td>Breadth-first</td><td>FIFO queue</td><td>Yes (finite branching)</td><td>Yes, if all step costs are equal</td></tr><tr><td>Depth-first</td><td>LIFO stack</td><td>No (infinite paths, loops)</td><td>No</td></tr><tr><td>Depth-limited</td><td>Stack with a depth cutoff</td><td>No, if the goal is deeper than the limit</td><td>No</td></tr><tr><td>Iterative deepening</td><td>DLS with limits 0, 1, 2, ...</td><td>Yes</td><td>Yes, for equal step costs</td></tr><tr><td>Uniform cost</td><td>Priority queue by g(n)</td><td>Yes (positive costs)</td><td>Yes</td></tr></tbody></table></div></div>
+<div class="we-concept"><h3>The Romania map</h3><p>The exercises use the classic road map from Russell and Norvig: 20 cities, with road lengths in kilometres. Every program on this page and in the next two labs uses the same dictionary of dictionaries, <code>romania[city][neighbour] = km</code>.</p><figure class="gen-fig"><svg viewBox="0 0 640 400" role="img" aria-label="Road map of Romania with 20 cities and road distances in kilometres" font-family="var(--mono)"><line x1="47" y1="137" x2="67" y2="91" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><text x="57" y="111" font-size="10" text-anchor="middle" fill="var(--accent)">75</text><line x1="47" y1="137" x2="183" y2="179" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><text x="115" y="155" font-size="10" text-anchor="middle" fill="var(--accent)">140</text><line x1="47" y1="137" x2="50" y2="234" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><text x="48" y="183" font-size="10" text-anchor="middle" fill="var(--accent)">118</text><line x1="67" y1="91" x2="94" y2="44" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><text x="80" y="65" font-size="10" text-anchor="middle" fill="var(--accent)">71</text><line x1="94" y1="44" x2="183" y2="179" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><text x="139" y="108" font-size="10" text-anchor="middle" fill="var(--accent)">151</text><line x1="183" y1="179" x2="299" y2="188" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><text x="241" y="180" font-size="10" text-anchor="middle" fill="var(--accent)">99</text><line x1="183" y1="179" x2="214" y2="234" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><text x="199" y="203" font-size="10" text-anchor="middle" fill="var(--accent)">80</text><line x1="50" y1="234" x2="134" y2="271" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><text x="92" y="249" font-size="10" text-anchor="middle" fill="var(--accent)">111</text><line x1="134" y1="271" x2="137" y2="318" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><text x="136" y="291" font-size="10" text-anchor="middle" fill="var(--accent)">70</text><line x1="137" y1="318" x2="134" y2="365" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><text x="136" y="339" font-size="10" text-anchor="middle" fill="var(--accent)">75</text><line x1="134" y1="365" x2="238" y2="378" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><text x="186" y="369" font-size="10" text-anchor="middle" fill="var(--accent)">120</text><line x1="238" y1="378" x2="214" y2="234" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><text x="226" y="303" font-size="10" text-anchor="middle" fill="var(--accent)">146</text><line x1="238" y1="378" x2="317" y2="284" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><text x="277" y="328" font-size="10" text-anchor="middle" fill="var(--accent)">138</text><line x1="214" y1="234" x2="317" y2="284" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><text x="265" y="256" font-size="10" text-anchor="middle" fill="var(--accent)">97</text><line x1="299" y1="188" x2="411" y2="332" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><text x="355" y="257" font-size="10" text-anchor="middle" fill="var(--accent)">211</text><line x1="317" y1="284" x2="411" y2="332" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><text x="364" y="305" font-size="10" text-anchor="middle" fill="var(--accent)">101</text><line x1="411" y1="332" x2="382" y2="399" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><text x="396" y="363" font-size="10" text-anchor="middle" fill="var(--accent)">90</text><line x1="411" y1="332" x2="477" y2="305" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><text x="444" y="316" font-size="10" text-anchor="middle" fill="var(--accent)">85</text><line x1="477" y1="305" x2="569" y2="305" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><text x="523" y="302" font-size="10" text-anchor="middle" fill="var(--accent)">98</text><line x1="477" y1="305" x2="540" y2="194" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><text x="509" y="247" font-size="10" text-anchor="middle" fill="var(--accent)">142</text><line x1="569" y1="305" x2="602" y2="372" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><text x="586" y="336" font-size="10" text-anchor="middle" fill="var(--accent)">86</text><line x1="540" y1="194" x2="497" y2="121" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><text x="519" y="154" font-size="10" text-anchor="middle" fill="var(--accent)">92</text><line x1="497" y1="121" x2="418" y2="84" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/><text x="458" y="100" font-size="10" text-anchor="middle" fill="var(--accent)">87</text><circle cx="47" cy="137" r="5" fill="var(--accent)"/><text x="55" y="151" font-size="11" fill="currentColor">Arad</text><circle cx="411" cy="332" r="5" fill="var(--accent)"/><text x="419" y="346" font-size="11" fill="currentColor">Bucharest</text><circle cx="238" cy="378" r="5" fill="var(--accent)"/><text x="246" y="392" font-size="11" fill="currentColor">Craiova</text><circle cx="134" cy="365" r="5" fill="var(--accent)"/><text x="142" y="379" font-size="11" fill="currentColor">Drobeta</text><circle cx="602" cy="372" r="5" fill="var(--accent)"/><text x="610" y="386" font-size="11" fill="currentColor">Eforie</text><circle cx="299" cy="188" r="5" fill="var(--accent)"/><text x="307" y="202" font-size="11" fill="currentColor">Fagaras</text><circle cx="382" cy="399" r="5" fill="var(--accent)"/><text x="390" y="413" font-size="11" fill="currentColor">Giurgiu</text><circle cx="569" cy="305" r="5" fill="var(--accent)"/><text x="577" y="319" font-size="11" fill="currentColor">Hirsova</text><circle cx="497" cy="121" r="5" fill="var(--accent)"/><text x="505" y="135" font-size="11" fill="currentColor">Iasi</text><circle cx="134" cy="271" r="5" fill="var(--accent)"/><text x="142" y="285" font-size="11" fill="currentColor">Lugoj</text><circle cx="137" cy="318" r="5" fill="var(--accent)"/><text x="145" y="332" font-size="11" fill="currentColor">Mehadia</text><circle cx="418" cy="84" r="5" fill="var(--accent)"/><text x="426" y="98" font-size="11" fill="currentColor">Neamt</text><circle cx="94" cy="44" r="5" fill="var(--accent)"/><text x="102" y="58" font-size="11" fill="currentColor">Oradea</text><circle cx="317" cy="284" r="5" fill="var(--accent)"/><text x="325" y="298" font-size="11" fill="currentColor">Pitesti</text><circle cx="214" cy="234" r="5" fill="var(--accent)"/><text x="222" y="248" font-size="11" fill="currentColor">Rimnicu Vilcea</text><circle cx="183" cy="179" r="5" fill="var(--accent)"/><text x="191" y="193" font-size="11" fill="currentColor">Sibiu</text><circle cx="50" cy="234" r="5" fill="var(--accent)"/><text x="58" y="248" font-size="11" fill="currentColor">Timisoara</text><circle cx="477" cy="305" r="5" fill="var(--accent)"/><text x="485" y="319" font-size="11" fill="currentColor">Urziceni</text><circle cx="540" cy="194" r="5" fill="var(--accent)"/><text x="548" y="208" font-size="11" fill="currentColor">Vaslui</text><circle cx="67" cy="91" r="5" fill="var(--accent)"/><text x="75" y="105" font-size="11" fill="currentColor">Zerind</text></svg><figcaption>Road map of Romania with distances in km (after Russell and Norvig).</figcaption></figure></div>
+</section>
+<section id="task-1" class="task">
+  <h2>Task 1: Simple reflex agent for the vacuum-cleaner world</h2>
+  <div class="stmt"><p>Write a simple reflex agent for the two-room vacuum world. Define the states, goal state <code>{"A": 0, "B": 0}</code>, goal test, actions, transition model and path cost (+1 for every action, cleaning or moving). The agent starts in a random room, each room is randomly clean (0) or dirty (1), and the agent can sense the status of the other room. For each possible initial state print the sequence of actions that reaches the goal and the path cost.</p></div>
+  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's class code has lost its underscores (<code>def init (self):</code> must be <code>def __init__(self):</code>) and its indentation, so it does not run as printed. Its <code>SimpleReflexVacuumAgent</code> also inherits from <code>Environment</code> for no reason; the agent and its environment are separate things.</p></div>
+  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's Score adds 1 only for cleaning and the agent always moves to the other room, even when it is clean. The task says path cost is +1 for every action including moving, and the agent can sense the other room, so the corrected version moves only when the other room is dirty and counts the move.</p></div>
+  <details class="sol"><summary>Show the solution</summary><p><b>Problem definition.</b> A state is (vacuum location, status of A, status of B), so there are 2 x 2 x 2 = 8 states. Goal test: both rooms are 0. Actions: Suck, Left, Right (NoOp when done). Transition: Suck sets the current room to 0; Left and Right move the vacuum. Path cost: 1 per action.</p><p>First, the manual's program corrected so that it runs and counts the move as well as the cleaning:</p><div class="codeblock" data-name="vacuum_random.py" data-run="python"><pre><code class="language-python">import random
+
+class Environment:
+    def __init__(self):
+        # each location is 0 (clean) or 1 (dirty), chosen at random
+        self.locationCondition = {&#x27;A&#x27;: random.randint(0, 1), &#x27;B&#x27;: random.randint(0, 1)}
+
+class SimpleReflexVacuumAgent:
+    def __init__(self, env):
+        print(&quot;Initial environment state:&quot;, env.locationCondition)
+        cost = 0
+        here = random.choice([&#x27;A&#x27;, &#x27;B&#x27;])
+        other = &#x27;B&#x27; if here == &#x27;A&#x27; else &#x27;A&#x27;
+        print(&quot;Vacuum is randomly placed at Location&quot;, here)
+        for loc in (here, other):
+            if loc == other:
+                if env.locationCondition[other] == 0:
+                    break                       # sensed: nothing left to do
+                print(&quot;Moving to Location&quot;, other)
+                cost += 1                       # moving costs 1
+            if env.locationCondition[loc] == 1:
+                print(&quot;Location&quot;, loc, &quot;is Dirty. Sucking.&quot;)
+                env.locationCondition[loc] = 0
+                cost += 1                       # cleaning costs 1
+            else:
+                print(&quot;Location&quot;, loc, &quot;is Clean.&quot;)
+        print(&quot;Final environment state:&quot;, env.locationCondition)
+        print(&quot;Path cost:&quot;, cost)
+
+random.seed(4)
+for run in range(2):
+    SimpleReflexVacuumAgent(Environment())
+    print()</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Initial environment state: {&#x27;A&#x27;: 0, &#x27;B&#x27;: 1}
+Vacuum is randomly placed at Location A
+Location A is Clean.
+Moving to Location B
+Location B is Dirty. Sucking.
+Final environment state: {&#x27;A&#x27;: 0, &#x27;B&#x27;: 0}
+Path cost: 2
+
+Initial environment state: {&#x27;A&#x27;: 1, &#x27;B&#x27;: 1}
+Vacuum is randomly placed at Location A
+Location A is Dirty. Sucking.
+Moving to Location B
+Location B is Dirty. Sucking.
+Final environment state: {&#x27;A&#x27;: 0, &#x27;B&#x27;: 0}
+Path cost: 3</pre><p>The task also asks for the answer for <b>every</b> initial state, so this version runs the condition-action rules from all 8 states:</p><div class="codeblock" data-name="vacuum_all_states.py" data-run="python"><pre><code class="language-python">def reflex_agent(location, status):
+    &quot;&quot;&quot;Condition-action rules: look only at the current percept (and the sensed other room).&quot;&quot;&quot;
+    here = status[location]
+    other = &#x27;B&#x27; if location == &#x27;A&#x27; else &#x27;A&#x27;
+    if here == 1:
+        return &quot;Suck&quot;
+    if status[other] == 1:
+        return &quot;Right&quot; if location == &#x27;A&#x27; else &quot;Left&quot;
+    return &quot;NoOp&quot;
+
+def run(location, status):
+    status = dict(status)
+    actions, cost = [], 0
+    while True:
+        act = reflex_agent(location, status)
+        if act == &quot;NoOp&quot;:
+            break
+        actions.append(act)
+        cost += 1
+        if act == &quot;Suck&quot;:
+            status[location] = 0
+        else:
+            location = &#x27;B&#x27; if act == &quot;Right&quot; else &#x27;A&#x27;
+    return actions, cost, status
+
+print(f&quot;{&#x27;start&#x27;:&lt;6}{&#x27;A&#x27;:&lt;3}{&#x27;B&#x27;:&lt;4}{&#x27;actions&#x27;:&lt;28}cost  goal reached&quot;)
+for loc in &quot;AB&quot;:
+    for a in (0, 1):
+        for b in (0, 1):
+            acts, cost, final = run(loc, {&#x27;A&#x27;: a, &#x27;B&#x27;: b})
+            ok = final == {&#x27;A&#x27;: 0, &#x27;B&#x27;: 0}
+            print(f&quot;{loc:&lt;6}{a:&lt;3}{b:&lt;4}{&#x27;, &#x27;.join(acts) or &#x27;(none)&#x27;:&lt;28}{cost:&lt;6}{ok}&quot;)</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">start A  B   actions                     cost  goal reached
+A     0  0   (none)                      0     True
+A     0  1   Right, Suck                 2     True
+A     1  0   Suck                        1     True
+A     1  1   Suck, Right, Suck           3     True
+B     0  0   (none)                      0     True
+B     0  1   Suck                        1     True
+B     1  0   Left, Suck                  2     True
+B     1  1   Suck, Left, Suck            3     True</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>A simple reflex agent maps the current percept straight to an action with condition-action rules: if the room is dirty, suck; else if the other room is dirty, move there; else stop. The worst case is starting in a dirty room with the other room also dirty: Suck, move, Suck, cost 3. When both rooms are already clean the cost is 0.</p></div></details>
+  <div class="we-try"><b class="lbl">Try it yourself</b><ol><li>What is the path cost from state (B, A dirty, B clean)?</li><li>Why is this agent rational only in a fully observable world?</li></ol></div>
+  <details class="sol"><summary>Show the answers</summary><ol class="answers"><li><p><b>What is the path cost from state (B, A dirty, B clean)?</b></p><p>2: Left, Suck.</p></li><li><p><b>Why is this agent rational only in a fully observable world?</b></p><p>It decides from the current percept alone. If it could not sense the other room it would have to move there anyway (or keep moving forever), since it has no memory of what it has already cleaned.</p></li></ol></details>
+</section>
+<section id="task-2" class="task">
+  <h2>Task 2: Water jug problem: the rules, applied by hand</h2>
+  <div class="stmt"><p>You have a 4-gallon jug X and a 3-gallon jug Y with no markings, a pump and the ground. Write a program that defines the operators (rules) that take one state (X, Y) to another, starting from (0, 0), until X holds exactly 2 gallons (goal states (2, 0), (2, 1), (2, 2), (2, 3)).</p></div>
+  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's output prints the menu only once, but the loop prints it before every choice; the real run above shows it each time.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="water_jug_rules.py" data-run="python"><pre><code class="language-python">print(&quot;WATER JUG PROBLEM&quot;)
+print(&quot;Jug X = 4 gallons, Jug Y = 3 gallons&quot;)
+print(&quot;Goal: Get exactly 2 gallons in Jug X&quot;)
+x = int(input(&quot;Enter initial amount in Jug X: &quot;))
+y = int(input(&quot;Enter initial amount in Jug Y: &quot;))
+
+while True:
+    print(&quot;\nChoose an operation:&quot;)
+    print(&quot;1. Fill Jug X (4 gallons)&quot;)
+    print(&quot;2. Fill Jug Y (3 gallons)&quot;)
+    print(&quot;3. Empty Jug X&quot;)
+    print(&quot;4. Empty Jug Y&quot;)
+    print(&quot;5. Pour Jug X into Jug Y&quot;)
+    print(&quot;6. Pour Jug Y into Jug X&quot;)
+    rno = int(input(&quot;Enter rule number (1-6): &quot;))
+    if rno == 1:
+        x = 4
+    elif rno == 2:
+        y = 3
+    elif rno == 3:
+        x = 0
+    elif rno == 4:
+        y = 0
+    elif rno == 5:                  # pour X into Y
+        total = x + y
+        if total &gt; 3:
+            x, y = total - 3, 3
+        else:
+            x, y = 0, total
+    elif rno == 6:                  # pour Y into X
+        total = x + y
+        if total &gt; 4:
+            x, y = 4, total - 4
+        else:
+            x, y = total, 0
+    else:
+        print(&quot;Invalid rule number! Please choose 1-6.&quot;)
+        continue
+    print(f&quot;Jug X = {x}, Jug Y = {y}&quot;)
+    if x == 2:
+        print(&quot;Goal achieved! Jug X contains exactly 2 gallons.&quot;)
+        break</code></pre></div><p class="sol-note">Output (a real run, typing the rules 2, 6, 2, 6, 3, 6):</p><pre class="sol-out">WATER JUG PROBLEM
+Jug X = 4 gallons, Jug Y = 3 gallons
+Goal: Get exactly 2 gallons in Jug X
+Enter initial amount in Jug X: 0
+Enter initial amount in Jug Y: 0
+
+Choose an operation:
+1. Fill Jug X (4 gallons)
+2. Fill Jug Y (3 gallons)
+3. Empty Jug X
+4. Empty Jug Y
+5. Pour Jug X into Jug Y
+6. Pour Jug Y into Jug X
+Enter rule number (1-6): 2
+Jug X = 0, Jug Y = 3
+
+Choose an operation:
+1. Fill Jug X (4 gallons)
+2. Fill Jug Y (3 gallons)
+3. Empty Jug X
+4. Empty Jug Y
+5. Pour Jug X into Jug Y
+6. Pour Jug Y into Jug X
+Enter rule number (1-6): 6
+Jug X = 3, Jug Y = 0
+
+Choose an operation:
+1. Fill Jug X (4 gallons)
+2. Fill Jug Y (3 gallons)
+3. Empty Jug X
+4. Empty Jug Y
+5. Pour Jug X into Jug Y
+6. Pour Jug Y into Jug X
+Enter rule number (1-6): 2
+Jug X = 3, Jug Y = 3
+
+Choose an operation:
+1. Fill Jug X (4 gallons)
+2. Fill Jug Y (3 gallons)
+3. Empty Jug X
+4. Empty Jug Y
+5. Pour Jug X into Jug Y
+6. Pour Jug Y into Jug X
+Enter rule number (1-6): 6
+Jug X = 4, Jug Y = 2
+
+Choose an operation:
+1. Fill Jug X (4 gallons)
+2. Fill Jug Y (3 gallons)
+3. Empty Jug X
+4. Empty Jug Y
+5. Pour Jug X into Jug Y
+6. Pour Jug Y into Jug X
+Enter rule number (1-6): 3
+Jug X = 0, Jug Y = 2
+
+Choose an operation:
+1. Fill Jug X (4 gallons)
+2. Fill Jug Y (3 gallons)
+3. Empty Jug X
+4. Empty Jug Y
+5. Pour Jug X into Jug Y
+6. Pour Jug Y into Jug X
+Enter rule number (1-6): 6
+Jug X = 2, Jug Y = 0
+Goal achieved! Jug X contains exactly 2 gallons.</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>Each rule is a state transition. Pouring moves as much water as fits: when X pours into Y, Y can take 3 - y more, so if x + y is more than 3, Y fills and x + y - 3 stays in X. The six moves typed here reach (2, 0): fill Y, pour into X, fill Y, pour into X until full (leaves 2 in Y), empty X, pour the 2 gallons into X.</p></div></details>
+</section>
+<section id="task-3" class="task">
+  <h2>Task 3: Water jug problem: minimum steps with breadth-first search</h2>
+  <div class="stmt"><p>Find the minimum number of steps to reach any of the goal states from (0, 0).</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="water_jug_bfs.py" data-run="python" data-trace="ai03_jug"><pre><code class="language-python">from collections import deque
+
+CAP_X, CAP_Y = 4, 3
+
+def successors(state):
+    x, y = state
+    pour_xy = min(x, CAP_Y - y)          # how much X can pour into Y
+    pour_yx = min(y, CAP_X - x)
+    return [
+        (&quot;Fill X&quot;, (CAP_X, y)),
+        (&quot;Fill Y&quot;, (x, CAP_Y)),
+        (&quot;Empty X&quot;, (0, y)),
+        (&quot;Empty Y&quot;, (x, 0)),
+        (&quot;Pour X into Y&quot;, (x - pour_xy, y + pour_xy)),
+        (&quot;Pour Y into X&quot;, (x + pour_yx, y - pour_yx)),
+    ]
+
+def bfs(start):
+    queue = deque([start])
+    parent = {start: None}
+    while queue:
+        state = queue.popleft()
+        if state[0] == 2:                 # goal test
+            path = []
+            while parent[state]:
+                prev, action = parent[state]
+                path.append((action, state))
+                state = prev
+            return path[::-1], len(parent)
+        for action, nxt in successors(state):
+            if nxt not in parent:
+                parent[nxt] = (state, action)
+                queue.append(nxt)
+    return None, len(parent)
+
+path, seen = bfs((0, 0))
+print(&quot;Start: (0, 0)&quot;)
+for i, (action, state) in enumerate(path, 1):
+    print(f&quot;Step {i}: {action:&lt;14} -&gt; {state}&quot;)
+print(&quot;Minimum number of steps:&quot;, len(path))
+print(&quot;States discovered:&quot;, seen)</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Start: (0, 0)
+Step 1: Fill X         -&gt; (4, 0)
+Step 2: Pour X into Y  -&gt; (1, 3)
+Step 3: Empty Y        -&gt; (1, 0)
+Step 4: Pour X into Y  -&gt; (0, 1)
+Step 5: Fill X         -&gt; (4, 1)
+Step 6: Pour X into Y  -&gt; (2, 3)
+Minimum number of steps: 6
+States discovered: 14</pre><div class="sol-anim" data-trace="ai03_jug" data-dir="ai"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">Watch BFS take states from the queue, generate their successors and record each new state's parent.</span></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>Breadth-first search expands states in order of how many steps they are from the start, so the first time it takes a goal state out of the queue it has found a shortest sequence. The <code>parent</code> dictionary stores how each state was first reached, and the path is rebuilt by walking back from the goal. Six steps is the minimum: the hand solution in Task 2 was also six steps, but BFS proves no shorter one exists.</p></div></details>
+  <div class="we-try"><b class="lbl">Try it yourself</b><ol><li>Change the goal to 1 gallon in jug Y. What does BFS find?</li></ol></div>
+  <details class="sol"><summary>Show the answers</summary><ol class="answers"><li><p><b>Change the goal to 1 gallon in jug Y. What does BFS find?</b></p><p>Change the goal test to <code>state[1] == 1</code>. BFS finds 4 steps: Fill X (4,0), Pour X into Y (1,3), Empty Y (1,0), Pour X into Y (0,1).</p></li></ol></details>
+</section>
+<section id="task-4" class="task">
+  <h2>Task 4: Remove punctuation from a string</h2>
+  <div class="stmt"><p>Write a program that removes punctuation from the string <code>"Hello!!!, he said ---and went."</code>.</p></div>
+  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's punctuation string contains a backslash (<code>\,</code>) inside a normal string. Current Python warns <code>SyntaxWarning: invalid escape sequence '\,'</code>. Make it a raw string, <code>r"""..."""</code>, as above, or simply use <code>string.punctuation</code>.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="punctuation.py" data-run="python"><pre><code class="language-python">punctuations = r&quot;&quot;&quot;!()-[]{};:&#x27;&quot;\,&lt;&gt;./?@#$%^&amp;*_~&quot;&quot;&quot;
+my_str = &quot;Hello!!!, he said ---and went.&quot;
+no_punct = &quot;&quot;
+for char in my_str:
+    if char not in punctuations:
+        no_punct = no_punct + char
+print(no_punct)
+
+# the same with the standard library
+import string
+print(my_str.translate(str.maketrans(&quot;&quot;, &quot;&quot;, string.punctuation)))</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Hello he said and went
+Hello he said and went</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>The loop keeps a character only if it is not in the punctuation string, building a new string (strings are immutable). <code>str.maketrans("", "", chars)</code> builds a table that deletes those characters and <code>translate</code> applies it in one call. Both give <code>Hello he said and went</code>.</p></div></details>
+</section>
+<section id="task-5" class="task">
+  <h2>Task 5: Sort the words of a sentence alphabetically</h2>
+  <div class="stmt"><p>Sort the words of <code>"Hello this Is an Example With cased letters"</code> in alphabetical order.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="sort_words.py" data-run="python"><pre><code class="language-python">my_str = &quot;Hello this Is an Example With cased letters&quot;
+words = my_str.split()
+words.sort()
+print(&quot;The sorted words are:&quot;)
+for word in words:
+    print(word)
+
+print(&quot;\nIgnoring case:&quot;, sorted(my_str.split(), key=str.lower))</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">The sorted words are:
+Example
+Hello
+Is
+With
+an
+cased
+letters
+this
+
+Ignoring case: [&#x27;an&#x27;, &#x27;cased&#x27;, &#x27;Example&#x27;, &#x27;Hello&#x27;, &#x27;Is&#x27;, &#x27;letters&#x27;, &#x27;this&#x27;, &#x27;With&#x27;]</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p><code>split()</code> breaks the sentence into a list of words and <code>sort()</code> sorts it by character codes. Capital letters have smaller codes than small letters, so Example, Hello, Is and With come before an, cased, letters and this. Sorting with <code>key=str.lower</code> compares the lowercase forms and gives true dictionary order.</p></div></details>
+</section>
+<section id="task-6" class="task">
+  <h2>Task 6: Exercise 1: breadth-first search on the Romania map</h2>
+  <div class="stmt"><p>Write a program that takes a starting city and a city to reach (for example Oradea and Zerind, or Arad and Bucharest) and returns the path, the cities explored during the search and the distance, using breadth-first search.</p></div>
+  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The exercise asks BFS for "the shortest path". BFS finds the path with the fewest steps, which is the shortest distance only when every road has the same length. On the Romania map it is not, as the Arad to Bucharest run shows.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="romania_bfs.py" data-run="python"><pre><code class="language-python">romania = {
+    &quot;Arad&quot;: {&quot;Zerind&quot;: 75, &quot;Sibiu&quot;: 140, &quot;Timisoara&quot;: 118},
+    &quot;Zerind&quot;: {&quot;Arad&quot;: 75, &quot;Oradea&quot;: 71},
+    &quot;Oradea&quot;: {&quot;Zerind&quot;: 71, &quot;Sibiu&quot;: 151},
+    &quot;Sibiu&quot;: {&quot;Arad&quot;: 140, &quot;Oradea&quot;: 151, &quot;Fagaras&quot;: 99, &quot;Rimnicu Vilcea&quot;: 80},
+    &quot;Timisoara&quot;: {&quot;Arad&quot;: 118, &quot;Lugoj&quot;: 111},
+    &quot;Lugoj&quot;: {&quot;Timisoara&quot;: 111, &quot;Mehadia&quot;: 70},
+    &quot;Mehadia&quot;: {&quot;Lugoj&quot;: 70, &quot;Drobeta&quot;: 75},
+    &quot;Drobeta&quot;: {&quot;Mehadia&quot;: 75, &quot;Craiova&quot;: 120},
+    &quot;Craiova&quot;: {&quot;Drobeta&quot;: 120, &quot;Rimnicu Vilcea&quot;: 146, &quot;Pitesti&quot;: 138},
+    &quot;Rimnicu Vilcea&quot;: {&quot;Sibiu&quot;: 80, &quot;Craiova&quot;: 146, &quot;Pitesti&quot;: 97},
+    &quot;Fagaras&quot;: {&quot;Sibiu&quot;: 99, &quot;Bucharest&quot;: 211},
+    &quot;Pitesti&quot;: {&quot;Rimnicu Vilcea&quot;: 97, &quot;Craiova&quot;: 138, &quot;Bucharest&quot;: 101},
+    &quot;Bucharest&quot;: {&quot;Fagaras&quot;: 211, &quot;Pitesti&quot;: 101, &quot;Giurgiu&quot;: 90, &quot;Urziceni&quot;: 85},
+    &quot;Giurgiu&quot;: {&quot;Bucharest&quot;: 90},
+    &quot;Urziceni&quot;: {&quot;Bucharest&quot;: 85, &quot;Hirsova&quot;: 98, &quot;Vaslui&quot;: 142},
+    &quot;Hirsova&quot;: {&quot;Urziceni&quot;: 98, &quot;Eforie&quot;: 86},
+    &quot;Eforie&quot;: {&quot;Hirsova&quot;: 86},
+    &quot;Vaslui&quot;: {&quot;Urziceni&quot;: 142, &quot;Iasi&quot;: 92},
+    &quot;Iasi&quot;: {&quot;Vaslui&quot;: 92, &quot;Neamt&quot;: 87},
+    &quot;Neamt&quot;: {&quot;Iasi&quot;: 87},
+}
+
+from collections import deque
+
+def bfs(graph, start, goal):
+    frontier = deque([[start]])          # FIFO queue of paths
+    explored = []
+    while frontier:
+        path = frontier.popleft()
+        city = path[-1]
+        if city in explored:
+            continue
+        explored.append(city)
+        if city == goal:
+            return path, explored
+        for nxt in graph[city]:
+            if nxt not in explored:
+                frontier.append(path + [nxt])
+    return None, explored
+
+def path_cost(graph, path):
+    return sum(graph[a][b] for a, b in zip(path, path[1:]))
+
+start = input(&quot;Start city: &quot;).strip()
+goal = input(&quot;Goal city: &quot;).strip()
+path, explored = bfs(romania, start, goal)
+print(&quot;Path found:&quot;, &quot; -&gt; &quot;.join(path))
+print(&quot;Cities explored:&quot;, &quot;, &quot;.join(explored))
+print(&quot;Number explored:&quot;, len(explored))
+print(&quot;Distance:&quot;, path_cost(romania, path), &quot;km&quot;)</code></pre></div><p class="sol-note">Output (input Arad, Bucharest):</p><pre class="sol-out">Start city: Arad
+Goal city: Bucharest
+Path found: Arad -&gt; Sibiu -&gt; Fagaras -&gt; Bucharest
+Cities explored: Arad, Zerind, Sibiu, Timisoara, Oradea, Fagaras, Rimnicu Vilcea, Lugoj, Bucharest
+Number explored: 9
+Distance: 450 km</pre><p class="sol-note">Output (input Oradea, Zerind):</p><pre class="sol-out">Start city: Oradea
+Goal city: Zerind
+Path found: Oradea -&gt; Zerind
+Cities explored: Oradea, Zerind
+Number explored: 2
+Distance: 71 km</pre><p class="sol-note">Output (input Timisoara, Neamt):</p><pre class="sol-out">Start city: Timisoara
+Goal city: Neamt
+Path found: Timisoara -&gt; Arad -&gt; Sibiu -&gt; Fagaras -&gt; Bucharest -&gt; Urziceni -&gt; Vaslui -&gt; Iasi -&gt; Neamt
+Cities explored: Timisoara, Arad, Lugoj, Zerind, Sibiu, Mehadia, Oradea, Fagaras, Rimnicu Vilcea, Drobeta, Bucharest, Craiova, Pitesti, Giurgiu, Urziceni, Hirsova, Vaslui, Eforie, Iasi, Neamt
+Number explored: 20
+Distance: 974 km</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>BFS uses a FIFO queue, so it explores all cities one road away, then two roads away, and so on. It therefore finds the path with the fewest roads (Arad, Sibiu, Fagaras, Bucharest uses 3 roads) but not the shortest in kilometres: that path is 450 km, while Arad, Sibiu, Rimnicu Vilcea, Pitesti, Bucharest is 418 km. Uniform cost search (Task 9) finds the 418 km route.</p></div></details>
+  <div class="we-try"><b class="lbl">Try it yourself</b><ol><li>Which city does BFS explore just before Bucharest when starting from Arad?</li></ol></div>
+  <details class="sol"><summary>Show the answers</summary><ol class="answers"><li><p><b>Which city does BFS explore just before Bucharest when starting from Arad?</b></p><p>Lugoj. Bucharest is three roads away, so BFS first explores every city one and two roads away (the last of these is Lugoj).</p></li></ol></details>
+</section>
+<section id="task-7" class="task">
+  <h2>Task 7: Exercise 2: depth-first search on the Romania map</h2>
+  <div class="stmt"><p>Copy the solution to Exercise 1 and change it so that it uses depth-first search.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="romania_dfs.py" data-run="python"><pre><code class="language-python">romania = {
+    &quot;Arad&quot;: {&quot;Zerind&quot;: 75, &quot;Sibiu&quot;: 140, &quot;Timisoara&quot;: 118},
+    &quot;Zerind&quot;: {&quot;Arad&quot;: 75, &quot;Oradea&quot;: 71},
+    &quot;Oradea&quot;: {&quot;Zerind&quot;: 71, &quot;Sibiu&quot;: 151},
+    &quot;Sibiu&quot;: {&quot;Arad&quot;: 140, &quot;Oradea&quot;: 151, &quot;Fagaras&quot;: 99, &quot;Rimnicu Vilcea&quot;: 80},
+    &quot;Timisoara&quot;: {&quot;Arad&quot;: 118, &quot;Lugoj&quot;: 111},
+    &quot;Lugoj&quot;: {&quot;Timisoara&quot;: 111, &quot;Mehadia&quot;: 70},
+    &quot;Mehadia&quot;: {&quot;Lugoj&quot;: 70, &quot;Drobeta&quot;: 75},
+    &quot;Drobeta&quot;: {&quot;Mehadia&quot;: 75, &quot;Craiova&quot;: 120},
+    &quot;Craiova&quot;: {&quot;Drobeta&quot;: 120, &quot;Rimnicu Vilcea&quot;: 146, &quot;Pitesti&quot;: 138},
+    &quot;Rimnicu Vilcea&quot;: {&quot;Sibiu&quot;: 80, &quot;Craiova&quot;: 146, &quot;Pitesti&quot;: 97},
+    &quot;Fagaras&quot;: {&quot;Sibiu&quot;: 99, &quot;Bucharest&quot;: 211},
+    &quot;Pitesti&quot;: {&quot;Rimnicu Vilcea&quot;: 97, &quot;Craiova&quot;: 138, &quot;Bucharest&quot;: 101},
+    &quot;Bucharest&quot;: {&quot;Fagaras&quot;: 211, &quot;Pitesti&quot;: 101, &quot;Giurgiu&quot;: 90, &quot;Urziceni&quot;: 85},
+    &quot;Giurgiu&quot;: {&quot;Bucharest&quot;: 90},
+    &quot;Urziceni&quot;: {&quot;Bucharest&quot;: 85, &quot;Hirsova&quot;: 98, &quot;Vaslui&quot;: 142},
+    &quot;Hirsova&quot;: {&quot;Urziceni&quot;: 98, &quot;Eforie&quot;: 86},
+    &quot;Eforie&quot;: {&quot;Hirsova&quot;: 86},
+    &quot;Vaslui&quot;: {&quot;Urziceni&quot;: 142, &quot;Iasi&quot;: 92},
+    &quot;Iasi&quot;: {&quot;Vaslui&quot;: 92, &quot;Neamt&quot;: 87},
+    &quot;Neamt&quot;: {&quot;Iasi&quot;: 87},
+}
+
+def dfs(graph, start, goal):
+    frontier = [[start]]                 # LIFO stack of paths
+    explored = []
+    while frontier:
+        path = frontier.pop()
+        city = path[-1]
+        if city in explored:
+            continue
+        explored.append(city)
+        if city == goal:
+            return path, explored
+        for nxt in reversed(list(graph[city])):   # so the first neighbour is tried first
+            if nxt not in explored:
+                frontier.append(path + [nxt])
+    return None, explored
+
+def path_cost(graph, path):
+    return sum(graph[a][b] for a, b in zip(path, path[1:]))
+
+start = input(&quot;Start city: &quot;).strip()
+goal = input(&quot;Goal city: &quot;).strip()
+path, explored = dfs(romania, start, goal)
+print(&quot;Path found:&quot;, &quot; -&gt; &quot;.join(path))
+print(&quot;Cities explored:&quot;, &quot;, &quot;.join(explored))
+print(&quot;Number explored:&quot;, len(explored))
+print(&quot;Distance:&quot;, path_cost(romania, path), &quot;km&quot;)</code></pre></div><p class="sol-note">Output (input Arad, Bucharest):</p><pre class="sol-out">Start city: Arad
+Goal city: Bucharest
+Path found: Arad -&gt; Zerind -&gt; Oradea -&gt; Sibiu -&gt; Fagaras -&gt; Bucharest
+Cities explored: Arad, Zerind, Oradea, Sibiu, Fagaras, Bucharest
+Number explored: 6
+Distance: 607 km</pre><p class="sol-note">Output (input Oradea, Zerind):</p><pre class="sol-out">Start city: Oradea
+Goal city: Zerind
+Path found: Oradea -&gt; Zerind
+Cities explored: Oradea, Zerind
+Number explored: 2
+Distance: 71 km</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>The only change from BFS is the frontier: a list used as a stack (<code>pop()</code> takes the last path added), so the search keeps going deeper along the first road before it backs up. From Arad it dives Zerind, Oradea, Sibiu, Fagaras and reaches Bucharest by a long route of 607 km. DFS needs little memory but is neither complete in infinite spaces nor optimal.</p></div></details>
+  <div class="we-try"><b class="lbl">Try it yourself</b><ol><li>Remove <code>reversed(...)</code>. What changes?</li></ol></div>
+  <details class="sol"><summary>Show the answers</summary><ol class="answers"><li><p><b>Remove <code>reversed(...)</code>. What changes?</b></p><p>Neighbours are pushed in their normal order, so the last neighbour (Timisoara for Arad) is explored first, and DFS follows a different, also non-optimal route.</p></li></ol></details>
+</section>
+<section id="task-8" class="task">
+  <h2>Task 8: Depth-limited search and iterative deepening</h2>
+  <div class="stmt"><p>Make the manual's <code>depth_limited_search</code> run on the Romania map. Show the result for limits 2 and 3 from Arad to Bucharest, then use it in a loop with growing limits (DFID, depth-first iterative deepening).</p></div>
+  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>The manual's function has no check for repeated states. On a road map with two-way roads it can go Arad, Sibiu, Arad, Sibiu... up to the limit, which wastes a lot of work. The version above skips a city that is already on the current path.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="dls_iddfs.py" data-run="python"><pre><code class="language-python">romania = {
+    &quot;Arad&quot;: {&quot;Zerind&quot;: 75, &quot;Sibiu&quot;: 140, &quot;Timisoara&quot;: 118},
+    &quot;Zerind&quot;: {&quot;Arad&quot;: 75, &quot;Oradea&quot;: 71},
+    &quot;Oradea&quot;: {&quot;Zerind&quot;: 71, &quot;Sibiu&quot;: 151},
+    &quot;Sibiu&quot;: {&quot;Arad&quot;: 140, &quot;Oradea&quot;: 151, &quot;Fagaras&quot;: 99, &quot;Rimnicu Vilcea&quot;: 80},
+    &quot;Timisoara&quot;: {&quot;Arad&quot;: 118, &quot;Lugoj&quot;: 111},
+    &quot;Lugoj&quot;: {&quot;Timisoara&quot;: 111, &quot;Mehadia&quot;: 70},
+    &quot;Mehadia&quot;: {&quot;Lugoj&quot;: 70, &quot;Drobeta&quot;: 75},
+    &quot;Drobeta&quot;: {&quot;Mehadia&quot;: 75, &quot;Craiova&quot;: 120},
+    &quot;Craiova&quot;: {&quot;Drobeta&quot;: 120, &quot;Rimnicu Vilcea&quot;: 146, &quot;Pitesti&quot;: 138},
+    &quot;Rimnicu Vilcea&quot;: {&quot;Sibiu&quot;: 80, &quot;Craiova&quot;: 146, &quot;Pitesti&quot;: 97},
+    &quot;Fagaras&quot;: {&quot;Sibiu&quot;: 99, &quot;Bucharest&quot;: 211},
+    &quot;Pitesti&quot;: {&quot;Rimnicu Vilcea&quot;: 97, &quot;Craiova&quot;: 138, &quot;Bucharest&quot;: 101},
+    &quot;Bucharest&quot;: {&quot;Fagaras&quot;: 211, &quot;Pitesti&quot;: 101, &quot;Giurgiu&quot;: 90, &quot;Urziceni&quot;: 85},
+    &quot;Giurgiu&quot;: {&quot;Bucharest&quot;: 90},
+    &quot;Urziceni&quot;: {&quot;Bucharest&quot;: 85, &quot;Hirsova&quot;: 98, &quot;Vaslui&quot;: 142},
+    &quot;Hirsova&quot;: {&quot;Urziceni&quot;: 98, &quot;Eforie&quot;: 86},
+    &quot;Eforie&quot;: {&quot;Hirsova&quot;: 86},
+    &quot;Vaslui&quot;: {&quot;Urziceni&quot;: 142, &quot;Iasi&quot;: 92},
+    &quot;Iasi&quot;: {&quot;Vaslui&quot;: 92, &quot;Neamt&quot;: 87},
+    &quot;Neamt&quot;: {&quot;Iasi&quot;: 87},
+}
+
+def depth_limited_search(start, goal_test, successor_fn, limit):
+    # node = (state, action, parent, depth); the fringe is a stack
+    fringe = [(start, None, None, 0)]
+    reached_limit = False
+    while fringe:
+        node = fringe.pop()
+        state, action, parent, depth = node
+        if goal_test(state):
+            return build_action_list_from_root(node)
+        if depth == limit:
+            reached_limit = True
+        else:
+            for next_action, next_state in successor_fn(state):
+                if not on_path(node, next_state):      # avoid going round in loops
+                    fringe.append((next_state, next_action, node, depth + 1))
+    return &#x27;cutoff&#x27; if reached_limit else &#x27;failure&#x27;
+
+def on_path(node, state):
+    while node:
+        if node[0] == state:
+            return True
+        node = node[2]
+    return False
+
+def build_action_list_from_root(node):
+    actions = []
+    while node and node[1] is not None:
+        _, action, parent, _ = node
+        actions.append(action)
+        node = parent
+    return list(reversed(actions))
+
+def successors(city):
+    return [(&quot;go &quot; + nxt, nxt) for nxt in romania[city]]
+
+def iterative_deepening(start, goal):
+    for limit in range(0, 20):
+        result = depth_limited_search(start, lambda s: s == goal, successors, limit)
+        print(f&quot;  limit {limit}: {result if isinstance(result, str) else &#x27;found&#x27;}&quot;)
+        if result != &#x27;cutoff&#x27;:
+            return result
+
+print(&quot;DLS Arad -&gt; Bucharest, limit 2:&quot;, depth_limited_search(&quot;Arad&quot;, lambda s: s == &quot;Bucharest&quot;, successors, 2))
+print(&quot;DLS Arad -&gt; Bucharest, limit 3:&quot;, depth_limited_search(&quot;Arad&quot;, lambda s: s == &quot;Bucharest&quot;, successors, 3))
+print(&quot;Iterative deepening Arad -&gt; Bucharest:&quot;)
+print(&quot;Actions:&quot;, iterative_deepening(&quot;Arad&quot;, &quot;Bucharest&quot;))</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">DLS Arad -&gt; Bucharest, limit 2: cutoff
+DLS Arad -&gt; Bucharest, limit 3: [&#x27;go Sibiu&#x27;, &#x27;go Fagaras&#x27;, &#x27;go Bucharest&#x27;]
+Iterative deepening Arad -&gt; Bucharest:
+  limit 0: cutoff
+  limit 1: cutoff
+  limit 2: cutoff
+  limit 3: found
+Actions: [&#x27;go Sibiu&#x27;, &#x27;go Fagaras&#x27;, &#x27;go Bucharest&#x27;]</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>Depth-limited search is DFS that does not expand nodes at the cutoff depth. It returns <code>'cutoff'</code> if it stopped because of the limit (a goal might be deeper) and <code>'failure'</code> if the whole tree was searched. Bucharest is 3 roads from Arad, so limit 2 gives cutoff and limit 3 finds it. Iterative deepening tries limits 0, 1, 2, 3 and so finds the shallowest goal like BFS while using only DFS memory.</p></div></details>
+</section>
+<section id="task-9" class="task">
+  <h2>Task 9: Uniform cost search for the shortest distance</h2>
+  <div class="stmt"><p>Implement uniform cost search on the Romania map: always expand the node with the lowest path cost, using a priority queue, and test for the goal when a node is expanded.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="romania_ucs.py" data-run="python"><pre><code class="language-python">romania = {
+    &quot;Arad&quot;: {&quot;Zerind&quot;: 75, &quot;Sibiu&quot;: 140, &quot;Timisoara&quot;: 118},
+    &quot;Zerind&quot;: {&quot;Arad&quot;: 75, &quot;Oradea&quot;: 71},
+    &quot;Oradea&quot;: {&quot;Zerind&quot;: 71, &quot;Sibiu&quot;: 151},
+    &quot;Sibiu&quot;: {&quot;Arad&quot;: 140, &quot;Oradea&quot;: 151, &quot;Fagaras&quot;: 99, &quot;Rimnicu Vilcea&quot;: 80},
+    &quot;Timisoara&quot;: {&quot;Arad&quot;: 118, &quot;Lugoj&quot;: 111},
+    &quot;Lugoj&quot;: {&quot;Timisoara&quot;: 111, &quot;Mehadia&quot;: 70},
+    &quot;Mehadia&quot;: {&quot;Lugoj&quot;: 70, &quot;Drobeta&quot;: 75},
+    &quot;Drobeta&quot;: {&quot;Mehadia&quot;: 75, &quot;Craiova&quot;: 120},
+    &quot;Craiova&quot;: {&quot;Drobeta&quot;: 120, &quot;Rimnicu Vilcea&quot;: 146, &quot;Pitesti&quot;: 138},
+    &quot;Rimnicu Vilcea&quot;: {&quot;Sibiu&quot;: 80, &quot;Craiova&quot;: 146, &quot;Pitesti&quot;: 97},
+    &quot;Fagaras&quot;: {&quot;Sibiu&quot;: 99, &quot;Bucharest&quot;: 211},
+    &quot;Pitesti&quot;: {&quot;Rimnicu Vilcea&quot;: 97, &quot;Craiova&quot;: 138, &quot;Bucharest&quot;: 101},
+    &quot;Bucharest&quot;: {&quot;Fagaras&quot;: 211, &quot;Pitesti&quot;: 101, &quot;Giurgiu&quot;: 90, &quot;Urziceni&quot;: 85},
+    &quot;Giurgiu&quot;: {&quot;Bucharest&quot;: 90},
+    &quot;Urziceni&quot;: {&quot;Bucharest&quot;: 85, &quot;Hirsova&quot;: 98, &quot;Vaslui&quot;: 142},
+    &quot;Hirsova&quot;: {&quot;Urziceni&quot;: 98, &quot;Eforie&quot;: 86},
+    &quot;Eforie&quot;: {&quot;Hirsova&quot;: 86},
+    &quot;Vaslui&quot;: {&quot;Urziceni&quot;: 142, &quot;Iasi&quot;: 92},
+    &quot;Iasi&quot;: {&quot;Vaslui&quot;: 92, &quot;Neamt&quot;: 87},
+    &quot;Neamt&quot;: {&quot;Iasi&quot;: 87},
+}
+
+import heapq
+
+def ucs(graph, start, goal):
+    frontier = [(0, start, [start])]          # priority queue ordered by path cost g
+    best = {start: 0}
+    expanded = []
+    while frontier:
+        g, city, path = heapq.heappop(frontier)
+        if g &gt; best.get(city, float(&quot;inf&quot;)):
+            continue                          # an old, more expensive entry
+        expanded.append(f&quot;{city}({g})&quot;)
+        if city == goal:                      # goal test when the node is expanded
+            return path, g, expanded
+        for nxt, cost in graph[city].items():
+            new_g = g + cost
+            if new_g &lt; best.get(nxt, float(&quot;inf&quot;)):
+                best[nxt] = new_g
+                heapq.heappush(frontier, (new_g, nxt, path + [nxt]))
+    return None, None, expanded
+
+for s, t in [(&quot;Arad&quot;, &quot;Bucharest&quot;), (&quot;Oradea&quot;, &quot;Zerind&quot;), (&quot;Timisoara&quot;, &quot;Neamt&quot;)]:
+    path, cost, expanded = ucs(romania, s, t)
+    print(f&quot;{s} -&gt; {t}: {&#x27; -&gt; &#x27;.join(path)}  ({cost} km)&quot;)
+    print(&quot;  expanded:&quot;, &quot;, &quot;.join(expanded))</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Arad -&gt; Bucharest: Arad -&gt; Sibiu -&gt; Rimnicu Vilcea -&gt; Pitesti -&gt; Bucharest  (418 km)
+  expanded: Arad(0), Zerind(75), Timisoara(118), Sibiu(140), Oradea(146), Rimnicu Vilcea(220), Lugoj(229), Fagaras(239), Mehadia(299), Pitesti(317), Craiova(366), Drobeta(374), Bucharest(418)
+Oradea -&gt; Zerind: Oradea -&gt; Zerind  (71 km)
+  expanded: Oradea(0), Zerind(71)
+Timisoara -&gt; Neamt: Timisoara -&gt; Arad -&gt; Sibiu -&gt; Rimnicu Vilcea -&gt; Pitesti -&gt; Bucharest -&gt; Urziceni -&gt; Vaslui -&gt; Iasi -&gt; Neamt  (942 km)
+  expanded: Timisoara(0), Lugoj(111), Arad(118), Mehadia(181), Zerind(193), Drobeta(256), Sibiu(258), Oradea(264), Rimnicu Vilcea(338), Fagaras(357), Craiova(376), Pitesti(435), Bucharest(536), Urziceni(621), Giurgiu(626), Hirsova(719), Vaslui(763), Eforie(805), Iasi(855), Neamt(942)</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>UCS orders the frontier by g(n), the distance travelled so far. When Bucharest is first generated (from Fagaras, 450 km) it is not yet the cheapest node, so the search continues, finds the route through Pitesti (418 km) and only then expands Bucharest. That is why the goal test must be done at expansion time: testing when a node is generated would have returned the 450 km route.</p></div></details>
+  <div class="we-try"><b class="lbl">Try it yourself</b><ol><li>Why does UCS behave like BFS if every road had length 1?</li></ol></div>
+  <details class="sol"><summary>Show the answers</summary><ol class="answers"><li><p><b>Why does UCS behave like BFS if every road had length 1?</b></p><p>Then g(n) equals the number of roads, so ordering by g is the same as ordering by depth.</p></li></ol></details>
+</section>
+<section id="task-10" class="task">
+  <h2>Task 10: The manual's BFS example and its observation</h2>
+  <div class="stmt"><p>Run the example BFS program from section 3.7 on the six-node graph and check the observation in section 3.8.</p></div>
+  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>Section 3.8 says the traversal is A, B, C, D, E, F, that "F is found after exploring 5 nodes", and then computes an efficiency of 1/6 = 16.6%. None of these agree with each other or with the program. The program expands only 3 nodes (A, B, C) and prints <code>Path found: ['A', 'C', 'F']</code>. If you want a ratio, it is goal path length divided by nodes expanded, not 1/6.</p></div>
+  <div class="cn-fix"><b class="lbl">Correction to the manual</b><p>In the manual the line <code>visited.append(node)</code> is placed outside the <code>if</code>; it belongs inside it, as above. The result is the same here, but the list then grows with duplicates on larger graphs.</p></div>
+  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="bfs_example.py" data-run="python" data-trace="ai03_bfs"><pre><code class="language-python">from collections import deque
+
+def bfs(graph, start, goal):
+    visited = []
+    queue = deque([[start]])
+    while queue:
+        path = queue.popleft()
+        node = path[-1]
+        if node not in visited:
+            for neighbor in graph[node]:
+                new_path = list(path)
+                new_path.append(neighbor)
+                queue.append(new_path)
+                if neighbor == goal:
+                    print(&quot;Path found:&quot;, new_path)
+                    return
+            visited.append(node)
+    print(&quot;Goal not found&quot;)
+
+graph = {
+    &#x27;A&#x27;: [&#x27;B&#x27;, &#x27;C&#x27;],
+    &#x27;B&#x27;: [&#x27;D&#x27;, &#x27;E&#x27;],
+    &#x27;C&#x27;: [&#x27;F&#x27;],
+    &#x27;D&#x27;: [],
+    &#x27;E&#x27;: [&#x27;F&#x27;],
+    &#x27;F&#x27;: []
+}
+bfs(graph, &#x27;A&#x27;, &#x27;F&#x27;)</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Path found: [&#x27;A&#x27;, &#x27;C&#x27;, &#x27;F&#x27;]</pre><div class="sol-anim" data-trace="ai03_bfs" data-dir="ai"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">Watch the queue of paths grow and shrink, and see that F is found as soon as C is expanded.</span></div><div class="gen-explain"><p class="sol-label"><b>How it works</b></p><p>This version tests for the goal when a node is generated: as soon as F is added as a neighbour of C it stops. Only A, B and C are expanded (moved to <code>visited</code>), and the answer is the path A, C, F. D and E are generated but never expanded.</p></div></details>
+</section>
+<section id="home-task" class="task">
+  <h2>Home task</h2>
+  <div class="stmt"><p>Solve the <b>missionaries and cannibals</b> problem with BFS: three missionaries and three cannibals must cross a river in a boat that holds at most two people, and cannibals may never outnumber missionaries on either bank (when missionaries are present). Print the shortest sequence of crossings.</p></div>
+  <details class="sol"><summary>How to approach it</summary><p>A state is (missionaries on the left bank, cannibals on the left bank, boat on the left?). BFS gives the classic 11-crossing solution:</p><div class="codeblock" data-name="missionaries.py" data-run="python"><pre><code class="language-python">from collections import deque
+
+def valid(m, c):
+    if not (0 &lt;= m &lt;= 3 and 0 &lt;= c &lt;= 3):
+        return False
+    left_ok = m == 0 or m &gt;= c
+    right_ok = (3 - m) == 0 or (3 - m) &gt;= (3 - c)
+    return left_ok and right_ok
+
+def successors(state):
+    m, c, boat = state
+    sign = -1 if boat else 1           # the boat carries people away from its bank
+    for dm, dc in [(1, 0), (2, 0), (0, 1), (0, 2), (1, 1)]:
+        nm, nc = m + sign * dm, c + sign * dc
+        if valid(nm, nc):
+            yield (dm, dc), (nm, nc, not boat)
+
+start, goal = (3, 3, True), (0, 0, False)
+queue, parent = deque([start]), {start: None}
+while queue:
+    s = queue.popleft()
+    if s == goal:
+        break
+    for move, n in successors(s):
+        if n not in parent:
+            parent[n] = (s, move)
+            queue.append(n)
+
+steps, s = [], goal
+while parent[s]:
+    prev, move = parent[s]
+    steps.append((move, s)); s = prev
+for i, ((dm, dc), (m, c, b)) in enumerate(reversed(steps), 1):
+    side = &quot;to the right&quot; if not b else &quot;to the left&quot;
+    print(f&quot;{i:2}. take {dm}M {dc}C {side:&lt;12} -&gt; left bank: {m}M {c}C&quot;)
+print(&quot;Crossings:&quot;, len(steps))</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out"> 1. take 0M 2C to the right -&gt; left bank: 3M 1C
+ 2. take 0M 1C to the left  -&gt; left bank: 3M 2C
+ 3. take 0M 2C to the right -&gt; left bank: 3M 0C
+ 4. take 0M 1C to the left  -&gt; left bank: 3M 1C
+ 5. take 2M 0C to the right -&gt; left bank: 1M 1C
+ 6. take 1M 1C to the left  -&gt; left bank: 2M 2C
+ 7. take 2M 0C to the right -&gt; left bank: 0M 2C
+ 8. take 0M 1C to the left  -&gt; left bank: 0M 3C
+ 9. take 0M 2C to the right -&gt; left bank: 0M 1C
+10. take 1M 0C to the left  -&gt; left bank: 1M 1C
+11. take 1M 1C to the right -&gt; left bank: 0M 0C
+Crossings: 11</pre></details>
+</section>
+<section id="viva" class="task">
+  <h2>Viva questions</h2>
+  <div class="stmt"><ol><li>What is an agent in artificial intelligence?</li><li>How does a <b>simple reflex agent</b> differ from a <b>model-based reflex agent</b>?</li><li>Define a <b>performance measure</b> in the context of intelligent agents.</li><li>Explain how the <b>Vacuum Cleaner Agent</b> decides its next action.</li><li>What is the difference between <b>goal-based</b> and <b>utility-based</b> agents?</li><li>How does the <b>Water Jug Problem</b> represent a search problem?</li><li>What are sensors and actuators in an AI system?</li><li>What happens if the vacuum agent operates in a partially observable environment?</li><li>Which Python data structures are most suitable for representing agent states?</li><li>Why is measuring the performance of an agent essential?</li><li>What distinguishes uninformed search from informed search?</li><li>Why is BFS considered optimal while DFS is not?</li><li>Define completeness and optimality in search algorithms.</li><li>What data structures are used in BFS and DFS?</li><li>How can Uniform Cost Search be used for weighted graphs?</li></ol></div>
+  <details class="sol"><summary>Show the answers</summary><ol class="answers"><li><p><b>What is an agent in artificial intelligence?</b></p><p>Anything that perceives its environment through sensors and acts on it through actuators, choosing actions to achieve a goal or maximise a performance measure.</p></li><li><p><b>How does a <b>simple reflex agent</b> differ from a <b>model-based reflex agent</b>?</b></p><p>A simple reflex agent acts only on the current percept with condition-action rules. A model-based agent also keeps an internal state, built from the percept history and a model of how the world changes, so it can work when the world is only partly observable.</p></li><li><p><b>Define a <b>performance measure</b> in the context of intelligent agents.</b></p><p>A number that scores how well the agent's behaviour achieves the goal, for example rooms cleaned minus moves used for the vacuum agent. It is defined by the designer, not by the agent.</p></li><li><p><b>Explain how the <b>Vacuum Cleaner Agent</b> decides its next action.</b></p><p>If its current room is dirty it sucks; otherwise, if the other room is dirty, it moves there; otherwise it does nothing. These are fixed condition-action rules on the current percept.</p></li><li><p><b>What is the difference between <b>goal-based</b> and <b>utility-based</b> agents?</b></p><p>A goal-based agent only asks whether an action leads to the goal. A utility-based agent gives each state a utility number and picks the action with the highest expected utility, so it can prefer a cheaper or safer way to the goal.</p></li><li><p><b>How does the <b>Water Jug Problem</b> represent a search problem?</b></p><p>States are pairs (x, y) of water in each jug, the initial state is (0, 0), the actions are the six fill, empty and pour rules, the goal test is x = 2 and each action costs 1. Solving it means searching for a path of actions from start to goal.</p></li><li><p><b>What are sensors and actuators in an AI system?</b></p><p>Sensors take in percepts (camera, microphone, dirt sensor, keyboard input). Actuators carry out actions (motors, wheels, a suction pump, screen output).</p></li><li><p><b>What happens if the vacuum agent operates in a partially observable environment?</b></p><p>If it cannot sense the other room, a simple reflex agent cannot know whether to move, and may loop forever between rooms or stop too early. It would need memory (a model-based design) or randomised moves.</p></li><li><p><b>Which Python data structures are most suitable for representing agent states?</b></p><p>Tuples for small fixed states such as (x, y) because they can be dictionary keys and put in sets; dictionaries for named parts such as {'A': 0, 'B': 1}; sets for visited states; deque or heapq for the frontier.</p></li><li><p><b>Why is measuring the performance of an agent essential?</b></p><p>It is the only objective way to compare agent designs and to check whether an agent is rational, that is, whether it picks the actions that maximise the expected performance.</p></li><li><p><b>What distinguishes uninformed search from informed search?</b></p><p>Uninformed (blind) search uses only the problem definition: states, actions, costs and the goal test. Informed search also uses a heuristic h(n) that estimates how far a state is from the goal, so it can explore promising nodes first.</p></li><li><p><b>Why is BFS considered optimal while DFS is not?</b></p><p>BFS finds the shallowest goal first, which is the cheapest when every step costs the same. DFS returns the first goal found along a deep branch, which may be far from the cheapest, and in infinite spaces may never return.</p></li><li><p><b>Define completeness and optimality in search algorithms.</b></p><p>Complete: the algorithm is guaranteed to find a solution if one exists. Optimal: the solution it returns has the lowest path cost of all solutions.</p></li><li><p><b>What data structures are used in BFS and DFS?</b></p><p>BFS uses a FIFO queue (collections.deque). DFS uses a LIFO stack (a Python list with append and pop) or recursion. Both use a set or list of explored states.</p></li><li><p><b>How can Uniform Cost Search be used for weighted graphs?</b></p><p>UCS keeps a priority queue ordered by path cost g(n) and always expands the cheapest node, testing for the goal at expansion. On weighted graphs with positive costs this gives the cheapest path, for example 418 km from Arad to Bucharest in Task 9.</p></li></ol></details>
+</section>
+
+<nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-02-numpy-pandas-matplotlib.html"><small>Previous: Lab 02</small>Python Data Structures, NumPy, Pandas and Matplotlib</a><a class="next" href="lab-04-informed-search.html"><small>Next: Lab 04</small>Informed Search: Greedy Best-First and A*</a></nav>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© Muhammad Amjad Raza</span>
+    <span><a href="../labs/">Information Security Labs</a> and <a href="../oop/">Object Oriented Programming Labs</a> are free to use for learning and teaching.</span>
+  </div>
+</footer>
+
+<script src="../assets/vendor/prism.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/steps.js"></script>
+<script src="../assets/js/fx.js"></script>
+<script src="../assets/js/walk/trace.js"></script>
+<script src="../assets/js/walk/oopsol.js"></script>
+</body>
+</html>

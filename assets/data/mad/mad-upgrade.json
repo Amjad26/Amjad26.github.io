@@ -1,0 +1,1 @@
+{"play": "ALTER TABLE players ADD COLUMN assists INTEGER DEFAULT 0;\nUPDATE players SET assists = 3 WHERE name = 'Lionel Messi';\nSELECT * FROM players;", "setup": "", "stmts": []}

@@ -1,0 +1,1 @@
+{"play": "SELECT * FROM Profile_info WHERE City = 'Lahore';\nSELECT COUNT(*) AS lahore_records FROM Profile_info WHERE City = 'Lahore';", "setup": "UPDATE Profile_info\nSET City = 'Lahore', StateProvinceCode = 'WAA', id = 21, PostalCode = '60700'\nWHERE id = 10 AND FirstName = 'Kim' AND LastName = 'Ralls';", "stmts": []}

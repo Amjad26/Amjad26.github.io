@@ -1,0 +1,11 @@
+CREATE TABLE Profile_info (id INT PRIMARY KEY, FirstName VARCHAR(50), LastName VARCHAR(50), City VARCHAR(50), StateProvinceCode VARCHAR(3), PostalCode VARCHAR(10));
+INSERT INTO Profile_info VALUES (1, 'Ken', 'Sanchez', 'Redmond', 'WA', '98052');
+INSERT INTO Profile_info VALUES (2, 'Terri', 'Duffy', 'Bothell', 'WA', '98011');
+INSERT INTO Profile_info VALUES (3, 'Roberto', 'Tamburello', 'Redmond', 'WA', '98052');
+INSERT INTO Profile_info VALUES (4, 'Rob', 'Walters', 'Seattle', 'WA', '98104');
+INSERT INTO Profile_info VALUES (5, 'Gail', 'Erickson', 'Lahore', 'PB', '54000');
+INSERT INTO Profile_info VALUES (6, 'Jossef', 'Goldberg', 'Seattle', 'WA', '98104');
+INSERT INTO Profile_info VALUES (7, 'Dylan', 'Miller', 'Bothell', 'WA', '98011');
+INSERT INTO Profile_info VALUES (8, 'Diane', 'Margheim', 'Lahore', 'PB', '54000');
+INSERT INTO Profile_info VALUES (9, 'Gigi', 'Matthew', 'Renton', 'WA', '98055');
+INSERT INTO Profile_info VALUES (10, 'Kim', 'Ralls', 'Seattle', 'WA', '98104');
