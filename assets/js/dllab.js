@@ -1622,6 +1622,10 @@
       if (b.dataset.preset === "use" || b.dataset.preset === "reset" || K.fromStart) idx = 0;
       stop(); drawControls(); recompute();
     });
+    // hooks used by dlstudio.js (training, custom builder, architecture links)
+    el.dlSet = function (params) { stop(); q = Object.assign(K.defaults(), clone(params)); idx = 0; drawControls(); recompute(); };
+    el.dlGo = function (i) { stop(); go(i); };
+    el.dlSteps = function () { return res ? res.steps : []; };
     drawControls(); recompute();
   }
 
