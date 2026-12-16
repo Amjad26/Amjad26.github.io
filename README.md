@@ -100,7 +100,7 @@ Sixteen Red Hat Enterprise Linux 6 labs, each with an animated walkthrough, the 
 
 ## Artificial Intelligence Labs
 
-Artificial Intelligence (CSC-13213): 16 labs covering Python, NumPy and Pandas, agents and uninformed search, heuristic search and the 8-puzzle, minimax with alpha-beta pruning, genetic algorithms, linear and logistic regression, decision trees and KNN, hierarchical clustering, ANN and RNN, NLP and Transformers, computer vision and prompting, vision-language models and tool calling, Ollama applications and RAG. Each task has a tested solution; Python runs in the page through Pyodide.
+Artificial Intelligence (CSC-13213): 24 labs. The 16 manual labs cover Python, NumPy and Pandas, agents and uninformed search, heuristic search and the 8-puzzle, minimax with alpha-beta pruning, genetic algorithms, linear and logistic regression, decision trees and KNN, hierarchical clustering, ANN and RNN, NLP and Transformers, computer vision and prompting, vision-language models and tool calling, Ollama applications and RAG. Eight extra interactive labs (17 to 24) step through a neural network, a CNN, an RNN, LSTM and GRU cells, an n-gram language model, a Transformer block, and RAG with a multi-agent assistant, with every number shown and NumPy code that runs in the page. Each task has a tested solution; Python runs in the page through Pyodide.
 
 Live: https://amjad26.github.io/ai/
 

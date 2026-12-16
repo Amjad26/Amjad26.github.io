@@ -36,3 +36,59 @@
 .gen-earlier { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 1rem; }
 .gen-explain{margin-top:1rem;padding:.75rem 1rem;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 6%,transparent);border-radius:0 8px 8px 0}
 .gen-explain p:last-child{margin-bottom:0}
+
+/* ---------- Deep learning step-by-step widgets (dllab.js) ---------- */
+.dllab { border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.1rem 1.1rem; margin: 1.2rem 0; background: var(--ink-2); }
+.dllab .dl-head { display: flex; flex-wrap: wrap; gap: .3rem 1rem; align-items: baseline; margin-bottom: .6rem; }
+.dllab .dl-head b { font-size: 1.05rem; } .dllab .dl-head span { font-size: .85rem; color: var(--paper-dim); }
+.dl-ctlw > summary { cursor: pointer; font-weight: 700; font-size: .9rem; margin-bottom: .5rem; }
+.dl-ctl { display: flex; flex-direction: column; gap: .6rem; margin-bottom: .6rem; }
+.dl-fs { display: flex; flex-wrap: wrap; gap: .4rem .7rem; align-items: flex-end; } .dl-fs > b { width: 100%; font-size: .8rem; color: var(--paper-dim); font-weight: 600; }
+.dl-fs.dl-col { flex-direction: column; align-items: stretch; }
+.dl-f { display: flex; flex-direction: column; gap: .15rem; font-size: .8rem; color: var(--paper-dim); }
+.dl-f input, .dl-f select, .dl-f textarea, .dl-ginp input { font: inherit; font-family: var(--mono); font-size: .85rem; color: var(--paper); background: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: .3rem .45rem; }
+.dl-f input[type=number] { width: 5.6rem; } .dl-f.dl-wide { flex: 1 1 18rem; } .dl-f.dl-wide input, .dl-f.dl-wide textarea { width: 100%; box-sizing: border-box; }
+.dl-f.dl-chk { flex-direction: row; align-items: center; gap: .4rem; color: var(--paper); }
+.dl-f textarea { resize: vertical; line-height: 1.4; }
+.dl-err { border-color: #e03131 !important; outline: 1px solid #e03131; }
+.dl-gin { display: flex; flex-direction: column; gap: .2rem; font-size: .8rem; color: var(--paper-dim); }
+.dl-ginp { border-collapse: collapse; } .dl-ginp td { padding: 1px; } .dl-ginp input { width: 3.3rem; padding: .2rem .3rem; text-align: right; }
+.dl-ginp th { font-weight: 600; font-size: .78rem; padding: 0 .3rem; text-align: left; color: var(--paper); }
+.dl-acts { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; } .dl-acts .btn { font-size: .8rem; padding: .3rem .65rem; }
+.dl-small { font-size: .8rem; color: var(--paper-dim); margin-left: .3rem; }
+.dl-nav { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; padding: .6rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: .4rem 0 .7rem; }
+.dl-nav .btn { font-size: .85rem; padding: .35rem .8rem; } .dl-nav .btn:disabled { opacity: .45; cursor: default; }
+.dl-range { flex: 1 1 8rem; min-width: 6rem; accent-color: var(--accent); } .dl-count { font-family: var(--mono); font-size: .82rem; color: var(--paper-dim); }
+.dl-stepbox { background: var(--ink); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: .6rem .85rem; margin-bottom: .7rem; }
+.dl-stepbox h4 { margin: 0 0 .35rem; font-size: 1rem; } .dl-m p { margin: .2rem 0; font-family: var(--mono); font-size: .86rem; line-height: 1.55; overflow-wrap: anywhere; }
+.dl-m b { color: var(--accent); }
+.dllab.dl-bad .dl-stepbox { border-left-color: #e03131; }
+.dl-view { overflow-x: auto; }
+.dl-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; }
+.dl-matw { overflow-x: auto; max-width: 100%; } .dl-cap { font-size: .78rem; color: var(--paper-dim); margin-bottom: .2rem; font-weight: 600; }
+.dl-mat { border-collapse: collapse; font-family: var(--mono); font-size: .8rem; }
+.dl-mat td, .dl-mat th { border: 1px solid var(--line); padding: .22rem .45rem; text-align: right; min-width: 2.2rem; }
+.dl-mat th { font-weight: 600; color: var(--paper-dim); background: var(--ink); text-align: center; white-space: nowrap; }
+.dl-mat td { background: var(--ink); position: relative; }
+.dl-mat td[style] { background: color-mix(in srgb, var(--accent) calc(var(--w) * 70%), var(--ink)); }
+.dl-mat td.hi { outline: 2px solid var(--accent); outline-offset: -2px; font-weight: 700; }
+.dl-mat td.hi2 { background: color-mix(in srgb, var(--brass) 22%, var(--ink)); }
+.dl-mat td.dim { color: var(--paper-dim); opacity: .55; } .dl-mat td.zero { color: var(--paper-dim); opacity: .6; }
+.dl-mat td.neg { color: #e8590c; } .dl-mat td.pos { color: var(--teal); }
+.dl-svg { width: 100%; max-width: 640px; height: auto; display: block; font-family: var(--mono); }
+.dl-svg text { fill: currentColor; text-anchor: middle; font-size: 12px; }
+.dl-svg .dl-edge { stroke: var(--line); stroke-width: 2; } .dl-svg .dl-edge.on { stroke: var(--accent); stroke-width: 3; }
+.dl-svg .dl-node, .dl-svg .dl-box, .dl-svg .dl-gate { fill: var(--ink); stroke: var(--paper-dim); stroke-width: 1.5; }
+.dl-svg .dl-node.on, .dl-svg .dl-box.on, .dl-svg .dl-gate.on { stroke: var(--accent); stroke-width: 3; fill: color-mix(in srgb, var(--accent) 14%, var(--ink)); }
+.dl-svg .dl-cell { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.dl-svg .dl-op { fill: var(--ink); stroke: var(--paper-dim); }
+.dl-svg .dl-nl { font-weight: 700; } .dl-svg .dl-nv { font-size: 12px; } .dl-svg .dl-bl { font-size: 11px; fill: var(--paper-dim); }
+.dl-svg .dl-wl { font-size: 11px; fill: var(--paper-dim); } .dl-svg .dl-wl.on { fill: var(--accent); font-weight: 700; } .dl-svg .dl-gl { font-size: 10.5px; fill: #e8590c; }
+.dl-sent { font-family: var(--mono); font-size: .95rem; } .dl-sent span { padding: .1rem .3rem; border-radius: 4px; } .dl-sent .hi { background: color-mix(in srgb, var(--accent) 30%, transparent); font-weight: 700; } .dl-sent .hi2 { background: color-mix(in srgb, var(--brass) 25%, transparent); }
+.dl-docs { font-size: .88rem; padding-left: 1.6rem; margin: .3rem 0; } .dl-docs li { margin: .2rem 0; padding: .15rem .3rem; border-radius: 4px; } .dl-docs li::marker { content: "D" counter(list-item) "  "; font-family: var(--mono); font-size: .8rem; }
+.dl-docs li.hi { background: color-mix(in srgb, var(--accent) 18%, transparent); outline: 1px solid var(--accent); }
+.dl-pre { font-family: var(--mono); font-size: .82rem; white-space: pre-wrap; background: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: .7rem; margin: 0; }
+.dl-agents { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .6rem; } .dl-agent { border: 1px solid var(--line); border-radius: 999px; padding: .2rem .75rem; font-size: .82rem; background: var(--ink); }
+.dl-agent.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, var(--ink)); font-weight: 700; }
+.dl-log { font-size: .83rem; padding-left: 1.3rem; margin: 0; max-width: 34rem; } .dl-log li { margin: .15rem 0; }
+.dl-agents + .dl-row .dl-mat td { text-align: left; } .dl-agents + .dl-row .dl-mat ol { margin: 0; padding-left: 1.1rem; }
