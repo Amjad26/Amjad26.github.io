@@ -6,7 +6,7 @@
 <title>DSA Lab 05: Array Sorting | Data Structures and Algorithms Lab Manual</title>
 <meta name="description" content="Bubble, selection, insertion, quick, merge, heap, radix and tree sort, each traced on a small array. Lab 05 of the Data Structures and Algorithms lab manual: 9 tasks with tested solutions, output and line-by-line replays.">
 <meta name="theme-color" content="#15202c">
-<meta name="keywords" content="Array Sorting, Array Sorting lab, Data Structures and Algorithms lab manual, DSA lab manual, Data Structures and Algorithms lab tasks with solutions, DSA Lab 5, data structures lab manual Java, DSA lab tasks with solutions, Java data structures programs, O(n²), O(n log n), heap, radix">
+<meta name="keywords" content="Array Sorting, Array Sorting lab, Data Structures and Algorithms lab manual, DSA lab manual, Data Structures and Algorithms lab tasks with solutions, DSA Lab 5, data structures lab manual Java, DSA lab tasks with solutions, Java data structures programs, data structures lab manual C++, C++ data structures programs, data structures lab manual Python, Python data structures programs, O(n²), O(n log n), heap, radix">
 <meta name="author" content="Muhammad Amjad Raza">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://amjad26.github.io/dsa/lab-05-sorting.html">
@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://amjad26.github.io/dsa/lab-05-sorting.html">
 <meta property="og:image" content="https://amjad26.github.io/assets/img/amjad-raza.jpg">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "DSA Lab 05: Array Sorting | Data Structures and Algorithms Lab Manual", "description": "Bubble, selection, insertion, quick, merge, heap, radix and tree sort, each traced on a small array. Lab 05 of the Data Structures and Algorithms lab manual: 9 tasks with tested solutions, output and line-by-line replays.", "url": "https://amjad26.github.io/dsa/lab-05-sorting.html", "learningResourceType": "Lab manual", "educationalLevel": "Undergraduate", "inLanguage": "en", "author": {"@type": "Person", "name": "Muhammad Amjad Raza", "url": "https://amjad26.github.io/", "jobTitle": "Lecturer in Computer Science"}, "isPartOf": {"@type": "Course", "name": "Data Structures and Algorithms Lab", "url": "https://amjad26.github.io/dsa/"}, "programmingLanguage": "Java"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "DSA Lab 05: Array Sorting | Data Structures and Algorithms Lab Manual", "description": "Bubble, selection, insertion, quick, merge, heap, radix and tree sort, each traced on a small array. Lab 05 of the Data Structures and Algorithms lab manual: 9 tasks with tested solutions, output and line-by-line replays.", "url": "https://amjad26.github.io/dsa/lab-05-sorting.html", "learningResourceType": "Lab manual", "educationalLevel": "Undergraduate", "inLanguage": "en", "author": {"@type": "Person", "name": "Muhammad Amjad Raza", "url": "https://amjad26.github.io/", "jobTitle": "Lecturer in Computer Science"}, "isPartOf": {"@type": "Course", "name": "Data Structures and Algorithms Lab", "url": "https://amjad26.github.io/dsa/"}, "programmingLanguage": ["Java", "C++", "Python"]}</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -36,7 +36,7 @@
       <a href="../#collab">Teaching</a>
       <a href="../#contact">Contact</a>
     </nav>
-    <div class="labsmenu "><button type="button" class="lm-btn" aria-expanded="false" aria-haspopup="true"><svg class="lm-grid" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" opacity=".55"/></svg>Labs<svg class="lm-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="lm-panel" role="menu"><div class="lm-head"><span class="lm-title">Lab manuals</span><span class="lm-count">9 subjects · 135 labs</span></div><div class="lm-grid2"><a class="lm-item" role="menuitem" href="../sna/" title="Systems and Network Administration Labs: Red Hat Linux servers: RPM, GRUB, Samba, DHCP, DNS, NFS, a Squid proxy, mail, FTP, Apache, users and sudo, checked on a real server."><span class="lm-ic" style="--c1:#1d5f8f;--c2:#2bb3a0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg></span><span class="lm-txt"><b>Network Administration</b><small>16 labs<span class="lm-sub"> · Red Hat Linux</span></small></span></a><a class="lm-item" role="menuitem" href="../coal/" title="Computer Organization & Assembly Language Labs: 8086 and 8051 assembly: DEBUG, INT 21h programs, loops and the stack, the 8086 trainer kit, 7-segment and dot-matrix displays, and 8051 ports."><span class="lm-ic" style="--c1:#5b3fa8;--c2:#d0743c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/><path d="M9.5 10h5v4h-5z"/></svg></span><span class="lm-txt"><b>Assembly Language</b><small>15 labs<span class="lm-sub"> · 8086 and 8051</span></small></span></a><a class="lm-item" role="menuitem" href="../os/" title="Operating Systems Labs: Linux shell, system calls, CPU scheduling, fork, pipes, threads, semaphores and kernel modules, with real Ubuntu output."><span class="lm-ic" style="--c1:#3d4a5c;--c2:#4f9d6f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="m7 9 2.5 2L7 13M12 13h4M9 20h6M12 16.5V20"/></svg></span><span class="lm-txt"><b>Operating Systems</b><small>15 labs<span class="lm-sub"> · C and Bash</span></small></span></a><a class="lm-item" role="menuitem" href="../dba/" title="Database Administration Labs: Oracle and SQL*Plus: relational algebra, normalization, ER diagrams, scripts, reports, subqueries and the data dictionary."><span class="lm-ic" style="--c1:#b4442f;--c2:#d98a2b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5"/><path d="m15 15 2.5 2.5L15 20M19 20h2"/></svg></span><span class="lm-txt"><b>Database Administration</b><small>19 labs<span class="lm-sub"> · Oracle SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dbs/" title="Database Systems Labs: SQL Server: tables, queries, joins, views, triggers, procedures, backup and recovery, with a SQL playground."><span class="lm-ic" style="--c1:#0d8f6f;--c2:#2f9bd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></svg></span><span class="lm-txt"><b>Database Systems</b><small>16 labs<span class="lm-sub"> · T-SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dsa/" title="Data Structures and Algorithms Labs: Sorting, linked lists, stacks, queues, trees and graphs in Java, animated step by step." aria-current="page"><span class="lm-ic" style="--c1:#2f6fd6;--c2:#7b5cd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="13" width="3.5" height="7" rx="1"/><rect x="10.25" y="8" width="3.5" height="12" rx="1"/><rect x="16.5" y="4" width="3.5" height="16" rx="1"/></svg></span><span class="lm-txt"><b>Data Structures & Algorithms</b><small>16 labs<span class="lm-sub"> · Java</span></small></span></a><a class="lm-item" role="menuitem" href="../pf/" title="Programming Fundamentals Labs: Your first C++ programs: variables, if-else, switch, loops, arrays, functions, files and pointers."><span class="lm-ic" style="--c1:#d97a1e;--c2:#e0b13c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m15 15 3 3-3 3"/></svg></span><span class="lm-txt"><b>Programming Fundamentals</b><small>11 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../oop/" title="Object Oriented Programming Labs: Classes, inheritance, polymorphism, templates and files, traced line by line."><span class="lm-ic" style="--c1:#0e8a7c;--c2:#3b82c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7 3.5 12 8 17M16 7l4.5 5-4.5 5M13.5 5l-3 14"/></svg></span><span class="lm-txt"><b>Object Oriented Programming</b><small>13 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../labs/" title="Information Security Labs: Ciphers, DES, RSA, Diffie–Hellman, Wireshark, firewalls and media encryption."><span class="lm-ic" style="--c1:#6a4cc2;--c2:#c2559a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="lm-txt"><b>Information Security</b><small>14 labs<span class="lm-sub"> · Python</span></small></span></a></div><p class="lm-more"><span aria-hidden="true">✦</span> More subjects on the way</p></div></div>
+    <div class="labsmenu "><button type="button" class="lm-btn" aria-expanded="false" aria-haspopup="true"><svg class="lm-grid" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" opacity=".55"/></svg>Labs<svg class="lm-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="lm-panel" role="menu"><div class="lm-head"><span class="lm-title">Lab manuals</span><span class="lm-count">9 subjects · 135 labs</span></div><div class="lm-grid2"><a class="lm-item" role="menuitem" href="../sna/" title="Systems and Network Administration Labs: Red Hat Linux servers: RPM, GRUB, Samba, DHCP, DNS, NFS, a Squid proxy, mail, FTP, Apache, users and sudo, checked on a real server."><span class="lm-ic" style="--c1:#1d5f8f;--c2:#2bb3a0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg></span><span class="lm-txt"><b>Network Administration</b><small>16 labs<span class="lm-sub"> · Red Hat Linux</span></small></span></a><a class="lm-item" role="menuitem" href="../coal/" title="Computer Organization & Assembly Language Labs: 8086 and 8051 assembly: DEBUG, INT 21h programs, loops and the stack, the 8086 trainer kit, 7-segment and dot-matrix displays, and 8051 ports."><span class="lm-ic" style="--c1:#5b3fa8;--c2:#d0743c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/><path d="M9.5 10h5v4h-5z"/></svg></span><span class="lm-txt"><b>Assembly Language</b><small>15 labs<span class="lm-sub"> · 8086 and 8051</span></small></span></a><a class="lm-item" role="menuitem" href="../os/" title="Operating Systems Labs: Linux shell, system calls, CPU scheduling, fork, pipes, threads, semaphores and kernel modules, with real Ubuntu output."><span class="lm-ic" style="--c1:#3d4a5c;--c2:#4f9d6f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="m7 9 2.5 2L7 13M12 13h4M9 20h6M12 16.5V20"/></svg></span><span class="lm-txt"><b>Operating Systems</b><small>15 labs<span class="lm-sub"> · C and Bash</span></small></span></a><a class="lm-item" role="menuitem" href="../dba/" title="Database Administration Labs: Oracle and SQL*Plus: relational algebra, normalization, ER diagrams, scripts, reports, subqueries and the data dictionary."><span class="lm-ic" style="--c1:#b4442f;--c2:#d98a2b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5"/><path d="m15 15 2.5 2.5L15 20M19 20h2"/></svg></span><span class="lm-txt"><b>Database Administration</b><small>19 labs<span class="lm-sub"> · Oracle SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dbs/" title="Database Systems Labs: SQL Server: tables, queries, joins, views, triggers, procedures, backup and recovery, with a SQL playground."><span class="lm-ic" style="--c1:#0d8f6f;--c2:#2f9bd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></svg></span><span class="lm-txt"><b>Database Systems</b><small>16 labs<span class="lm-sub"> · T-SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dsa/" title="Data Structures and Algorithms Labs: Sorting, linked lists, stacks, queues, trees and graphs in Java, C++ and Python, animated step by step." aria-current="page"><span class="lm-ic" style="--c1:#2f6fd6;--c2:#7b5cd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="13" width="3.5" height="7" rx="1"/><rect x="10.25" y="8" width="3.5" height="12" rx="1"/><rect x="16.5" y="4" width="3.5" height="16" rx="1"/></svg></span><span class="lm-txt"><b>Data Structures & Algorithms</b><small>16 labs<span class="lm-sub"> · Java, C++, Python</span></small></span></a><a class="lm-item" role="menuitem" href="../pf/" title="Programming Fundamentals Labs: Your first C++ programs: variables, if-else, switch, loops, arrays, functions, files and pointers."><span class="lm-ic" style="--c1:#d97a1e;--c2:#e0b13c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m15 15 3 3-3 3"/></svg></span><span class="lm-txt"><b>Programming Fundamentals</b><small>11 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../oop/" title="Object Oriented Programming Labs: Classes, inheritance, polymorphism, templates and files, traced line by line."><span class="lm-ic" style="--c1:#0e8a7c;--c2:#3b82c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7 3.5 12 8 17M16 7l4.5 5-4.5 5M13.5 5l-3 14"/></svg></span><span class="lm-txt"><b>Object Oriented Programming</b><small>13 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../labs/" title="Information Security Labs: Ciphers, DES, RSA, Diffie–Hellman, Wireshark, firewalls and media encryption."><span class="lm-ic" style="--c1:#6a4cc2;--c2:#c2559a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="lm-txt"><b>Information Security</b><small>14 labs<span class="lm-sub"> · Python</span></small></span></a></div><p class="lm-more"><span aria-hidden="true">✦</span> More subjects on the way</p></div></div>
     <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Switch theme">
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
@@ -71,12 +71,12 @@
   <h2>What this lab covers</h2>
   <p><b>Sorting</b> arranges items in ascending or descending order and is often the first step before searching. Bubble, selection and insertion sort are simple, O(n²). Quick sort is O(n log n) on average but O(n²) in its worst case; merge sort and heap sort are always O(n log n).</p><p><b>Radix sort</b> does not compare elements at all: it distributes numbers into ten queues by one digit at a time. <b>Tree sort</b> inserts the items into a binary search tree and reads them back in order.</p>
   <div class="chips" style="margin-top:1rem"><span>O(n²)</span><span>O(n log n)</span><span>heap</span><span>radix</span></div>
-  <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for a tested Java program, its real output and a line-by-line replay. Every solution was compiled with javac and run with the input shown; where the manual's code had mistakes, the solution fixes them and says so.</p>
+  <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for tested programs in Java, C++ and Python, their real output and a line-by-line replay of the Java version. Pick a language with the tabs above the code; your choice applies to every solution. Every solution was compiled with javac or g++ (C++17) or run with Python 3, with the input shown, and all three print the same output; where the manual's code had mistakes, the solution fixes them and says so.</p>
 </section>
 <section id="task-1" class="task">
   <h2>Program 1: Bubble sort</h2>
   <div class="stmt"><p>Sort {27, 49, 35, 37, 15, 75, 63, 65} with bubble sort. After each pass the largest remaining element is in place; if a pass makes no exchanges, the array is sorted and the sort stops early.</p></div>
-  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab05_t1" data-name="BubbleSortDemo.java"><pre><code class="language-java">import java.util.Arrays;
+  <details class="sol"><summary>Show the solution</summary><div class="langs"><div class="langtabs" role="tablist" aria-label="Language"><button type="button" role="tab" id="lab05_t1-tab-java" data-lang="java" aria-controls="lab05_t1-pane-java" aria-selected="true">Java</button><button type="button" role="tab" id="lab05_t1-tab-cpp" data-lang="cpp" aria-controls="lab05_t1-pane-cpp" aria-selected="false" tabindex="-1">C++</button><button type="button" role="tab" id="lab05_t1-tab-python" data-lang="python" aria-controls="lab05_t1-pane-python" aria-selected="false" tabindex="-1">Python</button></div><div class="langpane" role="tabpanel" id="lab05_t1-pane-java" data-lang="java" aria-labelledby="lab05_t1-tab-java"><div class="codeblock" data-trace="lab05_t1" data-name="BubbleSortDemo.java"><pre><code class="language-java">import java.util.Arrays;
 
 class BubbleSortDemo {
     static void bubbleSort(Integer[] a) {
@@ -100,18 +100,67 @@ class BubbleSortDemo {
         bubbleSort(arr);
         System.out.println(&quot;Sorted:   &quot; + Arrays.toString(arr));
     }
-}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Unsorted: [27, 49, 35, 37, 15, 75, 63, 65]
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab05_t1-pane-cpp" data-lang="cpp" aria-labelledby="lab05_t1-tab-cpp" hidden><div class="codeblock" data-name="BubbleSortDemo.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+string toString(const vector&lt;int&gt;&amp; a) {          // prints like Java's Arrays.toString
+    string s = &quot;[&quot;;
+    for (size_t i = 0; i &lt; a.size(); i++) s += (i ? &quot;, &quot; : &quot;&quot;) + to_string(a[i]);
+    return s + &quot;]&quot;;
+}
+
+void bubbleSort(vector&lt;int&gt;&amp; a) {
+    int n = a.size();
+    for (int pass = 0; pass &lt; n; pass++) {
+        int exch = 0;
+        for (int i = 0; i &lt; n - pass - 1; i++)
+            if (a[i] &gt; a[i + 1]) {                  // out of order: swap
+                int tmp = a[i];
+                a[i] = a[i + 1];
+                a[i + 1] = tmp;
+                exch++;
+            }
+        cout &lt;&lt; &quot;pass &quot; &lt;&lt; pass &lt;&lt; &quot;: &quot; &lt;&lt; toString(a) &lt;&lt; endl;
+        if (exch == 0) return;                      // no swaps: sorted, finish early
+    }
+}
+
+int main() {
+    vector&lt;int&gt; arr = {27, 49, 35, 37, 15, 75, 63, 65};
+    cout &lt;&lt; &quot;Unsorted: &quot; &lt;&lt; toString(arr) &lt;&lt; endl;
+    bubbleSort(arr);
+    cout &lt;&lt; &quot;Sorted:   &quot; &lt;&lt; toString(arr) &lt;&lt; endl;
+    return 0;
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab05_t1-pane-python" data-lang="python" aria-labelledby="lab05_t1-tab-python" hidden><div class="codeblock" data-name="bubble_sort_demo.py" data-run="python"><pre><code class="language-python">def bubble_sort(a):
+    n = len(a)
+    for p in range(n):
+        exch = 0
+        for i in range(n - p - 1):
+            if a[i] &gt; a[i + 1]:                # out of order: swap
+                a[i], a[i + 1] = a[i + 1], a[i]
+                exch += 1
+        print(f&quot;pass {p}: {a}&quot;)
+        if exch == 0:                          # no swaps: sorted, finish early
+            return
+
+
+arr = [27, 49, 35, 37, 15, 75, 63, 65]
+print(&quot;Unsorted:&quot;, arr)
+bubble_sort(arr)
+print(&quot;Sorted:  &quot;, arr)</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">Unsorted: [27, 49, 35, 37, 15, 75, 63, 65]
 pass 0: [27, 35, 37, 15, 49, 63, 65, 75]
 pass 1: [27, 35, 15, 37, 49, 63, 65, 75]
 pass 2: [27, 15, 35, 37, 49, 63, 65, 75]
 pass 3: [15, 27, 35, 37, 49, 63, 65, 75]
 pass 4: [15, 27, 35, 37, 49, 63, 65, 75]
-Sorted:   [15, 27, 35, 37, 49, 63, 65, 75]</pre><div class="sol-anim" data-trace="lab05_t1" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div></details>
+Sorted:   [15, 27, 35, 37, 49, 63, 65, 75]</pre><div class="sol-anim" data-trace="lab05_t1" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-2" class="task">
   <h2>Program 2: Selection sort</h2>
   <div class="stmt"><p>Sort {49, 27, 65, 37, 15, 75, 63, 60}: find the smallest element and swap it into the first position, then the second smallest into the second, and so on.</p></div>
-  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab05_t2" data-name="SelectionSortDemo.java"><pre><code class="language-java">class SelectionSortDemo {
+  <details class="sol"><summary>Show the solution</summary><div class="langs"><div class="langtabs" role="tablist" aria-label="Language"><button type="button" role="tab" id="lab05_t2-tab-java" data-lang="java" aria-controls="lab05_t2-pane-java" aria-selected="true">Java</button><button type="button" role="tab" id="lab05_t2-tab-cpp" data-lang="cpp" aria-controls="lab05_t2-pane-cpp" aria-selected="false" tabindex="-1">C++</button><button type="button" role="tab" id="lab05_t2-tab-python" data-lang="python" aria-controls="lab05_t2-pane-python" aria-selected="false" tabindex="-1">Python</button></div><div class="langpane" role="tabpanel" id="lab05_t2-pane-java" data-lang="java" aria-labelledby="lab05_t2-tab-java"><div class="codeblock" data-trace="lab05_t2" data-name="SelectionSortDemo.java"><pre><code class="language-java">class SelectionSortDemo {
     public static void main(String[] args) {
         int[] arr = {49, 27, 65, 37, 15, 75, 63, 60};
         System.out.print(&quot;Unsorted array: &quot;);
@@ -137,13 +186,63 @@ Sorted:   [15, 27, 35, 37, 49, 63, 65, 75]</pre><div class="sol-anim" data-trace
         for (int i = 0; i &lt; a.length; i++) System.out.print(a[i] + &quot; &quot;);
         System.out.println();
     }
-}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Unsorted array: 49 27 65 37 15 75 63 60 
-Sorted array: 15 27 37 49 60 63 65 75</pre><div class="sol-anim" data-trace="lab05_t2" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div></details>
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab05_t2-pane-cpp" data-lang="cpp" aria-labelledby="lab05_t2-tab-cpp" hidden><div class="codeblock" data-name="SelectionSortDemo.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+void selectionSort(int a[], int n) {
+    for (int pass = 0; pass &lt; n - 1; pass++) {
+        int min = pass;
+        for (int i = pass + 1; i &lt; n; i++)
+            if (a[i] &lt; a[min]) min = i;           // smallest of the unsorted part
+        if (min != pass) {
+            int tmp = a[min];
+            a[min] = a[pass];
+            a[pass] = tmp;
+        }
+    }
+}
+
+void display(int a[], int n) {
+    for (int i = 0; i &lt; n; i++) cout &lt;&lt; a[i] &lt;&lt; &quot; &quot;;
+    cout &lt;&lt; endl;
+}
+
+int main() {
+    int arr[] = {49, 27, 65, 37, 15, 75, 63, 60};
+    int n = sizeof(arr) / sizeof(arr[0]);
+    cout &lt;&lt; &quot;Unsorted array: &quot;;
+    display(arr, n);
+    selectionSort(arr, n);
+    cout &lt;&lt; &quot;Sorted array: &quot;;
+    display(arr, n);
+    return 0;
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab05_t2-pane-python" data-lang="python" aria-labelledby="lab05_t2-tab-python" hidden><div class="codeblock" data-name="selection_sort_demo.py" data-run="python"><pre><code class="language-python">def selection_sort(a):
+    n = len(a)
+    for p in range(n - 1):
+        smallest = p
+        for i in range(p + 1, n):
+            if a[i] &lt; a[smallest]:             # smallest of the unsorted part
+                smallest = i
+        if smallest != p:
+            a[smallest], a[p] = a[p], a[smallest]
+
+
+def display(a):
+    print(*a)
+
+
+arr = [49, 27, 65, 37, 15, 75, 63, 60]
+print(&quot;Unsorted array: &quot;, end=&quot;&quot;)
+display(arr)
+selection_sort(arr)
+print(&quot;Sorted array: &quot;, end=&quot;&quot;)
+display(arr)</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">Unsorted array: 49 27 65 37 15 75 63 60 
+Sorted array: 15 27 37 49 60 63 65 75</pre><div class="sol-anim" data-trace="lab05_t2" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-3" class="task">
   <h2>Exercise: The kth smallest number</h2>
   <div class="stmt"><p>Find the kth smallest number in the array. Hint: use selection sort.</p></div>
-  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab05_t3" data-name="KthSmallest.java"><pre><code class="language-java">import java.util.Scanner;
+  <details class="sol"><summary>Show the solution</summary><div class="langs"><div class="langtabs" role="tablist" aria-label="Language"><button type="button" role="tab" id="lab05_t3-tab-java" data-lang="java" aria-controls="lab05_t3-pane-java" aria-selected="true">Java</button><button type="button" role="tab" id="lab05_t3-tab-cpp" data-lang="cpp" aria-controls="lab05_t3-pane-cpp" aria-selected="false" tabindex="-1">C++</button><button type="button" role="tab" id="lab05_t3-tab-python" data-lang="python" aria-controls="lab05_t3-pane-python" aria-selected="false" tabindex="-1">Python</button></div><div class="langpane" role="tabpanel" id="lab05_t3-pane-java" data-lang="java" aria-labelledby="lab05_t3-tab-java"><div class="codeblock" data-trace="lab05_t3" data-name="KthSmallest.java"><pre><code class="language-java">import java.util.Scanner;
 
 class KthSmallest {
     // run only the first k passes of selection sort: after pass p, a[p] holds the (p+1)th smallest
@@ -164,13 +263,54 @@ class KthSmallest {
         String suffix = (k % 100 &gt;= 11 &amp;&amp; k % 100 &lt;= 13) ? &quot;th&quot; : k % 10 == 1 ? &quot;st&quot; : k % 10 == 2 ? &quot;nd&quot; : k % 10 == 3 ? &quot;rd&quot; : &quot;th&quot;;
         System.out.println(&quot;The &quot; + k + suffix + &quot; smallest number is &quot; + kthSmallest(arr, k));
     }
-}</code></pre></div><p class="sol-note">Output with the sample input typed in:</p><pre class="sol-out">Enter k: 3
-The 3rd smallest number is 37</pre><div class="sol-anim" data-trace="lab05_t3" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div></details>
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab05_t3-pane-cpp" data-lang="cpp" aria-labelledby="lab05_t3-tab-cpp" hidden><div class="codeblock" data-name="KthSmallest.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+// run only the first k passes of selection sort: after pass p, a[p] holds the (p+1)th smallest
+int kthSmallest(int a[], int n, int k) {
+    for (int pass = 0; pass &lt; k; pass++) {
+        int min = pass;
+        for (int i = pass + 1; i &lt; n; i++)
+            if (a[i] &lt; a[min]) min = i;
+        int tmp = a[min]; a[min] = a[pass]; a[pass] = tmp;
+    }
+    return a[k - 1];
+}
+
+int main() {
+    int arr[] = {49, 27, 65, 37, 15, 75, 63, 60};
+    int n = sizeof(arr) / sizeof(arr[0]);
+    int k;
+    cout &lt;&lt; &quot;Enter k: &quot;;
+    cin &gt;&gt; k;
+    string suffix = (k % 100 &gt;= 11 &amp;&amp; k % 100 &lt;= 13) ? &quot;th&quot; : k % 10 == 1 ? &quot;st&quot; : k % 10 == 2 ? &quot;nd&quot; : k % 10 == 3 ? &quot;rd&quot; : &quot;th&quot;;
+    cout &lt;&lt; &quot;The &quot; &lt;&lt; k &lt;&lt; suffix &lt;&lt; &quot; smallest number is &quot; &lt;&lt; kthSmallest(arr, n, k) &lt;&lt; endl;
+    return 0;
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab05_t3-pane-python" data-lang="python" aria-labelledby="lab05_t3-tab-python" hidden><div class="codeblock" data-name="kth_smallest.py" data-run="python"><pre><code class="language-python"># run only the first k passes of selection sort: after pass p, a[p] holds the (p+1)th smallest
+def kth_smallest(a, k):
+    for p in range(k):
+        smallest = p
+        for i in range(p + 1, len(a)):
+            if a[i] &lt; a[smallest]:
+                smallest = i
+        a[smallest], a[p] = a[p], a[smallest]
+    return a[k - 1]
+
+
+arr = [49, 27, 65, 37, 15, 75, 63, 60]
+k = int(input(&quot;Enter k: &quot;))
+if 11 &lt;= k % 100 &lt;= 13:
+    suffix = &quot;th&quot;
+else:
+    suffix = {1: &quot;st&quot;, 2: &quot;nd&quot;, 3: &quot;rd&quot;}.get(k % 10, &quot;th&quot;)
+print(f&quot;The {k}{suffix} smallest number is {kth_smallest(arr, k)}&quot;)</code></pre></div></div></div><p class="sol-note">Output with the sample input typed in (the same in all three languages):</p><pre class="sol-out">Enter k: 3
+The 3rd smallest number is 37</pre><div class="sol-anim" data-trace="lab05_t3" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-4" class="task">
   <h2>Program 3: Insertion sort</h2>
   <div class="stmt"><p>Insertion sort takes each element a[j] and inserts it into its proper place in the already sorted part a[0] … a[j−1].</p></div>
-  <details class="sol"><summary>Show the solution</summary><p class="sol-note">The manual's six-element example table is a picture; the solution uses six example values and prints the array after each insertion.</p><div class="codeblock" data-trace="lab05_t4" data-name="InsertionSortDemo.java"><pre><code class="language-java">import java.util.Arrays;
+  <details class="sol"><summary>Show the solution</summary><p class="sol-note">The manual's six-element example table is a picture; the solution uses six example values and prints the array after each insertion.</p><div class="langs"><div class="langtabs" role="tablist" aria-label="Language"><button type="button" role="tab" id="lab05_t4-tab-java" data-lang="java" aria-controls="lab05_t4-pane-java" aria-selected="true">Java</button><button type="button" role="tab" id="lab05_t4-tab-cpp" data-lang="cpp" aria-controls="lab05_t4-pane-cpp" aria-selected="false" tabindex="-1">C++</button><button type="button" role="tab" id="lab05_t4-tab-python" data-lang="python" aria-controls="lab05_t4-pane-python" aria-selected="false" tabindex="-1">Python</button></div><div class="langpane" role="tabpanel" id="lab05_t4-pane-java" data-lang="java" aria-labelledby="lab05_t4-tab-java"><div class="codeblock" data-trace="lab05_t4" data-name="InsertionSortDemo.java"><pre><code class="language-java">import java.util.Arrays;
 
 class InsertionSortDemo {
     static void insertionSort(Integer a[]) {
@@ -192,17 +332,60 @@ class InsertionSortDemo {
         System.out.println(&quot;Unsorted: &quot; + Arrays.toString(arr));
         insertionSort(arr);
     }
-}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Unsorted: [65, 50, 30, 35, 25, 45]
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab05_t4-pane-cpp" data-lang="cpp" aria-labelledby="lab05_t4-tab-cpp" hidden><div class="codeblock" data-name="InsertionSortDemo.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+string toString(const vector&lt;int&gt;&amp; a) {          // prints like Java's Arrays.toString
+    string s = &quot;[&quot;;
+    for (size_t i = 0; i &lt; a.size(); i++) s += (i ? &quot;, &quot; : &quot;&quot;) + to_string(a[i]);
+    return s + &quot;]&quot;;
+}
+
+void insertionSort(vector&lt;int&gt;&amp; a) {
+    int i, j, n = a.size(), item;
+    for (j = 1; j &lt; n; j++) {               // a[0..j-1] is already sorted
+        item = a[j];                        // element to be inserted
+        i = j - 1;
+        while (i &gt;= 0 &amp;&amp; item &lt; a[i]) {
+            a[i + 1] = a[i];                // shift the bigger element right
+            i = i - 1;
+        }
+        a[i + 1] = item;                    // insert in its proper place
+        cout &lt;&lt; &quot;j = &quot; &lt;&lt; j &lt;&lt; &quot;: &quot; &lt;&lt; toString(a) &lt;&lt; endl;
+    }
+}
+
+int main() {
+    vector&lt;int&gt; arr = {65, 50, 30, 35, 25, 45};
+    cout &lt;&lt; &quot;Unsorted: &quot; &lt;&lt; toString(arr) &lt;&lt; endl;
+    insertionSort(arr);
+    return 0;
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab05_t4-pane-python" data-lang="python" aria-labelledby="lab05_t4-tab-python" hidden><div class="codeblock" data-name="insertion_sort_demo.py" data-run="python"><pre><code class="language-python">def insertion_sort(a):
+    for j in range(1, len(a)):                 # a[0..j-1] is already sorted
+        item = a[j]                            # element to be inserted
+        i = j - 1
+        while i &gt;= 0 and item &lt; a[i]:
+            a[i + 1] = a[i]                    # shift the bigger element right
+            i = i - 1
+        a[i + 1] = item                        # insert in its proper place
+        print(f&quot;j = {j}: {a}&quot;)
+
+
+arr = [65, 50, 30, 35, 25, 45]
+print(&quot;Unsorted:&quot;, arr)
+insertion_sort(arr)</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">Unsorted: [65, 50, 30, 35, 25, 45]
 j = 1: [50, 65, 30, 35, 25, 45]
 j = 2: [30, 50, 65, 35, 25, 45]
 j = 3: [30, 35, 50, 65, 25, 45]
 j = 4: [25, 30, 35, 50, 65, 45]
-j = 5: [25, 30, 35, 45, 50, 65]</pre><div class="sol-anim" data-trace="lab05_t4" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div></details>
+j = 5: [25, 30, 35, 45, 50, 65]</pre><div class="sol-anim" data-trace="lab05_t4" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-5" class="task">
   <h2>Program 4: Quick sort</h2>
   <div class="stmt"><p>Sort {65, 35, 15, 90, 75, 45, 40, 60, 95, 25, 85, 55}. The middle element is the pivot; elements are partitioned around it and each part is sorted recursively.</p></div>
-  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab05_t5" data-name="QuickSortDemo.java"><pre><code class="language-java">class QuickSortDemo {
+  <details class="sol"><summary>Show the solution</summary><div class="langs"><div class="langtabs" role="tablist" aria-label="Language"><button type="button" role="tab" id="lab05_t5-tab-java" data-lang="java" aria-controls="lab05_t5-pane-java" aria-selected="true">Java</button><button type="button" role="tab" id="lab05_t5-tab-cpp" data-lang="cpp" aria-controls="lab05_t5-pane-cpp" aria-selected="false" tabindex="-1">C++</button><button type="button" role="tab" id="lab05_t5-tab-python" data-lang="python" aria-controls="lab05_t5-pane-python" aria-selected="false" tabindex="-1">Python</button></div><div class="langpane" role="tabpanel" id="lab05_t5-pane-java" data-lang="java" aria-labelledby="lab05_t5-tab-java"><div class="codeblock" data-trace="lab05_t5" data-name="QuickSortDemo.java"><pre><code class="language-java">class QuickSortDemo {
     public static void main(String[] args) {
         int[] arr = {65, 35, 15, 90, 75, 45, 40, 60, 95, 25, 85, 55};
         System.out.print(&quot;Unsorted array: &quot;);
@@ -235,13 +418,80 @@ j = 5: [25, 30, 35, 45, 50, 65]</pre><div class="sol-anim" data-trace="lab05_t4"
         for (int i = 0; i &lt; a.length; i++) System.out.print(a[i] + &quot; &quot;);
         System.out.println();
     }
-}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Unsorted array: 65 35 15 90 75 45 40 60 95 25 85 55 
-Sorted array: 15 25 35 40 45 55 60 65 75 85 90 95</pre><div class="sol-anim" data-trace="lab05_t5" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div></details>
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab05_t5-pane-cpp" data-lang="cpp" aria-labelledby="lab05_t5-tab-cpp" hidden><div class="codeblock" data-name="QuickSortDemo.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+void quickSort(int a[], int left, int right) {
+    int newleft = left, newright = right;
+    int amid, tmp;
+    amid = a[(left + right) / 2];           // pivot is the middle element
+    do {
+        while ((a[newleft] &lt; amid) &amp;&amp; (newleft &lt; right))
+            newleft++;
+        while ((amid &lt; a[newright]) &amp;&amp; (newright &gt; left))
+            newright--;
+        if (newleft &lt;= newright) {          // swap the pair that is on the wrong side
+            tmp = a[newleft];
+            a[newleft] = a[newright];
+            a[newright] = tmp;
+            newleft++;
+            newright--;
+        }
+    } while (newleft &lt;= newright);
+    if (left &lt; newright) quickSort(a, left, newright);
+    if (newleft &lt; right) quickSort(a, newleft, right);
+}
+
+void display(int a[], int n) {
+    for (int i = 0; i &lt; n; i++) cout &lt;&lt; a[i] &lt;&lt; &quot; &quot;;
+    cout &lt;&lt; endl;
+}
+
+int main() {
+    int arr[] = {65, 35, 15, 90, 75, 45, 40, 60, 95, 25, 85, 55};
+    int n = sizeof(arr) / sizeof(arr[0]);
+    cout &lt;&lt; &quot;Unsorted array: &quot;;
+    display(arr, n);
+    quickSort(arr, 0, n - 1);
+    cout &lt;&lt; &quot;Sorted array: &quot;;
+    display(arr, n);
+    return 0;
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab05_t5-pane-python" data-lang="python" aria-labelledby="lab05_t5-tab-python" hidden><div class="codeblock" data-name="quick_sort_demo.py" data-run="python"><pre><code class="language-python">def quick_sort(a, left, right):
+    newleft, newright = left, right
+    amid = a[(left + right) // 2]              # pivot is the middle element
+    while True:
+        while a[newleft] &lt; amid and newleft &lt; right:
+            newleft += 1
+        while amid &lt; a[newright] and newright &gt; left:
+            newright -= 1
+        if newleft &lt;= newright:                # swap the pair that is on the wrong side
+            a[newleft], a[newright] = a[newright], a[newleft]
+            newleft += 1
+            newright -= 1
+        if newleft &gt; newright:                 # do ... while (newleft &lt;= newright)
+            break
+    if left &lt; newright:
+        quick_sort(a, left, newright)
+    if newleft &lt; right:
+        quick_sort(a, newleft, right)
+
+
+def display(a):
+    print(*a)
+
+
+arr = [65, 35, 15, 90, 75, 45, 40, 60, 95, 25, 85, 55]
+print(&quot;Unsorted array: &quot;, end=&quot;&quot;)
+display(arr)
+quick_sort(arr, 0, len(arr) - 1)
+print(&quot;Sorted array: &quot;, end=&quot;&quot;)
+display(arr)</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">Unsorted array: 65 35 15 90 75 45 40 60 95 25 85 55 
+Sorted array: 15 25 35 40 45 55 60 65 75 85 90 95</pre><div class="sol-anim" data-trace="lab05_t5" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-6" class="task">
   <h2>Program 5: Merge sort</h2>
   <div class="stmt"><p>Sort {75, 40, 10, 90, 50, 95, 55, 15, 65}: split the array in halves, sort each half recursively, then merge the two sorted halves.</p><p class="sol-note">Expected output in the lab manual:</p><pre class="sol-out sheet">Sorted array: 10 15 40 50 55 65 75 90 95</pre></div>
-  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab05_t6" data-name="MergeSortDemo.java"><pre><code class="language-java">class MergeSort {
+  <details class="sol"><summary>Show the solution</summary><div class="langs"><div class="langtabs" role="tablist" aria-label="Language"><button type="button" role="tab" id="lab05_t6-tab-java" data-lang="java" aria-controls="lab05_t6-pane-java" aria-selected="true">Java</button><button type="button" role="tab" id="lab05_t6-tab-cpp" data-lang="cpp" aria-controls="lab05_t6-pane-cpp" aria-selected="false" tabindex="-1">C++</button><button type="button" role="tab" id="lab05_t6-tab-python" data-lang="python" aria-controls="lab05_t6-pane-python" aria-selected="false" tabindex="-1">Python</button></div><div class="langpane" role="tabpanel" id="lab05_t6-pane-java" data-lang="java" aria-labelledby="lab05_t6-tab-java"><div class="codeblock" data-trace="lab05_t6" data-name="MergeSortDemo.java"><pre><code class="language-java">class MergeSort {
     int[] a;
     int[] tmp;
     MergeSort(int[] arr) {
@@ -279,12 +529,84 @@ class MergeSortDemo {
         for (int i = 0; i &lt; arr.length; i++) System.out.print(arr[i] + &quot; &quot;);
         System.out.println();
     }
-}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Sorted array: 10 15 40 50 55 65 75 90 95</pre><div class="sol-anim" data-trace="lab05_t6" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div></details>
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab05_t6-pane-cpp" data-lang="cpp" aria-labelledby="lab05_t6-tab-cpp" hidden><div class="codeblock" data-name="MergeSortDemo.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+class MergeSort {
+    vector&lt;int&gt;&amp; a;
+    vector&lt;int&gt; tmp;
+public:
+    MergeSort(vector&lt;int&gt;&amp; arr) : a(arr), tmp(arr.size()) {}
+    void msort() {
+        sort(0, a.size() - 1);
+    }
+    void sort(int left, int right) {
+        if (left &lt; right) {
+            int mid = (left + right) / 2;
+            sort(left, mid);                    // sort the left half
+            sort(mid + 1, right);               // sort the right half
+            merge(left, mid, right);            // merge the two sorted halves
+        }
+    }
+    void merge(int left, int mid, int right) {
+        int i = left, j = left, k = mid + 1;
+        while (j &lt;= mid &amp;&amp; k &lt;= right) {
+            if (a[j] &lt; a[k]) tmp[i++] = a[j++];
+            else tmp[i++] = a[k++];
+        }
+        while (j &lt;= mid) tmp[i++] = a[j++];
+        for (i = left; i &lt; k; i++) a[i] = tmp[i];
+    }
+};
+
+int main() {
+    vector&lt;int&gt; arr = {75, 40, 10, 90, 50, 95, 55, 15, 65};
+    MergeSort ms(arr);
+    ms.msort();
+    cout &lt;&lt; &quot;Sorted array: &quot;;
+    for (size_t i = 0; i &lt; arr.size(); i++) cout &lt;&lt; arr[i] &lt;&lt; &quot; &quot;;
+    cout &lt;&lt; endl;
+    return 0;
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab05_t6-pane-python" data-lang="python" aria-labelledby="lab05_t6-tab-python" hidden><div class="codeblock" data-name="merge_sort_demo.py" data-run="python"><pre><code class="language-python">class MergeSort:
+    def __init__(self, arr):
+        self.a = arr
+        self.tmp = [0] * len(arr)
+
+    def msort(self):
+        self.sort(0, len(self.a) - 1)
+
+    def sort(self, left, right):
+        if left &lt; right:
+            mid = (left + right) // 2
+            self.sort(left, mid)               # sort the left half
+            self.sort(mid + 1, right)          # sort the right half
+            self.merge(left, mid, right)       # merge the two sorted halves
+
+    def merge(self, left, mid, right):
+        a, tmp = self.a, self.tmp
+        i, j, k = left, left, mid + 1
+        while j &lt;= mid and k &lt;= right:
+            if a[j] &lt; a[k]:
+                tmp[i] = a[j]; j += 1
+            else:
+                tmp[i] = a[k]; k += 1
+            i += 1
+        while j &lt;= mid:
+            tmp[i] = a[j]; i += 1; j += 1
+        for i in range(left, k):
+            a[i] = tmp[i]
+
+
+arr = [75, 40, 10, 90, 50, 95, 55, 15, 65]
+ms = MergeSort(arr)
+ms.msort()
+print(&quot;Sorted array:&quot;, *arr)</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">Sorted array: 10 15 40 50 55 65 75 90 95</pre><div class="sol-anim" data-trace="lab05_t6" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-7" class="task">
   <h2>Program 6: Heap sort</h2>
   <div class="stmt"><p>Build a max-heap from {50, 20, 30, 10, 40, 70, 60} by repeated insertion, then repeatedly remove the root (the largest item) and place it at the end of the array.</p></div>
-  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab05_t7" data-name="HeapsortDemo.java"><pre><code class="language-java">class Heap {
+  <details class="sol"><summary>Show the solution</summary><div class="langs"><div class="langtabs" role="tablist" aria-label="Language"><button type="button" role="tab" id="lab05_t7-tab-java" data-lang="java" aria-controls="lab05_t7-pane-java" aria-selected="true">Java</button><button type="button" role="tab" id="lab05_t7-tab-cpp" data-lang="cpp" aria-controls="lab05_t7-pane-cpp" aria-selected="false" tabindex="-1">C++</button><button type="button" role="tab" id="lab05_t7-tab-python" data-lang="python" aria-controls="lab05_t7-pane-python" aria-selected="false" tabindex="-1">Python</button></div><div class="langpane" role="tabpanel" id="lab05_t7-pane-java" data-lang="java" aria-labelledby="lab05_t7-tab-java"><div class="codeblock" data-trace="lab05_t7" data-name="HeapsortDemo.java"><pre><code class="language-java">class Heap {
     int[] a;           // heap array
     int maxSize;       // size of array
     int currentSize;   // number of nodes in array
@@ -353,15 +675,154 @@ class HeapsortDemo {
         System.out.println(&quot;Sorted array: &quot;);
         h.displayHeap(arr);
     }
-}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Sorted array: 
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab05_t7-pane-cpp" data-lang="cpp" aria-labelledby="lab05_t7-tab-cpp" hidden><div class="codeblock" data-name="HeapsortDemo.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Heap {
+    int* a;            // heap array
+    int maxSize;       // size of array
+    int currentSize;   // number of nodes in array
+public:
+    Heap(int m) {
+        maxSize = m;
+        currentSize = 0;
+        a = new int[maxSize];
+    }
+    ~Heap() { delete[] a; }
+    bool insert(int key) {
+        if (currentSize == maxSize) return false;
+        a[currentSize] = key;              // store at the bottom
+        moveUp(currentSize++);             // and let it rise
+        return true;
+    }
+    void moveUp(int index) {
+        int parent = (index - 1) / 2;
+        int bottom = a[index];
+        while (index &gt; 0 &amp;&amp; a[parent] &lt; bottom) {
+            a[index] = a[parent];          // move the parent down
+            index = parent;
+            parent = (parent - 1) / 2;
+        }
+        a[index] = bottom;
+    }
+    int remove() {
+        if (isEmpty()) {
+            cout &lt;&lt; &quot;Heap is empty&quot; &lt;&lt; endl;
+            return -1;
+        }
+        int root = a[0];                   // the largest item
+        a[0] = a[--currentSize];           // last node becomes the root
+        moveDown(0);                       // and sinks to its place
+        return root;
+    }
+    void moveDown(int index) {
+        int largerChild;
+        int top = a[index];
+        while (index &lt; currentSize / 2) {  // while the node has at least one child
+            int leftChild = 2 * index + 1;
+            int rightChild = 2 * index + 2;
+            if (rightChild &lt; currentSize &amp;&amp; a[leftChild] &lt; a[rightChild]) largerChild = rightChild;
+            else largerChild = leftChild;
+            if (top &gt;= a[largerChild]) break;
+            a[index] = a[largerChild];     // shift the child up
+            index = largerChild;
+        }
+        a[index] = top;
+    }
+    bool isEmpty() {
+        return currentSize == 0;
+    }
+    void displayHeap(int arr[]) {
+        for (int i = 0; i &lt; maxSize; i++) cout &lt;&lt; &quot; [&quot; &lt;&lt; i &lt;&lt; &quot;] &quot;;
+        cout &lt;&lt; endl;
+        for (int i = 0; i &lt; maxSize; i++) cout &lt;&lt; &quot;  &quot; &lt;&lt; arr[i] &lt;&lt; &quot; &quot;;
+        cout &lt;&lt; endl;
+    }
+};
+
+int main() {
+    int arr[] = {50, 20, 30, 10, 40, 70, 60};
+    int n = sizeof(arr) / sizeof(arr[0]);
+    Heap h(n);
+    for (int i = 0; i &lt; n; i++) h.insert(arr[i]);        // build the heap
+    for (int i = n - 1; i &gt;= 0; i--) arr[i] = h.remove(); // largest goes last
+    cout &lt;&lt; &quot;Sorted array: &quot; &lt;&lt; endl;
+    h.displayHeap(arr);
+    return 0;
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab05_t7-pane-python" data-lang="python" aria-labelledby="lab05_t7-tab-python" hidden><div class="codeblock" data-name="heapsort_demo.py" data-run="python"><pre><code class="language-python">class Heap:
+    def __init__(self, m):
+        self.max_size = m                      # size of array
+        self.current_size = 0                  # number of nodes in array
+        self.a = [0] * m                       # heap array
+
+    def insert(self, key):
+        if self.current_size == self.max_size:
+            return False
+        self.a[self.current_size] = key        # store at the bottom
+        self.move_up(self.current_size)        # and let it rise
+        self.current_size += 1
+        return True
+
+    def move_up(self, index):
+        a = self.a
+        parent = (index - 1) // 2
+        bottom = a[index]
+        while index &gt; 0 and a[parent] &lt; bottom:
+            a[index] = a[parent]               # move the parent down
+            index = parent
+            parent = (parent - 1) // 2
+        a[index] = bottom
+
+    def remove(self):
+        if self.is_empty():
+            print(&quot;Heap is empty&quot;)
+            return -1
+        root = self.a[0]                       # the largest item
+        self.current_size -= 1
+        self.a[0] = self.a[self.current_size]  # last node becomes the root
+        self.move_down(0)                      # and sinks to its place
+        return root
+
+    def move_down(self, index):
+        a, size = self.a, self.current_size
+        top = a[index]
+        while index &lt; size // 2:               # while the node has at least one child
+            left_child = 2 * index + 1
+            right_child = 2 * index + 2
+            if right_child &lt; size and a[left_child] &lt; a[right_child]:
+                larger_child = right_child
+            else:
+                larger_child = left_child
+            if top &gt;= a[larger_child]:
+                break
+            a[index] = a[larger_child]         # shift the child up
+            index = larger_child
+        a[index] = top
+
+    def is_empty(self):
+        return self.current_size == 0
+
+    def display_heap(self, arr):
+        print(&quot;&quot;.join(f&quot; [{i}] &quot; for i in range(self.max_size)))
+        print(&quot;&quot;.join(f&quot;  {arr[i]} &quot; for i in range(self.max_size)))
+
+
+arr = [50, 20, 30, 10, 40, 70, 60]
+h = Heap(len(arr))
+for x in arr:                                  # build the heap
+    h.insert(x)
+for i in range(len(arr) - 1, -1, -1):          # largest goes last
+    arr[i] = h.remove()
+print(&quot;Sorted array: &quot;)
+h.display_heap(arr)</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">Sorted array: 
  [0]  [1]  [2]  [3]  [4]  [5]  [6] 
-  10   20   30   40   50   60   70</pre><div class="sol-anim" data-trace="lab05_t7" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div></details>
+  10   20   30   40   50   60   70</pre><div class="sol-anim" data-trace="lab05_t7" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-8" class="task">
   <h2>Program 7: Radix sort</h2>
   <div class="stmt"><p>Sort {3305, 99, 52367, 125, 10, 12345, 7, 35, 7509, 3, 345} digit by digit, least significant digit first, using ten queues.</p><p class="sol-note">Expected output in the lab manual:</p><pre class="sol-out sheet">Sorted list:
 3 7 10 35 99 125 345 3305 7509 12345 52367</pre></div>
-  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab05_t8" data-name="RadixSortDemo.java"><pre><code class="language-java">import java.util.LinkedList;
+  <details class="sol"><summary>Show the solution</summary><div class="langs"><div class="langtabs" role="tablist" aria-label="Language"><button type="button" role="tab" id="lab05_t8-tab-java" data-lang="java" aria-controls="lab05_t8-pane-java" aria-selected="true">Java</button><button type="button" role="tab" id="lab05_t8-tab-cpp" data-lang="cpp" aria-controls="lab05_t8-pane-cpp" aria-selected="false" tabindex="-1">C++</button><button type="button" role="tab" id="lab05_t8-tab-python" data-lang="python" aria-controls="lab05_t8-pane-python" aria-selected="false" tabindex="-1">Python</button></div><div class="langpane" role="tabpanel" id="lab05_t8-pane-java" data-lang="java" aria-labelledby="lab05_t8-tab-java"><div class="codeblock" data-trace="lab05_t8" data-name="RadixSortDemo.java"><pre><code class="language-java">import java.util.LinkedList;
 
 class RadixSortDemo {
     public static void main(String[] args) {
@@ -387,13 +848,61 @@ class RadixSortDemo {
                 while (!queue[j].isEmpty()) arr[k++] = queue[j].removeFirst();
         }
     }
-}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Sorted list: 
-3 7 10 35 99 125 345 3305 7509 12345 52367</pre><div class="sol-anim" data-trace="lab05_t8" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div></details>
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab05_t8-pane-cpp" data-lang="cpp" aria-labelledby="lab05_t8-tab-cpp" hidden><div class="codeblock" data-name="RadixSortDemo.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;queue&gt;
+using namespace std;
+
+void radixSort(int arr[], int n, int radix, int maxDigits) {
+    int d, j, k, m, divisor;
+    queue&lt;int&gt; q[10];                                     // one queue per digit 0..9
+    divisor = 1;
+    for (d = 1; d &lt;= maxDigits; d++) {                    // pass for the units, tens, hundreds, ...
+        for (j = 0; j &lt; n; j++) {
+            m = (arr[j] / divisor) % radix;               // the current digit
+            q[m].push(arr[j]);
+        }
+        divisor = divisor * radix;
+        for (j = k = 0; j &lt; radix; j++)
+            while (!q[j].empty()) { arr[k++] = q[j].front(); q[j].pop(); }
+    }
+}
+
+int main() {
+    int a[] = {3305, 99, 52367, 125, 10, 12345, 7, 35, 7509, 3, 345};
+    int n = sizeof(a) / sizeof(a[0]);
+    radixSort(a, n, 10, 5);
+    cout &lt;&lt; &quot;Sorted list: &quot; &lt;&lt; endl;
+    for (int i = 0; i &lt; n; i++) cout &lt;&lt; a[i] &lt;&lt; &quot; &quot;;
+    cout &lt;&lt; endl;
+    return 0;
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab05_t8-pane-python" data-lang="python" aria-labelledby="lab05_t8-tab-python" hidden><div class="codeblock" data-name="radix_sort_demo.py" data-run="python"><pre><code class="language-python">from collections import deque
+
+
+def radix_sort(arr, radix, max_digits):
+    queues = [deque() for _ in range(radix)]   # one queue per digit 0..9
+    divisor = 1
+    for d in range(1, max_digits + 1):         # pass for the units, tens, hundreds, ...
+        for x in arr:
+            m = (x // divisor) % radix         # the current digit
+            queues[m].append(x)
+        divisor = divisor * radix
+        k = 0
+        for q in queues:
+            while q:
+                arr[k] = q.popleft()
+                k += 1
+
+
+a = [3305, 99, 52367, 125, 10, 12345, 7, 35, 7509, 3, 345]
+radix_sort(a, 10, 5)
+print(&quot;Sorted list: &quot;)
+print(*a)</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">Sorted list: 
+3 7 10 35 99 125 345 3305 7509 12345 52367</pre><div class="sol-anim" data-trace="lab05_t8" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-9" class="task">
   <h2>Program 8: Binary tree sort</h2>
   <div class="stmt"><p>Insert {55, 22, 99, 77, 11, 88, 44, 66, 33} into a binary search tree, then read them back with an inorder traversal, which visits the keys in sorted order.</p><p class="sol-note">Expected output in the lab manual:</p><pre class="sol-out sheet">Sorted array: 11 22 33 44 55 66 77 88 99</pre></div>
-  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab05_t9" data-name="TreeSortDemo.java"><pre><code class="language-java">class BSTNode {
+  <details class="sol"><summary>Show the solution</summary><div class="langs"><div class="langtabs" role="tablist" aria-label="Language"><button type="button" role="tab" id="lab05_t9-tab-java" data-lang="java" aria-controls="lab05_t9-pane-java" aria-selected="true">Java</button><button type="button" role="tab" id="lab05_t9-tab-cpp" data-lang="cpp" aria-controls="lab05_t9-pane-cpp" aria-selected="false" tabindex="-1">C++</button><button type="button" role="tab" id="lab05_t9-tab-python" data-lang="python" aria-controls="lab05_t9-pane-python" aria-selected="false" tabindex="-1">Python</button></div><div class="langpane" role="tabpanel" id="lab05_t9-pane-java" data-lang="java" aria-labelledby="lab05_t9-tab-java"><div class="codeblock" data-trace="lab05_t9" data-name="TreeSortDemo.java"><pre><code class="language-java">class BSTNode {
     int data;
     BSTNode left;
     BSTNode right;
@@ -440,7 +949,108 @@ class TreeSortDemo {
         System.out.print(&quot;Sorted array: &quot;);
         bst.display();
     }
-}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Sorted array: 11 22 33 44 55 66 77 88 99</pre><div class="sol-anim" data-trace="lab05_t9" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div></details>
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab05_t9-pane-cpp" data-lang="cpp" aria-labelledby="lab05_t9-tab-cpp" hidden><div class="codeblock" data-name="TreeSortDemo.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+struct BSTNode {
+    int data;
+    BSTNode* left = nullptr;
+    BSTNode* right = nullptr;
+    BSTNode(int d) : data(d) {}
+};
+
+class BinarySearchTree {
+    int i;
+    int* a;
+    int n;
+    BSTNode* root = nullptr;
+    void buildTree() {
+        for (i = 0; i &lt; n; i++) root = insertTree(root, a[i]);
+    }
+    BSTNode* insertTree(BSTNode* p, int key) {
+        if (p == nullptr) p = new BSTNode(key);
+        else if (key &lt; p-&gt;data) p-&gt;left = insertTree(p-&gt;left, key);
+        else p-&gt;right = insertTree(p-&gt;right, key);
+        return p;
+    }
+    void inorder(BSTNode* p) {
+        if (p != nullptr) {
+            inorder(p-&gt;left);
+            a[i++] = p-&gt;data;
+            inorder(p-&gt;right);
+        }
+    }
+    void destroy(BSTNode* p) {
+        if (p) { destroy(p-&gt;left); destroy(p-&gt;right); delete p; }
+    }
+public:
+    BinarySearchTree(int arr[], int size) : a(arr), n(size) {}
+    ~BinarySearchTree() { destroy(root); }
+    void treeSort() {
+        buildTree();
+        i = 0;
+        inorder(root);                 // inorder visits the keys in sorted order
+    }
+    void display() {
+        for (i = 0; i &lt; n; i++) cout &lt;&lt; a[i] &lt;&lt; &quot; &quot;;
+        cout &lt;&lt; endl;
+    }
+};
+
+int main() {
+    int arr[] = {55, 22, 99, 77, 11, 88, 44, 66, 33};
+    BinarySearchTree bst(arr, sizeof(arr) / sizeof(arr[0]));
+    bst.treeSort();
+    cout &lt;&lt; &quot;Sorted array: &quot;;
+    bst.display();
+    return 0;
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab05_t9-pane-python" data-lang="python" aria-labelledby="lab05_t9-tab-python" hidden><div class="codeblock" data-name="tree_sort_demo.py" data-run="python"><pre><code class="language-python">class BSTNode:
+    def __init__(self, d):
+        self.data = d
+        self.left = None
+        self.right = None
+
+
+class BinarySearchTree:
+    def __init__(self, arr):
+        self.a = arr
+        self.root = None
+        self.i = 0
+
+    def build_tree(self):
+        for key in self.a:
+            self.root = self.insert_tree(self.root, key)
+
+    def insert_tree(self, p, key):
+        if p is None:
+            p = BSTNode(key)
+        elif key &lt; p.data:
+            p.left = self.insert_tree(p.left, key)
+        else:
+            p.right = self.insert_tree(p.right, key)
+        return p
+
+    def tree_sort(self):
+        self.build_tree()
+        self.i = 0
+        self.inorder(self.root)                # inorder visits the keys in sorted order
+
+    def inorder(self, p):
+        if p is not None:
+            self.inorder(p.left)
+            self.a[self.i] = p.data
+            self.i += 1
+            self.inorder(p.right)
+
+    def display(self):
+        print(*self.a)
+
+
+arr = [55, 22, 99, 77, 11, 88, 44, 66, 33]
+bst = BinarySearchTree(arr)
+bst.tree_sort()
+print(&quot;Sorted array: &quot;, end=&quot;&quot;)
+bst.display()</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">Sorted array: 11 22 33 44 55 66 77 88 99</pre><div class="sol-anim" data-trace="lab05_t9" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
 </section>
 
 <nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-04-array-addressing-sorting.html"><small>Previous: Lab 04</small>Arrays: Addressing, Searching and Sorting</a><a class="next" href="lab-06-maximum-minimum.html"><small>Next: Lab 06</small>Array: Maximum and Minimum</a></nav>
@@ -456,6 +1066,8 @@ class TreeSortDemo {
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/vendor/prism-java.js"></script>
+<script src="../assets/vendor/prism-cpp.js"></script>
+<script src="../assets/js/langtabs.js"></script>
 <script src="../assets/js/steps.js"></script>
 <script src="../assets/js/fx.js"></script>
 <script src="../assets/js/walk/trace.js"></script>

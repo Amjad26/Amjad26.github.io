@@ -6,7 +6,7 @@
 <title>DSA Lab 03: Time Complexity and Asymptotic Notation | Data Structures and Algorithms Lab Manual</title>
 <meta name="description" content="Count the instructions a loop executes, write T(n), and prove Θ bounds by finding the constants c1, c2 and n0. Lab 03 of the Data Structures and Algorithms lab manual: 7 tasks with tested solutions, output and line-by-line replays.">
 <meta name="theme-color" content="#15202c">
-<meta name="keywords" content="Time Complexity and Asymptotic Notation, Time Complexity and Asymptotic Notation lab, Data Structures and Algorithms lab manual, DSA lab manual, Data Structures and Algorithms lab tasks with solutions, DSA Lab 3, data structures lab manual Java, DSA lab tasks with solutions, Java data structures programs, T(n), O(log n), Θ(n²), c1, c2, n0">
+<meta name="keywords" content="Time Complexity and Asymptotic Notation, Time Complexity and Asymptotic Notation lab, Data Structures and Algorithms lab manual, DSA lab manual, Data Structures and Algorithms lab tasks with solutions, DSA Lab 3, data structures lab manual Java, DSA lab tasks with solutions, Java data structures programs, data structures lab manual C++, C++ data structures programs, data structures lab manual Python, Python data structures programs, T(n), O(log n), Θ(n²), c1, c2, n0">
 <meta name="author" content="Muhammad Amjad Raza">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://amjad26.github.io/dsa/lab-03-time-complexity.html">
@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://amjad26.github.io/dsa/lab-03-time-complexity.html">
 <meta property="og:image" content="https://amjad26.github.io/assets/img/amjad-raza.jpg">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "DSA Lab 03: Time Complexity and Asymptotic Notation | Data Structures and Algorithms Lab Manual", "description": "Count the instructions a loop executes, write T(n), and prove Θ bounds by finding the constants c1, c2 and n0. Lab 03 of the Data Structures and Algorithms lab manual: 7 tasks with tested solutions, output and line-by-line replays.", "url": "https://amjad26.github.io/dsa/lab-03-time-complexity.html", "learningResourceType": "Lab manual", "educationalLevel": "Undergraduate", "inLanguage": "en", "author": {"@type": "Person", "name": "Muhammad Amjad Raza", "url": "https://amjad26.github.io/", "jobTitle": "Lecturer in Computer Science"}, "isPartOf": {"@type": "Course", "name": "Data Structures and Algorithms Lab", "url": "https://amjad26.github.io/dsa/"}, "programmingLanguage": "Java"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "DSA Lab 03: Time Complexity and Asymptotic Notation | Data Structures and Algorithms Lab Manual", "description": "Count the instructions a loop executes, write T(n), and prove Θ bounds by finding the constants c1, c2 and n0. Lab 03 of the Data Structures and Algorithms lab manual: 7 tasks with tested solutions, output and line-by-line replays.", "url": "https://amjad26.github.io/dsa/lab-03-time-complexity.html", "learningResourceType": "Lab manual", "educationalLevel": "Undergraduate", "inLanguage": "en", "author": {"@type": "Person", "name": "Muhammad Amjad Raza", "url": "https://amjad26.github.io/", "jobTitle": "Lecturer in Computer Science"}, "isPartOf": {"@type": "Course", "name": "Data Structures and Algorithms Lab", "url": "https://amjad26.github.io/dsa/"}, "programmingLanguage": ["Java", "C++", "Python"]}</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -36,7 +36,7 @@
       <a href="../#collab">Teaching</a>
       <a href="../#contact">Contact</a>
     </nav>
-    <div class="labsmenu "><button type="button" class="lm-btn" aria-expanded="false" aria-haspopup="true"><svg class="lm-grid" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" opacity=".55"/></svg>Labs<svg class="lm-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="lm-panel" role="menu"><div class="lm-head"><span class="lm-title">Lab manuals</span><span class="lm-count">9 subjects · 135 labs</span></div><div class="lm-grid2"><a class="lm-item" role="menuitem" href="../sna/" title="Systems and Network Administration Labs: Red Hat Linux servers: RPM, GRUB, Samba, DHCP, DNS, NFS, a Squid proxy, mail, FTP, Apache, users and sudo, checked on a real server."><span class="lm-ic" style="--c1:#1d5f8f;--c2:#2bb3a0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg></span><span class="lm-txt"><b>Network Administration</b><small>16 labs<span class="lm-sub"> · Red Hat Linux</span></small></span></a><a class="lm-item" role="menuitem" href="../coal/" title="Computer Organization & Assembly Language Labs: 8086 and 8051 assembly: DEBUG, INT 21h programs, loops and the stack, the 8086 trainer kit, 7-segment and dot-matrix displays, and 8051 ports."><span class="lm-ic" style="--c1:#5b3fa8;--c2:#d0743c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/><path d="M9.5 10h5v4h-5z"/></svg></span><span class="lm-txt"><b>Assembly Language</b><small>15 labs<span class="lm-sub"> · 8086 and 8051</span></small></span></a><a class="lm-item" role="menuitem" href="../os/" title="Operating Systems Labs: Linux shell, system calls, CPU scheduling, fork, pipes, threads, semaphores and kernel modules, with real Ubuntu output."><span class="lm-ic" style="--c1:#3d4a5c;--c2:#4f9d6f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="m7 9 2.5 2L7 13M12 13h4M9 20h6M12 16.5V20"/></svg></span><span class="lm-txt"><b>Operating Systems</b><small>15 labs<span class="lm-sub"> · C and Bash</span></small></span></a><a class="lm-item" role="menuitem" href="../dba/" title="Database Administration Labs: Oracle and SQL*Plus: relational algebra, normalization, ER diagrams, scripts, reports, subqueries and the data dictionary."><span class="lm-ic" style="--c1:#b4442f;--c2:#d98a2b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5"/><path d="m15 15 2.5 2.5L15 20M19 20h2"/></svg></span><span class="lm-txt"><b>Database Administration</b><small>19 labs<span class="lm-sub"> · Oracle SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dbs/" title="Database Systems Labs: SQL Server: tables, queries, joins, views, triggers, procedures, backup and recovery, with a SQL playground."><span class="lm-ic" style="--c1:#0d8f6f;--c2:#2f9bd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></svg></span><span class="lm-txt"><b>Database Systems</b><small>16 labs<span class="lm-sub"> · T-SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dsa/" title="Data Structures and Algorithms Labs: Sorting, linked lists, stacks, queues, trees and graphs in Java, animated step by step." aria-current="page"><span class="lm-ic" style="--c1:#2f6fd6;--c2:#7b5cd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="13" width="3.5" height="7" rx="1"/><rect x="10.25" y="8" width="3.5" height="12" rx="1"/><rect x="16.5" y="4" width="3.5" height="16" rx="1"/></svg></span><span class="lm-txt"><b>Data Structures & Algorithms</b><small>16 labs<span class="lm-sub"> · Java</span></small></span></a><a class="lm-item" role="menuitem" href="../pf/" title="Programming Fundamentals Labs: Your first C++ programs: variables, if-else, switch, loops, arrays, functions, files and pointers."><span class="lm-ic" style="--c1:#d97a1e;--c2:#e0b13c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m15 15 3 3-3 3"/></svg></span><span class="lm-txt"><b>Programming Fundamentals</b><small>11 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../oop/" title="Object Oriented Programming Labs: Classes, inheritance, polymorphism, templates and files, traced line by line."><span class="lm-ic" style="--c1:#0e8a7c;--c2:#3b82c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7 3.5 12 8 17M16 7l4.5 5-4.5 5M13.5 5l-3 14"/></svg></span><span class="lm-txt"><b>Object Oriented Programming</b><small>13 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../labs/" title="Information Security Labs: Ciphers, DES, RSA, Diffie–Hellman, Wireshark, firewalls and media encryption."><span class="lm-ic" style="--c1:#6a4cc2;--c2:#c2559a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="lm-txt"><b>Information Security</b><small>14 labs<span class="lm-sub"> · Python</span></small></span></a></div><p class="lm-more"><span aria-hidden="true">✦</span> More subjects on the way</p></div></div>
+    <div class="labsmenu "><button type="button" class="lm-btn" aria-expanded="false" aria-haspopup="true"><svg class="lm-grid" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" opacity=".55"/></svg>Labs<svg class="lm-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="lm-panel" role="menu"><div class="lm-head"><span class="lm-title">Lab manuals</span><span class="lm-count">9 subjects · 135 labs</span></div><div class="lm-grid2"><a class="lm-item" role="menuitem" href="../sna/" title="Systems and Network Administration Labs: Red Hat Linux servers: RPM, GRUB, Samba, DHCP, DNS, NFS, a Squid proxy, mail, FTP, Apache, users and sudo, checked on a real server."><span class="lm-ic" style="--c1:#1d5f8f;--c2:#2bb3a0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg></span><span class="lm-txt"><b>Network Administration</b><small>16 labs<span class="lm-sub"> · Red Hat Linux</span></small></span></a><a class="lm-item" role="menuitem" href="../coal/" title="Computer Organization & Assembly Language Labs: 8086 and 8051 assembly: DEBUG, INT 21h programs, loops and the stack, the 8086 trainer kit, 7-segment and dot-matrix displays, and 8051 ports."><span class="lm-ic" style="--c1:#5b3fa8;--c2:#d0743c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/><path d="M9.5 10h5v4h-5z"/></svg></span><span class="lm-txt"><b>Assembly Language</b><small>15 labs<span class="lm-sub"> · 8086 and 8051</span></small></span></a><a class="lm-item" role="menuitem" href="../os/" title="Operating Systems Labs: Linux shell, system calls, CPU scheduling, fork, pipes, threads, semaphores and kernel modules, with real Ubuntu output."><span class="lm-ic" style="--c1:#3d4a5c;--c2:#4f9d6f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="m7 9 2.5 2L7 13M12 13h4M9 20h6M12 16.5V20"/></svg></span><span class="lm-txt"><b>Operating Systems</b><small>15 labs<span class="lm-sub"> · C and Bash</span></small></span></a><a class="lm-item" role="menuitem" href="../dba/" title="Database Administration Labs: Oracle and SQL*Plus: relational algebra, normalization, ER diagrams, scripts, reports, subqueries and the data dictionary."><span class="lm-ic" style="--c1:#b4442f;--c2:#d98a2b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5"/><path d="m15 15 2.5 2.5L15 20M19 20h2"/></svg></span><span class="lm-txt"><b>Database Administration</b><small>19 labs<span class="lm-sub"> · Oracle SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dbs/" title="Database Systems Labs: SQL Server: tables, queries, joins, views, triggers, procedures, backup and recovery, with a SQL playground."><span class="lm-ic" style="--c1:#0d8f6f;--c2:#2f9bd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></svg></span><span class="lm-txt"><b>Database Systems</b><small>16 labs<span class="lm-sub"> · T-SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dsa/" title="Data Structures and Algorithms Labs: Sorting, linked lists, stacks, queues, trees and graphs in Java, C++ and Python, animated step by step." aria-current="page"><span class="lm-ic" style="--c1:#2f6fd6;--c2:#7b5cd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="13" width="3.5" height="7" rx="1"/><rect x="10.25" y="8" width="3.5" height="12" rx="1"/><rect x="16.5" y="4" width="3.5" height="16" rx="1"/></svg></span><span class="lm-txt"><b>Data Structures & Algorithms</b><small>16 labs<span class="lm-sub"> · Java, C++, Python</span></small></span></a><a class="lm-item" role="menuitem" href="../pf/" title="Programming Fundamentals Labs: Your first C++ programs: variables, if-else, switch, loops, arrays, functions, files and pointers."><span class="lm-ic" style="--c1:#d97a1e;--c2:#e0b13c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m15 15 3 3-3 3"/></svg></span><span class="lm-txt"><b>Programming Fundamentals</b><small>11 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../oop/" title="Object Oriented Programming Labs: Classes, inheritance, polymorphism, templates and files, traced line by line."><span class="lm-ic" style="--c1:#0e8a7c;--c2:#3b82c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7 3.5 12 8 17M16 7l4.5 5-4.5 5M13.5 5l-3 14"/></svg></span><span class="lm-txt"><b>Object Oriented Programming</b><small>13 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../labs/" title="Information Security Labs: Ciphers, DES, RSA, Diffie–Hellman, Wireshark, firewalls and media encryption."><span class="lm-ic" style="--c1:#6a4cc2;--c2:#c2559a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="lm-txt"><b>Information Security</b><small>14 labs<span class="lm-sub"> · Python</span></small></span></a></div><p class="lm-more"><span aria-hidden="true">✦</span> More subjects on the way</p></div></div>
     <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Switch theme">
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
@@ -69,14 +69,14 @@
   <h2>What this lab covers</h2>
   <p>The <b>time complexity</b> of code is the number of operations it performs as a function of the input size n, T(n). For a simple loop the test runs n + 2 times and the body n + 1 times, so T(n) = 2n + 3.</p><p>Asymptotic notation keeps only the growth rate: f(n) = <b>Θ(g(n))</b> when c1·g(n) ≤ f(n) ≤ c2·g(n) for all n ≥ n0, for some positive constants c1, c2 and n0. A loop that doubles or halves its counter runs about log<sub>2</sub>n times.</p>
   <div class="chips" style="margin-top:1rem"><span>T(n)</span><span>O(log n)</span><span>Θ(n²)</span><span>c1, c2, n0</span></div>
-  <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for a tested Java program, its real output and a line-by-line replay. Every solution was compiled with javac and run with the input shown; where the manual's code had mistakes, the solution fixes them and says so.</p>
+  <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for tested programs in Java, C++ and Python, their real output and a line-by-line replay of the Java version. Pick a language with the tabs above the code; your choice applies to every solution. Every solution was compiled with javac or g++ (C++17) or run with Python 3, with the input shown, and all three print the same output; where the manual's code had mistakes, the solution fixes them and says so.</p>
 </section>
 <section id="task-1" class="task">
   <h2>Task 1: Count a simple loop</h2>
   <div class="stmt"><p>Execute the code and take n = 12 as input. The count variable gives the number of instructions executed. Compare it with T(n) = 2n + 3.</p><pre class="sol-out sheet">for (i = 0; i &lt;= n; i++) {   // n + 2
    m = 5;                    // n + 1
 }</pre></div>
-  <details class="sol"><summary>Show the solution</summary><p class="sol-note">The manual's code has typing mistakes (<code>Public</code>, <code>Int</code>, <code>=&lt;</code>, curly quotes and an undeclared m). The solution counts the loop test (n + 2 times) and the body (n + 1 times) separately, so count = 2n + 3.</p><div class="codeblock" data-trace="lab03_t1" data-name="TimeComplexity.java"><pre><code class="language-java">import java.util.Scanner;
+  <details class="sol"><summary>Show the solution</summary><p class="sol-note">The manual's code has typing mistakes (<code>Public</code>, <code>Int</code>, <code>=&lt;</code>, curly quotes and an undeclared m). The solution counts the loop test (n + 2 times) and the body (n + 1 times) separately, so count = 2n + 3.</p><div class="langs"><div class="langtabs" role="tablist" aria-label="Language"><button type="button" role="tab" id="lab03_t1-tab-java" data-lang="java" aria-controls="lab03_t1-pane-java" aria-selected="true">Java</button><button type="button" role="tab" id="lab03_t1-tab-cpp" data-lang="cpp" aria-controls="lab03_t1-pane-cpp" aria-selected="false" tabindex="-1">C++</button><button type="button" role="tab" id="lab03_t1-tab-python" data-lang="python" aria-controls="lab03_t1-pane-python" aria-selected="false" tabindex="-1">Python</button></div><div class="langpane" role="tabpanel" id="lab03_t1-pane-java" data-lang="java" aria-labelledby="lab03_t1-tab-java"><div class="codeblock" data-trace="lab03_t1" data-name="TimeComplexity.java"><pre><code class="language-java">import java.util.Scanner;
 
 public class TimeComplexity {
     public static void main(String[] args) {
@@ -93,14 +93,42 @@ public class TimeComplexity {
         System.out.println(&quot;The count of number of instructions executed for n = &quot; + n + &quot; is: &quot; + count);
         System.out.println(&quot;The value of T(n) = 2n + 3 is: &quot; + (2 * n + 3));
     }
-}</code></pre></div><p class="sol-note">Output with the sample input typed in:</p><pre class="sol-out">Enter n: 12
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab03_t1-pane-cpp" data-lang="cpp" aria-labelledby="lab03_t1-tab-cpp" hidden><div class="codeblock" data-name="TimeComplexity.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int i, m, count = 0, n;
+    cout &lt;&lt; &quot;Enter n: &quot;;
+    cin &gt;&gt; n;
+    for (i = 0; ; i++) {
+        count++;                                    // the test i &lt;= n: runs n + 2 times
+        if (i &gt; n) break;
+        m = 5;
+        count++;                                    // the body: runs n + 1 times
+    }
+    (void) m;
+    cout &lt;&lt; &quot;The count of number of instructions executed for n = &quot; &lt;&lt; n &lt;&lt; &quot; is: &quot; &lt;&lt; count &lt;&lt; endl;
+    cout &lt;&lt; &quot;The value of T(n) = 2n + 3 is: &quot; &lt;&lt; (2 * n + 3) &lt;&lt; endl;
+    return 0;
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab03_t1-pane-python" data-lang="python" aria-labelledby="lab03_t1-tab-python" hidden><div class="codeblock" data-name="time_complexity.py" data-run="python"><pre><code class="language-python">count = 0
+n = int(input(&quot;Enter n: &quot;))
+i = 0
+while True:
+    count += 1                                  # the test i &lt;= n: runs n + 2 times
+    if i &gt; n:
+        break
+    m = 5
+    count += 1                                  # the body: runs n + 1 times
+    i += 1
+print(f&quot;The count of number of instructions executed for n = {n} is: {count}&quot;)
+print(f&quot;The value of T(n) = 2n + 3 is: {2 * n + 3}&quot;)</code></pre></div></div></div><p class="sol-note">Output with the sample input typed in (the same in all three languages):</p><pre class="sol-out">Enter n: 12
 The count of number of instructions executed for n = 12 is: 27
-The value of T(n) = 2n + 3 is: 27</pre><div class="sol-anim" data-trace="lab03_t1" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div></details>
+The value of T(n) = 2n + 3 is: 27</pre><div class="sol-anim" data-trace="lab03_t1" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-2" class="task">
   <h2>Task 2: Nested loops</h2>
   <div class="stmt"><p>Write down the time complexity of the nested loops and check it for n = 5. The manual gives T(n) = 2n² + 2n + 2.</p></div>
-  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab03_t2" data-name="TC.java"><pre><code class="language-java">import java.util.Scanner;
+  <details class="sol"><summary>Show the solution</summary><div class="langs"><div class="langtabs" role="tablist" aria-label="Language"><button type="button" role="tab" id="lab03_t2-tab-java" data-lang="java" aria-controls="lab03_t2-pane-java" aria-selected="true">Java</button><button type="button" role="tab" id="lab03_t2-tab-cpp" data-lang="cpp" aria-controls="lab03_t2-pane-cpp" aria-selected="false" tabindex="-1">C++</button><button type="button" role="tab" id="lab03_t2-tab-python" data-lang="python" aria-controls="lab03_t2-pane-python" aria-selected="false" tabindex="-1">Python</button></div><div class="langpane" role="tabpanel" id="lab03_t2-pane-java" data-lang="java" aria-labelledby="lab03_t2-tab-java"><div class="codeblock" data-trace="lab03_t2" data-name="TC.java"><pre><code class="language-java">import java.util.Scanner;
 
 public class TC {
     public static void main(String[] args) {
@@ -121,15 +149,47 @@ public class TC {
         System.out.println(&quot;The number of lines executed for n = &quot; + n + &quot; is: &quot; + count);
         System.out.println(&quot;T(n) = 2n^2 + 2n + 2 for n = &quot; + n + &quot; is: &quot; + (2 * n * n + 2 * n + 2));
     }
-}</code></pre></div><p class="sol-note">Output with the sample input typed in:</p><pre class="sol-out">Enter n: 5
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab03_t2-pane-cpp" data-lang="cpp" aria-labelledby="lab03_t2-tab-cpp" hidden><div class="codeblock" data-name="TC.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cout &lt;&lt; &quot;Enter n: &quot;;
+    cin &gt;&gt; n;
+    int count = 0, i, j;
+    count++;                                         // 1: the declaration line
+    for (i = 1; i &lt;= n; i++) {
+        count++;                                     // outer loop line: n times ...
+        for (j = 1; j &lt;= n; j++) {
+            count++;                                 // inner loop line: n * n times ...
+            count++;                                 // body: n * n times
+        }
+        count++;                                     // ... plus the inner loop's last test
+    }
+    count++;                                         // ... plus the outer loop's last test
+    cout &lt;&lt; &quot;The number of lines executed for n = &quot; &lt;&lt; n &lt;&lt; &quot; is: &quot; &lt;&lt; count &lt;&lt; endl;
+    cout &lt;&lt; &quot;T(n) = 2n^2 + 2n + 2 for n = &quot; &lt;&lt; n &lt;&lt; &quot; is: &quot; &lt;&lt; (2 * n * n + 2 * n + 2) &lt;&lt; endl;
+    return 0;
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab03_t2-pane-python" data-lang="python" aria-labelledby="lab03_t2-tab-python" hidden><div class="codeblock" data-name="tc.py" data-run="python"><pre><code class="language-python">n = int(input(&quot;Enter n: &quot;))
+count = 0
+count += 1                                       # 1: the declaration line
+for i in range(1, n + 1):
+    count += 1                                   # outer loop line: n times ...
+    for j in range(1, n + 1):
+        count += 1                               # inner loop line: n * n times ...
+        count += 1                               # body: n * n times
+    count += 1                                   # ... plus the inner loop's last test
+count += 1                                       # ... plus the outer loop's last test
+print(f&quot;The number of lines executed for n = {n} is: {count}&quot;)
+print(f&quot;T(n) = 2n^2 + 2n + 2 for n = {n} is: {2 * n * n + 2 * n + 2}&quot;)</code></pre></div></div></div><p class="sol-note">Output with the sample input typed in (the same in all three languages):</p><pre class="sol-out">Enter n: 5
 The number of lines executed for n = 5 is: 62
-T(n) = 2n^2 + 2n + 2 for n = 5 is: 62</pre><div class="sol-anim" data-trace="lab03_t2" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div></details>
+T(n) = 2n^2 + 2n + 2 for n = 5 is: 62</pre><div class="sol-anim" data-trace="lab03_t2" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-3" class="task">
   <h2>Task 3: A doubling loop</h2>
   <div class="stmt"><p>Execute the code with n = 4 and print count. Also calculate T(n).</p><pre class="sol-out sheet">for (i = 1, count++; i &lt;= n; i = i * 2, count++)
     count++;</pre></div>
-  <details class="sol"><summary>Show the solution</summary><p class="sol-note">i takes the values 1, 2, 4, … while i ≤ n, which is ⌊log<sub>2</sub>n⌋ + 1 rounds. Each round adds 2 (body and update) and the initialisation adds 1, so T(n) = 2(⌊log<sub>2</sub>n⌋ + 1) + 1, which is O(log n). For n = 4: 7.</p><div class="codeblock" data-trace="lab03_t3" data-name="TC3.java"><pre><code class="language-java">import java.util.Scanner;
+  <details class="sol"><summary>Show the solution</summary><p class="sol-note">i takes the values 1, 2, 4, … while i ≤ n, which is ⌊log<sub>2</sub>n⌋ + 1 rounds. Each round adds 2 (body and update) and the initialisation adds 1, so T(n) = 2(⌊log<sub>2</sub>n⌋ + 1) + 1, which is O(log n). For n = 4: 7.</p><div class="langs"><div class="langtabs" role="tablist" aria-label="Language"><button type="button" role="tab" id="lab03_t3-tab-java" data-lang="java" aria-controls="lab03_t3-pane-java" aria-selected="true">Java</button><button type="button" role="tab" id="lab03_t3-tab-cpp" data-lang="cpp" aria-controls="lab03_t3-pane-cpp" aria-selected="false" tabindex="-1">C++</button><button type="button" role="tab" id="lab03_t3-tab-python" data-lang="python" aria-controls="lab03_t3-pane-python" aria-selected="false" tabindex="-1">Python</button></div><div class="langpane" role="tabpanel" id="lab03_t3-pane-java" data-lang="java" aria-labelledby="lab03_t3-tab-java"><div class="codeblock" data-trace="lab03_t3" data-name="TC3.java"><pre><code class="language-java">import java.util.Scanner;
 
 public class TC3 {
     public static void main(String[] args) {
@@ -143,9 +203,36 @@ public class TC3 {
         System.out.println(&quot;The number of lines executed for n = &quot; + n + &quot; is: &quot; + count);
         System.out.println(&quot;T(n) = 2(floor(log2 n) + 1) + 1 for n = &quot; + n + &quot; is: &quot; + (2 * rounds + 1));
     }
-}</code></pre></div><p class="sol-note">Output with the sample input typed in:</p><pre class="sol-out">Enter n: 4
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab03_t3-pane-cpp" data-lang="cpp" aria-labelledby="lab03_t3-tab-cpp" hidden><div class="codeblock" data-name="TC3.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cout &lt;&lt; &quot;Enter n: &quot;;
+    cin &gt;&gt; n;
+    int count = 0, i;
+    for (i = 1, count++; i &lt;= n; i = i * 2, count++)   // i = 1, 2, 4, 8, ... doubles each time
+        count++;
+    int rounds = (int) (log(n) / log(2)) + 1;           // floor(log2 n) + 1 rounds
+    cout &lt;&lt; &quot;The number of lines executed for n = &quot; &lt;&lt; n &lt;&lt; &quot; is: &quot; &lt;&lt; count &lt;&lt; endl;
+    cout &lt;&lt; &quot;T(n) = 2(floor(log2 n) + 1) + 1 for n = &quot; &lt;&lt; n &lt;&lt; &quot; is: &quot; &lt;&lt; (2 * rounds + 1) &lt;&lt; endl;
+    return 0;
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab03_t3-pane-python" data-lang="python" aria-labelledby="lab03_t3-tab-python" hidden><div class="codeblock" data-name="tc3.py" data-run="python"><pre><code class="language-python">import math
+
+n = int(input(&quot;Enter n: &quot;))
+count = 0
+i = 1
+count += 1                                       # i = 1
+while i &lt;= n:                                    # i = 1, 2, 4, 8, ... doubles each time
+    count += 1
+    i = i * 2
+    count += 1
+rounds = int(math.log(n) / math.log(2)) + 1      # floor(log2 n) + 1 rounds
+print(f&quot;The number of lines executed for n = {n} is: {count}&quot;)
+print(f&quot;T(n) = 2(floor(log2 n) + 1) + 1 for n = {n} is: {2 * rounds + 1}&quot;)</code></pre></div></div></div><p class="sol-note">Output with the sample input typed in (the same in all three languages):</p><pre class="sol-out">Enter n: 4
 The number of lines executed for n = 4 is: 7
-T(n) = 2(floor(log2 n) + 1) + 1 for n = 4 is: 7</pre><div class="sol-anim" data-trace="lab03_t3" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div></details>
+T(n) = 2(floor(log2 n) + 1) + 1 for n = 4 is: 7</pre><div class="sol-anim" data-trace="lab03_t3" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-4" class="task">
   <h2>Task 4: Two more loops</h2>
@@ -154,7 +241,7 @@ for (int i = 1; i &lt;= 15; i++)
     sum++;</pre><pre class="sol-out sheet">sum = 0;
 for (int i = n; i &gt;= 1; i = i / 2)
     sum++;</pre></div>
-  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab03_t4" data-name="TC4.java"><pre><code class="language-java">public class TC4 {
+  <details class="sol"><summary>Show the solution</summary><div class="langs"><div class="langtabs" role="tablist" aria-label="Language"><button type="button" role="tab" id="lab03_t4-tab-java" data-lang="java" aria-controls="lab03_t4-pane-java" aria-selected="true">Java</button><button type="button" role="tab" id="lab03_t4-tab-cpp" data-lang="cpp" aria-controls="lab03_t4-pane-cpp" aria-selected="false" tabindex="-1">C++</button><button type="button" role="tab" id="lab03_t4-tab-python" data-lang="python" aria-controls="lab03_t4-pane-python" aria-selected="false" tabindex="-1">Python</button></div><div class="langpane" role="tabpanel" id="lab03_t4-pane-java" data-lang="java" aria-labelledby="lab03_t4-tab-java"><div class="codeblock" data-trace="lab03_t4" data-name="TC4.java"><pre><code class="language-java">public class TC4 {
     public static void main(String[] args) {
         // (a) the loop does not depend on n: always 15 rounds
         int sum = 0, count = 1;                       // sum = 0
@@ -170,15 +257,49 @@ for (int i = n; i &gt;= 1; i = i / 2)
             System.out.println(&quot;(b) n = &quot; + n + &quot;: &quot; + sum + &quot; rounds, &quot; + count + &quot; lines  -&gt;  T(n) = 2(floor(log2 n) + 1) + 2: O(log n)&quot;);
         }
     }
-}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">(a) lines executed: 32  -&gt;  T(n) = 32, a constant: O(1)
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab03_t4-pane-cpp" data-lang="cpp" aria-labelledby="lab03_t4-tab-cpp" hidden><div class="codeblock" data-name="TC4.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    // (a) the loop does not depend on n: always 15 rounds
+    int sum = 0, count = 1;                       // sum = 0
+    for (int i = 1; i &lt;= 15; i++) { sum++; count += 2; }
+    count++;                                      // last test
+    cout &lt;&lt; &quot;(a) lines executed: &quot; &lt;&lt; count &lt;&lt; &quot;  -&gt;  T(n) = 32, a constant: O(1)&quot; &lt;&lt; endl;
+    // (b) i is halved each time: about log2(n) + 1 rounds
+    for (int n : {8, 16, 1000}) {
+        sum = 0; count = 1;
+        for (int i = n; i &gt;= 1; i = i / 2) { sum++; count += 2; }
+        count++;
+        cout &lt;&lt; &quot;(b) n = &quot; &lt;&lt; n &lt;&lt; &quot;: &quot; &lt;&lt; sum &lt;&lt; &quot; rounds, &quot; &lt;&lt; count
+             &lt;&lt; &quot; lines  -&gt;  T(n) = 2(floor(log2 n) + 1) + 2: O(log n)&quot; &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab03_t4-pane-python" data-lang="python" aria-labelledby="lab03_t4-tab-python" hidden><div class="codeblock" data-name="tc4.py" data-run="python"><pre><code class="language-python"># (a) the loop does not depend on n: always 15 rounds
+total, count = 0, 1                              # sum = 0
+for i in range(1, 16):
+    total += 1
+    count += 2
+count += 1                                       # last test
+print(f&quot;(a) lines executed: {count}  -&gt;  T(n) = 32, a constant: O(1)&quot;)
+# (b) i is halved each time: about log2(n) + 1 rounds
+for n in [8, 16, 1000]:
+    total, count = 0, 1
+    i = n
+    while i &gt;= 1:
+        total += 1
+        count += 2
+        i = i // 2
+    count += 1
+    print(f&quot;(b) n = {n}: {total} rounds, {count} lines  -&gt;  T(n) = 2(floor(log2 n) + 1) + 2: O(log n)&quot;)</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">(a) lines executed: 32  -&gt;  T(n) = 32, a constant: O(1)
 (b) n = 8: 4 rounds, 10 lines  -&gt;  T(n) = 2(floor(log2 n) + 1) + 2: O(log n)
 (b) n = 16: 5 rounds, 12 lines  -&gt;  T(n) = 2(floor(log2 n) + 1) + 2: O(log n)
-(b) n = 1000: 10 rounds, 22 lines  -&gt;  T(n) = 2(floor(log2 n) + 1) + 2: O(log n)</pre><div class="sol-anim" data-trace="lab03_t4" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div></details>
+(b) n = 1000: 10 rounds, 22 lines  -&gt;  T(n) = 2(floor(log2 n) + 1) + 2: O(log n)</pre><div class="sol-anim" data-trace="lab03_t4" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-5" class="task">
   <h2>Task 5: Running time in minutes</h2>
   <div class="stmt"><p>What is the time in minutes that an algorithm takes for n = 10<sup>7</sup> if it executes n² log<sub>2</sub>n instructions on a processor that runs 10<sup>10</sup> instructions per second?</p></div>
-  <details class="sol"><summary>Show the solution</summary><p class="sol-note">n² log<sub>2</sub>n = 10<sup>14</sup> × 23.25 ≈ 2.33 × 10<sup>15</sup> instructions. At 10<sup>10</sup> per second that is about 232,535 seconds, or about <b>3,876 minutes</b> (2.7 days).</p><div class="codeblock" data-trace="lab03_t5" data-name="RunTime.java"><pre><code class="language-java">public class RunTime {
+  <details class="sol"><summary>Show the solution</summary><p class="sol-note">n² log<sub>2</sub>n = 10<sup>14</sup> × 23.25 ≈ 2.33 × 10<sup>15</sup> instructions. At 10<sup>10</sup> per second that is about 232,535 seconds, or about <b>3,876 minutes</b> (2.7 days).</p><div class="langs"><div class="langtabs" role="tablist" aria-label="Language"><button type="button" role="tab" id="lab03_t5-tab-java" data-lang="java" aria-controls="lab03_t5-pane-java" aria-selected="true">Java</button><button type="button" role="tab" id="lab03_t5-tab-cpp" data-lang="cpp" aria-controls="lab03_t5-pane-cpp" aria-selected="false" tabindex="-1">C++</button><button type="button" role="tab" id="lab03_t5-tab-python" data-lang="python" aria-controls="lab03_t5-pane-python" aria-selected="false" tabindex="-1">Python</button></div><div class="langpane" role="tabpanel" id="lab03_t5-pane-java" data-lang="java" aria-labelledby="lab03_t5-tab-java"><div class="codeblock" data-trace="lab03_t5" data-name="RunTime.java"><pre><code class="language-java">public class RunTime {
     public static void main(String[] args) {
         double n = 1e7;                                 // n = 10^7
         double log2n = Math.log(n) / Math.log(2);       // log2(10^7) is about 23.25
@@ -191,16 +312,42 @@ for (int i = n; i &gt;= 1; i = i / 2)
         System.out.printf(&quot;time in minutes = %.1f%n&quot;, seconds / 60);
         System.out.printf(&quot;time in days    = %.2f%n&quot;, seconds / 86400);
     }
-}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">log2 n          = 23.2535
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab03_t5-pane-cpp" data-lang="cpp" aria-labelledby="lab03_t5-tab-cpp" hidden><div class="codeblock" data-name="RunTime.cpp"><pre><code class="language-cpp">#include &lt;cstdio&gt;
+#include &lt;cmath&gt;
+
+int main() {
+    double n = 1e7;                                 // n = 10^7
+    double log2n = log(n) / log(2);                 // log2(10^7) is about 23.25
+    double instructions = n * n * log2n;            // n^2 log2 n
+    double speed = 1e10;                            // 10^10 instructions per second
+    double seconds = instructions / speed;
+    printf(&quot;log2 n          = %.4f\n&quot;, log2n);
+    printf(&quot;instructions    = %.4e\n&quot;, instructions);
+    printf(&quot;time in seconds = %.1f\n&quot;, seconds);
+    printf(&quot;time in minutes = %.1f\n&quot;, seconds / 60);
+    printf(&quot;time in days    = %.2f\n&quot;, seconds / 86400);
+    return 0;
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab03_t5-pane-python" data-lang="python" aria-labelledby="lab03_t5-tab-python" hidden><div class="codeblock" data-name="run_time.py" data-run="python"><pre><code class="language-python">import math
+
+n = 1e7                                          # n = 10^7
+log2n = math.log(n) / math.log(2)                # log2(10^7) is about 23.25
+instructions = n * n * log2n                     # n^2 log2 n
+speed = 1e10                                     # 10^10 instructions per second
+seconds = instructions / speed
+print(f&quot;log2 n          = {log2n:.4f}&quot;)
+print(f&quot;instructions    = {instructions:.4e}&quot;)
+print(f&quot;time in seconds = {seconds:.1f}&quot;)
+print(f&quot;time in minutes = {seconds / 60:.1f}&quot;)
+print(f&quot;time in days    = {seconds / 86400:.2f}&quot;)</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">log2 n          = 23.2535
 instructions    = 2.3253e+15
 time in seconds = 232535.0
 time in minutes = 3875.6
-time in days    = 2.69</pre><div class="sol-anim" data-trace="lab03_t5" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div></details>
+time in days    = 2.69</pre><div class="sol-anim" data-trace="lab03_t5" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-6" class="task">
   <h2>Task 6: Prove 15n² + n = Θ(n²)</h2>
   <div class="stmt"><p>Prove by definition: find c1, c2 and n0 so that c1 n² ≤ 15n² + n ≤ c2 n² for all n ≥ n0, and check the inequality for ten values of n.</p></div>
-  <details class="sol"><summary>Show the solution</summary><p class="sol-note">Since n ≤ n² for n ≥ 1: 15n² ≤ 15n² + n ≤ 15n² + n² = 16n². So c1 = 15, c2 = 16 and n0 = 1 work.</p><div class="codeblock" data-trace="lab03_t6" data-name="ThetaProof.java"><pre><code class="language-java">public class ThetaProof {
+  <details class="sol"><summary>Show the solution</summary><p class="sol-note">Since n ≤ n² for n ≥ 1: 15n² ≤ 15n² + n ≤ 15n² + n² = 16n². So c1 = 15, c2 = 16 and n0 = 1 work.</p><div class="langs"><div class="langtabs" role="tablist" aria-label="Language"><button type="button" role="tab" id="lab03_t6-tab-java" data-lang="java" aria-controls="lab03_t6-pane-java" aria-selected="true">Java</button><button type="button" role="tab" id="lab03_t6-tab-cpp" data-lang="cpp" aria-controls="lab03_t6-pane-cpp" aria-selected="false" tabindex="-1">C++</button><button type="button" role="tab" id="lab03_t6-tab-python" data-lang="python" aria-controls="lab03_t6-pane-python" aria-selected="false" tabindex="-1">Python</button></div><div class="langpane" role="tabpanel" id="lab03_t6-pane-java" data-lang="java" aria-labelledby="lab03_t6-tab-java"><div class="codeblock" data-trace="lab03_t6" data-name="ThetaProof.java"><pre><code class="language-java">public class ThetaProof {
     public static void main(String[] args) {
         // Show c1 n^2 &lt;= 15n^2 + n &lt;= c2 n^2 with c1 = 15, c2 = 16, for all n &gt;= 1
         int c1 = 15, c2 = 16;
@@ -211,7 +358,25 @@ time in days    = 2.69</pre><div class="sol-anim" data-trace="lab03_t5" data-dir
         }
         System.out.println(&quot;15n^2 + n = Theta(n^2) with c1 = 15, c2 = 16, n0 = 1&quot;);
     }
-}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">  n   c1*n^2   15n^2+n   c2*n^2   holds?
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab03_t6-pane-cpp" data-lang="cpp" aria-labelledby="lab03_t6-tab-cpp" hidden><div class="codeblock" data-name="ThetaProof.cpp"><pre><code class="language-cpp">#include &lt;cstdio&gt;
+
+int main() {
+    // Show c1 n^2 &lt;= 15n^2 + n &lt;= c2 n^2 with c1 = 15, c2 = 16, for all n &gt;= 1
+    int c1 = 15, c2 = 16;
+    printf(&quot;  n   c1*n^2   15n^2+n   c2*n^2   holds?\n&quot;);
+    for (int n = 1; n &lt;= 10; n++) {
+        long long low = (long long) c1 * n * n, f = 15LL * n * n + n, high = (long long) c2 * n * n;
+        printf(&quot;%3d %8lld %9lld %8lld   %s\n&quot;, n, low, f, high, (low &lt;= f &amp;&amp; f &lt;= high) ? &quot;yes&quot; : &quot;no&quot;);
+    }
+    printf(&quot;15n^2 + n = Theta(n^2) with c1 = 15, c2 = 16, n0 = 1\n&quot;);
+    return 0;
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab03_t6-pane-python" data-lang="python" aria-labelledby="lab03_t6-tab-python" hidden><div class="codeblock" data-name="theta_proof.py" data-run="python"><pre><code class="language-python"># Show c1 n^2 &lt;= 15n^2 + n &lt;= c2 n^2 with c1 = 15, c2 = 16, for all n &gt;= 1
+c1, c2 = 15, 16
+print(&quot;  n   c1*n^2   15n^2+n   c2*n^2   holds?&quot;)
+for n in range(1, 11):
+    low, f, high = c1 * n * n, 15 * n * n + n, c2 * n * n
+    print(f&quot;{n:3d} {low:8d} {f:9d} {high:8d}   {'yes' if low &lt;= f &lt;= high else 'no'}&quot;)
+print(&quot;15n^2 + n = Theta(n^2) with c1 = 15, c2 = 16, n0 = 1&quot;)</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">  n   c1*n^2   15n^2+n   c2*n^2   holds?
   1       15        16       16   yes
   2       60        62       64   yes
   3      135       138      144   yes
@@ -222,12 +387,12 @@ time in days    = 2.69</pre><div class="sol-anim" data-trace="lab03_t5" data-dir
   8      960       968     1024   yes
   9     1215      1224     1296   yes
  10     1500      1510     1600   yes
-15n^2 + n = Theta(n^2) with c1 = 15, c2 = 16, n0 = 1</pre><div class="sol-anim" data-trace="lab03_t6" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div></details>
+15n^2 + n = Theta(n^2) with c1 = 15, c2 = 16, n0 = 1</pre><div class="sol-anim" data-trace="lab03_t6" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-7" class="task">
   <h2>Task 7: Is 15n² + n = Θ(n³)?</h2>
   <div class="stmt"><p>Try to find c1 and c2 so that c1 n³ ≤ 15n² + n ≤ c2 n³, and check ten values of n.</p></div>
-  <details class="sol"><summary>Show the solution</summary><p class="sol-note">The upper bound holds (15n² + n ≤ 16n³ for n ≥ 1), so 15n² + n = O(n³). But c1 n³ ≤ 15n² + n means c1 ≤ 15/n + 1/n², which tends to 0: no positive c1 works for all large n. So 15n² + n is <b>not</b> Θ(n³).</p><div class="codeblock" data-trace="lab03_t7" data-name="ThetaN3.java"><pre><code class="language-java">public class ThetaN3 {
+  <details class="sol"><summary>Show the solution</summary><p class="sol-note">The upper bound holds (15n² + n ≤ 16n³ for n ≥ 1), so 15n² + n = O(n³). But c1 n³ ≤ 15n² + n means c1 ≤ 15/n + 1/n², which tends to 0: no positive c1 works for all large n. So 15n² + n is <b>not</b> Θ(n³).</p><div class="langs"><div class="langtabs" role="tablist" aria-label="Language"><button type="button" role="tab" id="lab03_t7-tab-java" data-lang="java" aria-controls="lab03_t7-pane-java" aria-selected="true">Java</button><button type="button" role="tab" id="lab03_t7-tab-cpp" data-lang="cpp" aria-controls="lab03_t7-pane-cpp" aria-selected="false" tabindex="-1">C++</button><button type="button" role="tab" id="lab03_t7-tab-python" data-lang="python" aria-controls="lab03_t7-pane-python" aria-selected="false" tabindex="-1">Python</button></div><div class="langpane" role="tabpanel" id="lab03_t7-pane-java" data-lang="java" aria-labelledby="lab03_t7-tab-java"><div class="codeblock" data-trace="lab03_t7" data-name="ThetaN3.java"><pre><code class="language-java">public class ThetaN3 {
     public static void main(String[] args) {
         // Try to show c1 n^3 &lt;= 15n^2 + n: for any c1 &gt; 0 this fails once n is large enough
         double c1 = 1, c2 = 16;
@@ -239,7 +404,29 @@ time in days    = 2.69</pre><div class="sol-anim" data-trace="lab03_t5" data-dir
         System.out.println(&quot;The upper bound holds (so 15n^2 + n = O(n^3)), but no c1 makes the lower bound hold for all large n:&quot;);
         System.out.println(&quot;15n^2 + n is NOT Theta(n^3).&quot;);
     }
-}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">  n    c1*n^3   15n^2+n    c2*n^3   lower bound holds?
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab03_t7-pane-cpp" data-lang="cpp" aria-labelledby="lab03_t7-tab-cpp" hidden><div class="codeblock" data-name="ThetaN3.cpp"><pre><code class="language-cpp">#include &lt;cstdio&gt;
+
+int main() {
+    // Try to show c1 n^3 &lt;= 15n^2 + n: for any c1 &gt; 0 this fails once n is large enough
+    double c1 = 1, c2 = 16;
+    printf(&quot;  n    c1*n^3   15n^2+n    c2*n^3   lower bound holds?\n&quot;);
+    for (int n = 1; n &lt;= 20; n += (n &lt; 10 ? 1 : 5)) {
+        double low = c1 * n * n * n, f = 15.0 * n * n + n, high = c2 * n * n * n;
+        printf(&quot;%3d %9.0f %9.0f %9.0f   %s\n&quot;, n, low, f, high, low &lt;= f ? &quot;yes&quot; : &quot;NO&quot;);
+    }
+    printf(&quot;The upper bound holds (so 15n^2 + n = O(n^3)), but no c1 makes the lower bound hold for all large n:\n&quot;);
+    printf(&quot;15n^2 + n is NOT Theta(n^3).\n&quot;);
+    return 0;
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab03_t7-pane-python" data-lang="python" aria-labelledby="lab03_t7-tab-python" hidden><div class="codeblock" data-name="theta_n3.py" data-run="python"><pre><code class="language-python"># Try to show c1 n^3 &lt;= 15n^2 + n: for any c1 &gt; 0 this fails once n is large enough
+c1, c2 = 1.0, 16.0
+print(&quot;  n    c1*n^3   15n^2+n    c2*n^3   lower bound holds?&quot;)
+n = 1
+while n &lt;= 20:
+    low, f, high = c1 * n ** 3, 15.0 * n * n + n, c2 * n ** 3
+    print(f&quot;{n:3d} {low:9.0f} {f:9.0f} {high:9.0f}   {'yes' if low &lt;= f else 'NO'}&quot;)
+    n += 1 if n &lt; 10 else 5
+print(&quot;The upper bound holds (so 15n^2 + n = O(n^3)), but no c1 makes the lower bound hold for all large n:&quot;)
+print(&quot;15n^2 + n is NOT Theta(n^3).&quot;)</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">  n    c1*n^3   15n^2+n    c2*n^3   lower bound holds?
   1         1        16        16   yes
   2         8        62       128   yes
   3        27       138       432   yes
@@ -253,10 +440,10 @@ time in days    = 2.69</pre><div class="sol-anim" data-trace="lab03_t5" data-dir
  15      3375      3390     54000   yes
  20      8000      6020    128000   NO
 The upper bound holds (so 15n^2 + n = O(n^3)), but no c1 makes the lower bound hold for all large n:
-15n^2 + n is NOT Theta(n^3).</pre><div class="sol-anim" data-trace="lab03_t7" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div></details>
+15n^2 + n is NOT Theta(n^3).</pre><div class="sol-anim" data-trace="lab03_t7" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
 </section>
 
-<nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-02-java-overview.html"><small>Previous: Lab 02</small>Java Overview</a><a class="next" href="lab-04-array-addressing-sorting.html"><small>Next: Lab 04</small>Arrays: Addressing, Searching and Sorting</a></nav>
+<nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-02-java-overview.html"><small>Previous: Lab 02</small>Programming Overview: Java, C++ and Python</a><a class="next" href="lab-04-array-addressing-sorting.html"><small>Next: Lab 04</small>Arrays: Addressing, Searching and Sorting</a></nav>
   </div>
 </div>
 </main>
@@ -269,6 +456,8 @@ The upper bound holds (so 15n^2 + n = O(n^3)), but no c1 makes the lower bound h
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/vendor/prism-java.js"></script>
+<script src="../assets/vendor/prism-cpp.js"></script>
+<script src="../assets/js/langtabs.js"></script>
 <script src="../assets/js/steps.js"></script>
 <script src="../assets/js/fx.js"></script>
 <script src="../assets/js/walk/trace.js"></script>

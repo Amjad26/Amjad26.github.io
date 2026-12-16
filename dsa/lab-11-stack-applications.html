@@ -6,7 +6,7 @@
 <title>DSA Lab 11: Stack Applications | Data Structures and Algorithms Lab Manual</title>
 <meta name="description" content="Convert infix expressions to postfix with an operator stack, and evaluate postfix expressions with an operand stack. Lab 11 of the Data Structures and Algorithms lab manual: 2 tasks with tested solutions, output and line-by-line replays.">
 <meta name="theme-color" content="#15202c">
-<meta name="keywords" content="Stack Applications, Stack Applications lab, Data Structures and Algorithms lab manual, DSA lab manual, Data Structures and Algorithms lab tasks with solutions, DSA Lab 11, data structures lab manual Java, DSA lab tasks with solutions, Java data structures programs, precedence, operator stack, a b +">
+<meta name="keywords" content="Stack Applications, Stack Applications lab, Data Structures and Algorithms lab manual, DSA lab manual, Data Structures and Algorithms lab tasks with solutions, DSA Lab 11, data structures lab manual Java, DSA lab tasks with solutions, Java data structures programs, data structures lab manual C++, C++ data structures programs, data structures lab manual Python, Python data structures programs, precedence, operator stack, a b +">
 <meta name="author" content="Muhammad Amjad Raza">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://amjad26.github.io/dsa/lab-11-stack-applications.html">
@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://amjad26.github.io/dsa/lab-11-stack-applications.html">
 <meta property="og:image" content="https://amjad26.github.io/assets/img/amjad-raza.jpg">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "DSA Lab 11: Stack Applications | Data Structures and Algorithms Lab Manual", "description": "Convert infix expressions to postfix with an operator stack, and evaluate postfix expressions with an operand stack. Lab 11 of the Data Structures and Algorithms lab manual: 2 tasks with tested solutions, output and line-by-line replays.", "url": "https://amjad26.github.io/dsa/lab-11-stack-applications.html", "learningResourceType": "Lab manual", "educationalLevel": "Undergraduate", "inLanguage": "en", "author": {"@type": "Person", "name": "Muhammad Amjad Raza", "url": "https://amjad26.github.io/", "jobTitle": "Lecturer in Computer Science"}, "isPartOf": {"@type": "Course", "name": "Data Structures and Algorithms Lab", "url": "https://amjad26.github.io/dsa/"}, "programmingLanguage": "Java"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "DSA Lab 11: Stack Applications | Data Structures and Algorithms Lab Manual", "description": "Convert infix expressions to postfix with an operator stack, and evaluate postfix expressions with an operand stack. Lab 11 of the Data Structures and Algorithms lab manual: 2 tasks with tested solutions, output and line-by-line replays.", "url": "https://amjad26.github.io/dsa/lab-11-stack-applications.html", "learningResourceType": "Lab manual", "educationalLevel": "Undergraduate", "inLanguage": "en", "author": {"@type": "Person", "name": "Muhammad Amjad Raza", "url": "https://amjad26.github.io/", "jobTitle": "Lecturer in Computer Science"}, "isPartOf": {"@type": "Course", "name": "Data Structures and Algorithms Lab", "url": "https://amjad26.github.io/dsa/"}, "programmingLanguage": ["Java", "C++", "Python"]}</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -36,7 +36,7 @@
       <a href="../#collab">Teaching</a>
       <a href="../#contact">Contact</a>
     </nav>
-    <div class="labsmenu "><button type="button" class="lm-btn" aria-expanded="false" aria-haspopup="true"><svg class="lm-grid" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" opacity=".55"/></svg>Labs<svg class="lm-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="lm-panel" role="menu"><div class="lm-head"><span class="lm-title">Lab manuals</span><span class="lm-count">9 subjects · 135 labs</span></div><div class="lm-grid2"><a class="lm-item" role="menuitem" href="../sna/" title="Systems and Network Administration Labs: Red Hat Linux servers: RPM, GRUB, Samba, DHCP, DNS, NFS, a Squid proxy, mail, FTP, Apache, users and sudo, checked on a real server."><span class="lm-ic" style="--c1:#1d5f8f;--c2:#2bb3a0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg></span><span class="lm-txt"><b>Network Administration</b><small>16 labs<span class="lm-sub"> · Red Hat Linux</span></small></span></a><a class="lm-item" role="menuitem" href="../coal/" title="Computer Organization & Assembly Language Labs: 8086 and 8051 assembly: DEBUG, INT 21h programs, loops and the stack, the 8086 trainer kit, 7-segment and dot-matrix displays, and 8051 ports."><span class="lm-ic" style="--c1:#5b3fa8;--c2:#d0743c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/><path d="M9.5 10h5v4h-5z"/></svg></span><span class="lm-txt"><b>Assembly Language</b><small>15 labs<span class="lm-sub"> · 8086 and 8051</span></small></span></a><a class="lm-item" role="menuitem" href="../os/" title="Operating Systems Labs: Linux shell, system calls, CPU scheduling, fork, pipes, threads, semaphores and kernel modules, with real Ubuntu output."><span class="lm-ic" style="--c1:#3d4a5c;--c2:#4f9d6f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="m7 9 2.5 2L7 13M12 13h4M9 20h6M12 16.5V20"/></svg></span><span class="lm-txt"><b>Operating Systems</b><small>15 labs<span class="lm-sub"> · C and Bash</span></small></span></a><a class="lm-item" role="menuitem" href="../dba/" title="Database Administration Labs: Oracle and SQL*Plus: relational algebra, normalization, ER diagrams, scripts, reports, subqueries and the data dictionary."><span class="lm-ic" style="--c1:#b4442f;--c2:#d98a2b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5"/><path d="m15 15 2.5 2.5L15 20M19 20h2"/></svg></span><span class="lm-txt"><b>Database Administration</b><small>19 labs<span class="lm-sub"> · Oracle SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dbs/" title="Database Systems Labs: SQL Server: tables, queries, joins, views, triggers, procedures, backup and recovery, with a SQL playground."><span class="lm-ic" style="--c1:#0d8f6f;--c2:#2f9bd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></svg></span><span class="lm-txt"><b>Database Systems</b><small>16 labs<span class="lm-sub"> · T-SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dsa/" title="Data Structures and Algorithms Labs: Sorting, linked lists, stacks, queues, trees and graphs in Java, animated step by step." aria-current="page"><span class="lm-ic" style="--c1:#2f6fd6;--c2:#7b5cd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="13" width="3.5" height="7" rx="1"/><rect x="10.25" y="8" width="3.5" height="12" rx="1"/><rect x="16.5" y="4" width="3.5" height="16" rx="1"/></svg></span><span class="lm-txt"><b>Data Structures & Algorithms</b><small>16 labs<span class="lm-sub"> · Java</span></small></span></a><a class="lm-item" role="menuitem" href="../pf/" title="Programming Fundamentals Labs: Your first C++ programs: variables, if-else, switch, loops, arrays, functions, files and pointers."><span class="lm-ic" style="--c1:#d97a1e;--c2:#e0b13c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m15 15 3 3-3 3"/></svg></span><span class="lm-txt"><b>Programming Fundamentals</b><small>11 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../oop/" title="Object Oriented Programming Labs: Classes, inheritance, polymorphism, templates and files, traced line by line."><span class="lm-ic" style="--c1:#0e8a7c;--c2:#3b82c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7 3.5 12 8 17M16 7l4.5 5-4.5 5M13.5 5l-3 14"/></svg></span><span class="lm-txt"><b>Object Oriented Programming</b><small>13 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../labs/" title="Information Security Labs: Ciphers, DES, RSA, Diffie–Hellman, Wireshark, firewalls and media encryption."><span class="lm-ic" style="--c1:#6a4cc2;--c2:#c2559a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="lm-txt"><b>Information Security</b><small>14 labs<span class="lm-sub"> · Python</span></small></span></a></div><p class="lm-more"><span aria-hidden="true">✦</span> More subjects on the way</p></div></div>
+    <div class="labsmenu "><button type="button" class="lm-btn" aria-expanded="false" aria-haspopup="true"><svg class="lm-grid" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" opacity=".55"/></svg>Labs<svg class="lm-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="lm-panel" role="menu"><div class="lm-head"><span class="lm-title">Lab manuals</span><span class="lm-count">9 subjects · 135 labs</span></div><div class="lm-grid2"><a class="lm-item" role="menuitem" href="../sna/" title="Systems and Network Administration Labs: Red Hat Linux servers: RPM, GRUB, Samba, DHCP, DNS, NFS, a Squid proxy, mail, FTP, Apache, users and sudo, checked on a real server."><span class="lm-ic" style="--c1:#1d5f8f;--c2:#2bb3a0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg></span><span class="lm-txt"><b>Network Administration</b><small>16 labs<span class="lm-sub"> · Red Hat Linux</span></small></span></a><a class="lm-item" role="menuitem" href="../coal/" title="Computer Organization & Assembly Language Labs: 8086 and 8051 assembly: DEBUG, INT 21h programs, loops and the stack, the 8086 trainer kit, 7-segment and dot-matrix displays, and 8051 ports."><span class="lm-ic" style="--c1:#5b3fa8;--c2:#d0743c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/><path d="M9.5 10h5v4h-5z"/></svg></span><span class="lm-txt"><b>Assembly Language</b><small>15 labs<span class="lm-sub"> · 8086 and 8051</span></small></span></a><a class="lm-item" role="menuitem" href="../os/" title="Operating Systems Labs: Linux shell, system calls, CPU scheduling, fork, pipes, threads, semaphores and kernel modules, with real Ubuntu output."><span class="lm-ic" style="--c1:#3d4a5c;--c2:#4f9d6f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="m7 9 2.5 2L7 13M12 13h4M9 20h6M12 16.5V20"/></svg></span><span class="lm-txt"><b>Operating Systems</b><small>15 labs<span class="lm-sub"> · C and Bash</span></small></span></a><a class="lm-item" role="menuitem" href="../dba/" title="Database Administration Labs: Oracle and SQL*Plus: relational algebra, normalization, ER diagrams, scripts, reports, subqueries and the data dictionary."><span class="lm-ic" style="--c1:#b4442f;--c2:#d98a2b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5"/><path d="m15 15 2.5 2.5L15 20M19 20h2"/></svg></span><span class="lm-txt"><b>Database Administration</b><small>19 labs<span class="lm-sub"> · Oracle SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dbs/" title="Database Systems Labs: SQL Server: tables, queries, joins, views, triggers, procedures, backup and recovery, with a SQL playground."><span class="lm-ic" style="--c1:#0d8f6f;--c2:#2f9bd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></svg></span><span class="lm-txt"><b>Database Systems</b><small>16 labs<span class="lm-sub"> · T-SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dsa/" title="Data Structures and Algorithms Labs: Sorting, linked lists, stacks, queues, trees and graphs in Java, C++ and Python, animated step by step." aria-current="page"><span class="lm-ic" style="--c1:#2f6fd6;--c2:#7b5cd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="13" width="3.5" height="7" rx="1"/><rect x="10.25" y="8" width="3.5" height="12" rx="1"/><rect x="16.5" y="4" width="3.5" height="16" rx="1"/></svg></span><span class="lm-txt"><b>Data Structures & Algorithms</b><small>16 labs<span class="lm-sub"> · Java, C++, Python</span></small></span></a><a class="lm-item" role="menuitem" href="../pf/" title="Programming Fundamentals Labs: Your first C++ programs: variables, if-else, switch, loops, arrays, functions, files and pointers."><span class="lm-ic" style="--c1:#d97a1e;--c2:#e0b13c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m15 15 3 3-3 3"/></svg></span><span class="lm-txt"><b>Programming Fundamentals</b><small>11 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../oop/" title="Object Oriented Programming Labs: Classes, inheritance, polymorphism, templates and files, traced line by line."><span class="lm-ic" style="--c1:#0e8a7c;--c2:#3b82c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7 3.5 12 8 17M16 7l4.5 5-4.5 5M13.5 5l-3 14"/></svg></span><span class="lm-txt"><b>Object Oriented Programming</b><small>13 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../labs/" title="Information Security Labs: Ciphers, DES, RSA, Diffie–Hellman, Wireshark, firewalls and media encryption."><span class="lm-ic" style="--c1:#6a4cc2;--c2:#c2559a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="lm-txt"><b>Information Security</b><small>14 labs<span class="lm-sub"> · Python</span></small></span></a></div><p class="lm-more"><span aria-hidden="true">✦</span> More subjects on the way</p></div></div>
     <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Switch theme">
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
@@ -64,12 +64,12 @@
   <h2>What this lab covers</h2>
   <p>In <b>infix</b> notation the operator sits between its operands (a + b); in <b>postfix</b> it comes after them (a b +) and in <b>prefix</b> before (+ a b). Postfix needs no brackets and no precedence rules, so it is easy for a computer to evaluate.</p><p>Converting infix to postfix uses a stack of <b>operators</b>; evaluating postfix uses a stack of <b>operands</b>.</p>
   <div class="chips" style="margin-top:1rem"><span>precedence</span><span>operator stack</span><span>a b +</span></div>
-  <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for a tested Java program, its real output and a line-by-line replay. Every solution was compiled with javac and run with the input shown; where the manual's code had mistakes, the solution fixes them and says so.</p>
+  <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for tested programs in Java, C++ and Python, their real output and a line-by-line replay of the Java version. Pick a language with the tabs above the code; your choice applies to every solution. Every solution was compiled with javac or g++ (C++17) or run with Python 3, with the input shown, and all three print the same output; where the manual's code had mistakes, the solution fixes them and says so.</p>
 </section>
 <section id="task-1" class="task">
   <h2>Program 1: Infix to postfix</h2>
   <div class="stmt"><p>Scan the infix expression from left to right. Output operands; push an operator when it has higher precedence than the top of the stack (or the stack is empty or holds a ‘(’); otherwise pop operators of greater or equal precedence first. Push ‘(’; on ‘)’ pop and output until ‘(’. At the end, pop everything.</p></div>
-  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab11_t1" data-name="InfixToPostfix.java"><pre><code class="language-java">import java.util.Stack;
+  <details class="sol"><summary>Show the solution</summary><div class="langs"><div class="langtabs" role="tablist" aria-label="Language"><button type="button" role="tab" id="lab11_t1-tab-java" data-lang="java" aria-controls="lab11_t1-pane-java" aria-selected="true">Java</button><button type="button" role="tab" id="lab11_t1-tab-cpp" data-lang="cpp" aria-controls="lab11_t1-pane-cpp" aria-selected="false" tabindex="-1">C++</button><button type="button" role="tab" id="lab11_t1-tab-python" data-lang="python" aria-controls="lab11_t1-pane-python" aria-selected="false" tabindex="-1">Python</button></div><div class="langpane" role="tabpanel" id="lab11_t1-pane-java" data-lang="java" aria-labelledby="lab11_t1-tab-java"><div class="codeblock" data-trace="lab11_t1" data-name="InfixToPostfix.java"><pre><code class="language-java">import java.util.Stack;
 import java.util.Scanner;
 
 public class InfixToPostfix {
@@ -104,13 +104,87 @@ public class InfixToPostfix {
         String infix = s.nextLine();
         System.out.println(&quot;Postfix: &quot; + convert(infix));
     }
-}</code></pre></div><p class="sol-note">Output with the sample input typed in:</p><pre class="sol-out">Enter an infix expression: a+b*(c^d-e)^(f+g*h)-i
-Postfix: abcd^e-fgh*+^*+i-</pre><div class="sol-anim" data-trace="lab11_t1" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div></details>
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab11_t1-pane-cpp" data-lang="cpp" aria-labelledby="lab11_t1-tab-cpp" hidden><div class="codeblock" data-name="InfixToPostfix.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;stack&gt;
+#include &lt;string&gt;
+#include &lt;cctype&gt;
+using namespace std;
+
+int prec(char c) {
+    if (c == '^') return 3;
+    if (c == '*' || c == '/') return 2;
+    if (c == '+' || c == '-') return 1;
+    return 0;
+}
+
+string convert(const string&amp; infix) {
+    string out;
+    stack&lt;char&gt; stk;
+    for (char c : infix) {
+        if (c == ' ') continue;
+        if (isalnum((unsigned char) c)) out += c;                // operand: output it
+        else if (c == '(') stk.push(c);
+        else if (c == ')') {                                   // pop until the matching (
+            while (!stk.empty() &amp;&amp; stk.top() != '(') { out += stk.top(); stk.pop(); }
+            stk.pop();
+        } else {                                               // operator
+            while (!stk.empty() &amp;&amp; stk.top() != '(' &amp;&amp; prec(stk.top()) &gt;= prec(c) &amp;&amp; c != '^') {
+                out += stk.top(); stk.pop();
+            }
+            stk.push(c);
+        }
+    }
+    while (!stk.empty()) { out += stk.top(); stk.pop(); }      // empty the stack
+    return out;
+}
+
+int main() {
+    string infix;
+    cout &lt;&lt; &quot;Enter an infix expression: &quot;;
+    getline(cin, infix);
+    cout &lt;&lt; &quot;Postfix: &quot; &lt;&lt; convert(infix) &lt;&lt; endl;
+    return 0;
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab11_t1-pane-python" data-lang="python" aria-labelledby="lab11_t1-tab-python" hidden><div class="codeblock" data-name="infix_to_postfix.py" data-run="python"><pre><code class="language-python">def prec(c):
+    if c == '^':
+        return 3
+    if c in '*/':
+        return 2
+    if c in '+-':
+        return 1
+    return 0
+
+
+def convert(infix):
+    out = []
+    stk = []                                   # a Python list works as a stack
+    for c in infix:
+        if c == ' ':
+            continue
+        if c.isalnum():                        # operand: output it
+            out.append(c)
+        elif c == '(':
+            stk.append(c)
+        elif c == ')':                         # pop until the matching (
+            while stk and stk[-1] != '(':
+                out.append(stk.pop())
+            stk.pop()
+        else:                                  # operator
+            while stk and stk[-1] != '(' and prec(stk[-1]) &gt;= prec(c) and c != '^':
+                out.append(stk.pop())
+            stk.append(c)
+    while stk:                                 # empty the stack
+        out.append(stk.pop())
+    return &quot;&quot;.join(out)
+
+
+infix = input(&quot;Enter an infix expression: &quot;)
+print(&quot;Postfix:&quot;, convert(infix))</code></pre></div></div></div><p class="sol-note">Output with the sample input typed in (the same in all three languages):</p><pre class="sol-out">Enter an infix expression: a+b*(c^d-e)^(f+g*h)-i
+Postfix: abcd^e-fgh*+^*+i-</pre><div class="sol-anim" data-trace="lab11_t1" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-2" class="task">
   <h2>Program 2: Evaluate a postfix expression</h2>
   <div class="stmt"><p>Read the postfix expression from left to right. Push operands. On an operator, pop A (the top) and B (next to top), evaluate B operator A and push the result. At the end the result is on the stack.</p></div>
-  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab11_t2" data-name="PostfixEvaluation.java"><pre><code class="language-java">import java.util.Stack;
+  <details class="sol"><summary>Show the solution</summary><div class="langs"><div class="langtabs" role="tablist" aria-label="Language"><button type="button" role="tab" id="lab11_t2-tab-java" data-lang="java" aria-controls="lab11_t2-pane-java" aria-selected="true">Java</button><button type="button" role="tab" id="lab11_t2-tab-cpp" data-lang="cpp" aria-controls="lab11_t2-pane-cpp" aria-selected="false" tabindex="-1">C++</button><button type="button" role="tab" id="lab11_t2-tab-python" data-lang="python" aria-controls="lab11_t2-pane-python" aria-selected="false" tabindex="-1">Python</button></div><div class="langpane" role="tabpanel" id="lab11_t2-pane-java" data-lang="java" aria-labelledby="lab11_t2-tab-java"><div class="codeblock" data-trace="lab11_t2" data-name="PostfixEvaluation.java"><pre><code class="language-java">import java.util.Stack;
 import java.util.Scanner;
 
 public class PostfixEvaluation {
@@ -140,8 +214,69 @@ public class PostfixEvaluation {
         String p = s.nextLine();
         System.out.println(&quot;Result = &quot; + evaluate(p));
     }
-}</code></pre></div><p class="sol-note">Output with the sample input typed in:</p><pre class="sol-out">Enter a postfix expression (tokens separated by spaces): 5 6 2 + * 12 4 / -
-Result = 37</pre><div class="sol-anim" data-trace="lab11_t2" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div></details>
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab11_t2-pane-cpp" data-lang="cpp" aria-labelledby="lab11_t2-tab-cpp" hidden><div class="codeblock" data-name="PostfixEvaluation.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;sstream&gt;
+#include &lt;stack&gt;
+#include &lt;string&gt;
+#include &lt;regex&gt;
+#include &lt;cmath&gt;
+using namespace std;
+
+int evaluate(const string&amp; postfix) {
+    stack&lt;int&gt; stk;
+    istringstream in(postfix);
+    string tok;
+    while (in &gt;&gt; tok) {
+        if (regex_match(tok, regex(&quot;-?\\d+&quot;))) stk.push(stoi(tok));   // operand: push
+        else {
+            int a = stk.top(); stk.pop();      // top element
+            int b = stk.top(); stk.pop();      // next to top
+            int r;
+            if (tok == &quot;+&quot;) r = b + a;
+            else if (tok == &quot;-&quot;) r = b - a;
+            else if (tok == &quot;*&quot;) r = b * a;
+            else if (tok == &quot;/&quot;) r = b / a;
+            else r = (int) pow(b, a);
+            stk.push(r);                       // push B operator A
+        }
+    }
+    return stk.top();
+}
+
+int main() {
+    string p;
+    cout &lt;&lt; &quot;Enter a postfix expression (tokens separated by spaces): &quot;;
+    getline(cin, p);
+    cout &lt;&lt; &quot;Result = &quot; &lt;&lt; evaluate(p) &lt;&lt; endl;
+    return 0;
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab11_t2-pane-python" data-lang="python" aria-labelledby="lab11_t2-tab-python" hidden><div class="codeblock" data-name="postfix_evaluation.py" data-run="python"><pre><code class="language-python">import re
+
+
+def evaluate(postfix):
+    stk = []
+    for tok in postfix.split():
+        if re.fullmatch(r&quot;-?\d+&quot;, tok):        # operand: push
+            stk.append(int(tok))
+        else:
+            a = stk.pop()                      # top element
+            b = stk.pop()                      # next to top
+            if tok == &quot;+&quot;:
+                r = b + a
+            elif tok == &quot;-&quot;:
+                r = b - a
+            elif tok == &quot;*&quot;:
+                r = b * a
+            elif tok == &quot;/&quot;:
+                r = int(b / a)                 # integer division that rounds toward zero, as in Java
+            else:
+                r = b ** a
+            stk.append(r)                      # push B operator A
+    return stk.pop()
+
+
+p = input(&quot;Enter a postfix expression (tokens separated by spaces): &quot;)
+print(&quot;Result =&quot;, evaluate(p))</code></pre></div></div></div><p class="sol-note">Output with the sample input typed in (the same in all three languages):</p><pre class="sol-out">Enter a postfix expression (tokens separated by spaces): 5 6 2 + * 12 4 / -
+Result = 37</pre><div class="sol-anim" data-trace="lab11_t2" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
 </section>
 
 <nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-10-linked-stacks-queues.html"><small>Previous: Lab 10</small>Stacks and Queues Using Linked Lists</a><a class="next" href="lab-12-recurrences.html"><small>Next: Lab 12</small>Recurrences</a></nav>
@@ -157,6 +292,8 @@ Result = 37</pre><div class="sol-anim" data-trace="lab11_t2" data-dir="dsa"><but
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/vendor/prism-java.js"></script>
+<script src="../assets/vendor/prism-cpp.js"></script>
+<script src="../assets/js/langtabs.js"></script>
 <script src="../assets/js/steps.js"></script>
 <script src="../assets/js/fx.js"></script>
 <script src="../assets/js/walk/trace.js"></script>

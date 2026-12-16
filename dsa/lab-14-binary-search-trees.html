@@ -6,7 +6,7 @@
 <title>DSA Lab 14: Binary Search Trees | Data Structures and Algorithms Lab Manual</title>
 <meta name="description" content="Create, search, copy and count the leaves of a binary search tree, and insert and delete keys. Lab 14 of the Data Structures and Algorithms lab manual: 2 tasks with tested solutions, output and line-by-line replays.">
 <meta name="theme-color" content="#15202c">
-<meta name="keywords" content="Binary Search Trees, Binary Search Trees lab, Data Structures and Algorithms lab manual, DSA lab manual, Data Structures and Algorithms lab tasks with solutions, DSA Lab 14, data structures lab manual Java, DSA lab tasks with solutions, Java data structures programs, BST, inorder successor, leaf">
+<meta name="keywords" content="Binary Search Trees, Binary Search Trees lab, Data Structures and Algorithms lab manual, DSA lab manual, Data Structures and Algorithms lab tasks with solutions, DSA Lab 14, data structures lab manual Java, DSA lab tasks with solutions, Java data structures programs, data structures lab manual C++, C++ data structures programs, data structures lab manual Python, Python data structures programs, BST, inorder successor, leaf">
 <meta name="author" content="Muhammad Amjad Raza">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://amjad26.github.io/dsa/lab-14-binary-search-trees.html">
@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://amjad26.github.io/dsa/lab-14-binary-search-trees.html">
 <meta property="og:image" content="https://amjad26.github.io/assets/img/amjad-raza.jpg">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "DSA Lab 14: Binary Search Trees | Data Structures and Algorithms Lab Manual", "description": "Create, search, copy and count the leaves of a binary search tree, and insert and delete keys. Lab 14 of the Data Structures and Algorithms lab manual: 2 tasks with tested solutions, output and line-by-line replays.", "url": "https://amjad26.github.io/dsa/lab-14-binary-search-trees.html", "learningResourceType": "Lab manual", "educationalLevel": "Undergraduate", "inLanguage": "en", "author": {"@type": "Person", "name": "Muhammad Amjad Raza", "url": "https://amjad26.github.io/", "jobTitle": "Lecturer in Computer Science"}, "isPartOf": {"@type": "Course", "name": "Data Structures and Algorithms Lab", "url": "https://amjad26.github.io/dsa/"}, "programmingLanguage": "Java"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "DSA Lab 14: Binary Search Trees | Data Structures and Algorithms Lab Manual", "description": "Create, search, copy and count the leaves of a binary search tree, and insert and delete keys. Lab 14 of the Data Structures and Algorithms lab manual: 2 tasks with tested solutions, output and line-by-line replays.", "url": "https://amjad26.github.io/dsa/lab-14-binary-search-trees.html", "learningResourceType": "Lab manual", "educationalLevel": "Undergraduate", "inLanguage": "en", "author": {"@type": "Person", "name": "Muhammad Amjad Raza", "url": "https://amjad26.github.io/", "jobTitle": "Lecturer in Computer Science"}, "isPartOf": {"@type": "Course", "name": "Data Structures and Algorithms Lab", "url": "https://amjad26.github.io/dsa/"}, "programmingLanguage": ["Java", "C++", "Python"]}</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -36,7 +36,7 @@
       <a href="../#collab">Teaching</a>
       <a href="../#contact">Contact</a>
     </nav>
-    <div class="labsmenu "><button type="button" class="lm-btn" aria-expanded="false" aria-haspopup="true"><svg class="lm-grid" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" opacity=".55"/></svg>Labs<svg class="lm-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="lm-panel" role="menu"><div class="lm-head"><span class="lm-title">Lab manuals</span><span class="lm-count">9 subjects · 135 labs</span></div><div class="lm-grid2"><a class="lm-item" role="menuitem" href="../sna/" title="Systems and Network Administration Labs: Red Hat Linux servers: RPM, GRUB, Samba, DHCP, DNS, NFS, a Squid proxy, mail, FTP, Apache, users and sudo, checked on a real server."><span class="lm-ic" style="--c1:#1d5f8f;--c2:#2bb3a0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg></span><span class="lm-txt"><b>Network Administration</b><small>16 labs<span class="lm-sub"> · Red Hat Linux</span></small></span></a><a class="lm-item" role="menuitem" href="../coal/" title="Computer Organization & Assembly Language Labs: 8086 and 8051 assembly: DEBUG, INT 21h programs, loops and the stack, the 8086 trainer kit, 7-segment and dot-matrix displays, and 8051 ports."><span class="lm-ic" style="--c1:#5b3fa8;--c2:#d0743c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/><path d="M9.5 10h5v4h-5z"/></svg></span><span class="lm-txt"><b>Assembly Language</b><small>15 labs<span class="lm-sub"> · 8086 and 8051</span></small></span></a><a class="lm-item" role="menuitem" href="../os/" title="Operating Systems Labs: Linux shell, system calls, CPU scheduling, fork, pipes, threads, semaphores and kernel modules, with real Ubuntu output."><span class="lm-ic" style="--c1:#3d4a5c;--c2:#4f9d6f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="m7 9 2.5 2L7 13M12 13h4M9 20h6M12 16.5V20"/></svg></span><span class="lm-txt"><b>Operating Systems</b><small>15 labs<span class="lm-sub"> · C and Bash</span></small></span></a><a class="lm-item" role="menuitem" href="../dba/" title="Database Administration Labs: Oracle and SQL*Plus: relational algebra, normalization, ER diagrams, scripts, reports, subqueries and the data dictionary."><span class="lm-ic" style="--c1:#b4442f;--c2:#d98a2b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5"/><path d="m15 15 2.5 2.5L15 20M19 20h2"/></svg></span><span class="lm-txt"><b>Database Administration</b><small>19 labs<span class="lm-sub"> · Oracle SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dbs/" title="Database Systems Labs: SQL Server: tables, queries, joins, views, triggers, procedures, backup and recovery, with a SQL playground."><span class="lm-ic" style="--c1:#0d8f6f;--c2:#2f9bd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></svg></span><span class="lm-txt"><b>Database Systems</b><small>16 labs<span class="lm-sub"> · T-SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dsa/" title="Data Structures and Algorithms Labs: Sorting, linked lists, stacks, queues, trees and graphs in Java, animated step by step." aria-current="page"><span class="lm-ic" style="--c1:#2f6fd6;--c2:#7b5cd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="13" width="3.5" height="7" rx="1"/><rect x="10.25" y="8" width="3.5" height="12" rx="1"/><rect x="16.5" y="4" width="3.5" height="16" rx="1"/></svg></span><span class="lm-txt"><b>Data Structures & Algorithms</b><small>16 labs<span class="lm-sub"> · Java</span></small></span></a><a class="lm-item" role="menuitem" href="../pf/" title="Programming Fundamentals Labs: Your first C++ programs: variables, if-else, switch, loops, arrays, functions, files and pointers."><span class="lm-ic" style="--c1:#d97a1e;--c2:#e0b13c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m15 15 3 3-3 3"/></svg></span><span class="lm-txt"><b>Programming Fundamentals</b><small>11 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../oop/" title="Object Oriented Programming Labs: Classes, inheritance, polymorphism, templates and files, traced line by line."><span class="lm-ic" style="--c1:#0e8a7c;--c2:#3b82c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7 3.5 12 8 17M16 7l4.5 5-4.5 5M13.5 5l-3 14"/></svg></span><span class="lm-txt"><b>Object Oriented Programming</b><small>13 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../labs/" title="Information Security Labs: Ciphers, DES, RSA, Diffie–Hellman, Wireshark, firewalls and media encryption."><span class="lm-ic" style="--c1:#6a4cc2;--c2:#c2559a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="lm-txt"><b>Information Security</b><small>14 labs<span class="lm-sub"> · Python</span></small></span></a></div><p class="lm-more"><span aria-hidden="true">✦</span> More subjects on the way</p></div></div>
+    <div class="labsmenu "><button type="button" class="lm-btn" aria-expanded="false" aria-haspopup="true"><svg class="lm-grid" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" opacity=".55"/></svg>Labs<svg class="lm-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="lm-panel" role="menu"><div class="lm-head"><span class="lm-title">Lab manuals</span><span class="lm-count">9 subjects · 135 labs</span></div><div class="lm-grid2"><a class="lm-item" role="menuitem" href="../sna/" title="Systems and Network Administration Labs: Red Hat Linux servers: RPM, GRUB, Samba, DHCP, DNS, NFS, a Squid proxy, mail, FTP, Apache, users and sudo, checked on a real server."><span class="lm-ic" style="--c1:#1d5f8f;--c2:#2bb3a0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg></span><span class="lm-txt"><b>Network Administration</b><small>16 labs<span class="lm-sub"> · Red Hat Linux</span></small></span></a><a class="lm-item" role="menuitem" href="../coal/" title="Computer Organization & Assembly Language Labs: 8086 and 8051 assembly: DEBUG, INT 21h programs, loops and the stack, the 8086 trainer kit, 7-segment and dot-matrix displays, and 8051 ports."><span class="lm-ic" style="--c1:#5b3fa8;--c2:#d0743c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/><path d="M9.5 10h5v4h-5z"/></svg></span><span class="lm-txt"><b>Assembly Language</b><small>15 labs<span class="lm-sub"> · 8086 and 8051</span></small></span></a><a class="lm-item" role="menuitem" href="../os/" title="Operating Systems Labs: Linux shell, system calls, CPU scheduling, fork, pipes, threads, semaphores and kernel modules, with real Ubuntu output."><span class="lm-ic" style="--c1:#3d4a5c;--c2:#4f9d6f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="m7 9 2.5 2L7 13M12 13h4M9 20h6M12 16.5V20"/></svg></span><span class="lm-txt"><b>Operating Systems</b><small>15 labs<span class="lm-sub"> · C and Bash</span></small></span></a><a class="lm-item" role="menuitem" href="../dba/" title="Database Administration Labs: Oracle and SQL*Plus: relational algebra, normalization, ER diagrams, scripts, reports, subqueries and the data dictionary."><span class="lm-ic" style="--c1:#b4442f;--c2:#d98a2b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5"/><path d="m15 15 2.5 2.5L15 20M19 20h2"/></svg></span><span class="lm-txt"><b>Database Administration</b><small>19 labs<span class="lm-sub"> · Oracle SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dbs/" title="Database Systems Labs: SQL Server: tables, queries, joins, views, triggers, procedures, backup and recovery, with a SQL playground."><span class="lm-ic" style="--c1:#0d8f6f;--c2:#2f9bd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></svg></span><span class="lm-txt"><b>Database Systems</b><small>16 labs<span class="lm-sub"> · T-SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dsa/" title="Data Structures and Algorithms Labs: Sorting, linked lists, stacks, queues, trees and graphs in Java, C++ and Python, animated step by step." aria-current="page"><span class="lm-ic" style="--c1:#2f6fd6;--c2:#7b5cd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="13" width="3.5" height="7" rx="1"/><rect x="10.25" y="8" width="3.5" height="12" rx="1"/><rect x="16.5" y="4" width="3.5" height="16" rx="1"/></svg></span><span class="lm-txt"><b>Data Structures & Algorithms</b><small>16 labs<span class="lm-sub"> · Java, C++, Python</span></small></span></a><a class="lm-item" role="menuitem" href="../pf/" title="Programming Fundamentals Labs: Your first C++ programs: variables, if-else, switch, loops, arrays, functions, files and pointers."><span class="lm-ic" style="--c1:#d97a1e;--c2:#e0b13c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m15 15 3 3-3 3"/></svg></span><span class="lm-txt"><b>Programming Fundamentals</b><small>11 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../oop/" title="Object Oriented Programming Labs: Classes, inheritance, polymorphism, templates and files, traced line by line."><span class="lm-ic" style="--c1:#0e8a7c;--c2:#3b82c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7 3.5 12 8 17M16 7l4.5 5-4.5 5M13.5 5l-3 14"/></svg></span><span class="lm-txt"><b>Object Oriented Programming</b><small>13 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../labs/" title="Information Security Labs: Ciphers, DES, RSA, Diffie–Hellman, Wireshark, firewalls and media encryption."><span class="lm-ic" style="--c1:#6a4cc2;--c2:#c2559a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="lm-txt"><b>Information Security</b><small>14 labs<span class="lm-sub"> · Python</span></small></span></a></div><p class="lm-more"><span aria-hidden="true">✦</span> More subjects on the way</p></div></div>
     <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Switch theme">
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
@@ -64,12 +64,12 @@
   <h2>What this lab covers</h2>
   <p>In a <b>binary search tree</b> every key in a node's left subtree is smaller than the node's key and every key in its right subtree is larger. Searching, inserting and deleting follow one path down from the root, O(height).</p><p>Deleting a node with no children or one child just unlinks it; a node with two children is replaced by its <b>inorder successor</b>, the smallest key of its right subtree.</p>
   <div class="chips" style="margin-top:1rem"><span>BST</span><span>inorder successor</span><span>leaf</span></div>
-  <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for a tested Java program, its real output and a line-by-line replay. Every solution was compiled with javac and run with the input shown; where the manual's code had mistakes, the solution fixes them and says so.</p>
+  <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for tested programs in Java, C++ and Python, their real output and a line-by-line replay of the Java version. Pick a language with the tabs above the code; your choice applies to every solution. Every solution was compiled with javac or g++ (C++17) or run with Python 3, with the input shown, and all three print the same output; where the manual's code had mistakes, the solution fixes them and says so.</p>
 </section>
 <section id="task-1" class="task">
   <h2>Program 1: Create, count leaves and copy</h2>
   <div class="stmt"><p>Write a Java program that uses recursive functions (a) to create a binary search tree, (b) to count the number of leaf nodes and (c) to copy the tree.</p></div>
-  <details class="sol"><summary>Show the solution</summary><p class="sol-note">The manual “copies” the tree with <code>root2 = root</code>, which only copies the reference: both names refer to the same nodes. The solution makes a real copy, node by node, and inserts 99 into the copy to show the original does not change.</p><div class="codeblock" data-trace="lab14_t1" data-name="BSTCopyDemo.java"><pre><code class="language-java">class BSTNode {
+  <details class="sol"><summary>Show the solution</summary><p class="sol-note">The manual “copies” the tree with <code>root2 = root</code>, which only copies the reference: both names refer to the same nodes. The solution makes a real copy, node by node, and inserts 99 into the copy to show the original does not change.</p><div class="langs"><div class="langtabs" role="tablist" aria-label="Language"><button type="button" role="tab" id="lab14_t1-tab-java" data-lang="java" aria-controls="lab14_t1-pane-java" aria-selected="true">Java</button><button type="button" role="tab" id="lab14_t1-tab-cpp" data-lang="cpp" aria-controls="lab14_t1-pane-cpp" aria-selected="false" tabindex="-1">C++</button><button type="button" role="tab" id="lab14_t1-tab-python" data-lang="python" aria-controls="lab14_t1-pane-python" aria-selected="false" tabindex="-1">Python</button></div><div class="langpane" role="tabpanel" id="lab14_t1-pane-java" data-lang="java" aria-labelledby="lab14_t1-tab-java"><div class="codeblock" data-trace="lab14_t1" data-name="BSTCopyDemo.java"><pre><code class="language-java">class BSTNode {
     int data;
     BSTNode left;
     BSTNode right;
@@ -112,9 +112,106 @@ class BSTCopyDemo {
         System.out.print(&quot;Original: &quot;); bst.inorder(root);  System.out.println();
         System.out.print(&quot;Copy:     &quot;); bst.inorder(root2); System.out.println();
     }
-}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Number of leaf nodes: 6
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab14_t1-pane-cpp" data-lang="cpp" aria-labelledby="lab14_t1-tab-cpp" hidden><div class="codeblock" data-name="BSTCopyDemo.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+struct BSTNode {
+    int data;
+    BSTNode* left = nullptr;
+    BSTNode* right = nullptr;
+    BSTNode(int d) : data(d) {}
+};
+
+class BinarySearchTree {
+public:
+    BSTNode* insertTree(BSTNode* p, int key) {
+        if (p == nullptr) p = new BSTNode(key);
+        else if (key &lt; p-&gt;data) p-&gt;left = insertTree(p-&gt;left, key);
+        else p-&gt;right = insertTree(p-&gt;right, key);
+        return p;
+    }
+    int leafNodes(BSTNode* p) {                 // a leaf has no children
+        if (p == nullptr) return 0;
+        if (p-&gt;left == nullptr &amp;&amp; p-&gt;right == nullptr) return 1;
+        return leafNodes(p-&gt;left) + leafNodes(p-&gt;right);
+    }
+    BSTNode* copy(BSTNode* p) {                 // a new node for every node: a real copy
+        if (p == nullptr) return nullptr;
+        BSTNode* q = new BSTNode(p-&gt;data);
+        q-&gt;left = copy(p-&gt;left);
+        q-&gt;right = copy(p-&gt;right);
+        return q;
+    }
+    void inorder(BSTNode* p) {
+        if (p != nullptr) { inorder(p-&gt;left); cout &lt;&lt; p-&gt;data &lt;&lt; &quot; &quot;; inorder(p-&gt;right); }
+    }
+    void destroy(BSTNode* p) {
+        if (p) { destroy(p-&gt;left); destroy(p-&gt;right); delete p; }
+    }
+};
+
+int main() {
+    int arr[] = {45, 25, 15, 10, 20, 30, 65, 55, 50, 60, 75, 80};
+    BinarySearchTree bst;
+    BSTNode* root = nullptr;
+    for (int key : arr) root = bst.insertTree(root, key);                    // (a) create
+    cout &lt;&lt; &quot;Number of leaf nodes: &quot; &lt;&lt; bst.leafNodes(root) &lt;&lt; endl;        // (b) count leaves
+    BSTNode* root2 = bst.copy(root);                                         // (c) copy
+    bst.insertTree(root2, 99);              // change only the copy
+    cout &lt;&lt; &quot;Original: &quot;; bst.inorder(root);  cout &lt;&lt; endl;
+    cout &lt;&lt; &quot;Copy:     &quot;; bst.inorder(root2); cout &lt;&lt; endl;
+    bst.destroy(root);
+    bst.destroy(root2);
+    return 0;
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab14_t1-pane-python" data-lang="python" aria-labelledby="lab14_t1-tab-python" hidden><div class="codeblock" data-name="bst_copy_demo.py" data-run="python"><pre><code class="language-python">class BSTNode:
+    def __init__(self, d):
+        self.data = d
+        self.left = None
+        self.right = None
+
+
+class BinarySearchTree:
+    def insert_tree(self, p, key):
+        if p is None:
+            p = BSTNode(key)
+        elif key &lt; p.data:
+            p.left = self.insert_tree(p.left, key)
+        else:
+            p.right = self.insert_tree(p.right, key)
+        return p
+
+    def leaf_nodes(self, p):                   # a leaf has no children
+        if p is None:
+            return 0
+        if p.left is None and p.right is None:
+            return 1
+        return self.leaf_nodes(p.left) + self.leaf_nodes(p.right)
+
+    def copy(self, p):                         # a new node for every node: a real copy
+        if p is None:
+            return None
+        q = BSTNode(p.data)
+        q.left = self.copy(p.left)
+        q.right = self.copy(p.right)
+        return q
+
+    def inorder(self, p):
+        if p is not None:
+            self.inorder(p.left); print(p.data, end=&quot; &quot;); self.inorder(p.right)
+
+
+arr = [45, 25, 15, 10, 20, 30, 65, 55, 50, 60, 75, 80]
+bst = BinarySearchTree()
+root = None
+for key in arr:                                                     # (a) create
+    root = bst.insert_tree(root, key)
+print(&quot;Number of leaf nodes:&quot;, bst.leaf_nodes(root))               # (b) count leaves
+root2 = bst.copy(root)                                              # (c) copy
+bst.insert_tree(root2, 99)                     # change only the copy
+print(&quot;Original: &quot;, end=&quot;&quot;); bst.inorder(root);  print()
+print(&quot;Copy:     &quot;, end=&quot;&quot;); bst.inorder(root2); print()</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">Number of leaf nodes: 6
 Original: 10 15 20 25 30 45 50 55 60 65 75 80 
-Copy:     10 15 20 25 30 45 50 55 60 65 75 80 99</pre><div class="sol-anim" data-trace="lab14_t1" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div></details>
+Copy:     10 15 20 25 30 45 50 55 60 65 75 80 99</pre><div class="sol-anim" data-trace="lab14_t1" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-2" class="task">
   <h2>Program 2: Insert, delete and search</h2>
@@ -125,7 +222,7 @@ Preorder: 45 25 15 10 20 30 65 55 50 60 75 80
 Postorder: 10 20 15 30 25 50 60 55 80 75 65 45
 Inorder, after deletion of 55: 10 15 20 25 30 45 50 60 65 75 80
 Inorder, after insertion of 44: 10 15 20 25 30 44 45 50 60 65 75 80</pre></div>
-  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab14_t2" data-name="BinarySearchTreeDemo.java"><pre><code class="language-java">class BSTNode {
+  <details class="sol"><summary>Show the solution</summary><div class="langs"><div class="langtabs" role="tablist" aria-label="Language"><button type="button" role="tab" id="lab14_t2-tab-java" data-lang="java" aria-controls="lab14_t2-pane-java" aria-selected="true">Java</button><button type="button" role="tab" id="lab14_t2-tab-cpp" data-lang="cpp" aria-controls="lab14_t2-pane-cpp" aria-selected="false" tabindex="-1">C++</button><button type="button" role="tab" id="lab14_t2-tab-python" data-lang="python" aria-controls="lab14_t2-pane-python" aria-selected="false" tabindex="-1">Python</button></div><div class="langpane" role="tabpanel" id="lab14_t2-pane-java" data-lang="java" aria-labelledby="lab14_t2-tab-java"><div class="codeblock" data-trace="lab14_t2" data-name="BinarySearchTreeDemo.java"><pre><code class="language-java">class BSTNode {
     int data;
     BSTNode left;
     BSTNode right;
@@ -212,13 +309,201 @@ class BinarySearchTreeDemo {
         root = bst.insertTree(root, key);
         System.out.print(&quot;Inorder, after insertion of &quot; + key + &quot;: &quot;); bst.inorder(root); System.out.println();
     }
-}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Node 66 not found
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab14_t2-pane-cpp" data-lang="cpp" aria-labelledby="lab14_t2-tab-cpp" hidden><div class="codeblock" data-name="BinarySearchTreeDemo.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+struct BSTNode {
+    int data;
+    BSTNode* left = nullptr;
+    BSTNode* right = nullptr;
+    BSTNode(int d) : data(d) {}
+};
+
+class BinarySearchTree {
+public:
+    BSTNode* insertTree(BSTNode* p, int key) {
+        if (p == nullptr) p = new BSTNode(key);
+        else if (key &lt; p-&gt;data) p-&gt;left = insertTree(p-&gt;left, key);
+        else p-&gt;right = insertTree(p-&gt;right, key);
+        return p;
+    }
+    BSTNode* search(BSTNode* root, int key) {
+        BSTNode* p = root;
+        while (p != nullptr) {
+            if (key == p-&gt;data) return p;
+            else if (key &lt; p-&gt;data) p = p-&gt;left;  // smaller keys are on the left
+            else p = p-&gt;right;
+        }
+        return nullptr;
+    }
+    int leafNodes(BSTNode* p) {
+        if (p == nullptr) return 0;
+        if (p-&gt;left == nullptr &amp;&amp; p-&gt;right == nullptr) return 1;
+        return leafNodes(p-&gt;left) + leafNodes(p-&gt;right);
+    }
+    BSTNode* deleteTree(BSTNode* root, int key) {
+        BSTNode *p = root, *parent = root, *inorderSucc;
+        while (p != nullptr &amp;&amp; p-&gt;data != key) {    // find the node and its parent
+            parent = p;
+            if (key &lt; p-&gt;data) p = p-&gt;left;
+            else p = p-&gt;right;
+        }
+        if (p == nullptr) {
+            cout &lt;&lt; &quot;Node &quot; &lt;&lt; key &lt;&lt; &quot; not found for deletion&quot; &lt;&lt; endl;
+            return root;
+        }
+        if (p-&gt;left != nullptr &amp;&amp; p-&gt;right != nullptr) {      // case 3: two children
+            parent = p;
+            inorderSucc = p-&gt;right;
+            while (inorderSucc-&gt;left != nullptr) {
+                parent = inorderSucc;
+                inorderSucc = inorderSucc-&gt;left;
+            }
+            p-&gt;data = inorderSucc-&gt;data;        // copy the successor up, then delete it
+            p = inorderSucc;
+        }
+        BSTNode* child = (p-&gt;left != nullptr) ? p-&gt;left : p-&gt;right;  // case 1 (none) or case 2 (one child)
+        if (p == root) { delete p; return child; }
+        if (parent-&gt;left == p) parent-&gt;left = child;
+        else parent-&gt;right = child;
+        delete p;
+        return root;
+    }
+    void inorder(BSTNode* p) {
+        if (p != nullptr) { inorder(p-&gt;left); cout &lt;&lt; p-&gt;data &lt;&lt; &quot; &quot;; inorder(p-&gt;right); }
+    }
+    void preorder(BSTNode* p) {
+        if (p != nullptr) { cout &lt;&lt; p-&gt;data &lt;&lt; &quot; &quot;; preorder(p-&gt;left); preorder(p-&gt;right); }
+    }
+    void postorder(BSTNode* p) {
+        if (p != nullptr) { postorder(p-&gt;left); postorder(p-&gt;right); cout &lt;&lt; p-&gt;data &lt;&lt; &quot; &quot;; }
+    }
+    void destroy(BSTNode* p) {
+        if (p) { destroy(p-&gt;left); destroy(p-&gt;right); delete p; }
+    }
+};
+
+int main() {
+    int arr[] = {45, 25, 15, 10, 20, 30, 65, 55, 50, 60, 75, 80};
+    BinarySearchTree bst;
+    BSTNode* root = nullptr;
+    for (int k : arr) root = bst.insertTree(root, k);
+    int key = 66;
+    BSTNode* item = bst.search(root, key);
+    if (item != nullptr) cout &lt;&lt; &quot;item found: &quot; &lt;&lt; item-&gt;data &lt;&lt; endl;
+    else cout &lt;&lt; &quot;Node &quot; &lt;&lt; key &lt;&lt; &quot; not found&quot; &lt;&lt; endl;
+    cout &lt;&lt; &quot;Number of leaf nodes: &quot; &lt;&lt; bst.leafNodes(root) &lt;&lt; endl;
+    cout &lt;&lt; &quot;Inorder: &quot;;   bst.inorder(root);   cout &lt;&lt; endl;
+    cout &lt;&lt; &quot;Preorder: &quot;;  bst.preorder(root);  cout &lt;&lt; endl;
+    cout &lt;&lt; &quot;Postorder: &quot;; bst.postorder(root); cout &lt;&lt; endl;
+    key = 55;
+    root = bst.deleteTree(root, key);
+    cout &lt;&lt; &quot;Inorder, after deletion of &quot; &lt;&lt; key &lt;&lt; &quot;: &quot;; bst.inorder(root); cout &lt;&lt; endl;
+    key = 44;
+    root = bst.insertTree(root, key);
+    cout &lt;&lt; &quot;Inorder, after insertion of &quot; &lt;&lt; key &lt;&lt; &quot;: &quot;; bst.inorder(root); cout &lt;&lt; endl;
+    bst.destroy(root);
+    return 0;
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab14_t2-pane-python" data-lang="python" aria-labelledby="lab14_t2-tab-python" hidden><div class="codeblock" data-name="binary_search_tree_demo.py" data-run="python"><pre><code class="language-python">class BSTNode:
+    def __init__(self, d):
+        self.data = d
+        self.left = None
+        self.right = None
+
+
+class BinarySearchTree:
+    def insert_tree(self, p, key):
+        if p is None:
+            p = BSTNode(key)
+        elif key &lt; p.data:
+            p.left = self.insert_tree(p.left, key)
+        else:
+            p.right = self.insert_tree(p.right, key)
+        return p
+
+    def search(self, root, key):
+        p = root
+        while p is not None:
+            if key == p.data:
+                return p
+            elif key &lt; p.data:                 # smaller keys are on the left
+                p = p.left
+            else:
+                p = p.right
+        return None
+
+    def leaf_nodes(self, p):
+        if p is None:
+            return 0
+        if p.left is None and p.right is None:
+            return 1
+        return self.leaf_nodes(p.left) + self.leaf_nodes(p.right)
+
+    def delete_tree(self, root, key):
+        p = parent = root
+        while p is not None and p.data != key:  # find the node and its parent
+            parent = p
+            p = p.left if key &lt; p.data else p.right
+        if p is None:
+            print(f&quot;Node {key} not found for deletion&quot;)
+            return root
+        if p.left is not None and p.right is not None:   # case 3: two children
+            parent = p
+            succ = p.right
+            while succ.left is not None:
+                parent = succ
+                succ = succ.left
+            p.data = succ.data                 # copy the successor up, then delete it
+            p = succ
+        child = p.left if p.left is not None else p.right   # case 1 (none) or case 2 (one child)
+        if p is root:
+            return child
+        if parent.left is p:
+            parent.left = child
+        else:
+            parent.right = child
+        return root
+
+    def inorder(self, p):
+        if p is not None:
+            self.inorder(p.left); print(p.data, end=&quot; &quot;); self.inorder(p.right)
+
+    def preorder(self, p):
+        if p is not None:
+            print(p.data, end=&quot; &quot;); self.preorder(p.left); self.preorder(p.right)
+
+    def postorder(self, p):
+        if p is not None:
+            self.postorder(p.left); self.postorder(p.right); print(p.data, end=&quot; &quot;)
+
+
+arr = [45, 25, 15, 10, 20, 30, 65, 55, 50, 60, 75, 80]
+bst = BinarySearchTree()
+root = None
+for k in arr:
+    root = bst.insert_tree(root, k)
+key = 66
+item = bst.search(root, key)
+if item is not None:
+    print(&quot;item found:&quot;, item.data)
+else:
+    print(f&quot;Node {key} not found&quot;)
+print(&quot;Number of leaf nodes:&quot;, bst.leaf_nodes(root))
+print(&quot;Inorder: &quot;, end=&quot;&quot;);   bst.inorder(root);   print()
+print(&quot;Preorder: &quot;, end=&quot;&quot;);  bst.preorder(root);  print()
+print(&quot;Postorder: &quot;, end=&quot;&quot;); bst.postorder(root); print()
+key = 55
+root = bst.delete_tree(root, key)
+print(f&quot;Inorder, after deletion of {key}: &quot;, end=&quot;&quot;); bst.inorder(root); print()
+key = 44
+root = bst.insert_tree(root, key)
+print(f&quot;Inorder, after insertion of {key}: &quot;, end=&quot;&quot;); bst.inorder(root); print()</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">Node 66 not found
 Number of leaf nodes: 6
 Inorder: 10 15 20 25 30 45 50 55 60 65 75 80 
 Preorder: 45 25 15 10 20 30 65 55 50 60 75 80 
 Postorder: 10 20 15 30 25 50 60 55 80 75 65 45 
 Inorder, after deletion of 55: 10 15 20 25 30 45 50 60 65 75 80 
-Inorder, after insertion of 44: 10 15 20 25 30 44 45 50 60 65 75 80</pre><div class="sol-anim" data-trace="lab14_t2" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div></details>
+Inorder, after insertion of 44: 10 15 20 25 30 44 45 50 60 65 75 80</pre><div class="sol-anim" data-trace="lab14_t2" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
 </section>
 
 <nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-13-binary-trees.html"><small>Previous: Lab 13</small>Binary Trees</a><a class="next" href="lab-15-avl-trees.html"><small>Next: Lab 15</small>AVL Trees</a></nav>
@@ -234,6 +519,8 @@ Inorder, after insertion of 44: 10 15 20 25 30 44 45 50 60 65 75 80</pre><div cl
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/vendor/prism-java.js"></script>
+<script src="../assets/vendor/prism-cpp.js"></script>
+<script src="../assets/js/langtabs.js"></script>
 <script src="../assets/js/steps.js"></script>
 <script src="../assets/js/fx.js"></script>
 <script src="../assets/js/walk/trace.js"></script>

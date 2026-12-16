@@ -6,7 +6,7 @@
 <title>DSA Lab 13: Binary Trees | Data Structures and Algorithms Lab Manual</title>
 <meta name="description" content="Build a linked binary tree from an array, and traverse it inorder, preorder, postorder and level by level, with and without recursion. Lab 13 of the Data Structures and Algorithms lab manual: 2 tasks with tested solutions, output and line-by-line replays.">
 <meta name="theme-color" content="#15202c">
-<meta name="keywords" content="Binary Trees, Binary Trees lab, Data Structures and Algorithms lab manual, DSA lab manual, Data Structures and Algorithms lab tasks with solutions, DSA Lab 13, data structures lab manual Java, DSA lab tasks with solutions, Java data structures programs, preorder, inorder, postorder, level order">
+<meta name="keywords" content="Binary Trees, Binary Trees lab, Data Structures and Algorithms lab manual, DSA lab manual, Data Structures and Algorithms lab tasks with solutions, DSA Lab 13, data structures lab manual Java, DSA lab tasks with solutions, Java data structures programs, data structures lab manual C++, C++ data structures programs, data structures lab manual Python, Python data structures programs, preorder, inorder, postorder, level order">
 <meta name="author" content="Muhammad Amjad Raza">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://amjad26.github.io/dsa/lab-13-binary-trees.html">
@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://amjad26.github.io/dsa/lab-13-binary-trees.html">
 <meta property="og:image" content="https://amjad26.github.io/assets/img/amjad-raza.jpg">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "DSA Lab 13: Binary Trees | Data Structures and Algorithms Lab Manual", "description": "Build a linked binary tree from an array, and traverse it inorder, preorder, postorder and level by level, with and without recursion. Lab 13 of the Data Structures and Algorithms lab manual: 2 tasks with tested solutions, output and line-by-line replays.", "url": "https://amjad26.github.io/dsa/lab-13-binary-trees.html", "learningResourceType": "Lab manual", "educationalLevel": "Undergraduate", "inLanguage": "en", "author": {"@type": "Person", "name": "Muhammad Amjad Raza", "url": "https://amjad26.github.io/", "jobTitle": "Lecturer in Computer Science"}, "isPartOf": {"@type": "Course", "name": "Data Structures and Algorithms Lab", "url": "https://amjad26.github.io/dsa/"}, "programmingLanguage": "Java"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "DSA Lab 13: Binary Trees | Data Structures and Algorithms Lab Manual", "description": "Build a linked binary tree from an array, and traverse it inorder, preorder, postorder and level by level, with and without recursion. Lab 13 of the Data Structures and Algorithms lab manual: 2 tasks with tested solutions, output and line-by-line replays.", "url": "https://amjad26.github.io/dsa/lab-13-binary-trees.html", "learningResourceType": "Lab manual", "educationalLevel": "Undergraduate", "inLanguage": "en", "author": {"@type": "Person", "name": "Muhammad Amjad Raza", "url": "https://amjad26.github.io/", "jobTitle": "Lecturer in Computer Science"}, "isPartOf": {"@type": "Course", "name": "Data Structures and Algorithms Lab", "url": "https://amjad26.github.io/dsa/"}, "programmingLanguage": ["Java", "C++", "Python"]}</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -36,7 +36,7 @@
       <a href="../#collab">Teaching</a>
       <a href="../#contact">Contact</a>
     </nav>
-    <div class="labsmenu "><button type="button" class="lm-btn" aria-expanded="false" aria-haspopup="true"><svg class="lm-grid" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" opacity=".55"/></svg>Labs<svg class="lm-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="lm-panel" role="menu"><div class="lm-head"><span class="lm-title">Lab manuals</span><span class="lm-count">9 subjects · 135 labs</span></div><div class="lm-grid2"><a class="lm-item" role="menuitem" href="../sna/" title="Systems and Network Administration Labs: Red Hat Linux servers: RPM, GRUB, Samba, DHCP, DNS, NFS, a Squid proxy, mail, FTP, Apache, users and sudo, checked on a real server."><span class="lm-ic" style="--c1:#1d5f8f;--c2:#2bb3a0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg></span><span class="lm-txt"><b>Network Administration</b><small>16 labs<span class="lm-sub"> · Red Hat Linux</span></small></span></a><a class="lm-item" role="menuitem" href="../coal/" title="Computer Organization & Assembly Language Labs: 8086 and 8051 assembly: DEBUG, INT 21h programs, loops and the stack, the 8086 trainer kit, 7-segment and dot-matrix displays, and 8051 ports."><span class="lm-ic" style="--c1:#5b3fa8;--c2:#d0743c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/><path d="M9.5 10h5v4h-5z"/></svg></span><span class="lm-txt"><b>Assembly Language</b><small>15 labs<span class="lm-sub"> · 8086 and 8051</span></small></span></a><a class="lm-item" role="menuitem" href="../os/" title="Operating Systems Labs: Linux shell, system calls, CPU scheduling, fork, pipes, threads, semaphores and kernel modules, with real Ubuntu output."><span class="lm-ic" style="--c1:#3d4a5c;--c2:#4f9d6f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="m7 9 2.5 2L7 13M12 13h4M9 20h6M12 16.5V20"/></svg></span><span class="lm-txt"><b>Operating Systems</b><small>15 labs<span class="lm-sub"> · C and Bash</span></small></span></a><a class="lm-item" role="menuitem" href="../dba/" title="Database Administration Labs: Oracle and SQL*Plus: relational algebra, normalization, ER diagrams, scripts, reports, subqueries and the data dictionary."><span class="lm-ic" style="--c1:#b4442f;--c2:#d98a2b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5"/><path d="m15 15 2.5 2.5L15 20M19 20h2"/></svg></span><span class="lm-txt"><b>Database Administration</b><small>19 labs<span class="lm-sub"> · Oracle SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dbs/" title="Database Systems Labs: SQL Server: tables, queries, joins, views, triggers, procedures, backup and recovery, with a SQL playground."><span class="lm-ic" style="--c1:#0d8f6f;--c2:#2f9bd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></svg></span><span class="lm-txt"><b>Database Systems</b><small>16 labs<span class="lm-sub"> · T-SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dsa/" title="Data Structures and Algorithms Labs: Sorting, linked lists, stacks, queues, trees and graphs in Java, animated step by step." aria-current="page"><span class="lm-ic" style="--c1:#2f6fd6;--c2:#7b5cd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="13" width="3.5" height="7" rx="1"/><rect x="10.25" y="8" width="3.5" height="12" rx="1"/><rect x="16.5" y="4" width="3.5" height="16" rx="1"/></svg></span><span class="lm-txt"><b>Data Structures & Algorithms</b><small>16 labs<span class="lm-sub"> · Java</span></small></span></a><a class="lm-item" role="menuitem" href="../pf/" title="Programming Fundamentals Labs: Your first C++ programs: variables, if-else, switch, loops, arrays, functions, files and pointers."><span class="lm-ic" style="--c1:#d97a1e;--c2:#e0b13c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m15 15 3 3-3 3"/></svg></span><span class="lm-txt"><b>Programming Fundamentals</b><small>11 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../oop/" title="Object Oriented Programming Labs: Classes, inheritance, polymorphism, templates and files, traced line by line."><span class="lm-ic" style="--c1:#0e8a7c;--c2:#3b82c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7 3.5 12 8 17M16 7l4.5 5-4.5 5M13.5 5l-3 14"/></svg></span><span class="lm-txt"><b>Object Oriented Programming</b><small>13 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../labs/" title="Information Security Labs: Ciphers, DES, RSA, Diffie–Hellman, Wireshark, firewalls and media encryption."><span class="lm-ic" style="--c1:#6a4cc2;--c2:#c2559a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="lm-txt"><b>Information Security</b><small>14 labs<span class="lm-sub"> · Python</span></small></span></a></div><p class="lm-more"><span aria-hidden="true">✦</span> More subjects on the way</p></div></div>
+    <div class="labsmenu "><button type="button" class="lm-btn" aria-expanded="false" aria-haspopup="true"><svg class="lm-grid" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" opacity=".55"/></svg>Labs<svg class="lm-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="lm-panel" role="menu"><div class="lm-head"><span class="lm-title">Lab manuals</span><span class="lm-count">9 subjects · 135 labs</span></div><div class="lm-grid2"><a class="lm-item" role="menuitem" href="../sna/" title="Systems and Network Administration Labs: Red Hat Linux servers: RPM, GRUB, Samba, DHCP, DNS, NFS, a Squid proxy, mail, FTP, Apache, users and sudo, checked on a real server."><span class="lm-ic" style="--c1:#1d5f8f;--c2:#2bb3a0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg></span><span class="lm-txt"><b>Network Administration</b><small>16 labs<span class="lm-sub"> · Red Hat Linux</span></small></span></a><a class="lm-item" role="menuitem" href="../coal/" title="Computer Organization & Assembly Language Labs: 8086 and 8051 assembly: DEBUG, INT 21h programs, loops and the stack, the 8086 trainer kit, 7-segment and dot-matrix displays, and 8051 ports."><span class="lm-ic" style="--c1:#5b3fa8;--c2:#d0743c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/><path d="M9.5 10h5v4h-5z"/></svg></span><span class="lm-txt"><b>Assembly Language</b><small>15 labs<span class="lm-sub"> · 8086 and 8051</span></small></span></a><a class="lm-item" role="menuitem" href="../os/" title="Operating Systems Labs: Linux shell, system calls, CPU scheduling, fork, pipes, threads, semaphores and kernel modules, with real Ubuntu output."><span class="lm-ic" style="--c1:#3d4a5c;--c2:#4f9d6f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="m7 9 2.5 2L7 13M12 13h4M9 20h6M12 16.5V20"/></svg></span><span class="lm-txt"><b>Operating Systems</b><small>15 labs<span class="lm-sub"> · C and Bash</span></small></span></a><a class="lm-item" role="menuitem" href="../dba/" title="Database Administration Labs: Oracle and SQL*Plus: relational algebra, normalization, ER diagrams, scripts, reports, subqueries and the data dictionary."><span class="lm-ic" style="--c1:#b4442f;--c2:#d98a2b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5"/><path d="m15 15 2.5 2.5L15 20M19 20h2"/></svg></span><span class="lm-txt"><b>Database Administration</b><small>19 labs<span class="lm-sub"> · Oracle SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dbs/" title="Database Systems Labs: SQL Server: tables, queries, joins, views, triggers, procedures, backup and recovery, with a SQL playground."><span class="lm-ic" style="--c1:#0d8f6f;--c2:#2f9bd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></svg></span><span class="lm-txt"><b>Database Systems</b><small>16 labs<span class="lm-sub"> · T-SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dsa/" title="Data Structures and Algorithms Labs: Sorting, linked lists, stacks, queues, trees and graphs in Java, C++ and Python, animated step by step." aria-current="page"><span class="lm-ic" style="--c1:#2f6fd6;--c2:#7b5cd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="13" width="3.5" height="7" rx="1"/><rect x="10.25" y="8" width="3.5" height="12" rx="1"/><rect x="16.5" y="4" width="3.5" height="16" rx="1"/></svg></span><span class="lm-txt"><b>Data Structures & Algorithms</b><small>16 labs<span class="lm-sub"> · Java, C++, Python</span></small></span></a><a class="lm-item" role="menuitem" href="../pf/" title="Programming Fundamentals Labs: Your first C++ programs: variables, if-else, switch, loops, arrays, functions, files and pointers."><span class="lm-ic" style="--c1:#d97a1e;--c2:#e0b13c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m15 15 3 3-3 3"/></svg></span><span class="lm-txt"><b>Programming Fundamentals</b><small>11 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../oop/" title="Object Oriented Programming Labs: Classes, inheritance, polymorphism, templates and files, traced line by line."><span class="lm-ic" style="--c1:#0e8a7c;--c2:#3b82c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7 3.5 12 8 17M16 7l4.5 5-4.5 5M13.5 5l-3 14"/></svg></span><span class="lm-txt"><b>Object Oriented Programming</b><small>13 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../labs/" title="Information Security Labs: Ciphers, DES, RSA, Diffie–Hellman, Wireshark, firewalls and media encryption."><span class="lm-ic" style="--c1:#6a4cc2;--c2:#c2559a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="lm-txt"><b>Information Security</b><small>14 labs<span class="lm-sub"> · Python</span></small></span></a></div><p class="lm-more"><span aria-hidden="true">✦</span> More subjects on the way</p></div></div>
     <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Switch theme">
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
@@ -64,7 +64,7 @@
   <h2>What this lab covers</h2>
   <p>A <b>binary tree</b> is either empty or a root node with a left and a right subtree, which are binary trees themselves. Stored in an array, the children of index i are at 2i + 1 and 2i + 2.</p><p><b>Preorder</b> visits a node before its subtrees, <b>inorder</b> between them and <b>postorder</b> after them. Recursion handles this naturally; the non-recursive versions use an explicit stack. <b>Level order</b> visits the tree level by level with a queue.</p>
   <div class="chips" style="margin-top:1rem"><span>preorder</span><span>inorder</span><span>postorder</span><span>level order</span></div>
-  <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for a tested Java program, its real output and a line-by-line replay. Every solution was compiled with javac and run with the input shown; where the manual's code had mistakes, the solution fixes them and says so.</p>
+  <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for tested programs in Java, C++ and Python, their real output and a line-by-line replay of the Java version. Pick a language with the tabs above the code; your choice applies to every solution. Every solution was compiled with javac or g++ (C++17) or run with Python 3, with the input shown, and all three print the same output; where the manual's code had mistakes, the solution fixes them and says so.</p>
 </section>
 <section id="task-1" class="task">
   <h2>Program 1: Recursive and non-recursive traversals</h2>
@@ -76,7 +76,7 @@ Non-recursive Binary Tree Traversals:
 inorder: A B C D E F G H
 preorder: E C A B D G F H
 postorder: B A D C F H G E</pre></div>
-  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab13_t1" data-name="BinaryTreeDemo.java"><pre><code class="language-java">class Node {
+  <details class="sol"><summary>Show the solution</summary><div class="langs"><div class="langtabs" role="tablist" aria-label="Language"><button type="button" role="tab" id="lab13_t1-tab-java" data-lang="java" aria-controls="lab13_t1-pane-java" aria-selected="true">Java</button><button type="button" role="tab" id="lab13_t1-tab-cpp" data-lang="cpp" aria-controls="lab13_t1-pane-cpp" aria-selected="false" tabindex="-1">C++</button><button type="button" role="tab" id="lab13_t1-tab-python" data-lang="python" aria-controls="lab13_t1-pane-python" aria-selected="false" tabindex="-1">Python</button></div><div class="langpane" role="tabpanel" id="lab13_t1-pane-java" data-lang="java" aria-labelledby="lab13_t1-tab-java"><div class="codeblock" data-trace="lab13_t1" data-name="BinaryTreeDemo.java"><pre><code class="language-java">class Node {
     Object data;
     Node left;
     Node right;
@@ -162,19 +162,194 @@ class BinaryTreeDemo {
         System.out.print(&quot; preorder: &quot;);  t.preorderIterative(root);  System.out.println();
         System.out.print(&quot; postorder: &quot;); t.postorderIterative(root); System.out.println();
     }
-}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Recursive Binary Tree Traversals:
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab13_t1-pane-cpp" data-lang="cpp" aria-labelledby="lab13_t1-tab-cpp" hidden><p class="sol-note">An empty position in the tree array holds <code>'\0'</code>, where Java uses null.</p><div class="codeblock" data-name="BinaryTreeDemo.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;stack&gt;
+using namespace std;
+
+struct Node {
+    char data;
+    Node* left = nullptr;
+    Node* right = nullptr;
+    Node(char d) : data(d) {}
+};
+
+class BinaryTree {
+    const char* tree;                           // '\0' marks an empty position
+    int n;
+    stack&lt;Node*&gt; stk;
+public:
+    BinaryTree(const char a[], int size) : tree(a), n(size) {}
+    Node* buildTree(int index) {                // children of index i are at 2i+1 and 2i+2
+        Node* p = nullptr;
+        if (index &lt; n &amp;&amp; tree[index] != '\0') {
+            p = new Node(tree[index]);
+            p-&gt;left = buildTree(2 * index + 1);
+            p-&gt;right = buildTree(2 * index + 2);
+        }
+        return p;
+    }
+    /* recursive traversals */
+    void inorder(Node* p) {
+        if (p != nullptr) { inorder(p-&gt;left); cout &lt;&lt; p-&gt;data &lt;&lt; &quot; &quot;; inorder(p-&gt;right); }
+    }
+    void preorder(Node* p) {
+        if (p != nullptr) { cout &lt;&lt; p-&gt;data &lt;&lt; &quot; &quot;; preorder(p-&gt;left); preorder(p-&gt;right); }
+    }
+    void postorder(Node* p) {
+        if (p != nullptr) { postorder(p-&gt;left); postorder(p-&gt;right); cout &lt;&lt; p-&gt;data &lt;&lt; &quot; &quot;; }
+    }
+    /* non-recursive traversals, using a stack */
+    void preorderIterative(Node* p) {
+        stk.push(p);
+        while (!stk.empty()) {
+            p = stk.top(); stk.pop();
+            if (p != nullptr) {
+                cout &lt;&lt; p-&gt;data &lt;&lt; &quot; &quot;;
+                stk.push(p-&gt;right);             // right first, so left is popped first
+                stk.push(p-&gt;left);
+            }
+        }
+    }
+    void inorderIterative(Node* p) {
+        while (!stk.empty() || p != nullptr) {
+            if (p != nullptr) {
+                stk.push(p);                    // go down the left-most path
+                p = p-&gt;left;
+            } else {
+                p = stk.top(); stk.pop();
+                cout &lt;&lt; p-&gt;data &lt;&lt; &quot; &quot;;
+                p = p-&gt;right;
+            }
+        }
+    }
+    void postorderIterative(Node* p) {
+        Node* tmp = p;
+        while (p != nullptr) {
+            while (p-&gt;left != nullptr) { stk.push(p); p = p-&gt;left; }
+            while (p != nullptr &amp;&amp; (p-&gt;right == nullptr || p-&gt;right == tmp)) {
+                cout &lt;&lt; p-&gt;data &lt;&lt; &quot; &quot;;
+                tmp = p;
+                if (stk.empty()) return;
+                p = stk.top(); stk.pop();
+            }
+            stk.push(p);
+            p = p-&gt;right;
+        }
+    }
+    void destroy(Node* p) {
+        if (p) { destroy(p-&gt;left); destroy(p-&gt;right); delete p; }
+    }
+};
+
+int main() {
+    const char arr[] = {'E', 'C', 'G', 'A', 'D', 'F', 'H', '\0', 'B', '\0', '\0', '\0', '\0', '\0', '\0'};
+    BinaryTree t(arr, sizeof(arr));
+    Node* root = t.buildTree(0);
+    cout &lt;&lt; &quot;Recursive Binary Tree Traversals:&quot; &lt;&lt; endl;
+    cout &lt;&lt; &quot; inorder: &quot;;   t.inorder(root);   cout &lt;&lt; endl;
+    cout &lt;&lt; &quot; preorder: &quot;;  t.preorder(root);  cout &lt;&lt; endl;
+    cout &lt;&lt; &quot; postorder: &quot;; t.postorder(root); cout &lt;&lt; endl;
+    cout &lt;&lt; &quot;Non-recursive Binary Tree Traversals:&quot; &lt;&lt; endl;
+    cout &lt;&lt; &quot; inorder: &quot;;   t.inorderIterative(root);   cout &lt;&lt; endl;
+    cout &lt;&lt; &quot; preorder: &quot;;  t.preorderIterative(root);  cout &lt;&lt; endl;
+    cout &lt;&lt; &quot; postorder: &quot;; t.postorderIterative(root); cout &lt;&lt; endl;
+    t.destroy(root);
+    return 0;
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab13_t1-pane-python" data-lang="python" aria-labelledby="lab13_t1-tab-python" hidden><p class="sol-note">An empty position in the tree array holds <code>None</code>, where Java uses null.</p><div class="codeblock" data-name="binary_tree_demo.py" data-run="python"><pre><code class="language-python">class Node:
+    def __init__(self, d):
+        self.data = d
+        self.left = None
+        self.right = None
+
+
+class BinaryTree:
+    def __init__(self, a):
+        self.tree = a
+        self.stk = []                          # a Python list works as a stack
+
+    def build_tree(self, index):               # children of index i are at 2i+1 and 2i+2
+        p = None
+        if index &lt; len(self.tree) and self.tree[index] is not None:
+            p = Node(self.tree[index])
+            p.left = self.build_tree(2 * index + 1)
+            p.right = self.build_tree(2 * index + 2)
+        return p
+
+    # recursive traversals
+    def inorder(self, p):
+        if p is not None:
+            self.inorder(p.left); print(p.data, end=&quot; &quot;); self.inorder(p.right)
+
+    def preorder(self, p):
+        if p is not None:
+            print(p.data, end=&quot; &quot;); self.preorder(p.left); self.preorder(p.right)
+
+    def postorder(self, p):
+        if p is not None:
+            self.postorder(p.left); self.postorder(p.right); print(p.data, end=&quot; &quot;)
+
+    # non-recursive traversals, using a stack
+    def preorder_iterative(self, p):
+        stk = self.stk
+        stk.append(p)
+        while stk:
+            p = stk.pop()
+            if p is not None:
+                print(p.data, end=&quot; &quot;)
+                stk.append(p.right)            # right first, so left is popped first
+                stk.append(p.left)
+
+    def inorder_iterative(self, p):
+        stk = self.stk
+        while stk or p is not None:
+            if p is not None:
+                stk.append(p)                  # go down the left-most path
+                p = p.left
+            else:
+                p = stk.pop()
+                print(p.data, end=&quot; &quot;)
+                p = p.right
+
+    def postorder_iterative(self, p):
+        stk = self.stk
+        tmp = p
+        while p is not None:
+            while p.left is not None:
+                stk.append(p)
+                p = p.left
+            while p is not None and (p.right is None or p.right is tmp):
+                print(p.data, end=&quot; &quot;)
+                tmp = p
+                if not stk:
+                    return
+                p = stk.pop()
+            stk.append(p)
+            p = p.right
+
+
+arr = ['E', 'C', 'G', 'A', 'D', 'F', 'H', None, 'B', None, None, None, None, None, None]
+t = BinaryTree(arr)
+root = t.build_tree(0)
+print(&quot;Recursive Binary Tree Traversals:&quot;)
+print(&quot; inorder: &quot;, end=&quot;&quot;);   t.inorder(root);   print()
+print(&quot; preorder: &quot;, end=&quot;&quot;);  t.preorder(root);  print()
+print(&quot; postorder: &quot;, end=&quot;&quot;); t.postorder(root); print()
+print(&quot;Non-recursive Binary Tree Traversals:&quot;)
+print(&quot; inorder: &quot;, end=&quot;&quot;);   t.inorder_iterative(root);   print()
+print(&quot; preorder: &quot;, end=&quot;&quot;);  t.preorder_iterative(root);  print()
+print(&quot; postorder: &quot;, end=&quot;&quot;); t.postorder_iterative(root); print()</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">Recursive Binary Tree Traversals:
  inorder: A B C D E F G H 
  preorder: E C A B D G F H 
  postorder: B A D C F H G E 
 Non-recursive Binary Tree Traversals:
  inorder: A B C D E F G H 
  preorder: E C A B D G F H 
- postorder: B A D C F H G E</pre><div class="sol-anim" data-trace="lab13_t1" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div></details>
+ postorder: B A D C F H G E</pre><div class="sol-anim" data-trace="lab13_t1" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-2" class="task">
   <h2>Program 2: Level order traversal</h2>
   <div class="stmt"><p>Display the node values level by level, starting at the root (breadth-first traversal), using a queue.</p><p class="sol-note">Expected output in the lab manual:</p><pre class="sol-out sheet">Level Order Tree Traversal: E C G A D F H B</pre></div>
-  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab13_t2" data-name="LevelOrderTraversal.java"><pre><code class="language-java">class Node {
+  <details class="sol"><summary>Show the solution</summary><div class="langs"><div class="langtabs" role="tablist" aria-label="Language"><button type="button" role="tab" id="lab13_t2-tab-java" data-lang="java" aria-controls="lab13_t2-pane-java" aria-selected="true">Java</button><button type="button" role="tab" id="lab13_t2-tab-cpp" data-lang="cpp" aria-controls="lab13_t2-pane-cpp" aria-selected="false" tabindex="-1">C++</button><button type="button" role="tab" id="lab13_t2-tab-python" data-lang="python" aria-controls="lab13_t2-pane-python" aria-selected="false" tabindex="-1">Python</button></div><div class="langpane" role="tabpanel" id="lab13_t2-pane-java" data-lang="java" aria-labelledby="lab13_t2-tab-java"><div class="codeblock" data-trace="lab13_t2" data-name="LevelOrderTraversal.java"><pre><code class="language-java">class Node {
     Object data;
     Node left;
     Node right;
@@ -216,7 +391,95 @@ class LevelOrderTraversal {
         t.levelorder(root);
         System.out.println();
     }
-}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Level Order Tree Traversal: E C G A D F H B</pre><div class="sol-anim" data-trace="lab13_t2" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div></details>
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab13_t2-pane-cpp" data-lang="cpp" aria-labelledby="lab13_t2-tab-cpp" hidden><p class="sol-note">An empty position in the tree array holds <code>'\0'</code>, where Java uses null.</p><div class="codeblock" data-name="LevelOrderTraversal.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;queue&gt;
+using namespace std;
+
+struct Node {
+    char data;
+    Node* left = nullptr;
+    Node* right = nullptr;
+    Node(char d) : data(d) {}
+};
+
+class BinaryTree {
+    const char* tree;                           // '\0' marks an empty position
+    int n;
+    queue&lt;Node*&gt; que;
+public:
+    BinaryTree(const char a[], int size) : tree(a), n(size) {}
+    Node* buildTree(int index) {
+        Node* p = nullptr;
+        if (index &lt; n &amp;&amp; tree[index] != '\0') {
+            p = new Node(tree[index]);
+            p-&gt;left = buildTree(2 * index + 1);
+            p-&gt;right = buildTree(2 * index + 2);
+        }
+        return p;
+    }
+    void levelorder(Node* p) {
+        que.push(p);                            // start with the root in the queue
+        while (!que.empty()) {
+            p = que.front(); que.pop();
+            cout &lt;&lt; p-&gt;data &lt;&lt; &quot; &quot;;
+            if (p-&gt;left != nullptr) que.push(p-&gt;left);
+            if (p-&gt;right != nullptr) que.push(p-&gt;right);
+        }
+    }
+    void destroy(Node* p) {
+        if (p) { destroy(p-&gt;left); destroy(p-&gt;right); delete p; }
+    }
+};
+
+int main() {
+    const char arr[] = {'E', 'C', 'G', 'A', 'D', 'F', 'H', '\0', 'B', '\0', '\0', '\0', '\0', '\0', '\0'};
+    BinaryTree t(arr, sizeof(arr));
+    Node* root = t.buildTree(0);
+    cout &lt;&lt; &quot;Level Order Tree Traversal: &quot;;
+    t.levelorder(root);
+    cout &lt;&lt; endl;
+    t.destroy(root);
+    return 0;
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab13_t2-pane-python" data-lang="python" aria-labelledby="lab13_t2-tab-python" hidden><p class="sol-note">An empty position in the tree array holds <code>None</code>, where Java uses null.</p><div class="codeblock" data-name="level_order_traversal.py" data-run="python"><pre><code class="language-python">from collections import deque
+
+
+class Node:
+    def __init__(self, d):
+        self.data = d
+        self.left = None
+        self.right = None
+
+
+class BinaryTree:
+    def __init__(self, a):
+        self.tree = a
+        self.que = deque()
+
+    def build_tree(self, index):
+        p = None
+        if index &lt; len(self.tree) and self.tree[index] is not None:
+            p = Node(self.tree[index])
+            p.left = self.build_tree(2 * index + 1)
+            p.right = self.build_tree(2 * index + 2)
+        return p
+
+    def levelorder(self, p):
+        self.que.append(p)                     # start with the root in the queue
+        while self.que:
+            p = self.que.popleft()
+            print(p.data, end=&quot; &quot;)
+            if p.left is not None:
+                self.que.append(p.left)
+            if p.right is not None:
+                self.que.append(p.right)
+
+
+arr = ['E', 'C', 'G', 'A', 'D', 'F', 'H', None, 'B', None, None, None, None, None, None]
+t = BinaryTree(arr)
+root = t.build_tree(0)
+print(&quot;Level Order Tree Traversal: &quot;, end=&quot;&quot;)
+t.levelorder(root)
+print()</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">Level Order Tree Traversal: E C G A D F H B</pre><div class="sol-anim" data-trace="lab13_t2" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
 </section>
 
 <nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-12-recurrences.html"><small>Previous: Lab 12</small>Recurrences</a><a class="next" href="lab-14-binary-search-trees.html"><small>Next: Lab 14</small>Binary Search Trees</a></nav>
@@ -232,6 +495,8 @@ class LevelOrderTraversal {
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/vendor/prism-java.js"></script>
+<script src="../assets/vendor/prism-cpp.js"></script>
+<script src="../assets/js/langtabs.js"></script>
 <script src="../assets/js/steps.js"></script>
 <script src="../assets/js/fx.js"></script>
 <script src="../assets/js/walk/trace.js"></script>

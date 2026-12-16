@@ -6,7 +6,7 @@
 <title>DSA Lab 16: Graphs | Data Structures and Algorithms Lab Manual</title>
 <meta name="description" content="Traverse a graph breadth-first and depth-first, and find minimum-cost paths and a minimum spanning tree. Lab 16 of the Data Structures and Algorithms lab manual: 4 tasks with tested solutions, output and line-by-line replays.">
 <meta name="theme-color" content="#15202c">
-<meta name="keywords" content="Graphs, Graphs lab, Data Structures and Algorithms lab manual, DSA lab manual, Data Structures and Algorithms lab tasks with solutions, DSA Lab 16, data structures lab manual Java, DSA lab tasks with solutions, Java data structures programs, BFS, DFS, Dijkstra, Prim">
+<meta name="keywords" content="Graphs, Graphs lab, Data Structures and Algorithms lab manual, DSA lab manual, Data Structures and Algorithms lab tasks with solutions, DSA Lab 16, data structures lab manual Java, DSA lab tasks with solutions, Java data structures programs, data structures lab manual C++, C++ data structures programs, data structures lab manual Python, Python data structures programs, BFS, DFS, Dijkstra, Prim">
 <meta name="author" content="Muhammad Amjad Raza">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://amjad26.github.io/dsa/lab-16-graphs.html">
@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://amjad26.github.io/dsa/lab-16-graphs.html">
 <meta property="og:image" content="https://amjad26.github.io/assets/img/amjad-raza.jpg">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "DSA Lab 16: Graphs | Data Structures and Algorithms Lab Manual", "description": "Traverse a graph breadth-first and depth-first, and find minimum-cost paths and a minimum spanning tree. Lab 16 of the Data Structures and Algorithms lab manual: 4 tasks with tested solutions, output and line-by-line replays.", "url": "https://amjad26.github.io/dsa/lab-16-graphs.html", "learningResourceType": "Lab manual", "educationalLevel": "Undergraduate", "inLanguage": "en", "author": {"@type": "Person", "name": "Muhammad Amjad Raza", "url": "https://amjad26.github.io/", "jobTitle": "Lecturer in Computer Science"}, "isPartOf": {"@type": "Course", "name": "Data Structures and Algorithms Lab", "url": "https://amjad26.github.io/dsa/"}, "programmingLanguage": "Java"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "DSA Lab 16: Graphs | Data Structures and Algorithms Lab Manual", "description": "Traverse a graph breadth-first and depth-first, and find minimum-cost paths and a minimum spanning tree. Lab 16 of the Data Structures and Algorithms lab manual: 4 tasks with tested solutions, output and line-by-line replays.", "url": "https://amjad26.github.io/dsa/lab-16-graphs.html", "learningResourceType": "Lab manual", "educationalLevel": "Undergraduate", "inLanguage": "en", "author": {"@type": "Person", "name": "Muhammad Amjad Raza", "url": "https://amjad26.github.io/", "jobTitle": "Lecturer in Computer Science"}, "isPartOf": {"@type": "Course", "name": "Data Structures and Algorithms Lab", "url": "https://amjad26.github.io/dsa/"}, "programmingLanguage": ["Java", "C++", "Python"]}</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -36,7 +36,7 @@
       <a href="../#collab">Teaching</a>
       <a href="../#contact">Contact</a>
     </nav>
-    <div class="labsmenu "><button type="button" class="lm-btn" aria-expanded="false" aria-haspopup="true"><svg class="lm-grid" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" opacity=".55"/></svg>Labs<svg class="lm-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="lm-panel" role="menu"><div class="lm-head"><span class="lm-title">Lab manuals</span><span class="lm-count">9 subjects · 135 labs</span></div><div class="lm-grid2"><a class="lm-item" role="menuitem" href="../sna/" title="Systems and Network Administration Labs: Red Hat Linux servers: RPM, GRUB, Samba, DHCP, DNS, NFS, a Squid proxy, mail, FTP, Apache, users and sudo, checked on a real server."><span class="lm-ic" style="--c1:#1d5f8f;--c2:#2bb3a0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg></span><span class="lm-txt"><b>Network Administration</b><small>16 labs<span class="lm-sub"> · Red Hat Linux</span></small></span></a><a class="lm-item" role="menuitem" href="../coal/" title="Computer Organization & Assembly Language Labs: 8086 and 8051 assembly: DEBUG, INT 21h programs, loops and the stack, the 8086 trainer kit, 7-segment and dot-matrix displays, and 8051 ports."><span class="lm-ic" style="--c1:#5b3fa8;--c2:#d0743c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/><path d="M9.5 10h5v4h-5z"/></svg></span><span class="lm-txt"><b>Assembly Language</b><small>15 labs<span class="lm-sub"> · 8086 and 8051</span></small></span></a><a class="lm-item" role="menuitem" href="../os/" title="Operating Systems Labs: Linux shell, system calls, CPU scheduling, fork, pipes, threads, semaphores and kernel modules, with real Ubuntu output."><span class="lm-ic" style="--c1:#3d4a5c;--c2:#4f9d6f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="m7 9 2.5 2L7 13M12 13h4M9 20h6M12 16.5V20"/></svg></span><span class="lm-txt"><b>Operating Systems</b><small>15 labs<span class="lm-sub"> · C and Bash</span></small></span></a><a class="lm-item" role="menuitem" href="../dba/" title="Database Administration Labs: Oracle and SQL*Plus: relational algebra, normalization, ER diagrams, scripts, reports, subqueries and the data dictionary."><span class="lm-ic" style="--c1:#b4442f;--c2:#d98a2b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5"/><path d="m15 15 2.5 2.5L15 20M19 20h2"/></svg></span><span class="lm-txt"><b>Database Administration</b><small>19 labs<span class="lm-sub"> · Oracle SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dbs/" title="Database Systems Labs: SQL Server: tables, queries, joins, views, triggers, procedures, backup and recovery, with a SQL playground."><span class="lm-ic" style="--c1:#0d8f6f;--c2:#2f9bd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></svg></span><span class="lm-txt"><b>Database Systems</b><small>16 labs<span class="lm-sub"> · T-SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dsa/" title="Data Structures and Algorithms Labs: Sorting, linked lists, stacks, queues, trees and graphs in Java, animated step by step." aria-current="page"><span class="lm-ic" style="--c1:#2f6fd6;--c2:#7b5cd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="13" width="3.5" height="7" rx="1"/><rect x="10.25" y="8" width="3.5" height="12" rx="1"/><rect x="16.5" y="4" width="3.5" height="16" rx="1"/></svg></span><span class="lm-txt"><b>Data Structures & Algorithms</b><small>16 labs<span class="lm-sub"> · Java</span></small></span></a><a class="lm-item" role="menuitem" href="../pf/" title="Programming Fundamentals Labs: Your first C++ programs: variables, if-else, switch, loops, arrays, functions, files and pointers."><span class="lm-ic" style="--c1:#d97a1e;--c2:#e0b13c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m15 15 3 3-3 3"/></svg></span><span class="lm-txt"><b>Programming Fundamentals</b><small>11 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../oop/" title="Object Oriented Programming Labs: Classes, inheritance, polymorphism, templates and files, traced line by line."><span class="lm-ic" style="--c1:#0e8a7c;--c2:#3b82c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7 3.5 12 8 17M16 7l4.5 5-4.5 5M13.5 5l-3 14"/></svg></span><span class="lm-txt"><b>Object Oriented Programming</b><small>13 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../labs/" title="Information Security Labs: Ciphers, DES, RSA, Diffie–Hellman, Wireshark, firewalls and media encryption."><span class="lm-ic" style="--c1:#6a4cc2;--c2:#c2559a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="lm-txt"><b>Information Security</b><small>14 labs<span class="lm-sub"> · Python</span></small></span></a></div><p class="lm-more"><span aria-hidden="true">✦</span> More subjects on the way</p></div></div>
+    <div class="labsmenu "><button type="button" class="lm-btn" aria-expanded="false" aria-haspopup="true"><svg class="lm-grid" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" opacity=".55"/></svg>Labs<svg class="lm-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="lm-panel" role="menu"><div class="lm-head"><span class="lm-title">Lab manuals</span><span class="lm-count">9 subjects · 135 labs</span></div><div class="lm-grid2"><a class="lm-item" role="menuitem" href="../sna/" title="Systems and Network Administration Labs: Red Hat Linux servers: RPM, GRUB, Samba, DHCP, DNS, NFS, a Squid proxy, mail, FTP, Apache, users and sudo, checked on a real server."><span class="lm-ic" style="--c1:#1d5f8f;--c2:#2bb3a0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg></span><span class="lm-txt"><b>Network Administration</b><small>16 labs<span class="lm-sub"> · Red Hat Linux</span></small></span></a><a class="lm-item" role="menuitem" href="../coal/" title="Computer Organization & Assembly Language Labs: 8086 and 8051 assembly: DEBUG, INT 21h programs, loops and the stack, the 8086 trainer kit, 7-segment and dot-matrix displays, and 8051 ports."><span class="lm-ic" style="--c1:#5b3fa8;--c2:#d0743c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/><path d="M9.5 10h5v4h-5z"/></svg></span><span class="lm-txt"><b>Assembly Language</b><small>15 labs<span class="lm-sub"> · 8086 and 8051</span></small></span></a><a class="lm-item" role="menuitem" href="../os/" title="Operating Systems Labs: Linux shell, system calls, CPU scheduling, fork, pipes, threads, semaphores and kernel modules, with real Ubuntu output."><span class="lm-ic" style="--c1:#3d4a5c;--c2:#4f9d6f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="m7 9 2.5 2L7 13M12 13h4M9 20h6M12 16.5V20"/></svg></span><span class="lm-txt"><b>Operating Systems</b><small>15 labs<span class="lm-sub"> · C and Bash</span></small></span></a><a class="lm-item" role="menuitem" href="../dba/" title="Database Administration Labs: Oracle and SQL*Plus: relational algebra, normalization, ER diagrams, scripts, reports, subqueries and the data dictionary."><span class="lm-ic" style="--c1:#b4442f;--c2:#d98a2b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5"/><path d="m15 15 2.5 2.5L15 20M19 20h2"/></svg></span><span class="lm-txt"><b>Database Administration</b><small>19 labs<span class="lm-sub"> · Oracle SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dbs/" title="Database Systems Labs: SQL Server: tables, queries, joins, views, triggers, procedures, backup and recovery, with a SQL playground."><span class="lm-ic" style="--c1:#0d8f6f;--c2:#2f9bd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></svg></span><span class="lm-txt"><b>Database Systems</b><small>16 labs<span class="lm-sub"> · T-SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dsa/" title="Data Structures and Algorithms Labs: Sorting, linked lists, stacks, queues, trees and graphs in Java, C++ and Python, animated step by step." aria-current="page"><span class="lm-ic" style="--c1:#2f6fd6;--c2:#7b5cd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="13" width="3.5" height="7" rx="1"/><rect x="10.25" y="8" width="3.5" height="12" rx="1"/><rect x="16.5" y="4" width="3.5" height="16" rx="1"/></svg></span><span class="lm-txt"><b>Data Structures & Algorithms</b><small>16 labs<span class="lm-sub"> · Java, C++, Python</span></small></span></a><a class="lm-item" role="menuitem" href="../pf/" title="Programming Fundamentals Labs: Your first C++ programs: variables, if-else, switch, loops, arrays, functions, files and pointers."><span class="lm-ic" style="--c1:#d97a1e;--c2:#e0b13c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m15 15 3 3-3 3"/></svg></span><span class="lm-txt"><b>Programming Fundamentals</b><small>11 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../oop/" title="Object Oriented Programming Labs: Classes, inheritance, polymorphism, templates and files, traced line by line."><span class="lm-ic" style="--c1:#0e8a7c;--c2:#3b82c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7 3.5 12 8 17M16 7l4.5 5-4.5 5M13.5 5l-3 14"/></svg></span><span class="lm-txt"><b>Object Oriented Programming</b><small>13 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../labs/" title="Information Security Labs: Ciphers, DES, RSA, Diffie–Hellman, Wireshark, firewalls and media encryption."><span class="lm-ic" style="--c1:#6a4cc2;--c2:#c2559a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="lm-txt"><b>Information Security</b><small>14 labs<span class="lm-sub"> · Python</span></small></span></a></div><p class="lm-more"><span aria-hidden="true">✦</span> More subjects on the way</p></div></div>
     <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Switch theme">
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
@@ -66,12 +66,12 @@
   <h2>What this lab covers</h2>
   <p>A <b>graph</b> is a set of vertices joined by edges; a labelled adjacency (cost) matrix stores the edge costs. <b>Breadth-first search</b> explores vertex by vertex in order of distance using a queue; <b>depth-first search</b> goes as deep as possible and backtracks.</p><p><b>Dijkstra's</b> algorithm finds minimum-cost paths from one vertex when costs are non-negative. <b>Prim's</b> algorithm grows a minimum spanning tree by always adding the cheapest edge that leaves the tree.</p>
   <div class="chips" style="margin-top:1rem"><span>BFS</span><span>DFS</span><span>Dijkstra</span><span>Prim</span></div>
-  <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for a tested Java program, its real output and a line-by-line replay. Every solution was compiled with javac and run with the input shown; where the manual's code had mistakes, the solution fixes them and says so.</p>
+  <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for tested programs in Java, C++ and Python, their real output and a line-by-line replay of the Java version. Pick a language with the tabs above the code; your choice applies to every solution. Every solution was compiled with javac or g++ (C++17) or run with Python 3, with the input shown, and all three print the same output; where the manual's code had mistakes, the solution fixes them and says so.</p>
 </section>
 <section id="task-1" class="task">
   <h2>Program 1: Breadth-first search</h2>
   <div class="stmt"><p>Write code for breadth-first search: visit the start vertex, then all its neighbours, then their neighbours, using a queue.</p></div>
-  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab16_t1" data-name="BFS.java"><pre><code class="language-java">import java.util.LinkedList;
+  <details class="sol"><summary>Show the solution</summary><div class="langs"><div class="langtabs" role="tablist" aria-label="Language"><button type="button" role="tab" id="lab16_t1-tab-java" data-lang="java" aria-controls="lab16_t1-pane-java" aria-selected="true">Java</button><button type="button" role="tab" id="lab16_t1-tab-cpp" data-lang="cpp" aria-controls="lab16_t1-pane-cpp" aria-selected="false" tabindex="-1">C++</button><button type="button" role="tab" id="lab16_t1-tab-python" data-lang="python" aria-controls="lab16_t1-pane-python" aria-selected="false" tabindex="-1">Python</button></div><div class="langpane" role="tabpanel" id="lab16_t1-pane-java" data-lang="java" aria-labelledby="lab16_t1-tab-java"><div class="codeblock" data-trace="lab16_t1" data-name="BFS.java"><pre><code class="language-java">import java.util.LinkedList;
 
 public class BFS {
     // undirected graph:  0-1, 0-2, 1-3, 1-4, 2-5, 4-5
@@ -103,12 +103,74 @@ public class BFS {
     public static void main(String[] args) {
         bfs(0);
     }
-}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">BFS from 0: 0 1 2 3 4 5</pre><div class="sol-anim" data-trace="lab16_t1" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div></details>
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab16_t1-pane-cpp" data-lang="cpp" aria-labelledby="lab16_t1-tab-cpp" hidden><div class="codeblock" data-name="BFS.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;queue&gt;
+using namespace std;
+
+// undirected graph:  0-1, 0-2, 1-3, 1-4, 2-5, 4-5
+const int N = 6;
+int adj[N][N] = {
+    {0, 1, 1, 0, 0, 0},
+    {1, 0, 0, 1, 1, 0},
+    {1, 0, 0, 0, 0, 1},
+    {0, 1, 0, 0, 0, 0},
+    {0, 1, 0, 0, 0, 1},
+    {0, 0, 1, 0, 1, 0}};
+
+void bfs(int start) {
+    bool visited[N] = {false};
+    queue&lt;int&gt; q;
+    visited[start] = true;
+    q.push(start);
+    cout &lt;&lt; &quot;BFS from &quot; &lt;&lt; start &lt;&lt; &quot;: &quot;;
+    while (!q.empty()) {
+        int u = q.front(); q.pop();               // nearest undone vertex first
+        cout &lt;&lt; u &lt;&lt; &quot; &quot;;
+        for (int v = 0; v &lt; N; v++)
+            if (adj[u][v] == 1 &amp;&amp; !visited[v]) {
+                visited[v] = true;                // mark when discovered
+                q.push(v);
+            }
+    }
+    cout &lt;&lt; endl;
+}
+
+int main() {
+    bfs(0);
+    return 0;
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab16_t1-pane-python" data-lang="python" aria-labelledby="lab16_t1-tab-python" hidden><div class="codeblock" data-name="bfs.py" data-run="python"><pre><code class="language-python">from collections import deque
+
+# undirected graph:  0-1, 0-2, 1-3, 1-4, 2-5, 4-5
+adj = [
+    [0, 1, 1, 0, 0, 0],
+    [1, 0, 0, 1, 1, 0],
+    [1, 0, 0, 0, 0, 1],
+    [0, 1, 0, 0, 0, 0],
+    [0, 1, 0, 0, 0, 1],
+    [0, 0, 1, 0, 1, 0]]
+
+
+def bfs(start):
+    visited = [False] * len(adj)
+    queue = deque([start])
+    visited[start] = True
+    print(f&quot;BFS from {start}: &quot;, end=&quot;&quot;)
+    while queue:
+        u = queue.popleft()                    # nearest undone vertex first
+        print(u, end=&quot; &quot;)
+        for v in range(len(adj)):
+            if adj[u][v] == 1 and not visited[v]:
+                visited[v] = True              # mark when discovered
+                queue.append(v)
+    print()
+
+
+bfs(0)</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">BFS from 0: 0 1 2 3 4 5</pre><div class="sol-anim" data-trace="lab16_t1" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-2" class="task">
   <h2>Program 2: Depth-first search</h2>
   <div class="stmt"><p>Write code for depth-first search: always go deeper from the most recently discovered vertex, and backtrack when it has no unvisited neighbours.</p></div>
-  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab16_t2" data-name="DFS.java"><pre><code class="language-java">public class DFS {
+  <details class="sol"><summary>Show the solution</summary><div class="langs"><div class="langtabs" role="tablist" aria-label="Language"><button type="button" role="tab" id="lab16_t2-tab-java" data-lang="java" aria-controls="lab16_t2-pane-java" aria-selected="true">Java</button><button type="button" role="tab" id="lab16_t2-tab-cpp" data-lang="cpp" aria-controls="lab16_t2-pane-cpp" aria-selected="false" tabindex="-1">C++</button><button type="button" role="tab" id="lab16_t2-tab-python" data-lang="python" aria-controls="lab16_t2-pane-python" aria-selected="false" tabindex="-1">Python</button></div><div class="langpane" role="tabpanel" id="lab16_t2-pane-java" data-lang="java" aria-labelledby="lab16_t2-tab-java"><div class="codeblock" data-trace="lab16_t2" data-name="DFS.java"><pre><code class="language-java">public class DFS {
     // undirected graph:  0-1, 0-2, 1-3, 1-4, 2-5, 4-5
     static int[][] adj = {
         {0, 1, 1, 0, 0, 0},
@@ -132,12 +194,60 @@ public class BFS {
         dfs(0);
         System.out.println();
     }
-}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">DFS from 0: 0 1 3 4 5 2</pre><div class="sol-anim" data-trace="lab16_t2" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div></details>
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab16_t2-pane-cpp" data-lang="cpp" aria-labelledby="lab16_t2-tab-cpp" hidden><div class="codeblock" data-name="DFS.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+// undirected graph:  0-1, 0-2, 1-3, 1-4, 2-5, 4-5
+const int N = 6;
+int adj[N][N] = {
+    {0, 1, 1, 0, 0, 0},
+    {1, 0, 0, 1, 1, 0},
+    {1, 0, 0, 0, 0, 1},
+    {0, 1, 0, 0, 0, 0},
+    {0, 1, 0, 0, 0, 1},
+    {0, 0, 1, 0, 1, 0}};
+bool visited[N];
+
+void dfs(int u) {
+    visited[u] = true;
+    cout &lt;&lt; u &lt;&lt; &quot; &quot;;
+    for (int v = 0; v &lt; N; v++)
+        if (adj[u][v] == 1 &amp;&amp; !visited[v])
+            dfs(v);                               // go deeper first, then backtrack
+}
+
+int main() {
+    cout &lt;&lt; &quot;DFS from 0: &quot;;
+    dfs(0);
+    cout &lt;&lt; endl;
+    return 0;
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab16_t2-pane-python" data-lang="python" aria-labelledby="lab16_t2-tab-python" hidden><div class="codeblock" data-name="dfs.py" data-run="python"><pre><code class="language-python"># undirected graph:  0-1, 0-2, 1-3, 1-4, 2-5, 4-5
+adj = [
+    [0, 1, 1, 0, 0, 0],
+    [1, 0, 0, 1, 1, 0],
+    [1, 0, 0, 0, 0, 1],
+    [0, 1, 0, 0, 0, 0],
+    [0, 1, 0, 0, 0, 1],
+    [0, 0, 1, 0, 1, 0]]
+visited = [False] * len(adj)
+
+
+def dfs(u):
+    visited[u] = True
+    print(u, end=&quot; &quot;)
+    for v in range(len(adj)):
+        if adj[u][v] == 1 and not visited[v]:
+            dfs(v)                             # go deeper first, then backtrack
+
+
+print(&quot;DFS from 0: &quot;, end=&quot;&quot;)
+dfs(0)
+print()</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">DFS from 0: 0 1 3 4 5 2</pre><div class="sol-anim" data-trace="lab16_t2" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-3" class="task">
   <h2>Program 3: Dijkstra&#x27;s shortest paths</h2>
   <div class="stmt"><p>The lab's purpose includes finding minimum-cost paths from a single vertex in a labelled directed graph given as a cost matrix. Implement Dijkstra's algorithm.</p></div>
-  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab16_t3" data-name="Dijkstra.java"><pre><code class="language-java">public class Dijkstra {
+  <details class="sol"><summary>Show the solution</summary><div class="langs"><div class="langtabs" role="tablist" aria-label="Language"><button type="button" role="tab" id="lab16_t3-tab-java" data-lang="java" aria-controls="lab16_t3-pane-java" aria-selected="true">Java</button><button type="button" role="tab" id="lab16_t3-tab-cpp" data-lang="cpp" aria-controls="lab16_t3-pane-cpp" aria-selected="false" tabindex="-1">C++</button><button type="button" role="tab" id="lab16_t3-tab-python" data-lang="python" aria-controls="lab16_t3-pane-python" aria-selected="false" tabindex="-1">Python</button></div><div class="langpane" role="tabpanel" id="lab16_t3-pane-java" data-lang="java" aria-labelledby="lab16_t3-tab-java"><div class="codeblock" data-trace="lab16_t3" data-name="Dijkstra.java"><pre><code class="language-java">public class Dijkstra {
     static final int INF = Integer.MAX_VALUE;
 
     public static void main(String[] args) {
@@ -164,16 +274,72 @@ public class BFS {
         }
         for (int v = 0; v &lt; n; v++) System.out.println(&quot;shortest cost 0 -&gt; &quot; + v + &quot; = &quot; + dist[v]);
     }
-}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">shortest cost 0 -&gt; 0 = 0
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab16_t3-pane-cpp" data-lang="cpp" aria-labelledby="lab16_t3-tab-cpp" hidden><div class="codeblock" data-name="Dijkstra.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;climits&gt;
+using namespace std;
+
+const int INF = INT_MAX;
+
+int main() {
+    // cost matrix of a directed graph; 0 means no arc
+    const int n = 5;
+    int cost[n][n] = {
+        {0, 4, 1, 0, 0},
+        {0, 0, 0, 1, 0},
+        {0, 2, 0, 5, 0},
+        {0, 0, 0, 0, 3},
+        {0, 0, 0, 0, 0}};
+    int src = 0;
+    int dist[n];
+    bool done[n] = {false};
+    for (int v = 0; v &lt; n; v++) dist[v] = INF;
+    dist[src] = 0;
+    for (int round = 0; round &lt; n; round++) {
+        int u = -1;
+        for (int v = 0; v &lt; n; v++)               // pick the closest vertex not yet done
+            if (!done[v] &amp;&amp; dist[v] != INF &amp;&amp; (u == -1 || dist[v] &lt; dist[u])) u = v;
+        if (u == -1) break;
+        done[u] = true;
+        for (int v = 0; v &lt; n; v++)               // relax the arcs leaving u
+            if (cost[u][v] &gt; 0 &amp;&amp; dist[u] + cost[u][v] &lt; dist[v]) dist[v] = dist[u] + cost[u][v];
+    }
+    for (int v = 0; v &lt; n; v++) cout &lt;&lt; &quot;shortest cost 0 -&gt; &quot; &lt;&lt; v &lt;&lt; &quot; = &quot; &lt;&lt; dist[v] &lt;&lt; endl;
+    return 0;
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab16_t3-pane-python" data-lang="python" aria-labelledby="lab16_t3-tab-python" hidden><div class="codeblock" data-name="dijkstra.py" data-run="python"><pre><code class="language-python">INF = float(&quot;inf&quot;)
+
+# cost matrix of a directed graph; 0 means no arc
+cost = [
+    [0, 4, 1, 0, 0],
+    [0, 0, 0, 1, 0],
+    [0, 2, 0, 5, 0],
+    [0, 0, 0, 0, 3],
+    [0, 0, 0, 0, 0]]
+n, src = len(cost), 0
+dist = [INF] * n
+done = [False] * n
+dist[src] = 0
+for _ in range(n):
+    u = -1
+    for v in range(n):                         # pick the closest vertex not yet done
+        if not done[v] and dist[v] != INF and (u == -1 or dist[v] &lt; dist[u]):
+            u = v
+    if u == -1:
+        break
+    done[u] = True
+    for v in range(n):                         # relax the arcs leaving u
+        if cost[u][v] &gt; 0 and dist[u] + cost[u][v] &lt; dist[v]:
+            dist[v] = dist[u] + cost[u][v]
+for v in range(n):
+    print(f&quot;shortest cost 0 -&gt; {v} = {dist[v]}&quot;)</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">shortest cost 0 -&gt; 0 = 0
 shortest cost 0 -&gt; 1 = 3
 shortest cost 0 -&gt; 2 = 1
 shortest cost 0 -&gt; 3 = 4
-shortest cost 0 -&gt; 4 = 7</pre><div class="sol-anim" data-trace="lab16_t3" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div></details>
+shortest cost 0 -&gt; 4 = 7</pre><div class="sol-anim" data-trace="lab16_t3" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
 </section>
 <section id="task-4" class="task">
   <h2>Program 4: Prim&#x27;s minimum spanning tree</h2>
   <div class="stmt"><p>The lab's purpose also includes minimum spanning trees. Implement Prim's algorithm on a weighted undirected graph.</p></div>
-  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-trace="lab16_t4" data-name="Prim.java"><pre><code class="language-java">public class Prim {
+  <details class="sol"><summary>Show the solution</summary><div class="langs"><div class="langtabs" role="tablist" aria-label="Language"><button type="button" role="tab" id="lab16_t4-tab-java" data-lang="java" aria-controls="lab16_t4-pane-java" aria-selected="true">Java</button><button type="button" role="tab" id="lab16_t4-tab-cpp" data-lang="cpp" aria-controls="lab16_t4-pane-cpp" aria-selected="false" tabindex="-1">C++</button><button type="button" role="tab" id="lab16_t4-tab-python" data-lang="python" aria-controls="lab16_t4-pane-python" aria-selected="false" tabindex="-1">Python</button></div><div class="langpane" role="tabpanel" id="lab16_t4-pane-java" data-lang="java" aria-labelledby="lab16_t4-tab-java"><div class="codeblock" data-trace="lab16_t4" data-name="Prim.java"><pre><code class="language-java">public class Prim {
     public static void main(String[] args) {
         // weighted undirected graph; 0 means no edge
         int[][] w = {
@@ -198,12 +364,61 @@ shortest cost 0 -&gt; 4 = 7</pre><div class="sol-anim" data-trace="lab16_t3" dat
         }
         System.out.println(&quot;Total weight = &quot; + total);
     }
-}</code></pre></div><p class="sol-note">Output:</p><pre class="sol-out">Minimum spanning tree edges:
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab16_t4-pane-cpp" data-lang="cpp" aria-labelledby="lab16_t4-tab-cpp" hidden><div class="codeblock" data-name="Prim.cpp"><pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    // weighted undirected graph; 0 means no edge
+    const int n = 5;
+    int w[n][n] = {
+        {0, 2, 0, 6, 0},
+        {2, 0, 3, 8, 5},
+        {0, 3, 0, 0, 7},
+        {6, 8, 0, 0, 9},
+        {0, 5, 7, 9, 0}};
+    int total = 0;
+    bool inTree[n] = {false};
+    inTree[0] = true;                             // grow the tree from vertex 0
+    cout &lt;&lt; &quot;Minimum spanning tree edges:&quot; &lt;&lt; endl;
+    for (int e = 0; e &lt; n - 1; e++) {
+        int bu = -1, bv = -1;
+        for (int u = 0; u &lt; n; u++)               // cheapest edge from the tree to outside
+            if (inTree[u])
+                for (int v = 0; v &lt; n; v++)
+                    if (!inTree[v] &amp;&amp; w[u][v] &gt; 0 &amp;&amp; (bu == -1 || w[u][v] &lt; w[bu][bv])) { bu = u; bv = v; }
+        inTree[bv] = true;
+        total += w[bu][bv];
+        cout &lt;&lt; &quot;  &quot; &lt;&lt; bu &lt;&lt; &quot; - &quot; &lt;&lt; bv &lt;&lt; &quot;  weight &quot; &lt;&lt; w[bu][bv] &lt;&lt; endl;
+    }
+    cout &lt;&lt; &quot;Total weight = &quot; &lt;&lt; total &lt;&lt; endl;
+    return 0;
+}</code></pre></div></div><div class="langpane" role="tabpanel" id="lab16_t4-pane-python" data-lang="python" aria-labelledby="lab16_t4-tab-python" hidden><div class="codeblock" data-name="prim.py" data-run="python"><pre><code class="language-python"># weighted undirected graph; 0 means no edge
+w = [
+    [0, 2, 0, 6, 0],
+    [2, 0, 3, 8, 5],
+    [0, 3, 0, 0, 7],
+    [6, 8, 0, 0, 9],
+    [0, 5, 7, 9, 0]]
+n, total = len(w), 0
+in_tree = [False] * n
+in_tree[0] = True                              # grow the tree from vertex 0
+print(&quot;Minimum spanning tree edges:&quot;)
+for _ in range(n - 1):
+    bu = bv = -1
+    for u in range(n):                         # cheapest edge from the tree to outside
+        if in_tree[u]:
+            for v in range(n):
+                if not in_tree[v] and w[u][v] &gt; 0 and (bu == -1 or w[u][v] &lt; w[bu][bv]):
+                    bu, bv = u, v
+    in_tree[bv] = True
+    total += w[bu][bv]
+    print(f&quot;  {bu} - {bv}  weight {w[bu][bv]}&quot;)
+print(&quot;Total weight =&quot;, total)</code></pre></div></div></div><p class="sol-note">Output (the same in all three languages):</p><pre class="sol-out">Minimum spanning tree edges:
   0 - 1  weight 2
   1 - 2  weight 3
   1 - 4  weight 5
   0 - 3  weight 6
-Total weight = 16</pre><div class="sol-anim" data-trace="lab16_t4" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of this program running, with the variables and the console at every step.</span></div></details>
+Total weight = 16</pre><div class="sol-anim" data-trace="lab16_t4" data-dir="dsa"><button type="button" class="btn">▶ Watch it run, line by line</button><span class="sol-note">A replay of the Java version running, with the variables and the console at every step.</span></div></details>
 </section>
 
 <nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-15-avl-trees.html"><small>Previous: Lab 15</small>AVL Trees</a></nav>
@@ -219,6 +434,8 @@ Total weight = 16</pre><div class="sol-anim" data-trace="lab16_t4" data-dir="dsa
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/vendor/prism-java.js"></script>
+<script src="../assets/vendor/prism-cpp.js"></script>
+<script src="../assets/js/langtabs.js"></script>
 <script src="../assets/js/steps.js"></script>
 <script src="../assets/js/fx.js"></script>
 <script src="../assets/js/walk/trace.js"></script>

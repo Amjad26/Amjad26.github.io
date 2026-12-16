@@ -816,3 +816,14 @@ details.hexfile { margin: .3rem 0 .6rem; } details.hexfile summary { cursor: poi
 .sna-h-dot { fill: var(--accent); stroke: var(--ink); stroke-width: 2; } .sna-h-dot.back { fill: var(--key); }
 .sna-h-msg { font-size: 14px; fill: var(--accent); font-weight: 700; font-family: var(--mono); }
 .fx-svg .wire.bad { stroke: var(--warn); stroke-width: 2.5; stroke-dasharray: 5 4; }
+
+/* ---------- Language tabs (Java / C++ / Python) ---------- */
+.langtabs { display: flex; flex-wrap: wrap; gap: .4rem; margin: .9rem 0 0; }
+.langtabs button { font: inherit; font-size: .85rem; cursor: pointer; color: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: .35rem .8rem; background: var(--ink); }
+.langtabs button:hover { border-color: var(--paper-dim); background: var(--ink-2); }
+.langtabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+:root[data-theme="dark"] .langtabs button[aria-selected="true"] { color: #06201c; }
+.langtabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.langpane[hidden] { display: none; }
+.langpane > .sol-note:first-child { margin-top: .8rem; }
+.lab-main .tablewrap { overflow-x: auto; max-width: 100%; }
