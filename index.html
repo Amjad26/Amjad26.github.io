@@ -202,6 +202,10 @@ body.home .paper h3 a:hover { color: var(--a); }
 .nxhero { padding: 92px 0 8px; text-align: center; }
 .nx-art { margin: 0; border-radius: 26px; overflow: hidden; border: 1px solid var(--bd); background: #17131f; }
 .nx-art img { display: block; width: 100%; height: auto; }
+.nx-art .nx-light { display: none; }
+:root[data-theme="light"] .nx-art { background: #fbf8f3; }
+:root[data-theme="light"] .nx-art .nx-dark { display: none; }
+:root[data-theme="light"] .nx-art .nx-light { display: block; }
 .nx-name { margin: 30px auto 6px; max-width: 960px; }
 .nx-name img { display: block; width: 100%; height: auto; }
 .nx-role { color: var(--mut); margin: 10px 0 4px; font-size: clamp(15px, 1.8vw, 18px); }
@@ -255,7 +259,7 @@ body.home .paper h3 a:hover { color: var(--a); }
 
 <header class="nxhero" id="top">
   <div class="wrap">
-    <figure class="nx-art rv in"><img src="assets/img/home/expertise.svg" alt="Research map: machine learning at the centre, linked to radar sensing, biomedical AI, cyber security, IoT and embedded systems, signals and forecasting, and sports biomechanics" width="960" height="440"></figure>
+    <figure class="nx-art rv in"><img class="nx-dark" src="readme-assets/hero-dark.svg" alt="Four research areas, contactless sensing, biomedical AI, IoT and cybersecurity, each send data into one machine learning core that labels what it sees" width="960" height="400"><img class="nx-light" src="readme-assets/hero-light.svg" alt="Four research areas, contactless sensing, biomedical AI, IoT and cybersecurity, each send data into one machine learning core that labels what it sees" width="960" height="400"></figure>
     <h1 class="nx-name"><img src="assets/img/home/wordmark.svg" alt="Muhammad Amjad Raza" width="960" height="110"></h1>
     <p class="nx-role">Machine learning researcher in radar sensing, biomedical AI, IoT and cyber security · PhD researcher, KFUEIT</p>
     <p class="nx-tag">Machines that sense people <span class="grad">without touching them.</span></p>
