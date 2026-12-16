@@ -1,6 +1,10 @@
 <div align="center">
 
-<img src="readme-assets/hero.svg" alt="Four research areas, contactless sensing, biomedical AI, IoT and cybersecurity, each send data into one machine learning core that labels what it sees" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="readme-assets/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="readme-assets/hero-light.svg">
+  <img src="readme-assets/hero-dark.svg" alt="Four research areas, contactless sensing, biomedical AI, IoT and cybersecurity, each send data into one machine learning core that labels what it sees" width="100%">
+</picture>
 
 <img src="readme-assets/wordmark.svg" alt="MUHAMMAD AMJAD RAZA" width="100%">
 
