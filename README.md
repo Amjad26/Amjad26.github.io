@@ -1,10 +1,137 @@
-# Muhammad Amjad Raza
+<div align="center">
 
-Personal academic site of Muhammad Amjad Raza, Lecturer in Computer Science and machine learning researcher: research, publications, experience and contact.
+<img src="readme-assets/hero.svg" alt="A radar sends pulses toward a person drawn as pose keypoints who waves; echoes return and a small classifier recognises the wave" width="100%">
 
-Live site: https://amjad26.github.io
+<img src="readme-assets/wordmark.svg" alt="MUHAMMAD AMJAD RAZA" width="100%">
 
-## Information Security Labs
+**Lecturer in Computer Science & Machine Learning Researcher**<br>
+The University of Lahore · PhD researcher, Khwaja Fareed University of Engineering and Information Technology
+
+*Machines that sense people without touching them.*
+
+<a href="https://amjad26.github.io/"><img src="readme-assets/btn-labs.svg" alt="Lab Manuals" height="47"></a> <a href="https://amjad26.github.io/#research"><img src="readme-assets/btn-research.svg" alt="Research" height="47"></a> <a href="mailto:ch.amjadraza@gmail.com"><img src="readme-assets/btn-email.svg" alt="Email" height="47"></a> <a href="https://www.linkedin.com/in/amjadraza26"><img src="readme-assets/btn-linkedin.svg" alt="LinkedIn" height="47"></a>
+
+<img src="readme-assets/divider.svg" alt="" width="100%">
+
+</div>
+
+## Featured: Interactive Lab Manuals
+
+<a href="https://amjad26.github.io/"><img src="readme-assets/labs-card.svg" alt="Interactive Lab Manuals: 18 subjects and 305 labs at amjad26.github.io" width="100%"></a>
+
+<div align="center">
+
+<a href="https://amjad26.github.io/labs/"><img src="readme-assets/lab-security.svg" alt="Information Security labs" width="23%"></a> <a href="https://amjad26.github.io/dsa/"><img src="readme-assets/lab-dsa.svg" alt="Data Structures and Algorithms labs" width="23%"></a> <a href="https://amjad26.github.io/cn/"><img src="readme-assets/lab-networks.svg" alt="Computer Networks labs" width="23%"></a> <a href="https://amjad26.github.io/ai/"><img src="readme-assets/lab-ai.svg" alt="Artificial Intelligence labs" width="23%"></a>
+
+</div>
+
+Free lab manuals I built as interactive pages for my students, from programming fundamentals, data structures and databases to networks, operating systems, assembly, web, mobile and AI. Step through ciphers, trees and packets one move at a time, edit code and see the result, and check every task against a tested solution. The source of every page is in this repository.
+
+<img src="readme-assets/stats.svg" alt="24 journal articles, 7 in Q1 journals, co-authors in 13 countries, 305 interactive labs built" width="100%">
+
+## About
+
+I am a Lecturer in Computer Science at the University of Lahore and a PhD researcher at Khwaja Fareed University of Engineering and Information Technology. My research is contactless human sensing and healthcare AI: turning signals from ultra-wideband radar, cameras, pressure sensors and microphones into systems that recognise activity, gait, breathing, emotion and disease. I apply the same methods to medical images and industrial cybersecurity, and I collaborate with the Bioengineering Research Centre at London South Bank University and with hospitals in South Punjab.
+
+```python
+researcher = {
+    "name":    "Muhammad Amjad Raza",
+    "teaches": "Computer Science, The University of Lahore",
+    "studies": "PhD Computer Science, KFUEIT (2023 to present)",
+    "senses":  ["UWB radar", "cameras", "pressure sensors", "microphones"],
+    "builds":  "305 interactive labs across 18 subjects",
+}
+```
+
+## Research Interests
+
+<table>
+<tr>
+<td width="33%"><img src="readme-assets/icons/sensing.svg" width="48" alt=""><br><b>Contactless Sensing of People</b><br>Activity, gait, breathing and emotion from radar and video.</td>
+<td width="33%"><img src="readme-assets/icons/medical.svg" width="48" alt=""><br><b>Medical AI &amp; Rehabilitation</b><br>Medical images, lower-limb disorders and exercise recognition.</td>
+<td width="33%"><img src="readme-assets/icons/security.svg" width="48" alt=""><br><b>Cybersecurity</b><br>Malware detection and threat defence in industrial systems.</td>
+</tr>
+<tr>
+<td><img src="readme-assets/icons/iot.svg" width="48" alt=""><br><b>IoT &amp; Embedded Systems</b><br>Sensors, microcontrollers and connected devices.</td>
+<td><img src="readme-assets/icons/signals.svg" width="48" alt=""><br><b>Signals &amp; Forecasting</b><br>Speech, time series and sound-based fault detection.</td>
+<td><img src="readme-assets/icons/biomech.svg" width="48" alt=""><br><b>Sports Biomechanics</b><br>Motion prediction for cricket stroke analysis.</td>
+</tr>
+</table>
+
+## Selected Research & Projects
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<img src="readme-assets/projects/uwb-har.svg" alt="Illustration of a radar beside a seated person, with bars for nine activity classes" width="100%"><br>
+<b><a href="https://doi.org/10.3390/s26216714">Human Activity Recognition at Home with UWB Radar</a></b> (first author)<br>
+One ultra-wideband radar recognises nine everyday activities of 30 people, including seated ones that differ only in small hand movements.<br>
+<b>98.35%</b> accuracy with a three-model deep ensemble<br>
+<sub>Sensors, 2026 · Transformer · CNN-LSTM · soft voting</sub>
+</td>
+<td width="50%" valign="top">
+<img src="readme-assets/projects/drowsiness.svg" alt="Illustration of a steering wheel beside a breathing signal that slows from alert to drowsy" width="100%"><br>
+<b><a href="https://doi.org/10.3390/s24123754">Driver Drowsiness Detection with UWB Radar</a></b><br>
+Radar data from each driver is cut into one-minute images; a CNN extracts spatial features and an ensemble decides whether the driver is drowsy.<br>
+<b>99.58%</b> accuracy with an RF-XGB-SVM ensemble after GAN augmentation<br>
+<sub>Sensors, 2024 · CNN features · ensemble learning</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<img src="readme-assets/projects/cervical.svg" alt="Illustration of a cell image scanned into a feature vector, then sorted by a classifier" width="100%"><br>
+<b><a href="https://doi.org/10.3390/s25092826">Cervical Cancer Image Classification</a></b> (first author)<br>
+A pre-trained VGG16 extracts image features and an AutoInt model learns how they interact before the classifiers decide.<br>
+Near-perfect accuracy with KNN and LightGBM<br>
+<sub>Sensors, 2025 · Medical imaging · research study, not clinically deployed</sub>
+</td>
+<td width="50%" valign="top">
+<img src="readme-assets/projects/iiot-malware.svg" alt="Illustration of three views of a malware sample fused by attention into one family label" width="100%"><br>
+<b><a href="https://doi.org/10.32604/cmc.2026.077084">HMF-Net: Industrial IoT Malware Detection</a></b><br>
+Fuses three views of each sample, its behaviour tags, detection pattern and binary structure, with attention.<br>
+<b>92.47%</b> accuracy on 2,515 samples from six families<br>
+<sub>CMC, 2026 · Attention fusion · cybersecurity</sub>
+</td>
+</tr>
+</table>
+
+<sub>Figures above are original illustrations, not data or images from the studies.</sub>
+
+## Selected Publications
+
+*24 journal articles, 21 of them in Q1 or Q2 journals. The full list, with a diagram of each method, is on [amjad26.github.io](https://amjad26.github.io/#papers).*
+
+- **Human Activity Recognition in Domestic Settings: An Ultra-Wideband Radar and Deep Learning Ensemble Approach**, Raza, M. A. et al., *Sensors*, 2026. [doi](https://doi.org/10.3390/s26216714)
+- **Human Activity Recognition in Domestic Settings Based on Optical Techniques and Ensemble Models**, Raza, M. A. et al., *Sensors*, 2026. [doi](https://doi.org/10.3390/s26051516)
+- **Advanced Feature Extraction for Cervical Cancer Image Classification: Integrating Neural Feature Extraction and AutoInt Models**, Raza, M. A. et al., *Sensors*, 2025. [doi](https://doi.org/10.3390/s25092826)
+- **Forecast-Origin Phase Support in Periodic Time-Series Learning: Evaluation Bias across Linear, Tree, and Neural Forecasters**, Saleem, A. A., Raza, M. A. et al., *Forecasting*, 2026 (Q1). [doi](https://doi.org/10.3390/forecast8060124)
+- **Footwear-Integrated Force Sensing Resistor Sensors: A Machine Learning Approach for Categorizing Lower Limb Disorders**, Siddiqui, H. U. R. et al., *Engineering Applications of Artificial Intelligence*, 2024 (Q1). [doi](https://doi.org/10.1016/j.engappai.2023.107205)
+- **Advancing Cricket Biomechanics: Neural Network Based Motion Prediction for Stroke Analysis**, Siddiqui, H. U. R., Raza, M. A. et al., *Array*, 2025 (Q1). [doi](https://doi.org/10.1016/j.array.2025.100644) · [code](https://github.com/Amjad26/Advancing-Cricket-Biomechanics-Neural-Network-Based-Motion-Prediction-for-Stroke-Analysis)
+- **IoT Based Railway Track Faults Detection and Localization Using Acoustic Analysis**, Siddiqui, H. U. R. et al., *IEEE Access*, 2022. [doi](https://doi.org/10.1109/ACCESS.2022.3210326)
+
+## Toolkit
+
+<img src="readme-assets/toolkit.svg" alt="Research: Python, deep learning, ensemble models, Transformers, CNN-LSTM, XGBoost, GAN augmentation, PoseNet. Signals and hardware: UWB radar, signal processing, force-sensing resistors, Arduino, ESP32, Raspberry Pi. Teaching stack: C++, Java, SQL Server, Oracle, MongoDB, Linux and Bash, Packet Tracer, 8086 assembly, React, Flutter." width="100%">
+
+## Honours & Training
+
+<table>
+<tr>
+<td width="64"><img src="readme-assets/medal.svg" width="56" alt=""></td>
+<td><b>Certificate of Merit, Machine Learning</b>, CORVIT, Pakistan, 2021<br><b>USAID Millennium Award, Entrepreneurship Program</b>, USAID and The Islamia University of Bahawalpur, 2015</td>
+</tr>
+<tr>
+<td><img src="readme-assets/certificate.svg" width="56" alt=""></td>
+<td><b>Faculty Development Program on Outcome-Based Education</b>, The University of Lahore, 2026<br><b>Image and Signal Processing of Real-time Biomedical Data</b>, international workshop, Universiti Tun Hussein Onn Malaysia, 2022</td>
+</tr>
+</table>
+
+## All Lab Manuals
+
+<details>
+<summary><b>Every subject and lab, with links</b></summary>
+
+### Information Security Labs
 
 `/labs/`: https://amjad26.github.io/labs/
 
@@ -25,13 +152,13 @@ Fourteen labs, each with a step-by-step walkthrough, in-browser tools, and the a
 13. LSB Steganography
 14. Audio Encryption
 
-## Object Oriented Programming Labs
+### Object Oriented Programming Labs
 
 Object Oriented Programming Labs (oop/): fourteen C++ labs from functions and classes to inheritance, polymorphism, templates, exceptions, file handling, the STL and object serialization. Every task has a complete program compiled with g++ and its real output; many have a line-by-line replay, and most labs open with a step-by-step walkthrough.
 
 Live: https://amjad26.github.io/oop/
 
-## Systems and Network Administration Labs
+### Systems and Network Administration Labs
 
 `/sna/`: https://amjad26.github.io/sna/
 
@@ -54,7 +181,7 @@ Sixteen Red Hat Enterprise Linux 6 labs, each with an animated walkthrough, the 
 15. Linux System Administration
 16. Using the javac Compiler
 
-## Computer Networks Labs
+### Computer Networks Labs
 
 `/cn/`: https://amjad26.github.io/cn/
 
@@ -75,7 +202,7 @@ Sixteen Red Hat Enterprise Linux 6 labs, each with an animated walkthrough, the 
 - Lab 14: Access Control Lists (ACLs)
 - Lab 15: Static and Dynamic NAT (PAT)
 
-## Web Engineering Labs
+### Web Engineering Labs
 
 `/we/`: https://amjad26.github.io/we/
 
@@ -98,70 +225,86 @@ Sixteen Red Hat Enterprise Linux 6 labs, each with an animated walkthrough, the 
 - Lab 15: Building HTTP Servers and Connecting Web Clients with Node.js
 - Lab 16: REST APIs with Express.js and Full-Stack Integration
 
-## Artificial Intelligence Labs
+### Artificial Intelligence Labs
 
 Artificial Intelligence (CSC-13213): 24 labs. The 16 manual labs cover Python, NumPy and Pandas, agents and uninformed search, heuristic search and the 8-puzzle, minimax with alpha-beta pruning, genetic algorithms, linear and logistic regression, decision trees and KNN, hierarchical clustering, ANN and RNN, NLP and Transformers, computer vision and prompting, vision-language models and tool calling, Ollama applications and RAG. Eight extra interactive labs (17 to 24) step through a neural network, a CNN, an RNN, LSTM and GRU cells, an n-gram language model, a Transformer block, and RAG with a multi-agent assistant, with every number shown and NumPy code that runs in the page. Each task has a tested solution; Python runs in the page through Pyodide.
 
 Live: https://amjad26.github.io/ai/
 
-## Advanced Database Labs
+### Advanced Database Labs
 
 Advanced Database Management Systems (adbms/): 16 MongoDB labs from the CS6409 lab manual with tested solutions. Most mongosh commands can be run in a small MongoDB shell in the page; server-only features (replica sets, sharding, the profiler, backups) are shown as code with an honest description.
 
 Live: https://amjad26.github.io/adbms/
 
-## Mobile Application Development Labs
+### Mobile Application Development Labs
 
 Mobile Application Development (mad/): 15 Flutter and Dart labs from the CS02310 lab manual (the manual has no Lab 9), with solutions updated for Flutter 3.x, Dart 3 and Material 3. Flutter cannot run on the build machine, so app results are described as "What you should see" with phone sketches; plain Dart programs have a DartPad button, Lab 13's SQL runs in the browser, and the Java, Python and keytool outputs are from real runs.
 
 Live: https://amjad26.github.io/mad/
 
-## Human Computer Interaction Labs
+### Human Computer Interaction Labs
 
 Human Computer Interaction (hci/): 12 labs built from the HCI lab manual. Usability metrics with in-page calculators (completion rate, time-based and relative efficiency, SUS scoring), Nielsen's ten heuristics as live bad and good interfaces, appliance redesign, step counting and person identification from phone sensors (Python runs on simulated data), and user-centred design for five user groups, with every viva question answered.
 
 Live: https://amjad26.github.io/hci/
 
-## Digital Logic Design Labs
+### Digital Logic Design Labs
 
 Digital Logic Design (dld/): 15 lab pages for the EE7205 lab manual, from the trainer and basic gates through code converters, K-maps, adders, decoders, multiplexers, latches and flip-flops. Each circuit has a schematic with 74xx pin numbers, a truth table computed and checked by script, and a live logic model (assets/js/logiclab.js).
 
 Live: https://amjad26.github.io/dld/
 
-## Applications of ICT Labs
+### Applications of ICT Labs
 
 Applications of Information and Communication Technologies (CS-09186): 16 labs covering Microsoft Word (formatting, sections, templates, tables, newsletters, equations), Excel (formulas, sorting, conditional formatting, COUNTIF and statistics, charts, Goal Seek, with an in-page mini spreadsheet), PowerPoint (Slide Master, media, triggers), AI chatbots and prompt engineering, introduction to C++, pseudo-code and dry runs, Flowgorithm sequential and selection flowcharts, code generation, variables and data types, if-else and loops, and a capstone. C++ programs were compiled with g++ and run; several have line by line replays.
 
 Live: https://amjad26.github.io/aict/
 
-## Applied Physics Labs
+### Applied Physics Labs
 
 Applied Physics (physics/): 15 lab pages for the PHYS01115 lab manual: series and parallel circuits, Kirchhoff's laws, neon flash lamp, Melde's experiment, PN and Zener diodes, transistor modes, logic gates, the CRO, vernier caliper, screw gauge, ticker tape timer, simple and compound pendulums. Each experiment has a labelled SVG set-up, the theory derived, sample readings in an editable readings table (assets/js/labcalc.js) with computed columns, percentage error and a least squares graph and every viva question answered.
 
 Live: https://amjad26.github.io/physics/
 
-## Assembly Language Labs
+### Assembly Language Labs
 
 Computer Organization and Assembly Language (coal/): 15 lab pages for the EMU8086 lab manual (each page covers two manual sessions), from ASCII, registers and flags through jumps, shifts, addressing modes, procedures, IMUL and IDIV, string instructions, INT 10h and INT 16h. Every program runs in the in-page 8086 simulator (assets/js/walk/x86.js with the x86ext.js extension for segment definitions, string prefixes, INT 10h, INT 16h and INT 21h function 0Ah). The earlier DEBUG, trainer-kit and 8051 labs are kept as earlier pages.
 
 Live: https://amjad26.github.io/coal/
 
-## Database Systems Labs
+### Database Systems Labs
 
 Database Systems (dbs/): 16 SQL Server labs from the Fall 2026 Database Systems lab manual, from DBMS basics, data types, DDL/DML/DCL and key constraints to SELECT, grouping, aggregates, ER/EER diagrams, joins, the semester project and a MongoDB (NoSQL) lab. Queries were checked in SQLite and run in an in-browser SQL playground; MongoDB commands run in the in-page shell. Pages from the earlier manual (functions, subqueries, views, triggers, procedures, backup and recovery) are kept for practice.
 
 Live: https://amjad26.github.io/dbs/
 
-## Operating Systems Labs
+### Operating Systems Labs
 
 Operating Systems (os/): 10 lab pages for the CS-3534 lab manual (17 lab sessions), from the Linux environment, gcc, gdb and make through fork/exec/wait, links and file I/O system calls, pipes and redirection, signals and POSIX threads, System V semaphores, TCP sockets and a multi-threaded server, to System V message queues. Every C program and command was run on Ubuntu 24.04 and the pages show the real output; earlier labs (installation, CPU scheduling, file allocation, FIFOs, kernel modules) are kept for practice.
 
 Live: https://amjad26.github.io/os/
 
-## Programming Fundamentals Labs
+### Programming Fundamentals Labs
 
 Programming Fundamentals (pf): fifteen C++ labs for first-semester students, from Dev C++ and the first program to arrays, pointers, strings, structures and file handling. Every program was compiled with g++ and run, and the pages show its real output, with line-by-line replays and step-by-step walkthroughs for the main ideas.
 
 Live: https://amjad26.github.io/pf/
 
 The site is plain HTML, CSS and JavaScript with no build step. Python code blocks run in the browser with [Pyodide](https://pyodide.org). Fonts (Atkinson Hyperlegible, Space Grotesk, JetBrains Mono) and Prism are included in `assets/`.
+
+</details>
+
+<div align="center">
+
+<img src="readme-assets/divider.svg" alt="" width="100%">
+
+### Teaching what I build. Building what I research.
+
+Questions about the labs, or about contactless sensing and healthcare AI? Write to me.
+
+<a href="mailto:ch.amjadraza@gmail.com"><img src="readme-assets/btn-email.svg" alt="Email me" height="47"></a> <a href="https://github.com/Amjad26"><img src="readme-assets/btn-github.svg" alt="GitHub" height="47"></a> <a href="https://amjad26.github.io/"><img src="readme-assets/btn-labs.svg" alt="Lab Manuals" height="47"></a>
+
+**SENSE · LEARN · TEACH · BUILD**
+
+</div>
