@@ -89,4 +89,27 @@ Sixteen Red Hat Enterprise Linux 6 labs, each with an animated walkthrough, the 
 - Lab 14: Access Control Lists (ACLs)
 - Lab 15: Static and Dynamic NAT (PAT)
 
+## Web Engineering Labs
+
+`/we/`: https://amjad26.github.io/we/
+
+16 labs (CS02407): HTML, CSS, JavaScript, React, Firebase, Node.js and Express. Code tasks use a code lab widget (assets/js/codelab.js, assets/css/codelab.css) with tabs, an editor and a sandboxed live preview; React tasks run with assets/vendor/we-react.js (React 18, React Router 6, Sucrase and a pretend Firebase). Node.js tasks show real terminal runs:
+
+- Lab 1: HTML Fundamentals and Semantic Web Pages
+- Lab 2: CSS Fundamentals: Selectors, Box Model, Display and Positioning
+- Lab 3: Flexbox, CSS Grid and Responsive Web Design
+- Lab 4: JavaScript Fundamentals: Variables, Control Flow, Functions, Strings, Arrays and Objects
+- Lab 5: DOM Manipulation, Event Handling, Form Validation and Asynchronous JavaScript
+- Lab 6: Introduction to React: Setup, JSX and Components
+- Lab 7: React Props, Component Communication and Reusable Components
+- Lab 8: React State, Event Handling, Conditional Rendering, Lists and Forms
+- Lab 9: React Hooks: useEffect, Timers and Fetching Data from APIs
+- Lab 10: Multi-Page React Applications with React Router
+- Lab 11: Global State with the React Context API
+- Lab 12: Firebase Project Configuration and User Authentication
+- Lab 13: Cloud Firestore CRUD, Queries, Storage and Security Rules
+- Lab 14: Introduction to Node.js: Runtime, Modules, npm and Asynchronous I/O
+- Lab 15: Building HTTP Servers and Connecting Web Clients with Node.js
+- Lab 16: REST APIs with Express.js and Full-Stack Integration
+
 The site is plain HTML, CSS and JavaScript with no build step. Python code blocks run in the browser with [Pyodide](https://pyodide.org). Fonts (Atkinson Hyperlegible, Space Grotesk, JetBrains Mono) and Prism are included in `assets/`.

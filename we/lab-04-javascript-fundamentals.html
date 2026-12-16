@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WE Lab 04: JavaScript Fundamentals: Variables, Control Flow, Functions, Strings, Arrays and Objects | Web Engineering Lab Manual</title>
+<meta name="description" content="Write and run JavaScript programs in Node.js, from variables, loops and functions to processing shopping carts, truck logs and student records with array methods, Set and Map. Lab 04 of the Web Engineering Lab Manual: 9 tasks with code you can edit and run, explanations and the viva questions answered.">
+<meta name="theme-color" content="#15202c">
+<meta name="keywords" content="JavaScript Fundamentals: Variables, Control Flow, Functions, Strings, Arrays and Objects, JavaScript Fundamentals: Variables, Control Flow, Functions, Strings, Arrays and Objects lab, Web Engineering Lab Manual, Web Engineering lab tasks with solutions, Web Engineering Lab 4, web engineering lab manual, javascript basics lab, let vs const vs var, javascript typeof null, slice vs splice javascript, javascript map filter reduce example, for of vs for in, javascript set remove duplicates, javascript map vs object, run javascript with node, spread operator javascript">
+<meta name="author" content="Muhammad Amjad Raza">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://amjad26.github.io/we/lab-04-javascript-fundamentals.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Amjad Raza">
+<meta property="og:title" content="WE Lab 04: JavaScript Fundamentals: Variables, Control Flow, Functions, Strings, Arrays and Objects | Web Engineering Lab Manual">
+<meta property="og:description" content="Write and run JavaScript programs in Node.js, from variables, loops and functions to processing shopping carts, truck logs and student records with array methods, Set and Map. Lab 04 of the Web Engineering Lab Manual: 9 tasks with code you can edit and run, explanations and the viva questions answered.">
+<meta property="og:url" content="https://amjad26.github.io/we/lab-04-javascript-fundamentals.html">
+<meta property="og:image" content="https://amjad26.github.io/assets/img/amjad-raza.jpg">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "WE Lab 04: JavaScript Fundamentals: Variables, Control Flow, Functions, Strings, Arrays and Objects | Web Engineering Lab Manual", "description": "Write and run JavaScript programs in Node.js, from variables, loops and functions to processing shopping carts, truck logs and student records with array methods, Set and Map. Lab 04 of the Web Engineering Lab Manual: 9 tasks with code you can edit and run, explanations and the viva questions answered.", "url": "https://amjad26.github.io/we/lab-04-javascript-fundamentals.html", "learningResourceType": "Lab manual", "educationalLevel": "Undergraduate", "inLanguage": "en", "author": {"@type": "Person", "name": "Muhammad Amjad Raza", "url": "https://amjad26.github.io/", "jobTitle": "Lecturer in Computer Science"}, "isPartOf": {"@type": "Course", "name": "Web Engineering Lab", "url": "https://amjad26.github.io/we/"}}</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/labs.css">
+<link rel="stylesheet" href="../assets/css/codelab.css">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+</head>
+
+<body class="labs">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><svg class="logo" width="30" height="30" viewBox="0 0 512 509" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M129.5 491.5C126.8 488.9 126.2 484.4 128.2 481.8C128.9 481.0 135.6 475.1 143.0 468.8C158.0 456.0 161.6 452.0 165.8 443.4C170.2 434.6 171.3 428.9 171.4 416.3L171.5 405.0L113.0 405.0C80.8 405.0 51.6 404.6 48.1 404.0C34.8 402.1 23.7 394.0 18.2 382.2L15.5 376.5L15.5 235.5C15.5 101.0 15.6 94.3 17.3 90.0C21.7 79.3 31.2 70.7 41.9 67.6C46.0 66.4 52.0 66.0 65.2 66.0L83.0 66.0L83.0 52.2C83.0 32.1 86.1 25.1 98.1 18.5L103.5 15.5L189.4 15.2C286.6 14.9 282.0 14.6 290.8 22.5C298.6 29.6 300.4 34.6 300.8 51.8L301.2 66.0L383.0 66.0C460.3 66.0 465.2 66.1 470.9 67.9C478.6 70.3 485.8 75.6 490.3 82.2C497.5 92.8 497.1 83.1 496.8 237.6L496.5 376.5L493.3 383.0C491.6 386.6 488.6 391.0 486.7 392.9L483.2 396.2L484.8 399.9C485.7 402.0 486.4 406.5 486.4 410.5C486.5 419.7 483.5 426.5 476.9 432.4C471.0 437.7 464.8 440.0 456.4 440.0C445.9 440.0 440.4 436.3 425.2 419.2L412.5 404.8L376.5 404.9L340.5 404.9L340.2 412.1C340.0 416.1 340.4 422.4 341.0 426.2C343.6 443.4 349.0 451.6 368.3 468.2C376.1 474.9 383.1 481.0 383.8 481.9C385.8 484.3 385.2 488.9 382.5 491.5L380.1 494.0L256.0 494.0L131.9 494.0L129.5 491.5ZM356.0 478.5C356.0 478.2 352.4 474.6 348.0 470.4C331.7 454.8 325.0 438.5 325.0 414.3C325.0 409.1 324.6 405.0 324.0 404.8C323.5 404.6 292.4 404.6 255.0 404.8L187.0 405.0L187.0 414.3C187.0 438.4 180.4 454.6 164.2 470.1C159.7 474.5 156.0 478.3 156.0 478.5C156.0 478.8 201.0 479.0 256.0 479.0C311.0 479.0 356.0 478.8 356.0 478.5ZM464.8 423.0C471.2 419.1 473.4 409.6 469.5 403.4C468.7 402.2 453.9 388.8 436.5 373.5L405.0 345.8L398.6 352.1L392.3 358.5L419.5 389.5C434.5 406.6 448.2 421.5 450.0 422.8C454.2 425.6 460.3 425.7 464.8 423.0ZM398.0 388.5C398.0 387.7 379.8 367.0 379.1 367.0C378.9 367.0 375.8 368.2 372.2 369.6C350.2 378.4 324.6 376.2 303.5 363.8C299.7 361.5 293.0 356.1 288.6 351.8L280.8 344.0L165.0 344.0L49.1 344.0L47.1 341.4C45.0 338.7 45.0 338.6 45.0 219.8L45.0 100.9L47.5 98.5C49.9 96.0 50.2 96.0 66.5 96.0L83.0 96.0L83.0 88.5L83.0 81.0L66.4 81.0C56.2 81.0 48.1 81.5 45.6 82.2C40.2 83.8 32.8 91.2 31.2 96.6C29.7 101.9 29.4 367.5 31.0 372.9C32.6 378.7 36.9 383.8 42.3 386.5L47.4 389.0L222.7 389.0C319.1 389.0 398.0 388.8 398.0 388.5ZM477.8 379.5C479.1 377.7 480.5 374.8 481.0 372.9C482.6 367.5 482.3 101.8 480.8 96.6C479.2 91.2 471.8 83.8 466.4 82.2C463.3 81.3 442.3 81.0 381.6 81.0L301.0 81.0L301.0 88.5L301.0 96.0L381.5 96.0L462.1 96.0L464.5 98.5L467.0 100.9L467.0 219.8C467.0 338.3 467.0 338.7 464.9 341.3L462.9 344.0L444.7 344.2L426.5 344.5L449.5 364.6C474.4 386.5 473.4 386.0 477.8 379.5ZM238.6 372.9C235.3 370.3 235.0 365.0 238.0 362.0C239.8 360.2 241.3 360.0 256.0 360.0C270.7 360.0 272.2 360.2 274.0 362.0C275.2 363.2 276.0 365.3 276.0 367.2C276.0 374.1 273.5 375.0 255.7 375.0C242.6 375.0 241.0 374.8 238.6 372.9ZM356.5 358.5C377.4 354.1 395.6 338.2 402.7 317.8C406.2 308.1 407.0 292.4 404.6 283.0C399.6 263.6 387.3 248.6 369.7 240.5C360.6 236.3 354.1 235.0 343.2 235.0C326.2 235.0 312.3 240.8 299.9 253.0C281.0 271.6 275.9 299.3 286.8 323.1C299.0 349.7 328.0 364.5 356.5 358.5ZM336.0 345.3C328.0 344.1 314.2 337.2 309.7 332.2C305.0 327.0 307.9 319.0 314.5 319.0C316.9 319.0 319.1 320.1 322.6 323.0C330.3 329.3 340.3 331.9 349.6 330.0C356.6 328.5 360.1 326.9 365.7 322.4C370.5 318.5 375.0 318.0 378.0 321.0C381.0 324.0 380.6 328.4 376.8 332.5C367.7 342.2 350.4 347.6 336.0 345.3ZM272.0 328.2C272.0 327.8 271.1 325.0 270.1 321.9C266.9 312.9 265.7 303.4 266.3 292.5C268.3 258.8 291.7 230.4 324.5 221.9C334.7 219.3 351.5 219.1 361.5 221.5C389.8 228.3 411.7 249.9 419.0 278.5C422.6 292.4 421.5 312.7 416.5 324.6C415.7 326.6 415.0 328.4 415.0 328.6C415.0 328.8 423.3 329.0 433.5 329.0L452.0 329.0L452.0 220.0L452.0 111.0L376.5 111.0L301.1 111.0L300.8 161.3C300.5 218.0 300.9 215.0 292.5 223.9C289.3 227.4 286.1 229.6 282.4 231.0C277.1 233.0 274.9 233.0 191.6 233.0C94.3 233.0 100.4 233.5 91.4 224.6C82.8 216.0 83.0 217.2 83.0 160.3L83.0 111.0L71.5 111.0L60.0 111.0L60.0 220.0L60.0 329.0L166.0 329.0C224.3 329.0 272.0 328.6 272.0 328.2ZM85.5 300.5C82.4 297.5 82.2 292.8 85.0 290.0C87.0 288.0 88.3 288.0 163.4 288.0L239.9 288.0L241.9 290.6C245.3 294.9 244.5 299.2 239.9 301.5C237.5 302.8 226.0 303.0 162.5 303.0L87.9 303.0L85.5 300.5ZM88.0 268.7C83.9 267.3 82.1 263.5 83.6 259.3C85.4 254.1 86.2 254.0 130.2 254.2C170.7 254.5 171.0 254.5 173.1 256.7C176.0 259.6 176.0 264.4 173.1 267.3C171.0 269.5 170.7 269.5 131.2 269.7C102.5 269.8 90.5 269.6 88.0 268.7ZM277.9 216.2C279.8 215.3 282.3 213.2 283.4 211.7C285.5 208.9 285.5 208.2 285.5 125.2C285.5 33.6 285.7 37.1 279.6 32.7L276.5 30.5L194.0 30.2C139.5 30.0 110.3 30.2 108.0 30.9C106.0 31.5 103.1 33.3 101.5 35.0L98.5 38.1L98.2 123.2C98.0 207.0 98.0 208.3 100.0 211.5C104.2 218.3 99.6 218.0 191.5 218.0C268.6 218.0 274.7 217.9 277.9 216.2ZM319.0 205.0C317.9 203.9 316.8 202.0 316.5 200.8C316.2 199.5 316.0 183.1 316.2 164.4C316.5 132.4 316.6 130.1 318.4 128.1C321.0 125.2 327.0 125.2 329.6 128.1C331.4 130.1 331.5 132.4 331.8 161.1L332.1 192.0L381.1 192.0L430.1 192.0L432.5 194.5C433.9 195.8 435.0 198.1 435.0 199.5C435.0 200.9 433.9 203.2 432.5 204.5L430.1 207.0L375.5 207.0C322.6 207.0 320.9 206.9 319.0 205.0ZM146.5 200.5C144.3 198.3 144.0 197.3 144.0 190.1L144.0 182.1L139.0 177.0L133.9 172.0L126.1 172.0C116.6 172.0 113.0 170.0 113.0 164.6C113.0 159.4 116.3 157.0 123.8 157.0L130.0 157.0L130.0 151.0L130.0 145.0L123.7 145.0C118.4 145.0 117.0 144.6 115.2 142.7C112.3 139.6 112.3 135.0 115.3 132.2C117.2 130.4 118.8 130.0 123.8 130.0L130.0 130.0L130.0 124.0L130.0 118.0L123.7 118.0C118.4 118.0 117.0 117.6 115.2 115.7C112.3 112.6 112.4 108.5 115.5 105.5C117.5 103.4 118.9 103.0 124.0 103.0L130.0 103.0L130.0 97.0L130.0 91.0L123.5 91.0C118.3 91.0 116.6 90.6 115.0 89.0C112.5 86.5 112.4 81.9 114.9 78.9C116.6 76.8 117.8 76.5 125.6 76.1L134.3 75.8L139.2 70.9L144.0 66.1L144.0 58.0C144.0 50.7 144.3 49.7 146.5 47.5C147.8 46.1 150.1 45.0 151.5 45.0C152.9 45.0 155.2 46.1 156.5 47.5C158.7 49.6 159.0 50.8 159.0 56.5L159.0 63.1L164.8 62.8L170.5 62.5L170.8 55.8C171.1 49.9 171.4 48.8 173.8 47.0C175.7 45.4 177.3 45.0 179.5 45.4C184.3 46.4 186.0 49.3 186.0 56.7L186.0 63.1L191.8 62.8L197.5 62.5L197.8 55.8C198.1 49.9 198.4 48.8 200.7 47.0C203.6 44.7 204.9 44.6 208.3 46.1C211.6 47.6 213.0 51.0 213.0 57.6L213.0 63.1L218.8 62.8L224.5 62.5L224.8 55.8C225.1 49.9 225.4 48.8 227.7 47.0C231.2 44.3 233.6 44.5 237.1 47.9C239.8 50.7 240.0 51.3 240.0 58.8L240.0 66.7L244.6 71.4L249.3 76.0L257.2 76.0C264.7 76.0 265.3 76.2 268.2 79.0C270.6 81.5 271.1 82.6 270.5 84.8C269.3 89.7 267.3 90.9 260.1 91.2L253.5 91.5L253.2 97.2L252.9 103.0L258.4 103.0C265.2 103.0 268.5 104.4 270.0 107.9C271.3 111.2 270.0 115.4 267.1 116.9C266.0 117.5 262.4 118.0 259.1 118.0L253.0 118.0L253.0 124.0L253.0 130.0L259.1 130.0C266.3 130.0 268.3 130.9 269.9 134.9C270.9 137.3 270.9 138.3 269.6 140.8C267.7 144.5 266.4 145.0 258.9 145.0L253.0 145.0L253.0 151.0L253.0 157.0L259.1 157.0C266.3 157.0 268.3 157.9 269.9 161.9C270.9 164.2 270.9 165.3 269.9 167.2C267.8 171.2 265.9 171.9 257.3 172.0L249.1 172.0L244.6 176.8C240.1 181.5 240.0 181.5 240.0 188.8C240.0 193.2 239.4 197.2 238.5 198.9C236.1 203.6 231.7 204.3 227.5 200.7C225.1 198.7 224.8 197.6 224.7 192.0L224.5 185.5L218.8 185.2L213.0 184.9L213.0 190.5C213.0 201.4 207.3 206.2 200.7 201.0C198.4 199.2 198.1 198.1 197.8 192.2L197.5 185.5L191.8 185.2L186.0 184.9L186.0 191.5C186.0 197.2 185.7 198.4 183.5 200.5C180.6 203.5 177.1 203.7 173.7 201.0C171.4 199.2 171.1 198.1 170.8 192.2L170.5 185.5L165.0 185.5L159.5 185.5L159.0 192.3C158.6 198.0 158.1 199.5 156.1 201.1C152.9 203.7 149.4 203.5 146.5 200.5ZM346.3 176.2C343.4 175.8 341.0 172.3 341.0 168.6C341.0 166.3 342.9 163.8 350.2 156.4C358.3 148.1 359.8 147.0 362.9 147.0C365.7 147.0 367.3 147.9 370.7 151.2L375.0 155.4L382.8 147.7C388.9 141.6 391.3 139.9 393.6 139.8C396.6 139.7 402.0 142.5 402.0 144.1C402.0 146.3 404.8 144.5 411.1 138.5C416.2 133.6 418.5 132.0 420.7 132.0C426.8 132.0 430.3 137.5 427.6 142.8C426.8 144.3 421.9 149.7 416.7 154.8C405.7 165.5 403.6 166.2 397.5 160.8L393.9 157.7L386.2 165.3C379.6 171.9 378.0 173.0 375.0 173.0C372.3 173.0 370.7 172.1 367.5 169.0L363.4 164.9L357.8 170.3C352.1 175.8 350.2 176.8 346.3 176.2ZM231.6 168.1C237.8 164.3 238.0 163.0 238.0 124.0C238.0 84.9 237.9 83.9 231.5 80.0C228.4 78.1 226.6 78.0 191.9 78.0C141.4 78.0 145.6 74.3 145.3 119.5C144.9 160.0 145.1 161.3 150.0 166.2L153.8 170.0L191.1 170.0C225.9 170.0 228.7 169.9 231.6 168.1ZM162.9 153.1C160.5 151.2 160.5 151.0 160.2 127.4C159.8 101.4 160.1 97.9 163.1 94.9C164.9 93.1 166.6 93.0 191.5 93.0L218.1 93.0L220.5 95.5L223.0 97.9L223.0 123.8C223.0 148.5 222.9 149.9 220.9 152.4L218.9 155.0L192.0 155.0C167.1 155.0 165.1 154.9 162.9 153.1ZM208.0 124.0L208.0 108.0L192.0 108.0L176.0 108.0L176.0 124.0L176.0 140.0L192.0 140.0L208.0 140.0L208.0 124.0Z"/></svg><span>Amjad Raza</span> <small>Web Engineering Labs</small></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../#research">Research</a>
+      <a href="../#experience">Experience</a>
+      <a href="../#collab">Teaching</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+    <div class="labsmenu "><button type="button" class="lm-btn" aria-expanded="false" aria-haspopup="true"><svg class="lm-grid" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" opacity=".55"/></svg>Labs<svg class="lm-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="lm-panel" role="menu"><div class="lm-head"><span class="lm-title">Lab manuals</span><span class="lm-count">11 subjects · 165 labs</span></div><div class="lm-grid2"><a class="lm-item" role="menuitem" href="../we/" title="Web Engineering Labs: HTML, CSS, responsive design, JavaScript, React, Firebase, Node.js and Express, with code you can edit and run in the page." aria-current="page"><span class="lm-ic" style="--c1:#d9480f;--c2:#7048e8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8h20M9 12l-2.5 2.5L9 17M15 12l2.5 2.5L15 17"/></svg></span><span class="lm-txt"><b>Web Engineering</b><small>16 labs<span class="lm-sub"> · HTML to React and Node</span></small></span></a><a class="lm-item" role="menuitem" href="../cn/" title="Computer Networks Labs: cables, VLANs, spanning tree, static routes, RIP, OSPF, EIGRP, frame relay, ACLs and NAT, each with a network you can edit and watch."><span class="lm-ic" style="--c1:#0e8a7c;--c2:#1f86c8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-3h14v3"/></svg></span><span class="lm-txt"><b>Computer Networks</b><small>14 labs<span class="lm-sub"> · Packet Tracer</span></small></span></a><a class="lm-item" role="menuitem" href="../sna/" title="Systems and Network Administration Labs: Red Hat Linux servers: RPM, GRUB, Samba, DHCP, DNS, NFS, a Squid proxy, mail, FTP, Apache, users and sudo, checked on a real server."><span class="lm-ic" style="--c1:#1d5f8f;--c2:#2bb3a0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01M11 6.5h6M11 17.5h6"/></svg></span><span class="lm-txt"><b>Network Administration</b><small>16 labs<span class="lm-sub"> · Red Hat Linux</span></small></span></a><a class="lm-item" role="menuitem" href="../coal/" title="Computer Organization & Assembly Language Labs: 8086 and 8051 assembly: DEBUG, INT 21h programs, loops and the stack, the 8086 trainer kit, 7-segment and dot-matrix displays, and 8051 ports."><span class="lm-ic" style="--c1:#5b3fa8;--c2:#d0743c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/><path d="M9.5 10h5v4h-5z"/></svg></span><span class="lm-txt"><b>Assembly Language</b><small>15 labs<span class="lm-sub"> · 8086 and 8051</span></small></span></a><a class="lm-item" role="menuitem" href="../os/" title="Operating Systems Labs: Linux shell, system calls, CPU scheduling, fork, pipes, threads, semaphores and kernel modules, with real Ubuntu output."><span class="lm-ic" style="--c1:#3d4a5c;--c2:#4f9d6f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="m7 9 2.5 2L7 13M12 13h4M9 20h6M12 16.5V20"/></svg></span><span class="lm-txt"><b>Operating Systems</b><small>15 labs<span class="lm-sub"> · C and Bash</span></small></span></a><a class="lm-item" role="menuitem" href="../dba/" title="Database Administration Labs: Oracle and SQL*Plus: relational algebra, normalization, ER diagrams, scripts, reports, subqueries and the data dictionary."><span class="lm-ic" style="--c1:#b4442f;--c2:#d98a2b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5"/><path d="m15 15 2.5 2.5L15 20M19 20h2"/></svg></span><span class="lm-txt"><b>Database Administration</b><small>19 labs<span class="lm-sub"> · Oracle SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dbs/" title="Database Systems Labs: SQL Server: tables, queries, joins, views, triggers, procedures, backup and recovery, with a SQL playground."><span class="lm-ic" style="--c1:#0d8f6f;--c2:#2f9bd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></svg></span><span class="lm-txt"><b>Database Systems</b><small>16 labs<span class="lm-sub"> · T-SQL</span></small></span></a><a class="lm-item" role="menuitem" href="../dsa/" title="Data Structures and Algorithms Labs: Sorting, linked lists, stacks, queues, trees and graphs in Java, C++ and Python, animated step by step."><span class="lm-ic" style="--c1:#2f6fd6;--c2:#7b5cd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="13" width="3.5" height="7" rx="1"/><rect x="10.25" y="8" width="3.5" height="12" rx="1"/><rect x="16.5" y="4" width="3.5" height="16" rx="1"/></svg></span><span class="lm-txt"><b>Data Structures & Algorithms</b><small>16 labs<span class="lm-sub"> · Java, C++, Python</span></small></span></a><a class="lm-item" role="menuitem" href="../pf/" title="Programming Fundamentals Labs: Your first C++ programs: variables, if-else, switch, loops, arrays, functions, files and pointers."><span class="lm-ic" style="--c1:#d97a1e;--c2:#e0b13c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m15 15 3 3-3 3"/></svg></span><span class="lm-txt"><b>Programming Fundamentals</b><small>11 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../oop/" title="Object Oriented Programming Labs: Classes, inheritance, polymorphism, templates and files, traced line by line."><span class="lm-ic" style="--c1:#0e8a7c;--c2:#3b82c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7 3.5 12 8 17M16 7l4.5 5-4.5 5M13.5 5l-3 14"/></svg></span><span class="lm-txt"><b>Object Oriented Programming</b><small>13 labs<span class="lm-sub"> · C++</span></small></span></a><a class="lm-item" role="menuitem" href="../labs/" title="Information Security Labs: Ciphers, DES, RSA, Diffie–Hellman, Wireshark, firewalls and media encryption."><span class="lm-ic" style="--c1:#6a4cc2;--c2:#c2559a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="lm-txt"><b>Information Security</b><small>14 labs<span class="lm-sub"> · Python</span></small></span></a></div><p class="lm-more"><span aria-hidden="true">✦</span> More subjects on the way</p></div></div>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Switch theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<div class="lab-head">
+  <div class="wrap">
+    <span class="eyebrow"><a href="./">Web Engineering</a> · JavaScript · Lab 04</span>
+    <h1>JavaScript Fundamentals: Variables, Control Flow, Functions, Strings, Arrays and Objects</h1>
+    <p class="summary">Write and run JavaScript programs in Node.js, from variables, loops and functions to processing shopping carts, truck logs and student records with array methods, Set and Map.</p>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (9)</a><a href="#viva">Questions</a></nav>
+  </div>
+</div>
+<div class="wrap lab-layout">
+  <nav class="toc" aria-label="On this page"><ol>
+<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#ideas">The ideas</a></li>
+<li><a href="#task-1">Variables, Data Types and Operators</a></li>
+<li><a href="#task-2">Conditional Statements and Loops</a></li>
+<li><a href="#task-3">Functions and String Operations</a></li>
+<li><a href="#task-4">Working with split(), slice() and splice()</a></li>
+<li><a href="#task-5">Shopping Cart with Objects, for…of and for…in</a></li>
+<li><a href="#task-6">Cargo Truck Payment System</a></li>
+<li><a href="#task-7">Student Assignment Tracker with forEach()</a></li>
+<li><a href="#task-8">Student Enrollment System with filter(), map(), find() and reduce()</a></li>
+<li><a href="#task-9">Attendance and Task Manager with Set and Map</a></li>
+<li><a href="#home-task">Home task</a></li>
+<li><a href="#viva">Viva questions</a></li>
+  </ol></nav>
+  <div class="lab-main oop-main">
+<section id="overview">
+  <h2>What this lab covers</h2>
+  <p>This lab is your first real programming session in JavaScript, the language that runs in every browser and, through Node.js, on servers too. You will write small programs, run them with <code>node file.js</code> in the VS Code terminal and read what they print with <code>console.log()</code>.</p><p>The first tasks cover the core of the language: variables and data types, operators, <code>if</code> and <code>switch</code>, loops and functions. The later tasks work with data that looks like real applications: a shopping cart, truck delivery logs, assignment trackers and student records. You will see how methods such as <code>filter()</code>, <code>map()</code> and <code>reduce()</code> replace long loops with short, readable code, and how <code>Set</code> and <code>Map</code> solve problems that plain arrays handle badly.</p><p>Everything here is used again soon. The next lab uses these skills to change web pages through the DOM, and in React you will build lists with <code>map()</code> and <code>filter()</code> every day.</p><p><b>Aim of the lab:</b> To write JavaScript programs using variables, data types, operators, conditional statements, loops and functions, and to process real-world data with string operations, arrays, objects, array methods and ES6 features such as Set and Map.</p>
+  <div class="chips" style="margin-top:1rem"><span>let and const</span><span>=== vs ==</span><span>Arrow functions</span><span>slice vs splice</span><span>map, filter, reduce</span><span>Set and Map</span></div>
+  <p class="sol-note" style="margin-top:1.25rem">Every task follows the lab manual. Read the task, try it yourself first, then use the code: it was checked and run, and where the manual had a mistake the page uses a working version and says what changed. Outputs come from really running the code, not from the manual's screenshots.</p>
+</section>
+<section id="ideas">
+  <h2>The ideas</h2>
+<div class="we-concept"><h3>Running JavaScript</h3><p>You can run JavaScript in three places: typed into the browser Console (F12, then Console), inside an HTML page with a <code>&lt;script&gt;</code> tag, or as a file on your computer with Node.js: <code>node app.js</code>. In this lab every program prints with <code>console.log()</code> and is run with Node in the VS Code terminal (Ctrl + `). The same code also works in the browser console, because it does not use any browser-only or Node-only features.</p></div>
+<div class="we-concept"><h3>Variables and data types</h3><p>Use <code>let</code> for a value that will change and <code>const</code> for one that will not be reassigned. Avoid <code>var</code>: it ignores block scope and allows confusing mistakes. JavaScript is <b>dynamically typed</b>, which means a variable takes its type from the value inside it, and <code>typeof</code> tells you that type.</p><ul><li>Primitive types: <code>number</code>, <code>string</code>, <code>boolean</code>, <code>undefined</code>, <code>null</code>, <code>bigint</code>, <code>symbol</code>.</li><li>Reference types: objects, arrays and functions. <code>typeof []</code> is <code>"object"</code>.</li></ul></div>
+<div class="we-concept"><h3>Operators and strict equality</h3><p>Arithmetic operators include <code>%</code> (remainder, <code>17 % 5</code> is 2) and <code>**</code> (power, <code>2 ** 3</code> is 8). Logical operators combine conditions: <code>marks &gt;= 50 &amp;&amp; attendance &gt;= 75</code>. The ternary operator is a short <code>if</code>: <code>age &gt;= 18 ? "Adult" : "Minor"</code>.</p><p>Always compare with <code>===</code>. The loose <code>==</code> converts types first, so <code>5 == "5"</code> is <code>true</code>, while <code>5 === "5"</code> is <code>false</code> because a number is not a string.</p></div>
+<div class="we-concept"><h3>Control flow</h3><p>Decisions use <code>if...else if...else</code> or <code>switch</code>. Repetition uses <code>for</code> (when you know how many times), <code>while</code> and <code>do...while</code> (repeat until a condition fails), <code>for...of</code> (the values of an array) and <code>for...in</code> (the keys of an object).</p></div>
+<div class="we-concept"><h3>Functions and arrow functions</h3><p>A function is a named block of code you can call many times with different inputs. Three ways to write the same function:</p><ul><li>Declaration: <code>function add(a, b) { return a + b; }</code></li><li>Expression: <code>const add = function (a, b) { return a + b; };</code></li><li>Arrow function: <code>const add = (a, b) =&gt; a + b;</code></li></ul><p>Arrow functions are short and are the normal choice for callbacks passed to array methods and in React.</p></div>
+<div class="we-concept"><h3>Strings, arrays and objects</h3><p>Strings have methods such as <code>trim()</code>, <code>toUpperCase()</code>, <code>includes()</code>, <code>replace()</code> and <code>split()</code>, which cuts a string into an array. They never change the original string; they return a new one.</p><p>Arrays are ordered lists. <code>slice(start, end)</code> copies part of an array and leaves it unchanged, while <code>splice(start, deleteCount, ...items)</code> removes or inserts items in the original array. Objects store <b>key: value</b> pairs, such as <code>{ name: "Laptop", price: 1000 }</code>, read with <code>obj.name</code> or <code>obj["name"]</code>.</p></div>
+<div class="we-concept"><h3>Higher-order array methods</h3><p>These methods take a callback function and call it for each element:</p><table><tr><th>Method</th><th>Returns</th></tr><tr><td><code>forEach()</code></td><td>nothing (<code>undefined</code>); used to print or update</td></tr><tr><td><code>map()</code></td><td>a new array of the same length, with transformed values</td></tr><tr><td><code>filter()</code></td><td>a new array with only the items that pass the test</td></tr><tr><td><code>find()</code></td><td>the first matching item, or <code>undefined</code></td></tr><tr><td><code>reduce()</code></td><td>one combined value, such as a total</td></tr></table></div>
+<div class="we-concept"><h3>ES6 features, Set and Map</h3><p>ES6 (2015) added the modern syntax you will use for the rest of the course: template literals with <code>${ }</code>, default parameters, destructuring (<code>const { name, cgpa } = student;</code>), and the spread and rest operators (<code>...</code>). The Theory example below shows each of these.</p><p>A <b>Set</b> keeps only unique values and has <code>add()</code>, <code>has()</code>, <code>delete()</code> and <code>size</code>. A <b>Map</b> stores key and value pairs like an object, but any value can be a key, it remembers insertion order, and it has <code>set()</code>, <code>get()</code>, <code>has()</code>, <code>delete()</code> and <code>size</code>.</p><div class="codelab" data-kind="js" data-id="we04-theory">
+<div class="cl-tabs" role="tablist" aria-label="Files"><button type="button" role="tab" aria-selected="true" data-file="es6.js">es6.js</button></div>
+<div class="cl-pane" role="tabpanel" data-file="es6.js" data-lang="javascript"><pre><code class="language-javascript">// let and const (block scoped)
+const university = &quot;UOL&quot;;
+let semester = 5;
+
+// Template literal
+console.log(`${university} - Semester ${semester}`);
+
+// Arrow function with default parameter
+const greet = (name = &quot;Student&quot;) =&gt; `Hello, ${name}!`;
+
+// Destructuring
+const student = { name: &quot;Ali&quot;, cgpa: 3.4 };
+const { name, cgpa } = student;
+const [first, second] = [10, 20];
+
+// Spread and rest
+const a = [1, 2], b = [3, 4];
+const all = [...a, ...b]; // [1, 2, 3, 4]
+const sum = (...nums) =&gt; nums.reduce((s, n) =&gt; s + n, 0);
+</code></pre></div>
+</div></div>
+</section>
+<section id="task-1" class="task">
+  <h2>Task 1: Variables, Data Types and Operators <span class="we-lvl we-basic">Basic</span></h2>
+  <div class="stmt"><p><b>Instructions:</b></p><ol><li>Create a folder Lab04 and a file basics.js.</li><li>Declare variables with const and let holding a number, string, boolean, undefined, null, array and object; print their types with typeof.</li><li>Try the arithmetic, comparison and logical operators.</li><li>Open the terminal in VS Code and run node basics.js.</li></ol><p class="we-goal"><b>Expected result:</b> Types and operator results printed exactly as shown.</p></div>
+  <h3 class="we-h">The code</h3>
+  <div class="we-note"><p>The box under the code shows what <code>node</code> printed. Press <b>Run</b> to run the program in your browser, or edit it first.</p></div>
+<div class="codelab" data-kind="js" data-id="we04-t1">
+<div class="cl-tabs" role="tablist" aria-label="Files"><button type="button" role="tab" aria-selected="true" data-file="basics.js">basics.js</button></div>
+<div class="cl-pane" role="tabpanel" data-file="basics.js" data-lang="javascript"><pre><code class="language-javascript">// ----- Variables -----
+const pi = 3.1416; // cannot be reassigned
+let marks = 78; // can be reassigned
+marks = marks + 5;
+
+// ----- Data types -----
+let studentName = &quot;Ayesha&quot;;
+let isEnrolled = true;
+let address; // undefined
+let phone = null;
+let courses = [&quot;Web Engineering&quot;, &quot;DBMS&quot;];
+let student = { name: studentName, marks: marks };
+
+console.log(typeof pi, typeof studentName, typeof isEnrolled);
+console.log(typeof address, typeof phone, typeof courses, typeof student);
+
+// ----- Arithmetic operators -----
+let a = 17, b = 5;
+console.log(&quot;a + b =&quot;, a + b, &quot;| a - b =&quot;, a - b, &quot;| a * b =&quot;, a * b);
+console.log(&quot;a / b =&quot;, a / b, &quot;| a % b =&quot;, a % b, &quot;| a ** 2 =&quot;, a ** 2);
+
+// ----- Comparison: == vs === -----
+console.log(&quot;5 == &#x27;5&#x27;  :&quot;, 5 == &quot;5&quot;); // compares value only
+console.log(&quot;5 === &#x27;5&#x27; :&quot;, 5 === &quot;5&quot;); // compares value AND type
+
+// ----- Logical operators -----
+let attendance = 80;
+console.log(&quot;Eligible for exam:&quot;, marks &gt;= 50 &amp;&amp; attendance &gt;= 75);
+
+// ----- String concatenation vs addition -----
+console.log(&quot;10&quot; + 5, &quot;|&quot;, 10 + 5, &quot;|&quot;, Number(&quot;10&quot;) + 5);
+</code></pre></div>
+<div class="cl-static-out"><div class="os-term"><p class="os-term-t">Output (node basics.js)</p><pre>number string boolean
+undefined object object object
+a + b = 22 | a - b = 12 | a * b = 85
+a / b = 3.4 | a % b = 2 | a ** 2 = 289
+5 == &#x27;5&#x27;  : true
+5 === &#x27;5&#x27; : false
+Eligible for exam: true
+105 | 15 | 15</pre></div></div>
+</div>
+  <details class="sol" open><summary>How it works</summary><p>The first part declares one variable of each common type. <code>pi</code> is a <code>const</code> because it never changes, while <code>marks</code> uses <code>let</code> because the program adds 5 to it. <code>address</code> is declared without a value, so it is <code>undefined</code>; <code>phone</code> is set to <code>null</code> on purpose to mean "no value".</p><p><code>typeof</code> reports each type. Look at the second line of output: <code>null</code>, the array and the object all print <code>object</code>. Arrays are objects in JavaScript, and <code>null</code> printing <code>object</code> is an old quirk (see Try it yourself).</p><p>The operator lines show that <code>/</code> gives a decimal (<code>3.4</code>), <code>%</code> gives the remainder (<code>2</code>) and <code>**</code> is the power operator. <code>5 == '5'</code> is <code>true</code> because <code>==</code> converts types first, but <code>5 === '5'</code> is <code>false</code>. The last line shows why input values must be converted: <code>"10" + 5</code> joins strings to make <code>105</code>, while <code>Number("10") + 5</code> adds to give <code>15</code>.</p></details>
+  <div class="we-try"><b class="lbl">Try it yourself</b><ol><li>Why does typeof null print &quot;object&quot;? Search for the answer and write it in your report.</li></ol></div>
+  <details class="sol"><summary>Show the answers</summary><ol class="answers"><li><p><b>Why does typeof null print &quot;object&quot;? Search for the answer and write it in your report.</b></p><p>It is a bug from the first version of JavaScript (1995). Values were stored with a small type tag, and the tag for objects was 0. <code>null</code> was represented as the null pointer, which was all zeros, so <code>typeof</code> read its tag as "object". Fixing it later would have broken many existing websites, so it was kept. To test for null, use <code>value === null</code>.</p></li></ol></details>
+</section>
+<section id="task-2" class="task">
+  <h2>Task 2: Conditional Statements and Loops <span class="we-lvl we-basic">Basic</span></h2>
+  <div class="stmt"><p><b>Instructions:</b></p><ol><li>Write a grade calculator with if…else if…else.</li><li>Print the day name with switch.</li><li>Find the maximum of two numbers with if and with Math.max().</li><li>Print a multiplication table with for and the sum of digits of a number with while.</li></ol><p class="we-goal"><b>Expected result:</b> Grade B, Wednesday, maximum 40, table of 7 and sum 14 printed.</p></div>
+  <h3 class="we-h">The code</h3>
+  <div class="we-note"><p>The box under the code shows what <code>node</code> printed. Press <b>Run</b> to run the program in your browser, or edit it first.</p></div>
+<div class="codelab" data-kind="js" data-id="we04-t2">
+<div class="cl-tabs" role="tablist" aria-label="Files"><button type="button" role="tab" aria-selected="true" data-file="control.js">control.js</button></div>
+<div class="cl-pane" role="tabpanel" data-file="control.js" data-lang="javascript"><pre><code class="language-javascript">// 1) Grade calculator using if...else if
+let marks = 83;
+let grade;
+if (marks &gt;= 85) grade = &quot;A&quot;;
+else if (marks &gt;= 70) grade = &quot;B&quot;;
+else if (marks &gt;= 60) grade = &quot;C&quot;;
+else if (marks &gt;= 50) grade = &quot;D&quot;;
+else grade = &quot;F&quot;;
+console.log(`Marks: ${marks}, Grade: ${grade}`);
+
+// 2) Day name using switch
+let day = 3;
+switch (day) {
+  case 1:
+    console.log(&quot;Monday&quot;);
+    break;
+  case 2:
+    console.log(&quot;Tuesday&quot;);
+    break;
+  case 3:
+    console.log(&quot;Wednesday&quot;);
+    break;
+  default:
+    console.log(&quot;Other day&quot;);
+}
+
+// 3) Maximum of two numbers
+let x = 25, y = 40;
+if (x &gt; y) console.log(&quot;Maximum number is:&quot;, x);
+else console.log(&quot;Maximum number is:&quot;, y);
+console.log(&quot;Using Math.max:&quot;, Math.max(x, y));
+
+// 4) Multiplication table using a for loop
+let n = 7, line = &quot;&quot;;
+for (let i = 1; i &lt;= 5; i++) {
+  line += `${n} x ${i} = ${n * i}   `;
+}
+console.log(line);
+
+// 5) Sum of digits using a while loop
+let num = 4721, sum = 0;
+while (num &gt; 0) {
+  sum += num % 10;
+  num = Math.floor(num / 10);
+}
+console.log(&quot;Sum of digits of 4721 =&quot;, sum);
+</code></pre></div>
+<div class="cl-static-out"><div class="os-term"><p class="os-term-t">Output (node control.js)</p><pre>Marks: 83, Grade: B
+Wednesday
+Maximum number is: 40
+Using Math.max: 40
+7 x 1 = 7   7 x 2 = 14   7 x 3 = 21   7 x 4 = 28   7 x 5 = 35   
+Sum of digits of 4721 = 14</pre></div></div>
+</div>
+  <details class="sol" open><summary>How it works</summary><p>The grade calculator checks conditions from the highest to the lowest. With <code>marks = 83</code>, the first test (<code>&gt;= 85</code>) fails and the second (<code>&gt;= 70</code>) passes, so the grade is B and the remaining tests are skipped. The order matters: if <code>&gt;= 50</code> came first, every passing student would get D.</p><p>The <code>switch</code> compares <code>day</code> with each <code>case</code> using strict equality. <code>break</code> stops execution so that the next case does not also run; <code>default</code> covers any other value.</p><p>The maximum is found twice, once with <code>if...else</code> and once with the built-in <code>Math.max()</code>. The <code>for</code> loop builds one long string with <code>+=</code> and prints it once, so the table of 7 appears on one line. The <code>while</code> loop takes the last digit with <code>num % 10</code>, adds it to <code>sum</code>, and removes it with <code>Math.floor(num / 10)</code> until nothing is left: 1 + 2 + 7 + 4 = 14.</p></details>
+</section>
+<section id="task-3" class="task">
+  <h2>Task 3: Functions and String Operations <span class="we-lvl we-basic">Basic</span></h2>
+  <div class="stmt"><p>Write each program as a reusable function: (1) add &quot;JS&quot; in front of a string, (2) count the vowels in a string, (3) reverse a string, (4) find the length of the longest word in a sentence.</p><p><b>Note: </b>The spread operator (...) takes the values out of an array and passes them individually, which is why Math.max(...array) works.</p><p class="we-goal"><b>Expected result:</b> All four functions return correct results.</p></div>
+  <h3 class="we-h">The code</h3>
+  <div class="we-note"><p>The box under the code shows what <code>node</code> printed. Press <b>Run</b> to run the program in your browser, or edit it first.</p></div>
+<div class="codelab" data-kind="js" data-id="we04-t3">
+<div class="cl-tabs" role="tablist" aria-label="Files"><button type="button" role="tab" aria-selected="true" data-file="strings.js">strings.js</button></div>
+<div class="cl-pane" role="tabpanel" data-file="strings.js" data-lang="javascript"><pre><code class="language-javascript">// Lab Task 3.1: Add &quot;JS&quot; in front of a given string
+function addJS(str) {
+  return &quot;JS &quot; + str;
+}
+console.log(addJS(&quot;Hello World&quot;));
+
+// Lab Task 3.2: Count the number of vowels in a string
+function countVowels(str) {
+  let count = 0;
+  for (let i = 0; i &lt; str.length; i++) {
+    if (&quot;aeiouAEIOU&quot;.includes(str[i])) count++;
+  }
+  return count;
+}
+console.log(&quot;Vowels:&quot;, countVowels(&quot;hello how are you&quot;));
+
+// Lab Task 3.3: Reverse a string (two ways)
+function reverseLoop(str) {
+  let reverse = &quot;&quot;;
+  for (let i = str.length - 1; i &gt;= 0; i--) reverse += str[i];
+  return reverse;
+}
+const reverseBuiltIn = (str) =&gt; str.split(&quot;&quot;).reverse().join(&quot;&quot;); // arrow function
+console.log(&quot;Reversed:&quot;, reverseLoop(&quot;Hello&quot;), &quot;|&quot;, reverseBuiltIn(&quot;Lahore&quot;));
+
+// Lab Task 3.4: Length of the longest word in a sentence
+const sentence = &quot;JavaScript is a powerful programming language&quot;;
+const longestLength = Math.max(...sentence.split(&quot; &quot;).map((word) =&gt; word.length));
+console.log(&quot;Longest word length:&quot;, longestLength);
+
+// The spread operator (...) spreads array values out individually
+let numbers = [10, 20, 30];
+console.log(numbers); // [ 10, 20, 30 ]
+console.log(...numbers); // 10 20 30
+
+// Useful string methods
+let course = &quot;  Web Engineering  &quot;;
+console.log(
+  course.trim().toUpperCase(),
+  &quot;|&quot;,
+  course.includes(&quot;Web&quot;),
+  &quot;|&quot;,
+  course.trim().replace(&quot;Web&quot;, &quot;Software&quot;),
+);
+</code></pre></div>
+<div class="cl-static-out"><div class="os-term"><p class="os-term-t">Output (node strings.js)</p><pre>JS Hello World
+Vowels: 7
+Reversed: olleH | erohaL
+Longest word length: 11
+[ 10, 20, 30 ]
+10 20 30
+WEB ENGINEERING | true | Software Engineering</pre></div></div>
+</div>
+  <details class="sol" open><summary>How it works</summary><p>Each small problem is written as a function so it can be reused with any input. <code>addJS()</code> simply joins <code>"JS "</code> in front of the string. <code>countVowels()</code> visits every character with a <code>for</code> loop and uses <code>"aeiouAEIOU".includes(ch)</code> to test it, which handles both cases without extra <code>if</code> statements.</p><p>The string is reversed in two ways. <code>reverseLoop()</code> walks from the last index down to 0 and builds a new string. <code>reverseBuiltIn</code> is an arrow function that chains three methods: <code>split("")</code> turns the string into an array of characters, <code>reverse()</code> reverses the array and <code>join("")</code> glues it back into a string.</p><p>For the longest word, <code>split(" ")</code> gives an array of words, <code>map()</code> turns it into an array of lengths, and the spread operator passes those lengths to <code>Math.max()</code> as separate arguments ("programming" has 11 letters). The two <code>console.log</code> lines show the difference: <code>numbers</code> prints the array, <code>...numbers</code> prints the three values. The last line shows <code>trim()</code>, <code>toUpperCase()</code>, <code>includes()</code> and <code>replace()</code>; none of them change <code>course</code>, they return new strings.</p></details>
+  <div class="we-try"><b class="lbl">Try it yourself</b><ol><li>Write a function isPalindrome(str) that returns true for &quot;madam&quot; and &quot;level&quot;.</li><li>Write a function that capitalizes the first letter of every word in a sentence.</li></ol></div>
+  <details class="sol"><summary>Show the answers</summary><ol class="answers"><li><p><b>Write a function isPalindrome(str) that returns true for &quot;madam&quot; and &quot;level&quot;.</b></p><p>Reverse the string and compare it with the original:</p><p><code>const isPalindrome = (str) =&gt; str === str.split("").reverse().join("");</code></p><p><code>isPalindrome("madam")</code> and <code>isPalindrome("level")</code> give <code>true</code>; <code>isPalindrome("hello")</code> gives <code>false</code>. For mixed case, call <code>toLowerCase()</code> first.</p></li><li><p><b>Write a function that capitalizes the first letter of every word in a sentence.</b></p><p>Split into words, change the first letter of each with <code>map()</code>, then join again:</p><p><code>const capitalizeWords = (s) =&gt; s.split(" ").map((w) =&gt; w.charAt(0).toUpperCase() + w.slice(1)).join(" ");</code></p><p><code>capitalizeWords("web engineering at the university of lahore")</code> returns <code>"Web Engineering At The University Of Lahore"</code>.</p></li></ol></details>
+</section>
+<section id="task-4" class="task">
+  <h2>Task 4: Working with split(), slice() and splice() <span class="we-lvl we-intermediate">Intermediate</span></h2>
+  <div class="stmt"><p><b>Scenario:</b> An online store needs small utilities: extract the username from a customer email, find the extension of uploaded files, show only some products or orders on a dashboard, and update the customer’s shopping cart.</p><p><b>Instructions:</b></p><ol><li>Use split(&quot;@&quot;) and split(&quot;.&quot;) with pop() for the email and file tasks.</li><li>Use slice() to get the first three products and orders Order102–Order104.</li><li>Use splice(2, 1) to remove “Keyboard”, then splice(2, 0, &quot;Keyboard&quot;) to insert it back between “Mouse” and “Monitor”.</li></ol><p class="we-goal"><b>Expected result:</b> slice leaves arrays unchanged; splice changes the cart as shown.</p></div>
+  <h3 class="we-h">The code</h3>
+  <div class="we-note"><p>The box under the code shows what <code>node</code> printed. Press <b>Run</b> to run the program in your browser, or edit it first.</p></div>
+<div class="codelab" data-kind="js" data-id="we04-t4">
+<div class="cl-tabs" role="tablist" aria-label="Files"><button type="button" role="tab" aria-selected="true" data-file="arrays.js">arrays.js</button></div>
+<div class="cl-pane" role="tabpanel" data-file="arrays.js" data-lang="javascript"><pre><code class="language-javascript">// ---------- split() : string -&gt; array ----------
+// Task 4.1: Extract a username from an email
+let email = &quot;ahmad@gmail.com&quot;;
+let username = email.split(&quot;@&quot;)[0];
+console.log(&quot;Username:&quot;, username);
+
+// Task 4.2: Extract the file extension
+let files = [&quot;profile_picture.jpg&quot;, &quot;resume.pdf&quot;, &quot;website.html&quot;, &quot;photo.png&quot;];
+files.forEach((f) =&gt; console.log(f, &quot;-&gt;&quot;, f.split(&quot;.&quot;).pop()));
+
+// Task 4.3: Convert a sentence into words
+let words = &quot;JavaScript makes web development interesting&quot;.split(&quot; &quot;);
+console.log(words);
+
+// ---------- slice(start, end) : copy part, original unchanged ----------
+// Task 4.4: Get the first 3 products
+let products = [&quot;Laptop&quot;, &quot;Mouse&quot;, &quot;Keyboard&quot;, &quot;Monitor&quot;, &quot;Headphones&quot;, &quot;Webcam&quot;];
+console.log(&quot;First three:&quot;, products.slice(0, 3));
+
+// Task 4.5: Display orders Order102 through Order104
+let orders = [&quot;Order101&quot;, &quot;Order102&quot;, &quot;Order103&quot;, &quot;Order104&quot;, &quot;Order105&quot;];
+console.log(&quot;Dashboard:&quot;, orders.slice(1, 4));
+
+// ---------- splice(start, deleteCount, ...items) : changes the original ----------
+// Task 4.6: Remove &#x27;Keyboard&#x27; from the shopping cart
+let cart = [&quot;Laptop&quot;, &quot;Mouse&quot;, &quot;Keyboard&quot;, &quot;Monitor&quot;];
+let removed = cart.splice(2, 1);
+console.log(&quot;Removed:&quot;, removed, &quot;Cart:&quot;, cart);
+
+// Task 4.7: Add &#x27;Keyboard&#x27; between &#x27;Mouse&#x27; and &#x27;Monitor&#x27;
+cart.splice(2, 0, &quot;Keyboard&quot;);
+console.log(&quot;Cart:&quot;, cart);
+</code></pre></div>
+<div class="cl-static-out"><div class="os-term"><p class="os-term-t">Output (node arrays.js)</p><pre>Username: ahmad
+profile_picture.jpg -&gt; jpg
+resume.pdf -&gt; pdf
+website.html -&gt; html
+photo.png -&gt; png
+[ &#x27;JavaScript&#x27;, &#x27;makes&#x27;, &#x27;web&#x27;, &#x27;development&#x27;, &#x27;interesting&#x27; ]
+First three: [ &#x27;Laptop&#x27;, &#x27;Mouse&#x27;, &#x27;Keyboard&#x27; ]
+Dashboard: [ &#x27;Order102&#x27;, &#x27;Order103&#x27;, &#x27;Order104&#x27; ]
+Removed: [ &#x27;Keyboard&#x27; ] Cart: [ &#x27;Laptop&#x27;, &#x27;Mouse&#x27;, &#x27;Monitor&#x27; ]
+Cart: [ &#x27;Laptop&#x27;, &#x27;Mouse&#x27;, &#x27;Keyboard&#x27;, &#x27;Monitor&#x27; ]</pre></div></div>
+</div>
+  <details class="sol" open><summary>How it works</summary><p><code>split()</code> turns a string into an array at every separator. <code>email.split("@")</code> gives <code>["ahmad", "gmail.com"]</code>, and index <code>[0]</code> is the username. For file names, <code>split(".")</code> breaks at every dot and <code>pop()</code> returns the last piece, so it still works for a name with several dots such as <code>my.photo.png</code>.</p><p><code>slice(start, end)</code> copies part of an array; the <code>end</code> index is not included. <code>products.slice(0, 3)</code> gives items 0, 1 and 2, and <code>orders.slice(1, 4)</code> gives Order102 to Order104. Both arrays stay unchanged.</p><p><code>splice()</code> edits the original array. <code>cart.splice(2, 1)</code> means "at index 2, delete 1 item"; it returns the removed item in an array and the cart shrinks to three items. <code>cart.splice(2, 0, "Keyboard")</code> means "at index 2, delete nothing and insert Keyboard", which puts it back between Mouse and Monitor.</p></details>
+</section>
+<section id="task-5" class="task">
+  <h2>Task 5: Shopping Cart with Objects, for…of and for…in <span class="we-lvl we-intermediate">Intermediate</span></h2>
+  <div class="stmt"><p><b>Scenario:</b> You work for an e-commerce platform. The cart contains an array of items, each with a name, price and quantity.</p><p><b>Instructions:</b></p><ol><li>Display the number of products and the total number of items in the cart.</li><li>Calculate the total price of each item (price × quantity).</li><li>Calculate the grand total of all products.</li><li>Use for…in to print every key and value of the first item.</li></ol><p class="we-goal"><b>Expected result:</b> Totals: 7 items and grand total 3100.</p></div>
+  <h3 class="we-h">The code</h3>
+  <div class="we-note"><p>The box under the code shows what <code>node</code> printed. Press <b>Run</b> to run the program in your browser, or edit it first.</p></div>
+<div class="codelab" data-kind="js" data-id="we04-t5">
+<div class="cl-tabs" role="tablist" aria-label="Files"><button type="button" role="tab" aria-selected="true" data-file="cart.js">cart.js</button></div>
+<div class="cl-pane" role="tabpanel" data-file="cart.js" data-lang="javascript"><pre><code class="language-javascript">const shoppingCart = [
+  { name: &quot;Laptop&quot;, price: 1000, quantity: 1 },
+  { name: &quot;Phone&quot;, price: 700, quantity: 2 },
+  { name: &quot;Headphones&quot;, price: 150, quantity: 3 },
+  { name: &quot;Smartwatch&quot;, price: 250, quantity: 1 },
+];
+
+// Task 5.1: Display number of items in the shopping cart
+let totalItems = 0;
+for (const item of shoppingCart) {
+  totalItems += item.quantity;
+}
+console.log(`Products: ${shoppingCart.length}, Total items: ${totalItems}`);
+
+// Task 5.2: Calculate total price of each item in the cart
+for (const item of shoppingCart) {
+  console.log(`${item.name}: ${item.quantity} x ${item.price} = ${item.price * item.quantity}`);
+}
+
+// Task 5.3: Calculate total amount of all products
+let grandTotal = 0;
+for (const item of shoppingCart) {
+  grandTotal += item.price * item.quantity;
+}
+console.log(&quot;Grand total:&quot;, grandTotal);
+
+// for...in loops over the KEYS of an object
+const firstItem = shoppingCart[0];
+for (const key in firstItem) {
+  console.log(`${key} -&gt; ${firstItem[key]}`);
+}
+</code></pre></div>
+<div class="cl-static-out"><div class="os-term"><p class="os-term-t">Output (node cart.js)</p><pre>Products: 4, Total items: 7
+Laptop: 1 x 1000 = 1000
+Phone: 2 x 700 = 1400
+Headphones: 3 x 150 = 450
+Smartwatch: 1 x 250 = 250
+Grand total: 3100
+name -&gt; Laptop
+price -&gt; 1000
+quantity -&gt; 1</pre></div></div>
+</div>
+  <details class="sol" open><summary>How it works</summary><p>The cart is an array of objects, and each object describes one product with <code>name</code>, <code>price</code> and <code>quantity</code>. This "array of objects" shape is how most real data looks, for example a JSON response from a server.</p><p><code>shoppingCart.length</code> counts products (4), while the first <code>for...of</code> loop adds the quantities to count items (1 + 2 + 3 + 1 = 7). The second loop prints <code>price * quantity</code> for each product using a template literal, and the third adds those line totals into <code>grandTotal</code> (1000 + 1400 + 450 + 250 = 3100).</p><p>The last loop is a <code>for...in</code> loop over one object. It gives the <b>keys</b> (<code>name</code>, <code>price</code>, <code>quantity</code>), and <code>firstItem[key]</code> uses bracket notation to read the value, because the key is stored in a variable.</p></details>
+</section>
+<section id="task-6" class="task">
+  <h2>Task 6: Cargo Truck Payment System <span class="we-lvl we-intermediate">Intermediate</span></h2>
+  <div class="stmt"><p><b>Scenario:</b> A cargo company delivers goods to cities in Pakistan using trucks hired from different owners. Each truck records its daily distances, and the company pays the owner 50 rupees per kilometre.</p><p><b>Instructions:</b></p><ol><li>Write a function that shows the total distance covered by each truck and the payment due to its owner.</li><li>Write a function that shows the trucks whose condition is &quot;Excellent&quot;.</li><li>Store the rate in a constant so it can be changed in one place.</li></ol><p class="we-goal"><b>Expected result:</b> Six totals/payments and two excellent trucks printed.</p></div>
+  <h3 class="we-h">The code</h3>
+  <div class="we-note"><p>The box under the code shows what <code>node</code> printed. Press <b>Run</b> to run the program in your browser, or edit it first.</p></div>
+<div class="codelab" data-kind="js" data-id="we04-t6">
+<div class="cl-tabs" role="tablist" aria-label="Files"><button type="button" role="tab" aria-selected="true" data-file="trucks.js">trucks.js</button></div>
+<div class="cl-pane" role="tabpanel" data-file="trucks.js" data-lang="javascript"><pre><code class="language-javascript">const RATE_PER_KM = 50; // company pays 50 rupees per kilometre
+
+const trucks = [
+  { truckId: &quot;Truck A&quot;, dailyDistances: [50, 60, 70, 80, 90], condition: &quot;Excellent&quot; },
+  { truckId: &quot;Truck B&quot;, dailyDistances: [40, 60, 55, 65, 70], condition: &quot;Good&quot; },
+  { truckId: &quot;Truck C&quot;, dailyDistances: [100, 120, 130, 110, 115], condition: &quot;Excellent&quot; },
+  { truckId: &quot;Truck D&quot;, dailyDistances: [30, 40, 50, 60, 45], condition: &quot;Bad&quot; },
+  { truckId: &quot;Truck E&quot;, dailyDistances: [20, 80, 70, 90, 45], condition: &quot;Good&quot; },
+  { truckId: &quot;Truck F&quot;, dailyDistances: [20, 30, 40, 50, 35], condition: &quot;Bad&quot; },
+];
+
+// Task 6.1: Total distance covered by each truck and payment to its owner
+function showDistanceAndPayment(list) {
+  for (const truck of list) {
+    let total = 0;
+    for (const d of truck.dailyDistances) total += d;
+    console.log(`${truck.truckId}: ${total} km, Payment: Rs. ${total * RATE_PER_KM}`);
+  }
+}
+
+// Task 6.2: Trucks whose condition is &quot;Excellent&quot;
+function showExcellentTrucks(list) {
+  for (const truck of list) {
+    if (truck.condition === &quot;Excellent&quot;) console.log(&quot;Excellent:&quot;, truck.truckId);
+  }
+}
+
+showDistanceAndPayment(trucks);
+showExcellentTrucks(trucks);
+</code></pre></div>
+<div class="cl-static-out"><div class="os-term"><p class="os-term-t">Output (node trucks.js)</p><pre>Truck A: 350 km, Payment: Rs. 17500
+Truck B: 290 km, Payment: Rs. 14500
+Truck C: 575 km, Payment: Rs. 28750
+Truck D: 225 km, Payment: Rs. 11250
+Truck E: 305 km, Payment: Rs. 15250
+Truck F: 175 km, Payment: Rs. 8750
+Excellent: Truck A
+Excellent: Truck C</pre></div></div>
+</div>
+  <details class="sol" open><summary>How it works</summary><p>The rate is stored once in the constant <code>RATE_PER_KM</code>. If the company changes the rate, only that line changes, and the upper-case name tells other programmers it is a fixed setting.</p><p>Each truck object holds an array <code>dailyDistances</code>. <code>showDistanceAndPayment()</code> uses an outer loop over the trucks and an inner loop that adds the five distances; the payment is <code>total * RATE_PER_KM</code>. For Truck A: 50 + 60 + 70 + 80 + 90 = 350 km, and 350 x 50 = Rs. 17500.</p><p><code>showExcellentTrucks()</code> checks <code>truck.condition === "Excellent"</code> and prints only Trucks A and C. Both functions receive the list as a parameter instead of reading the global array, so they work for any list of trucks.</p></details>
+  <div class="we-try"><b class="lbl">Try it yourself</b><ol><li>Rewrite both functions using map(), reduce() and filter() instead of loops.</li></ol></div>
+  <details class="sol"><summary>Show the answers</summary><ol class="answers"><li><p><b>Rewrite both functions using map(), reduce() and filter() instead of loops.</b></p><p>Use <code>reduce()</code> to add the distances, <code>map()</code> to build one result per truck, and <code>filter()</code> to keep the excellent ones:</p><p><code>const showDistanceAndPayment = (list) =&gt; list.map((t) =&gt; ({ id: t.truckId, total: t.dailyDistances.reduce((s, d) =&gt; s + d, 0) })).forEach((t) =&gt; console.log(`${t.id}: ${t.total} km, Payment: Rs. ${t.total * RATE_PER_KM}`));</code></p><p><code>const showExcellentTrucks = (list) =&gt; list.filter((t) =&gt; t.condition === "Excellent").forEach((t) =&gt; console.log("Excellent:", t.truckId));</code></p><p>The output is exactly the same as the loop version.</p></li></ol></details>
+</section>
+<section id="task-7" class="task">
+  <h2>Task 7: Student Assignment Tracker with forEach() <span class="we-lvl we-advanced">Advanced</span></h2>
+  <div class="stmt"><p><b>Scenario:</b> Simulate a student assignment tracker in which every student has a list of assignments with due dates and statuses (completed or pending).</p><p><b>Instructions:</b></p><ol><li>Define the nested student data.</li><li>Use nested forEach() calls to display each student’s assignments and print a reminder for pending ones.</li><li>Automatically mark pending assignments as completed when the due date has passed.</li><li>Count the pending assignments of each student.</li></ol><p class="we-goal"><b>Expected result:</b> Reminders, two updates and pending counts printed.</p></div>
+  <h3 class="we-h">The code</h3>
+  <div class="we-note"><p>The box under the code shows what <code>node</code> printed. Press <b>Run</b> to run the program in your browser, or edit it first.</p></div>
+<div class="codelab" data-kind="js" data-id="we04-t7">
+<div class="cl-tabs" role="tablist" aria-label="Files"><button type="button" role="tab" aria-selected="true" data-file="foreach.js">foreach.js</button></div>
+<div class="cl-pane" role="tabpanel" data-file="foreach.js" data-lang="javascript"><pre><code class="language-javascript">let students = [
+  {
+    name: &quot;Alice&quot;,
+    assignments: [
+      { title: &quot;Math Homework&quot;, dueDate: &quot;2024-10-20&quot;, status: &quot;completed&quot; },
+      { title: &quot;English Essay&quot;, dueDate: &quot;2024-10-25&quot;, status: &quot;pending&quot; },
+    ],
+  },
+  {
+    name: &quot;Bob&quot;,
+    assignments: [
+      { title: &quot;Science Project&quot;, dueDate: &quot;2024-10-21&quot;, status: &quot;pending&quot; },
+      { title: &quot;History Paper&quot;, dueDate: &quot;2024-10-30&quot;, status: &quot;completed&quot; },
+    ],
+  },
+  {
+    name: &quot;Charlie&quot;,
+    assignments: [
+      { title: &quot;Art Assignment&quot;, dueDate: &quot;2024-10-18&quot;, status: &quot;completed&quot; },
+      { title: &quot;Geography Quiz&quot;, dueDate: &quot;2024-10-22&quot;, status: &quot;pending&quot; },
+    ],
+  },
+];
+
+// Task 7.2: Display assignments and send a reminder for pending ones
+students.forEach((student) =&gt; {
+  console.log(`Student: ${student.name}`);
+  student.assignments.forEach((assignment) =&gt; {
+    console.log(`  - ${assignment.title}, Status: ${assignment.status}`);
+    if (assignment.status === &quot;pending&quot;) {
+      console.log(
+        `    Reminder: ${assignment.title} is pending. Complete it before ${assignment.dueDate}.`,
+      );
+    }
+  });
+});
+
+// Task 7.3: Mark assignments &quot;completed&quot; if their due date has passed
+let currentDate = &quot;2024-10-22&quot;; // simulating today&#x27;s date
+students.forEach((student) =&gt; {
+  student.assignments.forEach((assignment) =&gt; {
+    if (assignment.dueDate &lt; currentDate &amp;&amp; assignment.status === &quot;pending&quot;) {
+      assignment.status = &quot;completed&quot;;
+      console.log(`Updated: ${assignment.title} is now marked as completed.`);
+    }
+  });
+});
+
+// Task 7.4: Count pending assignments of each student
+students.forEach((student) =&gt; {
+  let pendingCount = 0;
+  student.assignments.forEach((a) =&gt; {
+    if (a.status === &quot;pending&quot;) pendingCount++;
+  });
+  console.log(`${student.name} has ${pendingCount} pending assignment(s).`);
+});
+</code></pre></div>
+<div class="cl-static-out"><div class="os-term"><p class="os-term-t">Output (node foreach.js)</p><pre>Student: Alice
+  - Math Homework, Status: completed
+  - English Essay, Status: pending
+    Reminder: English Essay is pending. Complete it before 2024-10-25.
+Student: Bob
+  - Science Project, Status: pending
+    Reminder: Science Project is pending. Complete it before 2024-10-21.
+  - History Paper, Status: completed
+Student: Charlie
+  - Art Assignment, Status: completed
+  - Geography Quiz, Status: pending
+    Reminder: Geography Quiz is pending. Complete it before 2024-10-22.
+Updated: Science Project is now marked as completed.
+Alice has 1 pending assignment(s).
+Bob has 0 pending assignment(s).
+Charlie has 1 pending assignment(s).</pre></div></div>
+</div>
+  <details class="sol" open><summary>How it works</summary><p>The data is nested: an array of students, and each student has an array of assignments. So the code uses nested <code>forEach()</code> calls: the outer one visits each student and the inner one visits that student's assignments.</p><p>The first block prints every assignment and adds a reminder line for pending ones. The second block pretends today is <code>2024-10-22</code>. Dates in the form <code>YYYY-MM-DD</code> can be compared as strings, because the text order is the same as the date order. Only Bob's Science Project (due 2024-10-21) is pending and overdue, so it is marked completed. Geography Quiz is due on the same day, so it is not overdue.</p><p>The last block counts pending assignments with a counter that starts at 0 for each student. Because the second block changed Bob's assignment inside the original objects, Bob now has 0 pending. <code>forEach()</code> is used throughout because the code prints and updates; it does not need a new array.</p></details>
+  <div class="we-try"><b class="lbl">Try it yourself</b><ol><li>Print a congratulation message for students who have completed all assignments.</li><li>When should you use forEach() and when map()?</li></ol></div>
+  <details class="sol"><summary>Show the answers</summary><ol class="answers"><li><p><b>Print a congratulation message for students who have completed all assignments.</b></p><p>Use <code>every()</code>, which returns <code>true</code> only if the test passes for all items:</p><p><code>students.forEach((student) =&gt; { if (student.assignments.every((a) =&gt; a.status === "completed")) console.log(`Congratulations ${student.name}, all assignments completed!`); });</code></p><p>Run after the update step, this congratulates Bob.</p></li><li><p><b>When should you use forEach() and when map()?</b></p><p>Use <code>forEach()</code> when you only want to do something with each item (print it, update it, send it) and do not need a result. Use <code>map()</code> when you want a new array built from the old one, for example a list of names or formatted strings. <code>map()</code> returns that new array; <code>forEach()</code> returns <code>undefined</code>. In React, <code>map()</code> is used to turn data into a list of elements.</p></li></ol></details>
+</section>
+<section id="task-8" class="task">
+  <h2>Task 8: Student Enrollment System with filter(), map(), find() and reduce() <span class="we-lvl we-advanced">Advanced</span></h2>
+  <div class="stmt"><p>Use an array of student objects (name, ID, grade, age) to answer questions with chained array methods.</p><p><b>Instructions:</b></p><ol><li>Filter students with grades above 80.</li><li>Chain two filter() calls: grade below 90 and age above 20.</li><li>Combine filter() and map() to list passed students as &quot;Name: Grade&quot;.</li><li>Use find() for the first student above 90 and reduce() for the class average.</li></ol><p class="we-goal"><b>Expected result:</b> Filtered lists, formatted strings, first topper and average 83.57.</p></div>
+  <h3 class="we-h">The code</h3>
+  <div class="we-note"><p>The box under the code shows what <code>node</code> printed. Press <b>Run</b> to run the program in your browser, or edit it first.</p></div>
+<div class="codelab" data-kind="js" data-id="we04-t8">
+<div class="cl-tabs" role="tablist" aria-label="Files"><button type="button" role="tab" aria-selected="true" data-file="filter.js">filter.js</button></div>
+<div class="cl-pane" role="tabpanel" data-file="filter.js" data-lang="javascript"><pre><code class="language-javascript">let students = [
+  { name: &quot;Alice&quot;, ID: 101, grade: 85, age: 20 },
+  { name: &quot;Bob&quot;, ID: 102, grade: 92, age: 22 },
+  { name: &quot;Charlie&quot;, ID: 103, grade: 88, age: 19 },
+  { name: &quot;David&quot;, ID: 104, grade: 95, age: 21 },
+  { name: &quot;Eve&quot;, ID: 105, grade: 70, age: 18 },
+  { name: &quot;Frank&quot;, ID: 106, grade: 65, age: 22 },
+  { name: &quot;Grace&quot;, ID: 107, grade: 90, age: 23 },
+];
+
+// Task 8.1: filter() - students with grades above 80
+let highGradeStudents = students.filter((s) =&gt; s.grade &gt; 80);
+console.log(&quot;Above 80:&quot;, highGradeStudents.map((s) =&gt; s.name));
+
+// Task 8.2: chaining filter() - grade below 90 AND older than 20
+let filteredStudents = students
+  .filter((s) =&gt; s.grade &lt; 90)
+  .filter((s) =&gt; s.age &gt; 20);
+console.log(&quot;Below 90 and older than 20:&quot;, filteredStudents);
+
+// Task 8.3: filter() + map() - passed students formatted as strings
+let passedStudentsInfo = students
+  .filter((s) =&gt; s.grade &gt;= 70)
+  .map((s) =&gt; `${s.name}: ${s.grade}`);
+console.log(passedStudentsInfo);
+
+// Task 8.4: find() returns the FIRST match only; reduce() combines into one value
+let topper = students.find((s) =&gt; s.grade &gt; 90);
+let average = students.reduce((sum, s) =&gt; sum + s.grade, 0) / students.length;
+console.log(&quot;First student above 90:&quot;, topper.name, &quot;| Class average:&quot;, average.toFixed(2));
+</code></pre></div>
+<div class="cl-static-out"><div class="os-term"><p class="os-term-t">Output (node filter.js)</p><pre>Above 80: [ &#x27;Alice&#x27;, &#x27;Bob&#x27;, &#x27;Charlie&#x27;, &#x27;David&#x27;, &#x27;Grace&#x27; ]
+Below 90 and older than 20: [ { name: &#x27;Frank&#x27;, ID: 106, grade: 65, age: 22 } ]
+[
+  &#x27;Alice: 85&#x27;,
+  &#x27;Bob: 92&#x27;,
+  &#x27;Charlie: 88&#x27;,
+  &#x27;David: 95&#x27;,
+  &#x27;Eve: 70&#x27;,
+  &#x27;Grace: 90&#x27;
+]
+First student above 90: Bob | Class average: 83.57</pre></div></div>
+</div>
+  <details class="sol" open><summary>How it works</summary><p><code>filter()</code> returns a new array with only the items for which the callback returns <code>true</code>. <code>students.filter((s) =&gt; s.grade &gt; 80)</code> keeps five students, and <code>map((s) =&gt; s.name)</code> turns those objects into a short list of names for printing.</p><p>Array methods can be chained because each one returns an array. The second example filters twice: grade below 90 (Alice, Charlie, Eve, Frank) and then age above 20, which leaves only Frank. Grace is not included because her grade is exactly 90, and <code>&lt; 90</code> is false. The third example filters passed students (grade 70 or more) and maps each to a string such as <code>"Alice: 85"</code>.</p><p><code>find()</code> stops at the <b>first</b> match and returns that object (not an array), so it gives Bob even though David also has more than 90. <code>reduce()</code> adds all grades into one number (585), which is divided by <code>students.length</code> (7). <code>toFixed(2)</code> rounds the result to 83.57 for display.</p></details>
+</section>
+<section id="task-9" class="task">
+  <h2>Task 9: Attendance and Task Manager with Set and Map <span class="we-lvl we-advanced">Advanced</span></h2>
+  <div class="stmt"><p><b>Part A (Set):</b> collect the unique student names from three classes and transform them. <b>Part B (Map):</b> manage tasks assigned to employees, with the employee name as the key and an array of tasks as the value. <b>Part C:</b> find the union, intersection and difference of two classes.</p><p><b>Instructions:</b></p><ol><li>Merge the three arrays with the spread operator and create a Set.</li><li>Convert the Set back to an array ([...set]) before using map().</li><li>Use set(), get(), delete() and has() on the Map; loop over it with for…of and destructuring.</li><li>Implement the three set operations.</li></ol><p class="we-goal"><b>Expected result:</b> Duplicates removed; Map updated; union/intersection/difference correct.</p></div>
+  <h3 class="we-h">The code</h3>
+  <div class="we-note"><p>The box under the code shows what <code>node</code> printed. Press <b>Run</b> to run the program in your browser, or edit it first.</p></div>
+<div class="codelab" data-kind="js" data-id="we04-t9">
+<div class="cl-tabs" role="tablist" aria-label="Files"><button type="button" role="tab" aria-selected="true" data-file="setmap.js">setmap.js</button></div>
+<div class="cl-pane" role="tabpanel" data-file="setmap.js" data-lang="javascript"><pre><code class="language-javascript">// ===== PART A: Set - student attendance =====
+let classA = [&quot;Ali&quot;, &quot;Noman&quot;, &quot;Nadeem&quot;, &quot;Ijaz&quot;];
+let classB = [&quot;Naveed&quot;, &quot;Asghar&quot;, &quot;Murtaza&quot;, &quot;Rehman&quot;];
+let classC = [&quot;Ali&quot;, &quot;Murtaza&quot;, &quot;Fatimah&quot;, &quot;Ali&quot;];
+
+// A1: merge all classes with spread, then remove duplicates with a Set
+let allStudents = [...classA, ...classB, ...classC];
+let uniqueStudents = new Set(allStudents);
+console.log(uniqueStudents);
+
+// A2: a Set has no map(), so convert it back to an array first
+let uppercaseNames = [...uniqueStudents].map((name) =&gt; name.toUpperCase());
+
+// A3 + A4: add IDs and format as &#x27;Student 1: ALI&#x27;
+let formatted = uppercaseNames.map((name, index) =&gt; `Student ${index + 1}: ${name}`);
+console.log(formatted.slice(0, 3));
+
+// A5: flag students whose names start with &quot;A&quot; or &quot;B&quot;
+let flagged = [...uniqueStudents].map((name) =&gt; ({
+  name,
+  flag: name.startsWith(&quot;A&quot;) || name.startsWith(&quot;B&quot;) ? &quot;flagged&quot; : &quot;not flagged&quot;,
+}));
+console.log(flagged.filter((s) =&gt; s.flag === &quot;flagged&quot;));
+
+// ===== PART B: Map - employee task manager =====
+let employeeTasks = new Map();
+employeeTasks.set(&quot;Alice&quot;, [
+  { description: &quot;Complete project report&quot;, status: &quot;pending&quot; },
+  { description: &quot;Attend client meeting&quot;, status: &quot;completed&quot; },
+]);
+employeeTasks.set(&quot;Bob&quot;, [
+  { description: &quot;Fix bugs in software&quot;, status: &quot;pending&quot; },
+  { description: &quot;Write unit tests&quot;, status: &quot;completed&quot; },
+]);
+employeeTasks.set(&quot;Charlie&quot;, [{ description: &quot;Design new website layout&quot;, status: &quot;pending&quot; }]);
+
+// B1: add a new task for Alice
+employeeTasks.get(&quot;Alice&quot;).push({ description: &quot;Prepare for team meeting&quot;, status: &quot;pending&quot; });
+
+// B2: mark a task as completed using find()
+let task = employeeTasks.get(&quot;Alice&quot;).find((t) =&gt; t.description === &quot;Complete project report&quot;);
+if (task) task.status = &quot;completed&quot;;
+
+// B3: remove an employee
+employeeTasks.delete(&quot;Charlie&quot;);
+console.log(&quot;Is Charlie in the task list?&quot;, employeeTasks.has(&quot;Charlie&quot;));
+
+// B4: iterate with for...of and destructuring
+for (let [employee, tasks] of employeeTasks) {
+  console.log(`${employee}&#x27;s tasks:`);
+  tasks.forEach((t) =&gt; console.log(`  - ${t.description} [${t.status}]`));
+}
+
+// B5: count completed tasks per employee
+employeeTasks.forEach((tasks, employee) =&gt; {
+  let done = tasks.filter((t) =&gt; t.status === &quot;completed&quot;).length;
+  console.log(`${employee} has completed ${done} task(s).`);
+});
+
+// ===== PART C: Set operations =====
+const mathClass = new Set([&quot;Alice&quot;, &quot;Bob&quot;, &quot;Charlie&quot;]);
+const scienceClass = new Set([&quot;Bob&quot;, &quot;Charlie&quot;, &quot;David&quot;]);
+console.log(&quot;Union:&quot;, [...new Set([...mathClass, ...scienceClass])]);
+console.log(&quot;Intersection:&quot;, [...mathClass].filter((s) =&gt; scienceClass.has(s)));
+console.log(&quot;Difference:&quot;, [...mathClass].filter((s) =&gt; !scienceClass.has(s)));
+</code></pre></div>
+<div class="cl-static-out"><div class="os-term"><p class="os-term-t">Output (node setmap.js)</p><pre>Set(9) {
+  &#x27;Ali&#x27;,
+  &#x27;Noman&#x27;,
+  &#x27;Nadeem&#x27;,
+  &#x27;Ijaz&#x27;,
+  &#x27;Naveed&#x27;,
+  &#x27;Asghar&#x27;,
+  &#x27;Murtaza&#x27;,
+  &#x27;Rehman&#x27;,
+  &#x27;Fatimah&#x27;
+}
+[ &#x27;Student 1: ALI&#x27;, &#x27;Student 2: NOMAN&#x27;, &#x27;Student 3: NADEEM&#x27; ]
+[
+  { name: &#x27;Ali&#x27;, flag: &#x27;flagged&#x27; },
+  { name: &#x27;Asghar&#x27;, flag: &#x27;flagged&#x27; }
+]
+Is Charlie in the task list? false
+Alice&#x27;s tasks:
+  - Complete project report [completed]
+  - Attend client meeting [completed]
+  - Prepare for team meeting [pending]
+Bob&#x27;s tasks:
+  - Fix bugs in software [pending]
+  - Write unit tests [completed]
+Alice has completed 2 task(s).
+Bob has completed 1 task(s).
+Union: [ &#x27;Alice&#x27;, &#x27;Bob&#x27;, &#x27;Charlie&#x27;, &#x27;David&#x27; ]
+Intersection: [ &#x27;Bob&#x27;, &#x27;Charlie&#x27; ]
+Difference: [ &#x27;Alice&#x27; ]</pre></div></div>
+</div>
+  <details class="sol" open><summary>How it works</summary><p><b>Part A.</b> The three class arrays are merged with the spread operator into one array of 12 names. <code>new Set(allStudents)</code> drops the repeated Ali and Murtaza, leaving 9 unique names. A Set has no <code>map()</code>, so <code>[...uniqueStudents]</code> turns it back into an array first. The second <code>map()</code> uses its index parameter to number the students, and the flag step returns a small object for each name; the parentheses around <code>({ ... })</code> tell JavaScript the braces are an object, not a function body.</p><p><b>Part B.</b> The Map uses the employee name as the key and an array of task objects as the value. <code>get("Alice")</code> returns Alice's array, so <code>push()</code> adds a task directly to it, and <code>find()</code> returns the task object so its <code>status</code> can be changed. <code>delete()</code> removes Charlie and <code>has()</code> confirms it. <code>for (let [employee, tasks] of employeeTasks)</code> destructures each entry into its key and value. Note that <code>Map.forEach()</code> passes the value first and the key second.</p><p><b>Part C.</b> Union puts both sets into one new Set. Intersection keeps the names of <code>mathClass</code> that <code>scienceClass.has()</code>, and difference keeps the ones it does not have.</p></details>
+</section>
+<section id="home-task" class="task">
+  <h2>Home task</h2>
+  <div class="stmt"><p>Word frequency counter: count how many times each word appears in the paragraph &quot;hello world hello everyone world&quot; using a Map, and print the words sorted by frequency.</p><p>Unique visitors: write a function logVisit(ip) that uses a Set to print “New visit” or “Repeated visit” for each IP address and finally prints the total number of unique visitors.</p></div>
+  <details class="sol"><summary>How to approach it</summary><p>For the word frequency counter, split the paragraph into words, then loop over them and use <code>map.set(word, (map.get(word) || 0) + 1)</code> to count. To sort by frequency, turn the Map into an array of pairs with <code>[...map]</code> and sort it with a compare function on the count. For unique visitors, keep one Set outside the function; inside <code>logVisit(ip)</code>, check <code>has(ip)</code> before you <code>add(ip)</code>, and use <code>size</code> for the total at the end.</p></details>
+</section>
+<section id="viva" class="task">
+  <h2>Viva questions</h2>
+  <div class="stmt"><ol><li>What is the difference between let, const and var?</li><li>List the primitive data types of JavaScript. What does typeof return for an array?</li><li>Why should === be preferred over ==? Give an example where they differ.</li><li>What is the difference between a function declaration and an arrow function?</li><li>What is the difference between slice() and splice()?</li><li>Differentiate between for…of and for…in loops.</li><li>What does map() return? How is it different from forEach()?</li><li>Explain reduce() with the help of a sum example.</li><li>What is the spread operator? Give two uses.</li><li>Why is a Set useful for removing duplicates? Why can map() not be called directly on a Set?</li><li>Give two advantages of a Map over a plain object.</li></ol></div>
+  <details class="sol"><summary>Show the answers</summary><ol class="answers"><li><p><b>What is the difference between let, const and var?</b></p><p><code>var</code> is the old keyword: it is function-scoped, can be declared twice and is hoisted with the value <code>undefined</code>. <code>let</code> and <code>const</code> (ES6) are block-scoped, so a variable made inside <code>{ }</code> does not exist outside it. A <code>let</code> variable can be reassigned; a <code>const</code> variable cannot. Note that <code>const</code> only fixes the binding: the contents of a <code>const</code> array or object can still change.</p></li><li><p><b>List the primitive data types of JavaScript. What does typeof return for an array?</b></p><p>The primitive types are <code>number</code>, <code>string</code>, <code>boolean</code>, <code>undefined</code>, <code>null</code>, <code>bigint</code> and <code>symbol</code>. Everything else (arrays, objects, functions) is a reference type. <code>typeof []</code> returns <code>"object"</code>, because an array is a special kind of object. Use <code>Array.isArray(x)</code> to test for an array.</p></li><li><p><b>Why should === be preferred over ==? Give an example where they differ.</b></p><p><code>==</code> converts the two values to the same type before comparing (type coercion), which gives surprising results. <code>===</code> compares value and type with no conversion, so the result is predictable. Example: <code>5 == "5"</code> is <code>true</code> but <code>5 === "5"</code> is <code>false</code>; also <code>0 == ""</code> is <code>true</code> while <code>0 === ""</code> is <code>false</code>.</p></li><li><p><b>What is the difference between a function declaration and an arrow function?</b></p><p>A declaration (<code>function add(a, b) { return a + b; }</code>) is hoisted, so it can be called before the line where it is written, and it has its own <code>this</code>. An arrow function (<code>const add = (a, b) =&gt; a + b;</code>) is stored in a variable, so it can only be used after that line. It is shorter, can return a value without <code>return</code> when the body is one expression, and does not have its own <code>this</code>; it uses the <code>this</code> of the code around it. Arrow functions are the usual choice for callbacks such as <code>map()</code>.</p></li><li><p><b>What is the difference between slice() and splice()?</b></p><p><code>slice(start, end)</code> returns a new array with the items from <code>start</code> up to (not including) <code>end</code> and leaves the original array unchanged. <code>splice(start, deleteCount, ...items)</code> changes the original array: it removes <code>deleteCount</code> items from <code>start</code>, can insert new items there, and returns the removed items. In Task 4, <code>cart.splice(2, 1)</code> removed "Keyboard" from the cart itself.</p></li><li><p><b>Differentiate between for…of and for…in loops.</b></p><p><code>for...of</code> loops over the <b>values</b> of an iterable such as an array, string, Set or Map: <code>for (const item of cart)</code> gives each item. <code>for...in</code> loops over the <b>keys</b> (property names) of an object: <code>for (const key in item)</code> gives <code>"name"</code>, <code>"price"</code>, <code>"quantity"</code>. Use <code>for...of</code> for arrays and <code>for...in</code> for plain objects.</p></li><li><p><b>What does map() return? How is it different from forEach()?</b></p><p><code>map()</code> returns a <b>new array</b> of the same length, where each element is the value returned by the callback. <code>forEach()</code> also calls the callback for every element but always returns <code>undefined</code>; it is used for side effects such as printing or updating. Example: <code>[1, 2, 3].map(n =&gt; n * 2)</code> gives <code>[2, 4, 6]</code>.</p></li><li><p><b>Explain reduce() with the help of a sum example.</b></p><p><code>reduce(callback, initialValue)</code> walks through the array and carries one value (the accumulator) from step to step, then returns that final value. For a sum:</p><p><code>[10, 20, 30].reduce((sum, n) =&gt; sum + n, 0)</code></p><p>It starts with <code>sum = 0</code>, then 0 + 10 = 10, 10 + 20 = 30, 30 + 30 = 60, and returns <code>60</code>. Task 8 uses the same idea to add all grades before dividing by the number of students.</p></li><li><p><b>What is the spread operator? Give two uses.</b></p><p>The spread operator <code>...</code> expands an array (or object, or any iterable) into separate values. Uses: (1) copying or merging arrays, <code>[...classA, ...classB]</code>; (2) passing array items as separate arguments, <code>Math.max(...numbers)</code>; (3) copying objects, <code>{ ...student, cgpa: 3.5 }</code>; (4) turning a Set into an array, <code>[...mySet]</code>.</p></li><li><p><b>Why is a Set useful for removing duplicates? Why can map() not be called directly on a Set?</b></p><p>A Set only stores unique values: adding a value it already has does nothing, so <code>new Set(array)</code> drops duplicates in one step. A Set is not an array and does not have array methods like <code>map()</code> or <code>filter()</code>. Convert it first with <code>[...set]</code> or <code>Array.from(set)</code>, then call <code>map()</code>.</p></li><li><p><b>Give two advantages of a Map over a plain object.</b></p><p>(1) A Map key can be any value (an object, a number, a function), while object keys are always strings or symbols. (2) A Map keeps keys in insertion order and has a <code>size</code> property. (3) It is directly iterable with <code>for...of</code> and has clear methods: <code>set()</code>, <code>get()</code>, <code>has()</code>, <code>delete()</code>. It also has no inherited keys that could clash with your data.</p></li></ol></details>
+</section>
+
+<nav class="pager" aria-label="Lab navigation"><a class="prev" href="lab-03-flexbox-grid-responsive-design.html"><small>Previous: Lab 03</small>Flexbox, CSS Grid and Responsive Web Design</a><a class="next" href="lab-05-dom-events-forms-and-async-javascript.html"><small>Next: Lab 05</small>DOM Manipulation, Event Handling, Form Validation and Asynchronous JavaScript</a></nav>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© Muhammad Amjad Raza</span>
+    <span><a href="../labs/">Information Security Labs</a> and <a href="../oop/">Object Oriented Programming Labs</a> are free to use for learning and teaching.</span>
+  </div>
+</footer>
+
+<script src="../assets/vendor/prism.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/codelab.js"></script>
+</body>
+</html>

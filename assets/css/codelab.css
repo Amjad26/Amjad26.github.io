@@ -1,0 +1,287 @@
+/* Code lab widget. Uses the site's variables (--ink, --paper, --line, --accent, --code-bg, --mono ...),
+   so it follows the light and dark themes. Everything is scoped to .codelab / .cl-. */
+
+.codelab {
+  margin: 0 0 1.75rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--code-bg);
+  color: var(--paper);
+  overflow: hidden;
+  max-width: 100%;
+}
+
+/* ---------- without JavaScript: every file stays visible, each with its name ---------- */
+.codelab:not(.cl-ready) > .cl-tabs { display: none; }
+.codelab:not(.cl-ready) > .cl-pane[hidden] { display: block !important; }
+.codelab:not(.cl-ready) > .cl-pane + .cl-pane { border-top: 1px solid var(--line); }
+.codelab:not(.cl-ready) > .cl-pane::before {
+  content: attr(data-file);
+  display: block;
+  padding: .55rem 1.1rem 0;
+  font-family: var(--mono);
+  font-size: .75rem;
+  color: var(--paper-dim);
+}
+
+/* ---------- header: file tabs and buttons ---------- */
+.codelab .cl-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem .6rem;
+  padding: .4rem .5rem;
+  background: var(--ink-2);
+  border-bottom: 1px solid var(--line);
+}
+.codelab .cl-tabs { display: flex; flex-wrap: wrap; gap: .25rem; margin-right: auto; min-width: 0; }
+.codelab .cl-tabs button {
+  font: inherit;
+  font-family: var(--mono);
+  font-size: .78rem;
+  line-height: 1.3;
+  cursor: pointer;
+  color: var(--paper-dim);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding: .3rem .65rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.codelab .cl-tabs button:hover { color: var(--paper); background: var(--ink); border-color: var(--line); }
+.codelab .cl-tabs button[aria-selected="true"] {
+  color: var(--paper);
+  background: var(--code-bg);
+  border-color: var(--line);
+  box-shadow: inset 0 -2px 0 var(--accent);
+  font-weight: 700;
+}
+.codelab .cl-tabs button:focus-visible,
+.codelab .cl-btn:focus-visible,
+.codelab .cl-fb summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.codelab .cl-mark {
+  margin-left: .4rem;
+  font-family: inherit;
+  font-size: .66rem;
+  font-weight: 400;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.codelab .cl-bar { display: flex; flex-wrap: wrap; gap: .35rem; }
+.codelab .cl-btn {
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.3;
+  cursor: pointer;
+  color: var(--paper);
+  background: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: .3rem .75rem;
+}
+.codelab .cl-btn:hover { border-color: var(--paper-dim); background: var(--ink-2); }
+.codelab .cl-btn.cl-primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+.codelab .cl-btn.cl-primary:hover { background: var(--accent-2, var(--accent)); border-color: var(--accent-2, var(--accent)); }
+:root[data-theme="dark"] .codelab .cl-btn.cl-primary { color: #06201c; }
+.codelab .cl-btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+.codelab .cl-btn.cl-small { font-size: .72rem; padding: .15rem .55rem; border-radius: 6px; }
+.codelab .cl-btn.cl-dark { background: transparent; color: #d6dbe1; border-color: #4a5059; }
+.codelab .cl-btn.cl-dark:hover { background: #3a3f47; border-color: #6b727c; }
+.codelab .cl-hint { flex: 1 0 100%; margin: 0; font-size: .74rem; color: var(--paper-dim); }
+.codelab .cl-sr {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- code ---------- */
+.codelab .cl-pane pre,
+.codelab .cl-ed pre,
+.codelab .cl-ed textarea {
+  font-family: var(--mono);
+  font-size: .86rem;
+  line-height: 1.6;
+  tab-size: 2;
+  -moz-tab-size: 2;
+  letter-spacing: normal;
+  word-spacing: normal;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+  text-transform: none;
+  text-indent: 0;
+}
+.codelab .cl-pane pre {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  overflow: auto;
+  max-height: 34rem;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  white-space: pre;
+  color: var(--paper);
+}
+.codelab .cl-pane pre code { font-family: inherit; font-size: inherit; background: none; padding: 0; white-space: inherit; }
+
+/* editor: a transparent textarea laid over a highlighted copy; the wrapper scrolls both together */
+.codelab .cl-ed { max-height: 34rem; overflow: auto; position: relative; }
+.codelab .cl-ed:focus-within { box-shadow: inset 0 0 0 2px var(--accent); }
+.codelab .cl-ed-in { position: relative; min-width: 100%; width: max-content; }
+.codelab .cl-ed pre {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  max-height: none;
+  overflow: visible;
+  white-space: pre;
+  pointer-events: none;
+  background: none;
+  border: 0;
+  color: var(--paper);
+}
+.codelab .cl-ed pre code { font-family: inherit; font-size: inherit; background: none; padding: 0; white-space: inherit; }
+.codelab .cl-ed textarea {
+  position: absolute;
+  inset: 0;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 1rem 1.1rem;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  resize: none;
+  overflow: hidden;
+  white-space: pre;
+  overflow-wrap: normal;
+  background: transparent;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  caret-color: var(--paper);
+  box-shadow: none;
+  min-height: 0;
+}
+.codelab .cl-ed textarea::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); color: transparent; -webkit-text-fill-color: transparent; }
+.codelab .cl-ed textarea::-moz-selection { background: color-mix(in srgb, var(--accent) 30%, transparent); color: transparent; }
+
+/* ---------- recorded output written by the build script ---------- */
+.codelab > .cl-static-out { padding: .6rem .7rem .1rem; border-top: 1px solid var(--line); background: var(--ink); }
+.codelab > .os-term, .codelab > .os-terms { margin: .6rem .7rem; }
+.codelab > .cl-pane + .os-term, .codelab > .cl-pane + .os-terms, .codelab > .cl-run + .os-term { margin-top: .7rem; }
+
+/* ---------- running: preview, console, pretend Firebase data ---------- */
+.codelab .cl-run { padding: .6rem .7rem .7rem; border-top: 1px solid var(--line); background: var(--ink); }
+.codelab .cl-run > * + * { margin-top: .6rem; }
+.codelab .cl-run > [hidden] + *, .codelab .cl-run > .cl-hidden-frame + * { margin-top: 0; }
+.codelab .cl-hidden-frame { height: 0; overflow: hidden; }
+.codelab .cl-hidden-frame iframe { width: 0; height: 0; border: 0; visibility: hidden; }
+.codelab .cl-preview { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
+.codelab .cl-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .25rem .35rem .25rem .7rem;
+  background: var(--ink-3);
+  color: var(--paper-dim);
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.codelab .cl-preview-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.codelab .cl-frame-wrap {
+  resize: vertical;
+  overflow: hidden;
+  min-height: 120px;
+  max-height: 2000px;
+  background: #fff;
+}
+.codelab .cl-frame-wrap iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fff;
+  color-scheme: light;
+}
+
+.codelab .cl-console { border: 1px solid #1b1f24; border-radius: 8px; overflow: hidden; }
+.codelab .cl-console-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .2rem .3rem .2rem .7rem;
+  background: #2d3138;
+  color: #d6dbe1;
+  font-size: .76rem;
+  font-weight: 700;
+}
+.codelab .cl-log {
+  margin: 0;
+  padding: .45rem 0;
+  max-height: 16rem;
+  overflow: auto;
+  background: #15181d;
+  color: #e6e9ee;
+  font-family: var(--mono);
+  font-size: .8rem;
+  line-height: 1.45;
+}
+.codelab .cl-line { padding: .05rem .8rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.codelab .cl-line + .cl-line { border-top: 1px solid #22262c; }
+.codelab .cl-line.cl-warn { color: #ffd479; background: rgba(255, 212, 121, .07); }
+.codelab .cl-line.cl-error { color: #ff8f85; background: rgba(255, 90, 80, .09); }
+.codelab .cl-line.cl-placeholder { color: #8a939e; font-style: italic; }
+
+.codelab .cl-fb { border: 1px solid var(--line); border-radius: 8px; background: var(--code-bg); }
+.codelab .cl-fb summary { cursor: pointer; padding: .35rem .7rem; font-size: .8rem; font-weight: 700; color: var(--paper); }
+.codelab .cl-fb pre {
+  margin: 0;
+  padding: .6rem .8rem;
+  max-height: 20rem;
+  overflow: auto;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: .78rem;
+  line-height: 1.45;
+  background: none;
+  white-space: pre;
+}
+
+@media (max-width: 560px) {
+  .codelab .cl-head { padding: .4rem; }
+  .codelab .cl-tabs { margin-right: 0; flex: 1 0 100%; }
+  .codelab .cl-pane pre, .codelab .cl-ed pre, .codelab .cl-ed textarea { font-size: .8rem; padding: .8rem .85rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .codelab, .codelab * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+@media print {
+  .codelab .cl-bar, .codelab .cl-run, .codelab .cl-hint { display: none !important; }
+  .codelab .cl-pane[hidden] { display: block !important; }
+}
+
+/* ---------- Web Engineering lab pages ---------- */
+.we-lvl { font-family: var(--mono); font-size: .68rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; vertical-align: middle; border: 1px solid var(--line); border-radius: 999px; padding: .15rem .55rem; margin-left: .35rem; color: var(--paper-dim); white-space: nowrap; }
+.we-lvl.we-basic { color: #2f9e44; border-color: currentColor; } .we-lvl.we-intermediate { color: #e67700; border-color: currentColor; } .we-lvl.we-advanced { color: #c2255c; border-color: currentColor; }
+.we-goal { border-left: 3px solid var(--accent); padding: .35rem 0 .35rem .8rem; margin-top: .9rem; }
+.task .we-h { font-size: 1.05rem; margin: 1.4rem 0 .5rem; }
+.we-note { font-size: .92rem; color: var(--paper-dim); margin-bottom: .6rem; } .we-note p { margin: .3rem 0; }
+.we-extra { margin: 1rem 0; } .we-extra table, .we-concept table { border-collapse: collapse; width: 100%; font-size: .92rem; } .we-extra th, .we-extra td, .we-concept th, .we-concept td { border: 1px solid var(--line); padding: .4rem .55rem; text-align: left; vertical-align: top; }
+.we-extra { overflow-x: auto; }
+.we-try { border: 1px dashed var(--line); border-radius: 10px; padding: .8rem 1rem; margin: 1rem 0 .5rem; } .we-try .lbl { display: block; font-family: var(--mono); font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin-bottom: .2rem; } .we-try ol { margin: .3rem 0 0; }
+.we-concept { margin: 0 0 1.6rem; } .we-concept h3 { margin-bottom: .4rem; } .we-concept pre { overflow-x: auto; }
+.we-hero { width: 100%; height: auto; color: var(--paper); }
+.we-hero .we-h-ed { fill: var(--ink-2); stroke: var(--line); stroke-width: 1.5; } .we-hero .we-h-pv { fill: var(--ink); stroke: var(--line); stroke-width: 1.5; }
+.we-hero g text { fill: var(--paper); white-space: pre; } .we-hero .we-k { fill: #c2255c; } .we-hero .we-f { fill: #1c7ed6; } .we-hero .we-t { fill: #2f9e44; }
+[data-theme="dark"] .we-hero .we-k { fill: #f783ac; } [data-theme="dark"] .we-hero .we-f { fill: #74c0fc; } [data-theme="dark"] .we-hero .we-t { fill: #8ce99a; }

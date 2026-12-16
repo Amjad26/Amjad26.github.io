@@ -160,4 +160,21 @@
   <url><loc>https://amjad26.github.io/cn/lab-13-frame-relay.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
   <url><loc>https://amjad26.github.io/cn/lab-14-access-control-lists.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
   <url><loc>https://amjad26.github.io/cn/lab-15-static-and-dynamic-nat.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/we/</loc><lastmod>2026-12-16</lastmod><priority>0.9</priority></url>
+  <url><loc>https://amjad26.github.io/we/lab-01-html-fundamentals-and-semantic-pages.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/we/lab-02-css-selectors-box-model-display-positioning.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/we/lab-03-flexbox-grid-responsive-design.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/we/lab-04-javascript-fundamentals.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/we/lab-05-dom-events-forms-and-async-javascript.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/we/lab-06-introduction-to-react-setup-jsx-and-components.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/we/lab-07-react-props-component-communication-and-reusable-components.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/we/lab-08-react-state-events-conditional-rendering-lists-and-forms.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/we/lab-09-react-hooks-useeffect-timers-and-fetching-data-from-apis.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/we/lab-10-multi-page-react-applications-with-react-router.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/we/lab-11-global-state-with-the-react-context-api.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/we/lab-12-firebase-project-configuration-and-user-authentication.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/we/lab-13-cloud-firestore-crud-queries-storage-and-security-rules.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/we/lab-14-introduction-to-nodejs.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/we/lab-15-http-servers-with-nodejs.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/we/lab-16-rest-apis-with-express.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
 </urlset>
