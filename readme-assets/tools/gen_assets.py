@@ -118,7 +118,7 @@ def hero():
         g = [f'<g transform="translate({x} {y})">',
              f'<rect x=".5" y=".5" width="{CW-1}" height="{CH-1}" rx="14" fill="{BG}" stroke="{LINE}"/>',
              f'<rect x=".5" y=".5" width="{CW-1}" height="{CH-1}" rx="14" fill="none" stroke="{col}" stroke-width="1.5" opacity="0">'
-             f'<animate attributeName="opacity" {slot_vals(.011, .45)} dur="{CYC}s" begin="{i*SLOT}s" repeatCount="indefinite"/></rect>',
+             f'<animate attributeName="opacity" {slot_vals(.2, .45)} dur="{CYC}s" begin="{i*SLOT}s" repeatCount="indefinite"/></rect>',
              t(16, 26, title, 11, col, 700, family=MONO, extra='letter-spacing="1"'),
              t(16, 44, sub, 12, MUTED, 400)]
         g.append([art_sensing, art_bio, art_iot, art_security][i]())
