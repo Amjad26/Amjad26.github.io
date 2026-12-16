@@ -248,15 +248,15 @@
 .ds-lv { font-size: .68rem; text-transform: uppercase; letter-spacing: .04em; padding: .1rem .45rem; border-radius: 999px; border: 1px solid var(--line); color: var(--paper-dim); }
 .ds-lv.beginner { color: var(--teal); border-color: var(--teal); } .ds-lv.intermediate { color: var(--accent); border-color: var(--accent); } .ds-lv.advanced { color: #e8590c; border-color: #e8590c; }
 .ds-mark { font-size: 1.2rem; line-height: 1; background: none; border: 0; cursor: pointer; color: var(--paper-dim); padding: .1rem; } .ds-mark.on { color: #d08c00; }
-.ds-anim { width: 100%; height: auto; display: block; }
+.ds-anim { width: 100%; max-width: 100%; height: auto; display: block; overflow: visible; margin: .35rem 0; }
 .ds-anim rect { fill: color-mix(in srgb, var(--accent) 8%, var(--ink)); stroke: var(--paper-dim); stroke-width: 1.2; }
-.ds-anim text { fill: currentColor; text-anchor: middle; font-size: 14px; }
+.ds-anim text { fill: currentColor; text-anchor: middle; font-size: 12.5px; }
 .ds-astage { animation: dsPulse calc(3s * var(--spd)) ease-in-out infinite; animation-delay: calc(var(--k) * 1s * var(--spd)); }
 @keyframes dsPulse { 0%, 100% { opacity: .55; } 12%, 30% { opacity: 1; } }
 .ds-apath { stroke: var(--paper-dim); stroke-width: 2; stroke-dasharray: 4 4; fill: none; }
 .ds-adot { fill: hsl(var(--h) 75% 52%); animation: dsMove calc(3s * var(--spd)) linear infinite; }
-.ds-adot.a1 { offset-path: path("M125 35 H170"); animation-delay: calc(.4s * var(--spd)); }
-.ds-adot.a2 { offset-path: path("M290 35 H335"); animation-delay: calc(1.4s * var(--spd)); }
+.ds-adot.a1 { offset-path: path("M86 32 H108"); animation-delay: calc(.4s * var(--spd)); }
+.ds-adot.a2 { offset-path: path("M192 32 H214"); animation-delay: calc(1.4s * var(--spd)); }
 @keyframes dsMove { 0% { offset-distance: 0%; opacity: 0; } 5% { opacity: 1; } 25% { offset-distance: 100%; opacity: 1; } 30%, 100% { offset-distance: 100%; opacity: 0; } }
 .dlstudio.ds-paused .ds-astage, .dlstudio.ds-paused .ds-adot { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .ds-panel, .ds-stage, .ds-cell, .ds-card { animation: none; } .ds-adot { animation-duration: calc(9s * var(--spd)); } }

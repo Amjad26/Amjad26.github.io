@@ -907,10 +907,15 @@
     { id: "eval", t: "Evaluation", lv: "advanced", s: ["test questions", "system", "scores"], d: "A fixed set of questions with known answers measures retrieval hit rate and answer faithfulness after every change.", u: "Before and after changing chunk size, models or prompts." }
   ];
   function conceptSvg(c, i) {
-    var x = [5, 170, 335], s = '<svg viewBox="0 0 460 70" class="ds-anim" role="img" aria-label="' + esc(c.s.join(" to ")) + '">';
-    s += '<path d="M125 35 H170 M290 35 H335" class="ds-apath"/>';
-    c.s.forEach(function (lab, k) { s += '<g class="ds-astage" style="--k:' + k + '"><rect x="' + x[k] + '" y="10" width="120" height="50" rx="10"/><text x="' + (x[k] + 60) + '" y="40">' + esc(lab) + "</text></g>"; });
-    s += '<circle r="5" class="ds-adot a1" style="--h:' + (i * 37 % 360) + '"/><circle r="5" class="ds-adot a2" style="--h:' + (i * 37 % 360) + '"/>';
+    var x = [2, 108, 214], s = '<svg viewBox="0 0 300 64" class="ds-anim" role="img" aria-label="' + esc(c.s.join(" to ")) + '">';
+    s += '<path d="M86 32 H108 M192 32 H214" class="ds-apath"/>';
+    c.s.forEach(function (lab, k) {
+      var lines = [lab];
+      if (lab.length > 9) { var sp = lab.indexOf(" "), hy = lab.indexOf("-"); if (sp > 0) lines = [lab.slice(0, sp), lab.slice(sp + 1)]; else if (hy > 0) lines = [lab.slice(0, hy + 1), lab.slice(hy + 1)]; }
+      var long = Math.max.apply(null, lines.map(function (ln) { return ln.length; })) > 10;
+      s += '<g class="ds-astage" style="--k:' + k + '"><rect x="' + x[k] + '" y="6" width="84" height="52" rx="9"/>' + lines.map(function (ln, j) { return '<text x="' + (x[k] + 42) + '" y="' + (lines.length === 1 ? 36.5 : 29 + j * 15) + '"' + (long ? ' style="font-size:11px"' : "") + ">" + esc(ln) + "</text>"; }).join("") + "</g>";
+    });
+    s += '<circle r="4" class="ds-adot a1" style="--h:' + (i * 37 % 360) + '"/><circle r="4" class="ds-adot a2" style="--h:' + (i * 37 % 360) + '"/>';
     return s + "</svg>";
   }
   function galleryStudio(el) {
