@@ -82,7 +82,7 @@
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Object-oriented database ideas</h3><ul><li><b>Class and object</b>: a class defines the structure; an object is one instance with its own values.</li><li><b>Inheritance</b>: a child class reuses the parent's fields and adds its own.</li><li><b>Polymorphism</b>: one interface, many behaviours; the same operation acts differently per type.</li><li><b>Encapsulation</b>: data and behaviour kept together.</li></ul></div>
-<div class="we-concept"><h3>Inheritance-like modelling</h3><p>Dogs, cats and birds go into one <code>animals</code> collection. Common fields (<code>name, age, type</code>) play the parent class; each type adds its own (<code>breed, isIndoor, canFly</code>). Nothing in MongoDB enforces the class tree; it is a convention in the data.</p><div class="codeblock"><pre><code class="language-none">Animal (parent: name, age, type)
+<div class="we-concept"><h3>Inheritance-like modelling</h3><p>Dogs, cats and birds go into one <code>animals</code> collection. Common fields (<code>name, age, type</code>) play the parent class; each type adds its own (<code>breed, isIndoor, canFly</code>). Nothing in MongoDB enforces the class tree; it is a convention in the data.</p><div class="codeblock" data-name="Diagram"><pre><code class="language-none">Animal (parent: name, age, type)
  ├── Dog  (breed)
  ├── Cat  (isIndoor)
  └── Bird (canFly)</code></pre></div></div>
