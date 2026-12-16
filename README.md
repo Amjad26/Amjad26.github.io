@@ -68,4 +68,25 @@ Sixteen Red Hat Enterprise Linux 6 labs, each with an animated walkthrough, the 
 15. Linux System Administration
 16. Using the javac Compiler
 
+## Computer Networks Labs
+
+`/cn/`: https://amjad26.github.io/cn/
+
+14 Cisco Packet Tracer labs (CS-09463). Each page has the lab's network in an editor that runs in the browser (assets/js/netlab.js): devices, cables, IP settings, a Cisco-style command line and animated packets. Solutions show transcripts made by that simulator:
+
+- Lab 1: IPv4 Classes and Network Troubleshooting Commands
+- Lab 2: Network Devices, Packet Tracer and Cabling
+- Lab 3: LAN Topologies, Router CLI Modes and DNS
+- Lab 4: DHCP and DNS on a Server and a Router
+- Lab 5: Intra-VLAN Communication
+- Lab 6: Inter-VLAN Routing (Router on a Stick)
+- Lab 7: Spanning Tree Protocol (STP)
+- Lab 8: Rapid Spanning Tree Protocol (RSTP)
+- Lab 10: Static Routing, RIP v1 and RIP v2
+- Lab 11: OSPF and EIGRP
+- Lab 12: IOS Backup and Disaster Recovery
+- Lab 13: Frame Relay
+- Lab 14: Access Control Lists (ACLs)
+- Lab 15: Static and Dynamic NAT (PAT)
+
 The site is plain HTML, CSS and JavaScript with no build step. Python code blocks run in the browser with [Pyodide](https://pyodide.org). Fonts (Atkinson Hyperlegible, Space Grotesk, JetBrains Mono) and Prism are included in `assets/`.

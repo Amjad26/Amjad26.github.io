@@ -145,4 +145,19 @@
   <url><loc>https://amjad26.github.io/sna/lab-14-apache.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://amjad26.github.io/sna/lab-15-system-administration.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://amjad26.github.io/sna/lab-16-java.html</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cn/</loc><lastmod>2026-12-16</lastmod><priority>0.9</priority></url>
+  <url><loc>https://amjad26.github.io/cn/lab-01-ipv4-classes-and-network-commands.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cn/lab-02-packet-tracer-devices-and-cabling.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cn/lab-03-topologies-router-cli-and-dns.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cn/lab-04-dhcp-and-dns-on-server-and-router.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cn/lab-05-intra-vlan-communication.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cn/lab-06-inter-vlan-routing-router-on-a-stick.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cn/lab-07-spanning-tree-protocol.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cn/lab-08-rapid-spanning-tree-rstp.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cn/lab-10-static-routing-rip-v1-and-rip-v2.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cn/lab-11-ospf-and-eigrp.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cn/lab-12-ios-backup-and-disaster-recovery.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cn/lab-13-frame-relay.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cn/lab-14-access-control-lists.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cn/lab-15-static-and-dynamic-nat.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
 </urlset>
