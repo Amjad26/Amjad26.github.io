@@ -47,6 +47,7 @@
   </div>
 </header>
 
+
 <main id="main">
 <div class="lab-head">
   <div class="wrap">
@@ -72,7 +73,7 @@
   <div class="lab-main oop-main">
 <section id="overview">
   <h2>What this lab covers</h2>
-  <p>A genetic algorithm searches by imitating evolution. It keeps a population of candidate solutions, lets the fitter ones produce children by mixing their "genes", and makes small random changes. Over many generations the population moves toward good solutions. Because it uses random numbers, a GA must be judged over many runs, not one.</p><p><b>Aim of the lab:</b> Implement a genetic algorithm in Python, using selection, crossover and mutation to evolve solutions to an optimisation problem.</p><p><b>You need:</b> Python 3 (random, math, itertools). Matplotlib for the plot, loaded in your browser when you press Run.</p>
+  <p>A genetic algorithm searches by imitating evolution. It keeps a population of candidate solutions, lets the fitter ones produce children by mixing their "genes", and makes small random changes. Over many generations the population moves toward good solutions. Because it uses random numbers, a GA must be judged over many runs, not one.</p><p><b>Aim of the lab:</b> Implement a genetic algorithm in Python, using selection, crossover and mutation to evolve solutions to an optimisation problem.</p><p><b>You need:</b> Python 3 (random, math, itertools). Matplotlib for the plot, loaded in your browser when you press Run.</p><h3>Watch one generation after another</h3><p>Roulette-wheel selection, single-point crossover and bit-flip mutation, on 5-bit chromosomes with fitness x². Change the seed to get a different run.</p><p>Press <b>▶ Play</b> to watch it run, or use <b>Next</b> and <b>Back</b> to go one step at a time. Change any input and the animation is worked out again from your numbers.</p><div class="dllab" data-kind="ga"><p class="sol-note">This step-by-step demo needs JavaScript.</p></div>
   <div class="chips" style="margin-top:1rem"><span>Population</span><span>Fitness</span><span>Crossover</span><span>Mutation</span><span>Elitism</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Python that uses only the standard library, NumPy or Pandas was run on this site and its real output is shown. Code that needs scikit-learn, Matplotlib, SciPy, NetworkX, OpenCV or NLTK has a Run button and runs in your browser. Code that needs TensorFlow, PyTorch, Transformers, Ollama or a GPU is given in full with a clearly labelled description of what you should see, never a made-up run.</p>
 </section>
@@ -84,6 +85,9 @@
 <section id="task-1" class="task">
   <h2>Task 1: A genetic algorithm that maximises x squared</h2>
   <div class="stmt"><p>Write a genetic algorithm that maximises f(x) = x<sup>2</sup> for whole numbers x from 0 to 31, using 5-bit binary chromosomes, roulette wheel selection, single-point crossover and bit-flip mutation. Use a population of 6 for 20 generations and print the best fitness in each generation.</p></div>
+
+
+
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="ga_x_squared.py" data-run="python"><pre><code class="language-python">import random
 
 def fitness(x):                       # maximise f(x) = x^2 for x in [0, 31]
@@ -227,6 +231,7 @@ plt.show()</code></pre></div><p class="sol-note">Press Run to see the output. Th
 <section id="task-3" class="task">
   <h2>Task 3: Keep the best: elitism</h2>
   <div class="stmt"><p>Form each new generation by first copying the fittest individual unchanged (elitism), then filling the rest with children. Run the GA 200 times with and without elitism and compare how often the final generation contains the best answer x = 31.</p></div>
+
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="ga_elitism.py" data-run="python"><pre><code class="language-python">import random
 
 def fitness(x):                       # maximise f(x) = x^2 for x in [0, 31]
@@ -535,7 +540,9 @@ Optimum by trying all 256 choices: [&#x27;stove&#x27;, &#x27;food&#x27;, &#x27;c
   </div>
 </footer>
 
+
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
+<script src="../assets/js/dllab.js"></script>
 </body>
 </html>

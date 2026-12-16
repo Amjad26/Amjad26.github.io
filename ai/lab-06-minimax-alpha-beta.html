@@ -47,6 +47,7 @@
   </div>
 </header>
 
+
 <main id="main">
 <div class="lab-head">
   <div class="wrap">
@@ -72,7 +73,7 @@
   <div class="lab-main oop-main">
 <section id="overview">
   <h2>What this lab covers</h2>
-  <p>In a game the other player is trying to beat you, so you cannot simply search for a path to a goal. Minimax assumes both players play their best: MAX picks the move with the highest value, MIN the lowest. Alpha-beta pruning gives exactly the same answer while skipping branches that cannot change it.</p><p><b>Aim of the lab:</b> Implement minimax and alpha-beta pruning in Python for two-player adversarial games such as Tic-Tac-Toe, and compare their efficiency.</p><p><b>You need:</b> Python 3 (math, time, random). Everything in this lab runs here and in your browser.</p>
+  <p>In a game the other player is trying to beat you, so you cannot simply search for a path to a goal. Minimax assumes both players play their best: MAX picks the move with the highest value, MIN the lowest. Alpha-beta pruning gives exactly the same answer while skipping branches that cannot change it.</p><p><b>Aim of the lab:</b> Implement minimax and alpha-beta pruning in Python for two-player adversarial games such as Tic-Tac-Toe, and compare their efficiency.</p><p><b>You need:</b> Python 3 (math, time, random). Everything in this lab runs here and in your browser.</p><h3>Watch minimax and alpha-beta</h3><p>The tree uses the same eight leaf values as the code. α and β update as values come back up, and struck-out branches are the ones pruning skips.</p><p>Press <b>▶ Play</b> to watch it run, or use <b>Next</b> and <b>Back</b> to go one step at a time. Change any input and the animation is worked out again from your numbers.</p><div class="dllab" data-kind="minimax"><p class="sol-note">This step-by-step demo needs JavaScript.</p></div>
   <div class="chips" style="margin-top:1rem"><span>MAX and MIN</span><span>Alpha</span><span>Beta</span><span>Cut-off</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Python that uses only the standard library, NumPy or Pandas was run on this site and its real output is shown. Code that needs scikit-learn, Matplotlib, SciPy, NetworkX, OpenCV or NLTK has a Run button and runs in your browser. Code that needs TensorFlow, PyTorch, Transformers, Ollama or a GPU is given in full with a clearly labelled description of what you should see, never a made-up run.</p>
 </section>
@@ -84,6 +85,8 @@
 <section id="task-1" class="task">
   <h2>Task 1: Alpha-beta pruning on a small game tree</h2>
   <div class="stmt"><p>Implement alpha-beta pruning for a binary game tree of depth 3 with leaf values 3, 5, 6, 9, 1, 2, 0, -1 (MAX at the root). Print where pruning happens and the optimal value for the maximizer.</p></div>
+
+
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="alphabeta.py" data-run="python" data-trace="ai06_alphabeta"><pre><code class="language-python">import math
 
 def alphabeta(depth, node_index, maximizing_player, values, alpha, beta, max_depth):
@@ -579,11 +582,13 @@ Empty board with move ordering: value 0, nodes 7932</pre></details>
   </div>
 </footer>
 
+
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/steps.js"></script>
 <script src="../assets/js/fx.js"></script>
 <script src="../assets/js/walk/trace.js"></script>
 <script src="../assets/js/walk/oopsol.js"></script>
+<script src="../assets/js/dllab.js"></script>
 </body>
 </html>

@@ -47,6 +47,7 @@
   </div>
 </header>
 
+
 <main id="main">
 <div class="lab-head">
   <div class="wrap">
@@ -72,9 +73,11 @@
   <div class="lab-main oop-main">
 <section id="overview">
   <h2>What this lab covers</h2>
-  <p>In the last two labs every training example came with the right answer. Here there are no answers: we only have customers' income and spending scores, and we want the computer to find natural groups. That is <b>unsupervised learning</b>. Hierarchical clustering builds the groups step by step and shows the whole process as a tree, the dendrogram.</p><p><b>Aim of the lab:</b> Implement hierarchical clustering, an unsupervised learning algorithm, to segment a customer dataset based on spending habits.</p><p><b>You need:</b> Python 3 with NumPy and pandas (run here). SciPy, scikit-learn and Matplotlib versions run in your browser. A practice copy of Mall_Customers.csv is loaded for you.</p>
+  <p>In the last two labs every training example came with the right answer. Here there are no answers: we only have customers' income and spending scores, and we want the computer to find natural groups. That is <b>unsupervised learning</b>. Hierarchical clustering builds the groups step by step and shows the whole process as a tree, the dendrogram.</p><p><b>Aim of the lab:</b> Implement hierarchical clustering, an unsupervised learning algorithm, to segment a customer dataset based on spending habits.</p><p><b>You need:</b> Python 3 with NumPy and pandas (run here). SciPy, scikit-learn and Matplotlib versions run in your browser. A practice copy of Mall_Customers.csv is loaded for you.</p><h3>Watch the clusters merge</h3><p>Each step joins the two closest clusters and adds a branch to the dendrogram. Switch between single, complete and average linkage.</p><p>Press <b>▶ Play</b> to watch it run, or use <b>Next</b> and <b>Back</b> to go one step at a time. Change any input and the animation is worked out again from your numbers.</p><div class="dllab" data-kind="hclust"><p class="sol-note">This step-by-step demo needs JavaScript.</p></div>
   <div class="chips" style="margin-top:1rem"><span>Unsupervised</span><span>Dendrogram</span><span>Ward linkage</span><span>Customer segments</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Python that uses only the standard library, NumPy or Pandas was run on this site and its real output is shown. Code that needs scikit-learn, Matplotlib, SciPy, NetworkX, OpenCV or NLTK has a Run button and runs in your browser. Code that needs TensorFlow, PyTorch, Transformers, Ollama or a GPU is given in full with a clearly labelled description of what you should see, never a made-up run.</p>
+
+
 </section>
 <section id="ideas">
   <h2>The ideas</h2>
@@ -84,6 +87,7 @@
 <section id="task-1" class="task">
   <h2>Task 1: Load the customer data</h2>
   <div class="stmt"><p>Step 1: load <code>Mall_Customers.csv</code> with pandas and select the Annual Income (column index 3) and Spending Score (index 4) columns as the features X.</p></div>
+
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="load_customers.py" data-run="python" data-files="Mall_Customers.csv=../assets/data/ai/Mall_Customers.csv"><pre><code class="language-python">import numpy as np
 import pandas as pd
 
@@ -140,6 +144,9 @@ print(&quot;Gaps between them:  &quot;, np.round(gaps, 1))</code></pre></div><p 
 <section id="task-3" class="task">
   <h2>Task 3: Train agglomerative clustering and plot the segments</h2>
   <div class="stmt"><p>Steps 3 and 4: train <code>AgglomerativeClustering</code> with 5 clusters, Euclidean distance and Ward linkage, then plot each cluster in its own colour and describe the segments.</p></div>
+
+
+
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="agglomerative.py" data-run="python" data-files="Mall_Customers.csv=../assets/data/ai/Mall_Customers.csv"><pre><code class="language-python">import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -426,7 +433,9 @@ customers placed together by both methods: 198 of 200</pre></details>
   </div>
 </footer>
 
+
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
+<script src="../assets/js/dllab.js"></script>
 </body>
 </html>

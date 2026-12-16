@@ -47,6 +47,7 @@
   </div>
 </header>
 
+
 <main id="main">
 <div class="lab-head">
   <div class="wrap">
@@ -74,9 +75,10 @@
   <div class="lab-main oop-main">
 <section id="overview">
   <h2>What this lab covers</h2>
-  <p>Classification means predicting a category. A decision tree learns a set of if/else questions about the features. KNN does not learn rules at all: it remembers the training data and labels a new point like its nearest neighbours. Both are easy to understand, which makes them good first classifiers to build yourself.</p><p><b>Aim of the lab:</b> Implement decision tree and k-nearest neighbour classifiers in Python: preprocess the data, train, predict, evaluate with a confusion matrix and visualise the results.</p><p><b>You need:</b> Python 3 with NumPy and pandas (run here). scikit-learn and Matplotlib versions run in your browser. A practice copy of Social_Network_Ads.csv is loaded for you.</p>
+  <p>Classification means predicting a category. A decision tree learns a set of if/else questions about the features. KNN does not learn rules at all: it remembers the training data and labels a new point like its nearest neighbours. Both are easy to understand, which makes them good first classifiers to build yourself.</p><p><b>Aim of the lab:</b> Implement decision tree and k-nearest neighbour classifiers in Python: preprocess the data, train, predict, evaluate with a confusion matrix and visualise the results.</p><p><b>You need:</b> Python 3 with NumPy and pandas (run here). scikit-learn and Matplotlib versions run in your browser. A practice copy of Social_Network_Ads.csv is loaded for you.</p><h3>Watch KNN classify the new student</h3><p>The hours and attendance data from the task. Each distance is worked out in turn, then the K nearest vote.</p><p>Press <b>▶ Play</b> to watch it run, or use <b>Next</b> and <b>Back</b> to go one step at a time. Change any input and the animation is worked out again from your numbers.</p><div class="dllab" data-kind="knn"><p class="sol-note">This step-by-step demo needs JavaScript.</p></div>
   <div class="chips" style="margin-top:1rem"><span>Entropy</span><span>Information gain</span><span>Feature scaling</span><span>K neighbours</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Python that uses only the standard library, NumPy or Pandas was run on this site and its real output is shown. Code that needs scikit-learn, Matplotlib, SciPy, NetworkX, OpenCV or NLTK has a Run button and runs in your browser. Code that needs TensorFlow, PyTorch, Transformers, Ollama or a GPU is given in full with a clearly labelled description of what you should see, never a made-up run.</p>
+
 </section>
 <section id="ideas">
   <h2>The ideas</h2>
@@ -87,6 +89,8 @@
 <section id="task-1" class="task">
   <h2>Task 1: Train a decision tree on the social network ads data</h2>
   <div class="stmt"><p>Steps 1 to 6: load <code>Social_Network_Ads.csv</code> (Age, EstimatedSalary, Purchased), split it 75/25 with <code>random_state=0</code>, scale the features, train a <code>DecisionTreeClassifier</code> with the entropy criterion, predict a 30-year-old earning 87,000, and evaluate the test set with a confusion matrix and accuracy.</p></div>
+
+
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="decision_tree.py" data-run="python" data-files="Social_Network_Ads.csv=../assets/data/ai/Social_Network_Ads.csv"><pre><code class="language-python">import numpy as np
 import pandas as pd
 from sklearn.model_selection import train_test_split
@@ -133,6 +137,8 @@ print(&quot;Training accuracy:&quot;, accuracy_score(y_train, classifier.predict
 <section id="task-2" class="task">
   <h2>Task 2: Visualise the decision regions</h2>
   <div class="stmt"><p>Step 7: plot the decision regions of the tree for the training set and the test set, with red for "not purchased" and green for "purchased", and the real data points on top.</p></div>
+
+
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="decision_tree_plot.py" data-run="python" data-files="Social_Network_Ads.csv=../assets/data/ai/Social_Network_Ads.csv"><pre><code class="language-python">import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -301,6 +307,7 @@ K = 3 nearest: [&#x27;Pass&#x27;, &#x27;Pass&#x27;, &#x27;Pass&#x27;] -&gt; pred
 <section id="task-6" class="task">
   <h2>Task 6: KNN with scikit-learn</h2>
   <div class="stmt"><p>Follow steps 2 to 18 of the KNN procedure: create the 15-student dataset, split 80/20, scale, train <code>KNeighborsClassifier(n_neighbors=3)</code>, evaluate it, predict the new student (6.5 hours, 82%), test K from 1 to 9 and plot K against accuracy and the dataset.</p></div>
+
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="knn_sklearn.py" data-run="python"><pre><code class="language-python">import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -552,7 +559,9 @@ for d in [1, 2, 3, 4, 6, 8, 12]:
   </div>
 </footer>
 
+
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
+<script src="../assets/js/dllab.js"></script>
 </body>
 </html>

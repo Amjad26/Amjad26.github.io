@@ -47,6 +47,7 @@
   </div>
 </header>
 
+
 <main id="main">
 <div class="lab-head">
   <div class="wrap">
@@ -73,9 +74,11 @@
   <div class="lab-main oop-main">
 <section id="overview">
   <h2>What this lab covers</h2>
-  <p>This lab gets your computer ready for the rest of the course and revises the Python basics that every later lab uses. You install Anaconda, make an environment for the AI labs, open Jupyter, and then write short programs with variables, if statements, loops and strings.</p><p><b>Aim of the lab:</b> Set up a working Python environment for AI with Anaconda and Jupyter, and use Python data types, operators, conditionals, loops and string methods to solve small problems.</p><p><b>You need:</b> Anaconda 3 (Python 3.11 or newer), Jupyter Notebook, or any Python IDE. Every program on this page can also be run in your browser with the Run button.</p>
+  <p>This lab gets your computer ready for the rest of the course and revises the Python basics that every later lab uses. You install Anaconda, make an environment for the AI labs, open Jupyter, and then write short programs with variables, if statements, loops and strings.</p><p><b>Aim of the lab:</b> Set up a working Python environment for AI with Anaconda and Jupyter, and use Python data types, operators, conditionals, loops and string methods to solve small problems.</p><p><b>You need:</b> Anaconda 3 (Python 3.11 or newer), Jupyter Notebook, or any Python IDE. Every program on this page can also be run in your browser with the Run button.</p><h3>Watch a loop run</h3><p>This is the AI/Lab loop from the tasks. The highlighted line is the one Python runs, and the output grows as each number is checked.</p><p>Press <b>▶ Play</b> to watch it run, or use <b>Next</b> and <b>Back</b> to go one step at a time. Change any input and the animation is worked out again from your numbers.</p><div class="dllab" data-kind="pyloop"><p class="sol-note">This step-by-step demo needs JavaScript.</p></div>
   <div class="chips" style="margin-top:1rem"><span>Conda environment</span><span>Data types</span><span>Conditionals</span><span>Loops and strings</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Python that uses only the standard library, NumPy or Pandas was run on this site and its real output is shown. Code that needs scikit-learn, Matplotlib, SciPy, NetworkX, OpenCV or NLTK has a Run button and runs in your browser. Code that needs TensorFlow, PyTorch, Transformers, Ollama or a GPU is given in full with a clearly labelled description of what you should see, never a made-up run.</p>
+
+
 </section>
 <section id="ideas">
   <h2>The ideas</h2>
@@ -107,6 +110,8 @@ Even numbers 1 to 10: [2, 4, 6, 8, 10]</pre></div>
 <section id="task-1" class="task">
   <h2>Task 1: Set up Anaconda, a Conda environment and Jupyter</h2>
   <div class="stmt"><p>Install Anaconda 3, create a virtual environment for the AI labs, install the main libraries (NumPy, Pandas, Matplotlib, scikit-learn) and check that everything works. Then open Jupyter Notebook, create a new Python 3 notebook and print <code>Hello, World!</code>.</p></div>
+
+
   <details class="sol"><summary>Show the solution</summary><p>Download the Windows installer from anaconda.com, run it, accept the licence, choose <b>Just Me</b>, keep the default folder and leave <b>Add Anaconda to PATH</b> unticked (the installer recommends this). When it finishes, open <b>Anaconda Prompt</b> from the Start menu and type the commands below.</p><div class="os-term"><p class="os-term-t">Anaconda Prompt</p><pre><span class="tp">(base) &gt;</span> <span class="tc">conda --version</span>
 <span class="tp">(base) &gt;</span> <span class="tc">python --version</span>
 <span class="tp">(base) &gt;</span> <span class="tc">conda create -n ailab python=3.11</span>
@@ -138,6 +143,7 @@ elif x == 1:
     print(&#x27;Single&#x27;)
 else:
     print(&#x27;More&#x27;)</code></pre></div></div>
+
   <details class="sol"><summary>Show the solution</summary><p>As printed, the program stops with an error, because <code>input()</code> always returns a string and Python 3 will not compare a string with the number 0:</p><p class="sol-note">Output (input 5):</p><pre class="sol-out">Please enter an integer: 5
 Traceback (most recent call last):
   File &quot;main.py&quot;, line 2, in &lt;module&gt;
@@ -188,6 +194,7 @@ Type of cgpa: &lt;class &#x27;float&#x27;&gt;</pre><div class="gen-explain"><p c
 <section id="task-4" class="task">
   <h2>Task 4: Classify a student's grade with if statements</h2>
   <div class="stmt"><p>Write a series of if statements that classify a grade: above 90 is <i>Excellent</i>, between 80 and 90 is <i>Good</i>, between 70 and 80 is <i>Average</i> and below 70 is <i>Needs Improvement</i>.</p></div>
+
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="grades.py" data-run="python"><pre><code class="language-python">def classify(grade):
     if grade &gt; 90:
         return &quot;Excellent&quot;
@@ -265,6 +272,8 @@ AI 82 83 AI Lab 86 AI 88 89 AILab
 <section id="task-7" class="task">
   <h2>Task 7: Working with strings</h2>
   <div class="stmt"><p>Reverse a string, convert it to uppercase and print it one character at a time. Use indexing, <code>len()</code>, <code>ord()</code> and <code>chr()</code>, and the number conversions <code>bin()</code>, <code>oct()</code> and <code>hex()</code> from the theory. Finally write a palindrome check (viva question 30).</p></div>
+
+
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="strings.py" data-run="python"><pre><code class="language-python">text = &quot;Python&quot;
 print(&quot;Reversed:&quot;, text[::-1])
 print(&quot;Uppercase:&quot;, text.upper())
@@ -353,7 +362,9 @@ Grade: Average</pre></details>
   </div>
 </footer>
 
+
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
+<script src="../assets/js/dllab.js"></script>
 </body>
 </html>

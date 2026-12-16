@@ -47,6 +47,7 @@
   </div>
 </header>
 
+
 <main id="main">
 <div class="lab-head">
   <div class="wrap">
@@ -79,9 +80,11 @@
   <div class="lab-main oop-main">
 <section id="overview">
   <h2>What this lab covers</h2>
-  <p>Almost every AI program loads data into a table, turns it into arrays of numbers, does maths on those arrays and plots the result. This lab teaches those four steps. It starts with Python's own data structures and functions, then NumPy, Pandas and Matplotlib.</p><p><b>Aim of the lab:</b> Use Python lists, tuples, dictionaries and functions, and use NumPy, Pandas and Matplotlib to compute with arrays, clean and analyse data and draw charts.</p><p><b>You need:</b> Python 3 with NumPy, Pandas and Matplotlib (Anaconda has them all). Every block here has a Run button.</p>
+  <p>Almost every AI program loads data into a table, turns it into arrays of numbers, does maths on those arrays and plots the result. This lab teaches those four steps. It starts with Python's own data structures and functions, then NumPy, Pandas and Matplotlib.</p><p><b>Aim of the lab:</b> Use Python lists, tuples, dictionaries and functions, and use NumPy, Pandas and Matplotlib to compute with arrays, clean and analyse data and draw charts.</p><p><b>You need:</b> Python 3 with NumPy, Pandas and Matplotlib (Anaconda has them all). Every block here has a Run button.</p><h3>Watch broadcasting work</h3><p>See NumPy add a row vector to every row of a matrix, cell by cell, then sum along each axis, take the mean, flatten and reshape.</p><p>Press <b>▶ Play</b> to watch it run, or use <b>Next</b> and <b>Back</b> to go one step at a time. Change any input and the animation is worked out again from your numbers.</p><div class="dllab" data-kind="numpy"><p class="sol-note">This step-by-step demo needs JavaScript.</p></div>
   <div class="chips" style="margin-top:1rem"><span>Lists and dictionaries</span><span>NumPy arrays</span><span>Pandas DataFrame</span><span>Matplotlib plots</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Python that uses only the standard library, NumPy or Pandas was run on this site and its real output is shown. Code that needs scikit-learn, Matplotlib, SciPy, NetworkX, OpenCV or NLTK has a Run button and runs in your browser. Code that needs TensorFlow, PyTorch, Transformers, Ollama or a GPU is given in full with a clearly labelled description of what you should see, never a made-up run.</p>
+
+
 </section>
 <section id="ideas">
   <h2>The ideas</h2>
@@ -97,6 +100,7 @@ print(table.sum(axis=0), table.sum(axis=1))</code></pre></div><p class="sol-note
 <section id="task-1" class="task">
   <h2>Task 1: Lists, tuples, dictionaries and functions</h2>
   <div class="stmt"><p>Write programs that access, add and remove list items, use a tuple and a dictionary, and define functions: one that adds two numbers, one that returns two values (<code>add_sub</code>) and <code>multiplybytwo</code>. Execute each program, change the values and note how the output changes.</p></div>
+
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="structures.py" data-run="python"><pre><code class="language-python">names = [&quot;John&quot;, &quot;Alice&quot;, &quot;Sarah&quot;, &quot;George&quot;]
 print(names[2])            # Sarah
 names.append(&quot;Simon&quot;)
@@ -152,6 +156,7 @@ print(hourlyw age)
 print(&quot;Hours worked: &quot;)
 print(hours_worked)
 hours_worked = input(&quot;How many hours did you work this week? &quot;)</code></pre></div></div>
+
   <details class="sol"><summary>Show the solution</summary><p><b>Exercise 1</b> (run with the inputs Sara and 20):</p><div class="codeblock" data-name="ex1.py" data-run="python"><pre><code class="language-python">name = input(&quot;Please enter your name: &quot;)
 age = input(&quot;Please enter your age: &quot;)
 print(name)
@@ -177,6 +182,8 @@ Weekly pay: 17100.0</pre><div class="gen-explain"><p class="sol-label"><b>How it
 <section id="task-3" class="task">
   <h2>Task 3: NumPy arrays: attributes, creation, reshape and flatten</h2>
   <div class="stmt"><p>Create a NumPy array and print its type, number of dimensions, shape, size and element type. Then create arrays from a list and a tuple, with zeros, with a constant complex value, with random values, with <code>arange</code> and <code>linspace</code>; reshape a 3x4 array to 2x2x3 and flatten a 2x3 array.</p></div>
+
+
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="numpy_create.py" data-run="python"><pre><code class="language-python">import numpy as np
 
 arr = np.array([[1, 2, 3], [4, 2, 5]])
@@ -264,6 +271,8 @@ Flattened array:
 <section id="task-4" class="task">
   <h2>Task 4: NumPy indexing, operations, ufuncs and sorting</h2>
   <div class="stmt"><p>Demonstrate slicing, integer array indexing and boolean indexing; operations on one array (+1, -3, x10, squaring, <code>*=</code>, transpose); unary operations (max, min, sum, cumsum with an axis); binary operations (sum, elementwise and matrix product); universal functions (sin, exp, sqrt); and sorting, including a structured array sorted by name and by year then CGPA.</p></div>
+
+
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="numpy_ops.py" data-run="python"><pre><code class="language-python">import numpy as np
 
 arr = np.array([[-1, 2, 0, 4],
@@ -365,6 +374,7 @@ Sorted by year then cgpa:
 <section id="task-5" class="task">
   <h2>Task 5: Matplotlib: histogram and scatter plot</h2>
   <div class="stmt"><p>Make an array <code>x</code> of random numbers from a standard normal distribution and plot its histogram. Then make two arrays <code>a</code> and <code>b</code> of 100 random numbers and draw a scatter plot. How can you stop the histogram from showing and let the program show only the scatter plot?</p></div>
+
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="plots.py" data-run="python"><pre><code class="language-python">import numpy as np
 import matplotlib.pyplot as plt
 
@@ -421,6 +431,7 @@ plt.show()</code></pre></div><p class="sol-note">Press Run to see the output. Th
 <section id="task-8" class="task">
   <h2>Task 8: Pandas: change a Series to numeric and delete data</h2>
   <div class="stmt"><p>Change the data type of a given Series to numeric. Sample Series: <code>100, 200, python, 300.12, 400</code>. Then delete data from a DataFrame: a column, a row by label and the rows that match a condition.</p></div>
+
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="pandas_series.py" data-run="python"><pre><code class="language-python">import pandas as pd
 
 s = pd.Series([&quot;100&quot;, &quot;200&quot;, &quot;python&quot;, &quot;300.12&quot;, &quot;400&quot;])
@@ -480,6 +491,7 @@ Delete rows where marks &lt; 50:
 <section id="task-9" class="task">
   <h2>Task 9: Pandas: load, inspect, clean and summarise car data</h2>
   <div class="stmt"><p>Load <code>car_data.csv</code>, inspect it with <code>.info()</code> and <code>.describe()</code>, find missing values with <code>.isnull().sum()</code>, fill them with the mean, median or mode using <code>.fillna()</code>, use <code>.groupby()</code>, <code>.sort_values()</code> and <code>.value_counts()</code>, and plot the price distribution with Pandas' <code>.plot()</code>.</p></div>
+
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="cars.py" data-run="python"><pre><code class="language-python">import numpy as np
 import pandas as pd
 
@@ -571,6 +583,7 @@ plt.show()</code></pre></div><p class="sol-note">Press Run to see the output. Th
 <section id="task-10" class="task">
   <h2>Task 10: Pandas and Matplotlib: stage-discharge curve and time series</h2>
   <div class="stmt"><p>Read <code>wabash.csv</code> with the columns <code>datetime</code>, <code>discharge</code> and <code>stage</code>, convert the date strings with <code>pd.to_datetime</code>, plot discharge against stage with axis labels and a title, then write your own code for a discharge time series with axis labels and a title.</p></div>
+
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="wabash.py" data-run="python"><pre><code class="language-python">import pandas as pd
 import matplotlib.pyplot as plt
 
@@ -649,6 +662,7 @@ print(&quot;   Right eigenvectors (columns):\n&quot;, vecs.round(4))</code></pre
 <section id="task-12" class="task">
   <h2>Task 12: NumPy linear algebra, part 2 (exercises 8 to 19)</h2>
   <div class="stmt"><p>Condition number of a matrix; Kronecker product; matrix or vector norm; determinant; inverse; QR decomposition; condition number (again); sum of the diagonal; lower-triangular L of the Cholesky decomposition; QR factorization (again); Singular Value Decomposition; Frobenius norm and condition number.</p></div>
+
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="linalg2.py" data-run="python"><pre><code class="language-python">import numpy as np
 np.set_printoptions(precision=4, suppress=True)
 
@@ -774,7 +788,9 @@ plt.show()</code></pre></div><p class="sol-note">Press Run to see the output. Th
   </div>
 </footer>
 
+
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
+<script src="../assets/js/dllab.js"></script>
 </body>
 </html>

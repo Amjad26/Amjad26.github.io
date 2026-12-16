@@ -47,6 +47,7 @@
   </div>
 </header>
 
+
 <main id="main">
 <div class="lab-head">
   <div class="wrap">
@@ -74,9 +75,10 @@
   <div class="lab-main oop-main">
 <section id="overview">
   <h2>What this lab covers</h2>
-  <p>A local language model runs on your own computer through Ollama, so no cloud service or API key is needed and your text stays on your machine. This lab shows that the model call is only one line of an AI application: the rest is input handling, prompts, error handling, an interface and checking the output. On this site the Ollama code is shown with a description of what you should see; the application logic around it runs here with a clearly marked stand-in function in place of the model.</p><p><b>Aim of the lab:</b> Create a chatbot, code generator, email writer, text summarizer and a combined local desktop AI assistant using Python and Ollama.</p><p><b>You need:</b> Python 3.10 or higher, Ollama with phi4-mini (ollama pull phi4-mini), the ollama Python package and Tkinter, on a computer with at least 8 GB RAM. The stand-in and testing programs run on this site.</p>
+  <p>A local language model runs on your own computer through Ollama, so no cloud service or API key is needed and your text stays on your machine. This lab shows that the model call is only one line of an AI application: the rest is input handling, prompts, error handling, an interface and checking the output. On this site the Ollama code is shown with a description of what you should see; the application logic around it runs here with a clearly marked stand-in function in place of the model.</p><p><b>Aim of the lab:</b> Create a chatbot, code generator, email writer, text summarizer and a combined local desktop AI assistant using Python and Ollama.</p><p><b>You need:</b> Python 3.10 or higher, Ollama with phi4-mini (ollama pull phi4-mini), the ollama Python package and Tkinter, on a computer with at least 8 GB RAM. The stand-in and testing programs run on this site.</p><h3>Watch the next word being picked</h3><p>Scores become probabilities with softmax, temperature and top-k reshape them, and seeded random draws pick words. Compare temperature 0.3, 1 and 2.</p><p>Press <b>▶ Play</b> to watch it run, or use <b>Next</b> and <b>Back</b> to go one step at a time. Change any input and the animation is worked out again from your numbers.</p><div class="dllab" data-kind="sampling"><p class="sol-note">This step-by-step demo needs JavaScript.</p></div>
   <div class="chips" style="margin-top:1rem"><span>Ollama</span><span>System prompt</span><span>Chat history</span><span>Tkinter</span><span>Testing AI output</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Python that uses only the standard library, NumPy or Pandas was run on this site and its real output is shown. Code that needs scikit-learn, Matplotlib, SciPy, NetworkX, OpenCV or NLTK has a Run button and runs in your browser. Code that needs TensorFlow, PyTorch, Transformers, Ollama or a GPU is given in full with a clearly labelled description of what you should see, never a made-up run.</p>
+
 </section>
 <section id="ideas">
   <h2>The ideas</h2>
@@ -190,6 +192,7 @@ for name, (system, user) in apps.items():
 <section id="task-3" class="task">
   <h2>Task 3: Application 1: an AI chatbot that remembers the conversation</h2>
   <div class="stmt"><p>Build the console chatbot that keeps the whole conversation in a <code>messages</code> list. Test it with the three tests: a question, a follow-up that depends on the first answer, and a new topic. Then see how the history grows and limit it.</p></div>
+
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="chatbot.py"><pre><code class="language-python">import ollama
 
 MODEL = &quot;phi4-mini&quot;
@@ -460,6 +463,7 @@ Executive summary within 80 words? (False, 100)</pre><div class="gen-explain"><p
 <section id="task-7" class="task">
   <h2>Task 7: Combine the tools in a menu-based AI toolkit</h2>
   <div class="stmt"><p>Put the four applications behind one console menu. Keep the prompts in one place, check the choice before asking for text, refuse empty input, catch model errors, and let the user run several requests until they choose Exit.</p></div>
+
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="toolkit.py"><pre><code class="language-python">import ollama
 
 MODEL = &quot;phi4-mini&quot;
@@ -589,6 +593,7 @@ Goodbye.</pre><div class="gen-explain"><p class="sol-label"><b>How it works</b><
 <section id="task-8" class="task">
   <h2>Task 8: Mini project: the Desktop AI Assistant with all five improvements</h2>
   <div class="stmt"><p>Build the Tkinter Desktop AI Assistant with a task dropdown, an input box, Run and Clear buttons and an output box. Then add the required improvements: (1) a model dropdown with phi4-mini, gemma3, mistral and qwen3; (2) a Save Output button that writes <code>output.txt</code>; (3) ask for the programming language in Code Generator mode; (4) an email prompt that never invents dates, names or commitments; (5) a status label that shows Ready, then Generating, then Ready.</p></div>
+
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="desktop_assistant.py"><pre><code class="language-python">import threading
 import tkinter as tk
 from tkinter import messagebox, scrolledtext, ttk
@@ -804,8 +809,10 @@ OK</pre></details>
   </div>
 </footer>
 
+
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/vendor/prism-sql.js"></script>
 <script src="../assets/js/site.js"></script>
+<script src="../assets/js/dllab.js"></script>
 </body>
 </html>

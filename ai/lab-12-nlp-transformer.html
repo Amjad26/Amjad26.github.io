@@ -47,6 +47,7 @@
   </div>
 </header>
 
+
 <main id="main">
 <div class="lab-head">
   <div class="wrap">
@@ -75,9 +76,10 @@
   <div class="lab-main oop-main">
 <section id="overview">
   <h2>What this lab covers</h2>
-  <p>Computers work with numbers, so the first problem in natural language processing is turning text into numbers. This lab goes through the main steps in order: cleaning text, counting words (Bag-of-Words and TF-IDF), predicting the next word (a bigram language model), and finally self-attention, the idea at the heart of the Transformer models behind today's chatbots.</p><p><b>Aim of the lab:</b> Preprocess text, represent it as vectors, build and evaluate a simple language model, and implement attention and a small Transformer classifier.</p><p><b>You need:</b> Python 3 with NumPy (the from-scratch parts run here). scikit-learn and NLTK run in your browser. TensorFlow for the Transformer: use Colab or Jupyter.</p>
+  <p>Computers work with numbers, so the first problem in natural language processing is turning text into numbers. This lab goes through the main steps in order: cleaning text, counting words (Bag-of-Words and TF-IDF), predicting the next word (a bigram language model), and finally self-attention, the idea at the heart of the Transformer models behind today's chatbots.</p><p><b>Aim of the lab:</b> Preprocess text, represent it as vectors, build and evaluate a simple language model, and implement attention and a small Transformer classifier.</p><p><b>You need:</b> Python 3 with NumPy (the from-scratch parts run here). scikit-learn and NLTK run in your browser. TensorFlow for the Transformer: use Colab or Jupyter.</p><h3>Watch text become vectors</h3><p>Two sentences go through lower-casing, cleaning, tokens, stop words and stemming, then become count vectors compared by cosine similarity.</p><p>Press <b>▶ Play</b> to watch it run, or use <b>Next</b> and <b>Back</b> to go one step at a time. Change any input and the animation is worked out again from your numbers.</p><div class="dllab" data-kind="textprep"><p class="sol-note">This step-by-step demo needs JavaScript.</p></div>
   <div class="chips" style="margin-top:1rem"><span>Preprocessing</span><span>TF-IDF</span><span>Bigram model</span><span>Perplexity</span><span>Attention</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Python that uses only the standard library, NumPy or Pandas was run on this site and its real output is shown. Code that needs scikit-learn, Matplotlib, SciPy, NetworkX, OpenCV or NLTK has a Run button and runs in your browser. Code that needs TensorFlow, PyTorch, Transformers, Ollama or a GPU is given in full with a clearly labelled description of what you should see, never a made-up run.</p>
+
 </section>
 <section id="ideas">
   <h2>The ideas</h2>
@@ -89,6 +91,7 @@
 <section id="task-1" class="task">
   <h2>Task 1: Part A: clean a sentence step by step</h2>
   <div class="stmt"><p>Steps 2 to 4: take the sample sentence, lowercase it, remove the URL and the numbers with regular expressions, remove punctuation and collapse repeated spaces.</p></div>
+
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="clean_text.py" data-run="python"><pre><code class="language-python">import re
 import string
 
@@ -119,6 +122,7 @@ Whitespace fixed:    the new transformer models were released in visit for examp
 <section id="task-2" class="task">
   <h2>Task 2: Part A: stop words, stemming and a preprocessing function</h2>
   <div class="stmt"><p>Steps 5 to 7: split the cleaned sentence into tokens, remove scikit-learn's English stop words, stem the rest with NLTK's Porter stemmer, and combine all the steps into a <code>preprocess</code> function. Test it on the three reviews and on "The food was not good."</p></div>
+
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="preprocess.py" data-run="python"><pre><code class="language-python">import re
 import string
 from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
@@ -188,6 +192,7 @@ print(&quot;Cosine similarity matrix:\n&quot;, np.round(cosine_similarity(X_tfid
 <section id="task-4" class="task">
   <h2>Task 4: Part B: TF-IDF and cosine similarity by hand</h2>
   <div class="stmt"><p>Compute the Bag-of-Words counts, the TF-IDF weights and the cosine similarity matrix yourself with NumPy, first with the textbook formula tf x log(N / df) and then with the formula scikit-learn uses, and compare.</p></div>
+
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="tfidf_numpy.py" data-run="python"><pre><code class="language-python">import re
 import numpy as np
 from collections import Counter
@@ -317,6 +322,7 @@ Perplexity 3: inf</pre><div class="gen-explain"><p class="sol-label"><b>How it w
 <section id="task-6" class="task">
   <h2>Task 6: Smoothing: fix the zero probabilities</h2>
   <div class="stmt"><p>Add Laplace (add-one) smoothing to the bigram model, P(w2 | w1) = (count(w1, w2) + 1) / (count(w1) + V), and recompute the perplexity of the three sentences.</p></div>
+
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="laplace.py" data-run="python"><pre><code class="language-python">import math
 from collections import Counter, defaultdict
 
@@ -430,6 +436,7 @@ plt.show()</code></pre></div><p class="sol-note">Press Run to see the output. Th
 <section id="task-8" class="task">
   <h2>Task 8: Part D: a small Transformer for IMDB sentiment</h2>
   <div class="stmt"><p>Steps 15 to 20: build a token-and-position embedding layer and a Transformer encoder block in Keras, put them in a model with global average pooling and a sigmoid output, train it on IMDB for 2 epochs, evaluate it and plot the accuracy. Check the manual's claim that the model has about 657,737 parameters.</p></div>
+
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="imdb_transformer.py"><pre><code class="language-python">import tensorflow as tf
 from tensorflow import keras
 from tensorflow.keras import layers
@@ -581,7 +588,9 @@ Output shape: (4, 8)</pre></details>
   </div>
 </footer>
 
+
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
+<script src="../assets/js/dllab.js"></script>
 </body>
 </html>

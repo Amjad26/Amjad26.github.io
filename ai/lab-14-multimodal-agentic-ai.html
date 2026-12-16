@@ -47,6 +47,7 @@
   </div>
 </header>
 
+
 <main id="main">
 <div class="lab-head">
   <div class="wrap">
@@ -72,7 +73,7 @@
   <div class="lab-main oop-main">
 <section id="overview">
   <h2>What this lab covers</h2>
-  <p>So far each model worked with one kind of data. Multimodal models connect images and text: CLIP decides which caption fits an image, BLIP writes a caption itself. The second half moves from models that only produce text to agents that take actions: the program describes its tools, the agent chooses one and its arguments, the program runs it, and the result goes back to the agent.</p><p><b>Aim of the lab:</b> Explore multimodal AI with vision-language models (zero-shot image classification and image captioning) and build simple agents that use tools through function calling.</p><p><b>You need:</b> Python 3 (the agent parts and the NumPy version of CLIP's scoring run here). PyTorch, Transformers and Pillow for CLIP and BLIP: run those in Colab with your own image.</p>
+  <p>So far each model worked with one kind of data. Multimodal models connect images and text: CLIP decides which caption fits an image, BLIP writes a caption itself. The second half moves from models that only produce text to agents that take actions: the program describes its tools, the agent chooses one and its arguments, the program runs it, and the result goes back to the agent.</p><p><b>Aim of the lab:</b> Explore multimodal AI with vision-language models (zero-shot image classification and image captioning) and build simple agents that use tools through function calling.</p><p><b>You need:</b> Python 3 (the agent parts and the NumPy version of CLIP's scoring run here). PyTorch, Transformers and Pillow for CLIP and BLIP: run those in Colab with your own image.</p><h3>Watch an agent use a tool</h3><p>The agent scores its tools against the question, writes a function call, runs the tool and answers from the result. Try the example questions.</p><p>Press <b>▶ Play</b> to watch it run, or use <b>Next</b> and <b>Back</b> to go one step at a time. Change any input and the animation is worked out again from your numbers.</p><div class="dllab" data-kind="agent"><p class="sol-note">This step-by-step demo needs JavaScript.</p></div>
   <div class="chips" style="margin-top:1rem"><span>Multimodal</span><span>CLIP</span><span>Shared embedding</span><span>Tool registry</span><span>Function calling</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Python that uses only the standard library, NumPy or Pandas was run on this site and its real output is shown. Code that needs scikit-learn, Matplotlib, SciPy, NetworkX, OpenCV or NLTK has a Run button and runs in your browser. Code that needs TensorFlow, PyTorch, Transformers, Ollama or a GPU is given in full with a clearly labelled description of what you should see, never a made-up run.</p>
 </section>
@@ -229,6 +230,7 @@ Tool result: 42</pre><div class="gen-explain"><p class="sol-label"><b>How it wor
 <section id="task-5" class="task">
   <h2>Task 5: Part C: a simple tool-selecting agent (steps 15 to 18)</h2>
   <div class="stmt"><p>Write a rule-based agent that picks a tool from keywords in the request, run it on several requests, and trace each stage: request, selected action, tool observation and final response. Include a request with no matching tool, and one that gives its own numbers.</p></div>
+
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="simple_agent.py" data-run="python" data-trace="ai14_agent"><pre><code class="language-python">def add_numbers(a, b): return a + b
 def multiply_numbers(a, b): return a * b
 def get_course_room(course):
@@ -484,11 +486,13 @@ for text in [&#x27;{&quot;name&quot;: &quot;convert_temperature&quot;, &quot;arg
   </div>
 </footer>
 
+
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/steps.js"></script>
 <script src="../assets/js/fx.js"></script>
 <script src="../assets/js/walk/trace.js"></script>
 <script src="../assets/js/walk/oopsol.js"></script>
+<script src="../assets/js/dllab.js"></script>
 </body>
 </html>

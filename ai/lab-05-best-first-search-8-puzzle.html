@@ -47,6 +47,7 @@
   </div>
 </header>
 
+
 <main id="main">
 <div class="lab-head">
   <div class="wrap">
@@ -71,9 +72,10 @@
   <div class="lab-main oop-main">
 <section id="overview">
   <h2>What this lab covers</h2>
-  <p>In Lab 4 the frontier was a priority queue ordered by a heuristic. This lab uses the same idea on two new problems: a graph that you type in, and the 8-puzzle, where each state is an arrangement of tiles. The 8-puzzle has 181,440 reachable states, enough to show clearly how much a good heuristic saves.</p><p><b>Aim of the lab:</b> Implement best-first search with a priority queue, and solve the 8-puzzle with state-space search (BFS, DFS and A*), comparing the strategies.</p><p><b>You need:</b> Python 3 (queue, heapq, collections, time). NetworkX and Matplotlib for the drawing, loaded in your browser when you press Run.</p>
+  <p>In Lab 4 the frontier was a priority queue ordered by a heuristic. This lab uses the same idea on two new problems: a graph that you type in, and the 8-puzzle, where each state is an arrangement of tiles. The 8-puzzle has 181,440 reachable states, enough to show clearly how much a good heuristic saves.</p><p><b>Aim of the lab:</b> Implement best-first search with a priority queue, and solve the 8-puzzle with state-space search (BFS, DFS and A*), comparing the strategies.</p><p><b>You need:</b> Python 3 (queue, heapq, collections, time). NetworkX and Matplotlib for the drawing, loaded in your browser when you press Run.</p><h3>Watch A* solve the 8-puzzle</h3><p>The start state is the one in the code. Each step slides one tile and shows g, h and f. Try the harder start to see how many states A* has to expand.</p><p>Press <b>▶ Play</b> to watch it run, or use <b>Next</b> and <b>Back</b> to go one step at a time. Change any input and the animation is worked out again from your numbers.</p><div class="dllab" data-kind="puzzle8"><p class="sol-note">This step-by-step demo needs JavaScript.</p></div>
   <div class="chips" style="margin-top:1rem"><span>PriorityQueue</span><span>State space</span><span>Misplaced tiles</span><span>Manhattan distance</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Python that uses only the standard library, NumPy or Pandas was run on this site and its real output is shown. Code that needs scikit-learn, Matplotlib, SciPy, NetworkX, OpenCV or NLTK has a Run button and runs in your browser. Code that needs TensorFlow, PyTorch, Transformers, Ollama or a GPU is given in full with a clearly labelled description of what you should see, never a made-up run.</p>
+
 </section>
 <section id="ideas">
   <h2>The ideas</h2>
@@ -84,6 +86,8 @@
 <section id="task-1" class="task">
   <h2>Task 1: Best-first search on a graph you type in</h2>
   <div class="stmt"><p>Run the best-first search program. Enter a graph of 14 nodes and 13 weighted edges, a source and a target, and record the traversal order. Use these edges (x y weight): 0 1 3, 0 2 6, 0 3 5, 1 4 9, 1 5 8, 2 6 12, 2 7 14, 3 8 7, 8 9 5, 8 10 6, 9 11 1, 9 12 10, 9 13 2. Source 0, target 9.</p></div>
+
+
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="best_first_input.py" data-run="python"><pre><code class="language-python">from queue import PriorityQueue
 
 def best_first_search(source, target, n):
@@ -185,6 +189,7 @@ plt.show()</code></pre></div><p class="sol-note">Press Run to see the output. Th
 <section id="task-3" class="task">
   <h2>Task 3: Exercise 1: shortest path with A*</h2>
   <div class="stmt"><p>Write code to find the shortest path in a graph using the A* algorithm. Use the graph A to B (2), A to E (3), B to C (1), B to G (9), E to D (6), D to G (1) and the heuristic A 11, B 6, C 99, D 1, E 7, G 0.</p></div>
+
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="astar_sets.py" data-run="python"><pre><code class="language-python">def aStarAlgo(start_node, stop_node):
     open_set = set([start_node])
     closed_set = set()
@@ -449,11 +454,13 @@ for _ in range(3):
   </div>
 </footer>
 
+
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/steps.js"></script>
 <script src="../assets/js/fx.js"></script>
 <script src="../assets/js/walk/trace.js"></script>
 <script src="../assets/js/walk/oopsol.js"></script>
+<script src="../assets/js/dllab.js"></script>
 </body>
 </html>
