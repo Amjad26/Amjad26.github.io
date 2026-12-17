@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,13 +50,13 @@
     <span class="eyebrow"><a href="./">Database Administration</a> · Interactive lab · Queries and administration · Lab 19</span>
     <h1>Distributed Database Management Systems</h1>
     <p class="summary">Sites, fragments and replicas, and the four levels of distributed requests and transactions.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (3)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (3)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Exercise 19.1: Which level of distribution?</a></li>
 <li><a href="#task-2">Exercise 19.2: A second campus</a></li>
 <li><a href="#task-3">Task: Query a remote table through a database link</a></li>
@@ -68,6 +69,11 @@
   <div class="chips" style="margin-top:1rem"><span>fragment</span><span>replica</span><span>distributed request</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task is an example, exercise or homework from the lab manual. Work it out in SQL*Plus or on paper first, then open <b>Show the solution</b>: the Oracle SQL, what SQL*Plus prints or the result table, a step-by-step view of each query and a playground that runs it in your browser. Design questions are answered with keys, dependency lists and ER diagrams. Every query was checked by running it on the sample tables shown on the page.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Split a table across two campuses, run a distributed commit, and name the level of distribution each statement needs.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Fragmentation, Two-phase commit, Which level?, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"sqladmin":"867d2bc7","sqlviz":"7cce1027"},"tabs":[{"kind":"frag","pack":"sqladmin","label":"Fragmentation","cfg":{"table":{"name":"SECTIONS","cols":["CALL_NUM","DEPT","CODE","SECTION","CAMPUS","INSTRUCTOR"],"rows":[["10111","IS",380,1,"M","Rehman"],["10112","IS",380,2,"G","Aslam"],["10113","IS",480,1,"M","Rehman"],["10114","Fin",380,1,"G","Butt"],["10115","Fin",401,1,"M","Aslam"],["10116","Mkt",300,1,"G","Javed"]]},"sites":["Main campus","Gulberg"],"kind":"h","col":"CAMPUS","map":{"M":0,"G":1}},"intro":"Horizontal: each campus keeps its own sections. Switch to vertical or mixed to see the other ways."},{"kind":"twopc","pack":"sqladmin","label":"Two-phase commit","cfg":{"sites":["Site A","Site B"]},"intro":"Pick a scenario and step through the messages and log records."},{"kind":"classify","pack":"sqlviz","label":"Which level?","cfg":{"q":"Run at site C. Site A holds CUSTOMER and PROD_A; site B holds INVOICE, INV_LINE and PROD_B. What support is needed?","cats":["Remote request","Remote transaction","Distributed transaction","Distributed request"],"items":[{"t":"<code>select * from customer;<\/code>","c":0,"why":"One statement, all at one remote site (A)."},{"t":"<code>select * from invoice where inv_date > '10-apr-25';<\/code>","c":0,"why":"One statement at one remote site (B)."},{"t":"<code>begin work; update customer ...; insert into invoice ...; end work;<\/code>","c":2,"why":"Several statements, each at one site, but two sites in one transaction."},{"t":"<code>begin work; select * from customer; select * from prod_a; end work;<\/code>","c":1,"why":"Several statements, all at site A."},{"t":"<code>select * from customer c, invoice i where c.cnum = i.cnum;<\/code>","c":3,"why":"One statement that joins tables at A and B."}]}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What is horizontal fragmentation?","o":["Splitting a table by columns","Splitting a table by rows, such as by campus","Copying a table to every site","Joining two tables"],"a":1,"why":"Each fragment holds some rows with all columns."},{"q":"A statement joins tables at two sites. Which level is needed?","o":["Remote request","Remote transaction","Distributed transaction","Distributed request"],"a":3,"why":"One statement that uses several sites is a distributed request."},{"q":"What happens in phase 1 of two-phase commit?","o":["Every site commits","The coordinator asks each site to prepare and vote","The log is deleted","Sites roll back"],"a":1,"why":"Sites write their changes to the log and vote yes or no."},{"q":"One site votes NO. What does the coordinator do?","o":["Commits at the others","Tells every site to roll back","Waits forever","Ignores it"],"a":1,"why":"A global commit needs every yes."},{"q":"Gulberg must look up COURSE and FACULTY but only the main campus changes them. A good plan is ...","o":["Fragment them by campus","Keep replicas (copies) of them at Gulberg","Store them only at Gulberg","Do not store them"],"a":1,"why":"Read-mostly tables are good candidates for replication."},{"q":"What does a database link let you write?","o":["select * from customer@site_a","select * from site_a.customer.link","connect site_a","link customer"],"a":0,"why":"table@link reads a table at another database."},{"q":"Which transparency means users do not need to know where data is stored?","o":["Location transparency","Failure transparency","Performance transparency","Heterogeneity"],"a":0,"why":"Users query tables by name as if they were local."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Distributed DBMS","d":"One logical database stored at several sites joined by a network.","flow":["Site A","Network","Site B"],"lvl":"Basic"},{"t":"Fragments","d":"Horizontal splits rows, vertical splits columns (each part keeps the key), mixed does both.","flow":["Horizontal","Vertical","Mixed"],"lvl":"Core"},{"t":"Replication","d":"Copies of data at several sites: fully, partially, or not at all. Copies speed reads but must be kept in step.","flow":["Full","Partial","None"],"lvl":"Core"},{"t":"Four levels","d":"Remote request, remote transaction, distributed transaction, distributed request: each needs more from the DBMS.","flow":["Remote req","Remote trans","Dist trans","Dist request"],"lvl":"Core"},{"t":"Two-phase commit","d":"Phase 1: every site prepares and votes. Phase 2: all commit if all voted yes, otherwise all roll back.","flow":["Prepare","Vote","Commit or abort"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Exercise 19.1: Which level of distribution?</h2>
   <div class="stmt"><p>Site A holds CUSTOMER and PROD_A; site B holds INVOICE, INV_LINE and PROD_B; site C has no tables. For each operation run at site C, which kind of support does the database need: remote request, remote transaction, distributed transaction or distributed request?</p><pre class="sol-out sheet">(1) select * from customer;
@@ -139,5 +145,6 @@ Ravi Textiles      1002 15-APR-25</pre></details>
 <script src="../assets/js/walk/dba19.js"></script>
 <script src="../assets/js/walk/sqlrun.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

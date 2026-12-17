@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,13 +50,13 @@
     <span class="eyebrow"><a href="./">Database Administration</a> · Interactive lab · Programming SQL*Plus · Lab 14</span>
     <h1>Date and Time Manipulation</h1>
     <p class="summary">SYSDATE, date arithmetic, TRUNC, TO_CHAR formats and TO_DATE.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#sample">Sample tables</a><a href="#task-1">Tasks (3)</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#sample">Sample tables</a><a href="#task-1">Tasks (3)</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#sample">The sample tables</a></li>
 <li><a href="#task-1">Task 1: Today, tomorrow and yesterday</a></li>
 <li><a href="#task-2">Task 2: Days between two dates, and TRUNC</a></li>
@@ -68,6 +69,11 @@
   <div class="chips" style="margin-top:1rem"><span>SYSDATE</span><span>TRUNC</span><span>TO_CHAR</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task is an example, exercise or homework from the lab manual. Work it out in SQL*Plus or on paper first, then open <b>Show the solution</b>: the Oracle SQL, what SQL*Plus prints or the result table, a step-by-step view of each query and a playground that runs it in your browser. Design questions are answered with keys, dependency lists and ER diagrams. Every query was checked by running it on the sample tables shown on the page.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Do date arithmetic the Oracle way, and build TO_CHAR format masks piece by piece.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Date functions, TO_CHAR builder, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"sql":"14860ac4","sqlfn":"1aa157b3"},"tabs":[{"kind":"func-play","pack":"sqlfn","label":"Date functions","cfg":{"dialect":"oracle","start":"ADD_MONTHS(DATE '2026-01-31', 1)","fns":["SYSDATE","ADD_MONTHS","MONTHS_BETWEEN","LAST_DAY","NEXT_DAY","ROUND","TRUNC","TO_CHAR","TO_DATE"],"tasks":[{"t":"How many days from 2026-11-20 to 2026-12-17? (subtract DATE literals)","ref":"DATE '2026-12-17' - DATE '2026-11-20'"},{"t":"Find the last day of February 2028.","ref":"LAST_DAY(DATE '2028-02-01')","uses":["LAST_DAY"]},{"t":"Find the first Monday after 2026-12-17.","ref":"NEXT_DAY(DATE '2026-12-17', 'MONDAY')","uses":["NEXT_DAY"]},{"t":"Turn the text '05/18/2004' (month/day/year) into a date.","ref":"TO_DATE('05/18/2004', 'mm/dd/yyyy')","uses":["TO_DATE"]},{"t":"Count the months between 2026-01-15 and 2026-06-15.","ref":"MONTHS_BETWEEN(DATE '2026-06-15', DATE '2026-01-15')","uses":["MONTHS_BETWEEN"]}]},"intro":"A DATE plus a number adds days. One date minus another gives days, with a fraction for the time."},{"kind":"tochar","pack":"sqlfn","label":"TO_CHAR builder","cfg":{"date":"2026-12-17 14:05:09","fmt":"Month dd, yyyy, hh:mi:ss AM, Day","fmts":["DD-MON-YYYY","mm/dd/yyyy","Month dd, yyyy","fmMonth dd, yyyy","Day, DDth Month","HH24:MI:SS","hh:mi AM","DDD","Q","YYYY-MM-DD"]},"intro":"Each part of the mask is explained in the table. Spaces are shown as dots."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What does <code>SYSDATE + 1<\/code> give?","o":["One second later","The same time tomorrow","Next month","An error"],"a":1,"why":"Adding a number to a DATE adds days."},{"q":"What is <code>ADD_MONTHS(DATE '2026-01-31', 1)<\/code>?","o":["2026-03-03","2026-03-01","2026-02-31","2026-02-28"],"a":3,"why":"If the day does not exist, ADD_MONTHS uses the last day of the month."},{"q":"Why does <code>sysdate - checkout<\/code> give 26.7 and not 26?","o":["CHECKOUT is text","Rounding error","DATE values hold a time, so the difference has a fraction of a day","Oracle adds hours"],"a":2,"why":"Use TRUNC on both dates to count whole days."},{"q":"What does <code>TRUNC(SYSDATE)<\/code> do?","o":["Sets the time to midnight","Rounds to the nearest month","Returns a number","Removes the year"],"a":0,"why":"TRUNC on a date cuts off the time part."},{"q":"Which mask shows 17-DEC-2026?","o":["MM-DD-YY","Month DD","DDD-YYYY","DD-MON-YYYY"],"a":3,"why":"DD is the day, MON the three-letter month, YYYY the year."},{"q":"Why is there a gap in 'December  17' from the mask 'Month dd'?","o":["A typo","Month is padded to 9 letters; fm removes the padding","dd adds a space","Oracle always adds two spaces"],"a":1,"why":"fmMonth turns fill mode on and drops the padding."},{"q":"Which is the safe way to insert a date like 18 May 2004?","o":["TO_DATE('05/18/2004', 'mm/dd/yyyy')","18-5-2004","DATE(18, 5, 2004)","'18/5/04'"],"a":0,"why":"TO_DATE with an explicit mask does not depend on session settings."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"DATE holds time","d":"An Oracle DATE has a year, month, day, hour, minute and second, even if you only see the day.","flow":["Date","Time"],"lvl":"Basic"},{"t":"Date arithmetic","d":"DATE + n adds n days. DATE - DATE gives days, with a fraction for hours.","flow":["+ days","- gives days"],"lvl":"Core"},{"t":"Month functions","d":"ADD_MONTHS, MONTHS_BETWEEN and LAST_DAY handle months of different lengths for you.","flow":["ADD_MONTHS","LAST_DAY"],"lvl":"Core"},{"t":"TRUNC and ROUND","d":"TRUNC(d) gives midnight of that day. TRUNC(d, 'MM') gives the first of the month.","flow":["TRUNC(d)","TRUNC(d,'MM')"],"lvl":"Core"},{"t":"TO_CHAR and TO_DATE","d":"TO_CHAR turns a date into text with a mask; TO_DATE reads text into a date with a mask.","flow":["Date","Mask","Text"],"lvl":"Basic"},{"t":"Fill mode","d":"Month and Day names are padded to 9 letters. Put fm in the mask to remove padding and leading zeros.","flow":["Month","fm","No padding"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="sample"><h2>The sample tables</h2><p>BOOKS, with the time each book was checked out.</p><div class="sample-t"><p class="sql-stmt"><b>BOOKS</b></p><div class="sqlres-wrap"><table class="sqlres "><thead><tr><th>BOOKNUM</th><th>TITLE</th><th>CHECKOUT</th></tr></thead><tbody><tr><td>998</td><td>Oracle SQL Basics</td><td>2026-11-02 10:00:00</td></tr><tr><td>999</td><td>Database Design</td><td>2026-11-20 16:30:00</td></tr></tbody></table></div></div><p class="sol-note">Every “Try it in your browser” button loads these tables into SQLite in your browser, so you can change the queries and run them yourself. The sample data is made up for these labs.</p></section>
 <section id="task-1" class="task">
   <h2>Task 1: Today, tomorrow and yesterday</h2>
@@ -220,5 +226,6 @@ Benish                7849</pre><div class="sql-actions"><button type="button" c
 <script src="../assets/js/walk/dba14.js"></script>
 <script src="../assets/js/walk/sqlrun.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>
