@@ -255,6 +255,61 @@ body.home .paper h3 a:hover { color: var(--a); }
 @media (max-width: 900px) { .nx-labs, .nx-about { grid-template-columns: 1fr; } .nx-hl, .nx-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nx-ints { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .nx-projs, .nx-ints, .nx-hon { grid-template-columns: 1fr; } .nx-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } .nx-trow { grid-template-columns: 1fr; } .nx-me { flex-direction: column; align-items: center; } }
 @media (prefers-reduced-motion: reduce) { .nx-tile, .nx-hl a { transition: none; } }
+/* subject grid v2 */
+.nx-labs { grid-template-columns: 1fr; gap: 20px; align-items: start; }
+.nx-labs > div:first-child p { max-width: 64ch; }
+.nx-tile[data-cat="prog"], .nx-filter [data-f="prog"] { --k: #3cc7b3; }
+.nx-tile[data-cat="data"], .nx-filter [data-f="data"] { --k: #e0b25a; }
+.nx-tile[data-cat="sys"], .nx-filter [data-f="sys"] { --k: #63aef2; }
+.nx-tile[data-cat="net"], .nx-filter [data-f="net"] { --k: #a28cf7; }
+.nx-tile[data-cat="ai"], .nx-filter [data-f="ai"] { --k: #f27fae; }
+.nx-tile[data-cat="core"], .nx-filter [data-f="core"] { --k: #6fd08c; }
+:root[data-theme="light"] .nx-tile[data-cat="prog"], :root[data-theme="light"] .nx-filter [data-f="prog"] { --k: #086a5f; }
+:root[data-theme="light"] .nx-tile[data-cat="data"], :root[data-theme="light"] .nx-filter [data-f="data"] { --k: #8a5f08; }
+:root[data-theme="light"] .nx-tile[data-cat="sys"], :root[data-theme="light"] .nx-filter [data-f="sys"] { --k: #1d5fae; }
+:root[data-theme="light"] .nx-tile[data-cat="net"], :root[data-theme="light"] .nx-filter [data-f="net"] { --k: #6447c0; }
+:root[data-theme="light"] .nx-tile[data-cat="ai"], :root[data-theme="light"] .nx-filter [data-f="ai"] { --k: #b0245c; }
+:root[data-theme="light"] .nx-tile[data-cat="core"], :root[data-theme="light"] .nx-filter [data-f="core"] { --k: #24733c; }
+.nx-filter { display: flex; flex-wrap: wrap; gap: 8px; }
+.nx-filter button { --k: var(--a); appearance: none; display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--bd); background: var(--bg2); color: var(--tx); font: 600 13.5px var(--display); cursor: pointer; transition: background .2s, border-color .2s; }
+.nx-filter button i { width: 9px; height: 9px; border-radius: 50%; background: var(--k); }
+.nx-filter button small { font-size: 12px; color: var(--mut); font-weight: 600; }
+.nx-filter button:hover { border-color: var(--k); }
+.nx-filter button[aria-pressed="true"] { border-color: var(--k); background: color-mix(in srgb, var(--k) 18%, var(--bg2)); }
+.nx-filter button[data-f="all"][aria-pressed="true"] { border-color: transparent; background: linear-gradient(120deg, var(--a), var(--b)); color: #fff; }
+.nx-filter button[data-f="all"][aria-pressed="true"] small { color: rgba(255,255,255,.88); }
+:root:not(.js) .nx-filter { display: none; }
+.nx-tiles { grid-template-columns: repeat(auto-fill, minmax(182px, 1fr)); gap: 12px; }
+.nx-tile { --k: var(--a); display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 10px; row-gap: 2px; place-items: initial; align-items: center; height: auto; min-height: 80px; padding: 14px 12px 14px 10px; border-radius: 16px;
+  background: linear-gradient(140deg, color-mix(in srgb, var(--k) 13%, var(--bg2)), var(--bg2) 58%);
+  font: inherit; transition: transform .25s, border-color .25s, box-shadow .25s; }
+.nx-tile::before { content: ""; position: absolute; left: 0; top: 16px; bottom: 16px; width: 3px; border-radius: 0 3px 3px 0; background: var(--k); }
+.nx-tile b { grid-row: 1 / 3; display: grid; place-items: center; width: 44px; height: 44px; margin-left: 4px; border-radius: 13px; font: 700 14px var(--display); letter-spacing: .02em; color: var(--k);
+  background: color-mix(in srgb, var(--k) 15%, var(--bg2)); border: 1px solid color-mix(in srgb, var(--k) 40%, transparent); transition: background .25s, color .25s; }
+.nx-tile span { position: static; width: auto; height: auto; clip: auto; overflow: hidden; align-self: end; font: 600 14px/1.25 var(--display); letter-spacing: -.01em; color: var(--tx);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.nx-tile em { align-self: start; font-style: normal; font-size: 12.5px; color: var(--mut); }
+.nx-tile:hover, .nx-tile:focus-visible { transform: none; border-color: var(--bd); background: linear-gradient(140deg, color-mix(in srgb, var(--k) 13%, var(--bg2)), var(--bg2) 58%); }
+.nx-tile:focus-visible { outline: 2px solid var(--k); outline-offset: 3px; border-color: var(--k); }
+@media (hover: hover) {
+  .nx-tile:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--k) 70%, transparent); box-shadow: 0 12px 28px -14px var(--k); }
+  .nx-tile:hover b { background: var(--k); color: var(--bg2); }
+}
+.nx-tile[hidden] { display: none; }
+@media (max-width: 600px) {
+  .nx-labs { padding: 22px 16px; }
+  .nx-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .nx-tile { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; align-content: start; row-gap: 8px; column-gap: 8px; min-height: 0; padding: 11px 11px 12px 13px; }
+  .nx-tile b { grid-row: 1; grid-column: 1; width: 42px; height: 28px; margin: 0; border-radius: 9px; font-size: 12.5px; }
+  .nx-tile em { grid-row: 1; grid-column: 2; justify-self: end; align-self: center; font-size: 11.5px; }
+  .nx-tile span { grid-row: 2; grid-column: 1 / 3; align-self: start; font-size: 13.5px; }
+  .nx-tile::before { top: 11px; bottom: auto; height: 28px; }
+  .nx-filter { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 6px; scrollbar-width: none; }
+  .nx-filter::-webkit-scrollbar { display: none; }
+  .nx-filter button { flex: none; }
+}
+@media (prefers-reduced-motion: reduce) { .nx-tile, .nx-tile b, .nx-filter button { transition: none; } }
+/* end subject grid v2 */
 </style>
 
 <header class="nxhero" id="top">
@@ -281,7 +336,7 @@ body.home .paper h3 a:hover { color: var(--a); }
       <h2>Interactive Lab Manuals</h2>
       <p>22 subjects · 371 labs, free for every student. Walkthroughs, live code editors and simulators in the browser, with every task solved and tested.</p>
     </div>
-    <div class="nx-tiles"><a class="nx-tile" href="labs/" title="Information Security Labs"><b>SEC</b><span>Information Security</span></a><a class="nx-tile" href="oop/" title="Object Oriented Programming Labs"><b>OOP</b><span>Object Oriented Programming</span></a><a class="nx-tile" href="pf/" title="Programming Fundamentals Labs"><b>PF</b><span>Programming Fundamentals</span></a><a class="nx-tile" href="dsa/" title="Data Structures and Algorithms Labs"><b>DSA</b><span>Data Structures and Algorithms</span></a><a class="nx-tile" href="dbs/" title="Database Systems Labs"><b>DBS</b><span>Database Systems</span></a><a class="nx-tile" href="dba/" title="Database Administration Labs"><b>DBA</b><span>Database Administration</span></a><a class="nx-tile" href="os/" title="Operating Systems Labs"><b>OS</b><span>Operating Systems</span></a><a class="nx-tile" href="coal/" title="Computer Organization and Assembly Language Labs"><b>ASM</b><span>Computer Organization and Assembly Language</span></a><a class="nx-tile" href="sna/" title="Systems and Network Administration Labs"><b>SNA</b><span>Systems and Network Administration</span></a><a class="nx-tile" href="cn/" title="Computer Networks Labs"><b>CN</b><span>Computer Networks</span></a><a class="nx-tile" href="dccn/" title="Data Communication and Computer Networks Labs"><b>DCN</b><span>Data Communication</span></a><a class="nx-tile" href="we/" title="Web Engineering Labs"><b>WEB</b><span>Web Engineering</span></a><a class="nx-tile" href="ai/" title="Artificial Intelligence Labs"><b>AI</b><span>Artificial Intelligence</span></a><a class="nx-tile" href="ml/" title="Machine Learning Labs"><b>ML</b><span>Machine Learning</span></a><a class="nx-tile" href="dl/" title="Deep Learning Labs"><b>DL</b><span>Deep Learning</span></a><a class="nx-tile" href="iot/" title="Internet of Things Labs"><b>IoT</b><span>Internet of Things</span></a><a class="nx-tile" href="adbms/" title="Advanced Database Systems Labs"><b>ADB</b><span>Advanced Database Systems</span></a><a class="nx-tile" href="mad/" title="Mobile Application Development Labs"><b>MAD</b><span>Mobile Application Development</span></a><a class="nx-tile" href="hci/" title="Human Computer Interaction Labs"><b>HCI</b><span>Human Computer Interaction</span></a><a class="nx-tile" href="dld/" title="Digital Logic Design Labs"><b>DLD</b><span>Digital Logic Design</span></a><a class="nx-tile" href="aict/" title="Applications of ICT Labs"><b>ICT</b><span>Applications of ICT</span></a><a class="nx-tile" href="physics/" title="Applied Physics Labs"><b>PHY</b><span>Applied Physics</span></a></div>
+    <div class="nx-filter" role="group" aria-label="Show subjects by area"><button type="button" aria-pressed="true" data-f="all">All <small>22</small></button><button type="button" aria-pressed="false" data-f="prog"><i></i>Programming <small>5</small></button><button type="button" aria-pressed="false" data-f="data"><i></i>Databases <small>3</small></button><button type="button" aria-pressed="false" data-f="sys"><i></i>Systems <small>3</small></button><button type="button" aria-pressed="false" data-f="net"><i></i>Networks &amp; Security <small>5</small></button><button type="button" aria-pressed="false" data-f="ai"><i></i>AI &amp; Data Science <small>3</small></button><button type="button" aria-pressed="false" data-f="core"><i></i>Foundations <small>3</small></button></div><div class="nx-tiles"><a class="nx-tile" href="oop/" data-cat="prog" title="Object Oriented Programming Labs"><b>OOP</b><span>Object Oriented Programming</span><em>15 labs</em></a><a class="nx-tile" href="pf/" data-cat="prog" title="Programming Fundamentals Labs"><b>PF</b><span>Programming Fundamentals</span><em>15 labs</em></a><a class="nx-tile" href="dsa/" data-cat="prog" title="Data Structures and Algorithms Labs"><b>DSA</b><span>Data Structures &amp; Algorithms</span><em>16 labs</em></a><a class="nx-tile" href="we/" data-cat="prog" title="Web Engineering Labs"><b>WEB</b><span>Web Engineering</span><em>16 labs</em></a><a class="nx-tile" href="mad/" data-cat="prog" title="Mobile Application Development Labs"><b>MAD</b><span>Mobile App Development</span><em>15 labs</em></a><a class="nx-tile" href="dbs/" data-cat="data" title="Database Systems Labs"><b>DBS</b><span>Database Systems</span><em>23 labs</em></a><a class="nx-tile" href="dba/" data-cat="data" title="Database Administration Labs"><b>DBA</b><span>Database Administration</span><em>19 labs</em></a><a class="nx-tile" href="adbms/" data-cat="data" title="Advanced Database Systems Labs"><b>ADB</b><span>Advanced Databases</span><em>16 labs</em></a><a class="nx-tile" href="os/" data-cat="sys" title="Operating Systems Labs"><b>OS</b><span>Operating Systems</span><em>17 labs</em></a><a class="nx-tile" href="coal/" data-cat="sys" title="Computer Organization and Assembly Language Labs"><b>ASM</b><span>Assembly Language</span><em>27 labs</em></a><a class="nx-tile" href="dld/" data-cat="sys" title="Digital Logic Design Labs"><b>DLD</b><span>Digital Logic Design</span><em>15 labs</em></a><a class="nx-tile" href="labs/" data-cat="net" title="Information Security Labs"><b>SEC</b><span>Information Security</span><em>14 labs</em></a><a class="nx-tile" href="sna/" data-cat="net" title="Systems and Network Administration Labs"><b>SNA</b><span>Systems &amp; Network Admin</span><em>16 labs</em></a><a class="nx-tile" href="cn/" data-cat="net" title="Computer Networks Labs"><b>CN</b><span>Computer Networks</span><em>14 labs</em></a><a class="nx-tile" href="dccn/" data-cat="net" title="Data Communication and Computer Networks Labs"><b>DCN</b><span>Data Communication</span><em>15 labs</em></a><a class="nx-tile" href="iot/" data-cat="net" title="Internet of Things Labs"><b>IoT</b><span>Internet of Things</span><em>24 labs</em></a><a class="nx-tile" href="ai/" data-cat="ai" title="Artificial Intelligence Labs"><b>AI</b><span>Artificial Intelligence</span><em>24 labs</em></a><a class="nx-tile" href="ml/" data-cat="ai" title="Machine Learning Labs"><b>ML</b><span>Machine Learning</span><em>11 labs</em></a><a class="nx-tile" href="dl/" data-cat="ai" title="Deep Learning Labs"><b>DL</b><span>Deep Learning</span><em>16 labs</em></a><a class="nx-tile" href="hci/" data-cat="core" title="Human Computer Interaction Labs"><b>HCI</b><span>Human Computer Interaction</span><em>12 labs</em></a><a class="nx-tile" href="aict/" data-cat="core" title="Applications of ICT Labs"><b>ICT</b><span>Applications of ICT</span><em>16 labs</em></a><a class="nx-tile" href="physics/" data-cat="core" title="Applied Physics Labs"><b>PHY</b><span>Applied Physics</span><em>15 labs</em></a></div>
   </div>
   <div class="nx-hl">
     <a class="rv" href="labs/"><img src="assets/img/home/lab-security.svg" alt="Information Security: 14 labs in Python" width="240" height="190" loading="lazy"></a>
@@ -470,6 +525,15 @@ body.home .paper h3 a:hover { color: var(--a); }
     (function step(t) { const p = Math.min(1, (t - t0) / 1400), k = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(n * k); if (p < 1) requestAnimationFrame(step); })(t0);
   }), { threshold: .5 });
   document.querySelectorAll("[data-n]").forEach(el => co.observe(el));
+
+  // subject grid filter
+  const fb = $$(".nx-filter button"), ft = $$(".nx-tile");
+  fb.forEach(b => b.addEventListener("click", () => {
+    const f = b.dataset.f;
+    fb.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    ft.forEach(t => { t.hidden = f !== "all" && t.dataset.cat !== f; });
+  }));
+  // end subject grid filter
 
   // research filters
   const items = $$("#papers .paper"), q = $("#pubSearch"), more = $("#showAll");
