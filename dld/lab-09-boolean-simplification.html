@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Digital Logic Design Labs</a> · Codes and Boolean simplification · Lab 09</span>
     <h1>Boolean Expression Simplification and Implementation</h1>
     <p class="summary">Simplify Boolean expressions with Boolean algebra and Karnaugh maps, then build the smaller circuit and prove it gives the same truth table as the original.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (5)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (5)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Step 1: simplify Y = BC + BAD + BAD′ with Boolean algebra</a></li>
 <li><a href="#task-2">Step 2: from a logic diagram to a simpler circuit</a></li>
@@ -75,6 +76,11 @@
   <div class="chips" style="margin-top:1rem"><span>Boolean algebra</span><span>K-map</span><span>Minterms</span><span>Consensus</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every circuit on this page has a live model that you can switch. Each truth table was computed by a script from the circuit's Boolean expressions and checked against the expected result before it was put on the page; readings you take on the trainer should match it.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Simplify and check, K-map solver, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"logic":"c5b47ced"},"tabs":[{"kind":"expr","pack":"logic","label":"Simplify and check","intro":"F is the original and G is the simplified form. If they agree in every row, your simplification is right.","cfg":{"presets":[["Step 1: BC + BAD + BAD'","BC + BAD + BAD'","B(A + C)"],["Step 2: XY + X'Z + YZ","XY + X'Z + YZ","XY + X'Z"],["Step 3: ABC + AB'C + A'B","ABC + AB'C + A'B","AC + A'B"],["Viva 1","(A'+C)(A'+C')(C+D)(B'+D)(A+B+C'D)(A+B'+C)","A'D(B ⊙ C)"],["Home task","A'B'C' + A'B'C + A'BC + AB'C' + AB'C","B' + A'C"]],"cmp":true}},{"kind":"kmap","pack":"logic","label":"K-map solver","intro":"Click cells to set 1, 0 or X. The groups and the minimal SOP update at once.","cfg":{"presets":[{"label":"Step 3: Σ(2, 3, 5, 7)","vars":3,"ones":[2,3,5,7]},{"label":"Home task: Σ(0, 1, 3, 4, 5)","vars":3,"ones":[0,1,3,4,5]},{"label":"Viva 2 as printed","vars":4,"names":["W","X","Y","Z"],"ones":[2,6,10,12,13]},{"label":"Viva 2 textbook version","vars":4,"names":["W","X","Y","Z"],"ones":[0,1,2,6,8,9,10]},{"label":"Step 1: BC + BAD + BAD'","vars":4,"ones":[6,7,12,13,14,15]}]}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Simplify BAD + BAD'.","o":["ABD","B","AB","AD"],"a":2,"why":"Factor out AB: AB(D + D') = AB·1 = AB."},{"q":"Which law removes YZ from XY + X'Z + YZ?","o":["The consensus theorem","De Morgan's law","The distributive law","Double complement"],"a":0,"why":"YZ is the consensus of XY and X'Z, so it adds nothing."},{"q":"Y = ABC + AB'C + A'B. What is the minimal SOP?","o":["AB + C","A'B + BC","ABC + A'B","AC + A'B"],"a":3,"why":"Minterms 2, 3, 5, 7 form two pairs: m2, m3 give A'B and m5, m7 give AC."},{"q":"A group of 4 cells in a 4-variable K-map leaves how many variables in its term?","o":["1","2","3","4"],"a":1,"why":"A group of 2<sup>k<\/sup> cells drops k variables, so 4 cells drop 2 of the 4."},{"q":"Why are K-map rows and columns in the order 00, 01, 11, 10?","o":["To save space","So neighbouring cells differ in one variable","Because it is binary order","So the corners are never grouped"],"a":1,"why":"Gray order makes every pair of neighbours (including wrap-around) differ in one bit."},{"q":"What does A + A'B simplify to?","o":["A","B","AB","A + B"],"a":3,"why":"This is the absorption rule A + A'B = A + B."},{"q":"After simplifying, how do you prove the new circuit is right?","o":["Compare its truth table with the original in every row","Check that it has fewer gates","Test only the row with all 1s","Measure the supply current"],"a":0,"why":"Two expressions are equal only if they agree for every input combination."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Why simplify","d":"Fewer terms and literals mean fewer gates, fewer wires and fewer chances for a wiring mistake.","flow":["Long expression","Algebra or K-map","Fewer gates"],"lvl":"Basic"},{"t":"Useful laws","d":"A + A' = 1, A + AB = A, A + A'B = A + B, and the consensus rule XY + X'Z + YZ = XY + X'Z.","flow":["Spot a pattern","Apply the law","Shorter term"],"lvl":"Core"},{"t":"Minterms","d":"A minterm contains every variable once and is 1 in exactly one row. Any function is an OR of its minterms.","flow":["Truth table","1 rows","Σm list"],"lvl":"Basic"},{"t":"K-map groups","d":"Group 1, 2, 4 or 8 neighbouring 1s. A group of 2<sup>k<\/sup> cells drops k variables.","flow":["Mark 1s","Biggest groups","Fewest groups","Read terms"],"lvl":"Core","more":"<p>Groups may wrap from the left edge to the right edge and from top to bottom; the four corners are neighbours too.<\/p>"},{"t":"Check the result","d":"A simplified circuit must give the same output as the original for every input.","flow":["Original","Simplified","Same table?"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Boolean algebra laws</h3><p>Boolean variables take only the values 0 and 1, and + means OR, · (or nothing) means AND, ' means NOT. Do not confuse this with binary arithmetic: in Boolean algebra 1 + 1 = 1. The manual promises a table of the basic identities but does not print it, so here it is. Each law has a dual: swap + with · and 0 with 1.</p><div class="tablewrap we-extra"><table><thead><tr><th>Law</th><th>OR form</th><th>AND form</th></tr></thead><tbody><tr><td>Identity</td><td>A + 0 = A</td><td>A · 1 = A</td></tr><tr><td>Null (dominance)</td><td>A + 1 = 1</td><td>A · 0 = 0</td></tr><tr><td>Idempotent</td><td>A + A = A</td><td>A · A = A</td></tr><tr><td>Complement</td><td>A + A' = 1</td><td>A · A' = 0</td></tr><tr><td>Involution</td><td>(A')' = A</td><td></td></tr><tr><td>Commutative</td><td>A + B = B + A</td><td>AB = BA</td></tr><tr><td>Distributive</td><td>A(B + C) = AB + AC</td><td>A + BC = (A + B)(A + C)</td></tr><tr><td>Absorption</td><td>A + AB = A</td><td>A(A + B) = A</td></tr><tr><td>Absorption 2</td><td>A + A'B = A + B</td><td>A(A' + B) = AB</td></tr><tr><td>De Morgan</td><td>(A + B)' = A'B'</td><td>(AB)' = A' + B'</td></tr><tr><td>Consensus</td><td>AB + A'C + BC = AB + A'C</td><td>(A + B)(A' + C)(B + C) = (A + B)(A' + C)</td></tr></tbody></table></div></div>
@@ -130,5 +136,6 @@
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/logiclab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

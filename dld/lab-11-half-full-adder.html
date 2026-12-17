@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Digital Logic Design Labs</a> · Arithmetic and universal-gate design · Lab 11</span>
     <h1>Half Adder and Full Adder</h1>
     <p class="summary">Build a half adder from an XOR and an AND gate and a full adder from two half adders and an OR gate, then rebuild both with NAND gates only and NOR gates only.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Half adder with the 74LS86 and 74LS08</a></li>
 <li><a href="#task-2">Full adder with gates (manual figure)</a></li>
@@ -76,6 +77,11 @@
   <div class="chips" style="margin-top:1rem"><span>Half adder</span><span>Full adder</span><span>74LS86</span><span>NAND only</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every circuit on this page has a live model that you can switch. Each truth table was computed by a script from the circuit's Boolean expressions and checked against the expected result before it was put on the page; readings you take on the trainer should match it.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Adder circuits, Ripple adder, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"logic":"c5b47ced"},"tabs":[{"kind":"adder","pack":"logic","label":"Adder circuits","intro":"Pick a circuit and click A, B and Cin on the diagram. Each gate shows its own output, so you can follow the signals.","cfg":{"modes":["half-add","full-add","half-add-nand","half-add-nor","full-add-nand"]}},{"kind":"ripple","pack":"logic","label":"Ripple adder","intro":"Type two numbers and step through a 4-bit ripple adder one full adder at a time.","cfg":{"a":11,"b":6,"bits":4,"mode":"add","lock":true}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"A half adder adds A = 1 and B = 1. What are S and C?","o":["S = 1, C = 0","S = 1, C = 1","S = 0, C = 1","S = 0, C = 0"],"a":2,"why":"1 + 1 = 2 = binary 10, so the sum bit is 0 and the carry is 1."},{"q":"Which gates make a half adder?","o":["One XOR and one AND","One OR and one AND","Two XOR gates","One NAND and one NOR"],"a":0,"why":"S = A ⊕ B and C = AB."},{"q":"What is the carry out of a full adder?","o":["Cout = A ⊕ B ⊕ Cin","Cout = A + B + Cin","Cout = ABCin","Cout = AB + Cin(A ⊕ B)"],"a":3,"why":"A carry comes from A and B both being 1, or from a carry in when exactly one of them is 1."},{"q":"A full adder has A = 1, B = 0, Cin = 1. What are S and Cout?","o":["S = 1, Cout = 0","S = 0, Cout = 1","S = 1, Cout = 1","S = 0, Cout = 0"],"a":1,"why":"1 + 0 + 1 = 2 = 10 in binary."},{"q":"Why does a full adder need a third input?","o":["To hold the sign bit","To add the carry coming from the bit to its right","To enable the chip","To make the sum faster"],"a":1,"why":"Every bit except the first must add the carry from the bit below it."},{"q":"How many half adders and extra gates make one full adder?","o":["Two half adders only","Three half adders","One half adder and one AND gate","Two half adders and one OR gate"],"a":3,"why":"The OR combines the two possible carries."},{"q":"In a 4-bit ripple adder, what limits the speed?","o":["Each carry has to wait for the carry from the bit before","The number of XOR gates","The size of the LEDs","The supply voltage only"],"a":0,"why":"The carry ripples through all four stages, so the last sum bit is the slowest."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Half adder","d":"Adds two bits. The sum is A ⊕ B and the carry is AB.","flow":["A, B","XOR and AND","S and C"],"lvl":"Basic"},{"t":"Full adder","d":"Adds three bits: A, B and the carry in. S = A ⊕ B ⊕ Cin.","flow":["A, B, Cin","Two half adders","S and Cout"],"lvl":"Core"},{"t":"Where carries come from","d":"Cout = AB + Cin(A ⊕ B): either both inputs are 1, or one is 1 and a carry arrives.","flow":["AB","Cin(A ⊕ B)","OR them"],"lvl":"Core"},{"t":"Universal versions","d":"A half adder takes 5 NAND gates or 5 NOR gates; a full adder takes 9 NAND gates.","flow":["XOR from 4 NAND","Carry from G1","9 gates in all"],"lvl":"Deeper"},{"t":"Ripple carry","d":"Chain full adders: each Cout feeds the next Cin. Simple but slow for many bits.","flow":["Bit 0","carry","Bit 1","carry","Bit 3"],"lvl":"Deeper","more":"<p>The 74LS83 adds 4 bits with fast internal carry, so it is quicker than four separate full adders.<\/p>"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Half adder</h3><p>Adding two bits gives 0 + 0 = 0, 0 + 1 = 1, 1 + 0 = 1 and 1 + 1 = 10 (two). The right bit is the <b>sum</b> S and the left bit is the <b>carry</b> C. S is 1 when exactly one input is 1, which is the XOR; C is 1 only when both are 1, which is the AND: <b>S = X ⊕ Y = XY′ + X′Y</b> and <b>C = XY</b>.</p></div>
@@ -136,5 +142,6 @@
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/logiclab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

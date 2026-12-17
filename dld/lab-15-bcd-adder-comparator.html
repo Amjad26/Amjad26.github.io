@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Digital Logic Design Labs</a> · Arithmetic and universal-gate design · Lab 15</span>
     <h1>BCD Adder and Magnitude Comparator</h1>
     <p class="summary">Add two BCD digits with two 74LS83 adders and a correction circuit that adds 6 when the sum passes 9, then compare binary numbers with gates and with the 74LS85.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (5)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (5)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">BCD adder with two 74LS83 chips</a></li>
 <li><a href="#task-2">1-bit comparator with gates</a></li>
@@ -75,6 +76,11 @@
   <div class="chips" style="margin-top:1rem"><span>BCD adder</span><span>74LS83</span><span>Comparator</span><span>74LS85</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every circuit on this page has a live model that you can switch. Each truth table was computed by a script from the circuit's Boolean expressions and checked against the expected result before it was put on the page; readings you take on the trainer should match it.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (BCD adder, Comparator, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"logic":"c5b47ced"},"tabs":[{"kind":"bcdadd","pack":"logic","label":"BCD adder","intro":"Type two decimal numbers. Step through the digits and watch when the +6 correction is needed.","cfg":{"a":58,"b":67}},{"kind":"comparator","pack":"logic","label":"Comparator","intro":"Set the bits of A and B. The comparator scans from the MSB and the first bits that differ decide.","cfg":{"bits":4,"a":9,"b":12}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"In a BCD adder, when is 0110 added to the binary sum?","o":["When the sum is even","Always","When the sum is more than 9","When the carry in is 1"],"a":2,"why":"Sums from 10 to 19 are not valid BCD digits, and adding 6 skips the six unused codes."},{"q":"What is the correction condition for a BCD adder?","o":["C = K + Z8·Z4 + Z8·Z2","C = Z8 + Z4","C = K·Z1","C = Z8 ⊕ Z2"],"a":0,"why":"K catches sums of 16 or more; Z8·Z4 and Z8·Z2 catch 12 to 15 and 10 to 11."},{"q":"What is 7 + 5 in BCD?","o":["1100","0000 1100","0001 0100","0001 0010"],"a":3,"why":"7 + 5 = 12 = 1100; add 0110 to get 1 0010, which is BCD 12."},{"q":"A 2-bit comparator has A = 10 and B = 01. Which output is 1?","o":["A=B","A>B","A<B","All three"],"a":1,"why":"The MSBs differ and A1 = 1, so A is bigger whatever the lower bits are."},{"q":"Which gate tells you if two bits are equal?","o":["XOR","XNOR","NAND","OR"],"a":1,"why":"x<sub>i<\/sub> = (A<sub>i<\/sub> ⊕ B<sub>i<\/sub>)' is 1 when the bits match."},{"q":"When two 74LS85 chips are cascaded, where do the low chip's outputs go?","o":["To the A inputs of the high chip","To ground","Back to the low chip's own cascade inputs","To the cascade inputs of the high chip"],"a":3,"why":"The high chip uses them only when its own four bit pairs are all equal."},{"q":"What must the cascade inputs of a single 74LS85 be tied to?","o":["A=B in HIGH, A>B in and A<B in LOW","All three HIGH","All three LOW","A>B in HIGH, the others LOW"],"a":0,"why":"With A=B in HIGH the chip reports equality when all four bits match."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"BCD digits","d":"Each decimal digit uses 4 bits, but only 0000 to 1001 are used. Six codes are never valid.","flow":["0 to 9 used","10 to 15","invalid"],"lvl":"Basic"},{"t":"The +6 correction","d":"If a digit sum is above 9, add 6. This skips the six unused codes and makes a carry to the next digit.","flow":["Binary sum","> 9 ?","+ 0110","BCD digit"],"lvl":"Core","more":"<p>8 + 9 = 17 = 1 0001. Add 0110: 1 0111, which is BCD 17.<\/p>"},{"t":"Two 74LS83 chips","d":"The first adds the digits in binary; the second adds 0000 or 0110 depending on C.","flow":["Adder 1","Check C","Adder 2"],"lvl":"Core"},{"t":"Comparing numbers","d":"Start at the MSB. The first bit position where A and B differ decides which is bigger.","flow":["MSB first","first difference","A>B or A<B"],"lvl":"Basic"},{"t":"Cascading comparators","d":"Low bits go to one 74LS85, high bits to another; the low chip's result is used only when the high bits are equal.","flow":["Low chip","cascade in","High chip"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>BCD addition and the +6 correction</h3><p>A 4-bit binary adder counts up to 15, but a BCD digit stops at 9. When the binary sum Z is 10 to 19 (either Z is 1010 to 1111, or the adder produced a carry for 16 to 18), the answer must be written as a carry of 1 plus a units digit. Adding 6 (0110) does this, because 6 is the number of unused codes (10 to 15) that must be skipped.</p><p>The correction signal is <b>K = C4 + Z3Z2 + Z3Z1</b>: C4 catches sums of 16 or more, Z3Z2 catches 12 to 15 and Z3Z1 catches 10, 11, 14, 15. K is also the tens digit of the answer.</p><div class="tablewrap we-extra"><table><thead><tr><th>A + B</th><th>Binary sum C4 Z3Z2Z1Z0</th><th>K</th><th>BCD answer</th></tr></thead><tbody><tr><td>3 + 4</td><td>0 0111</td><td>0</td><td>0 0111</td></tr><tr><td>5 + 4</td><td>0 1001</td><td>0</td><td>0 1001</td></tr><tr><td>5 + 6</td><td>0 1011</td><td>1</td><td>1 0001</td></tr><tr><td>7 + 7</td><td>0 1110</td><td>1</td><td>1 0100</td></tr><tr><td>9 + 8</td><td>1 0001</td><td>1</td><td>1 0111</td></tr><tr><td>9 + 9</td><td>1 0010</td><td>1</td><td>1 1000</td></tr></tbody></table></div></div>
@@ -132,5 +138,6 @@
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/logiclab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

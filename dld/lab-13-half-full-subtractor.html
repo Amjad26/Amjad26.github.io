@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Digital Logic Design Labs</a> · Arithmetic and universal-gate design · Lab 13</span>
     <h1>Half Subtractor and Full Subtractor</h1>
     <p class="summary">Design the half and full subtractor from their truth tables, build them with XOR, NOT, AND and OR gates, and see how real computers subtract by adding the 2&#x27;s complement.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (5)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (5)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Half subtractor</a></li>
 <li><a href="#task-2">Full subtractor</a></li>
@@ -75,6 +76,11 @@
   <div class="chips" style="margin-top:1rem"><span>Half subtractor</span><span>Full subtractor</span><span>Borrow</span><span>2&#x27;s complement</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every circuit on this page has a live model that you can switch. Each truth table was computed by a script from the circuit's Boolean expressions and checked against the expected result before it was put on the page; readings you take on the trainer should match it.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Subtractor circuits, 2's complement, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"logic":"c5b47ced"},"tabs":[{"kind":"adder","pack":"logic","label":"Subtractor circuits","intro":"Pick a circuit and click the inputs on the diagram. D is the difference and Bo the borrow.","cfg":{"modes":["half-sub","full-sub","half-sub-nand"]}},{"kind":"ripple","pack":"logic","label":"2's complement","intro":"Subtract with an adder: invert B, set the first carry in to 1 and step through. Try A smaller than B too.","cfg":{"a":9,"b":5,"bits":4,"mode":"sub"}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"A half subtractor has A = 0 and B = 1. What are D and Bo?","o":["D = 1, Bo = 0","D = 0, Bo = 1","D = 1, Bo = 1","D = 0, Bo = 0"],"a":2,"why":"0 − 1 needs a borrow: borrow 2, then 2 − 1 = 1."},{"q":"What is the borrow output of a half subtractor?","o":["Bo = A'B","Bo = AB'","Bo = AB","Bo = A ⊕ B"],"a":0,"why":"A borrow is needed only when A = 0 and B = 1."},{"q":"Which part is the same in a half adder and a half subtractor?","o":["The AND for the carry","The inverter","Nothing","The XOR that makes the sum or difference"],"a":3,"why":"S and D are both A ⊕ B; only the carry and borrow differ."},{"q":"A full subtractor has A = 1, B = 1, Bin = 1. What are D and Bout?","o":["D = 0, Bout = 1","D = 1, Bout = 1","D = 1, Bout = 0","D = 0, Bout = 0"],"a":1,"why":"1 − 1 − 1 = −1: borrow 2 to get 1, so D = 1 and Bout = 1."},{"q":"What is the 2's complement of 0101 in 4 bits?","o":["1010","1011","0101","1101"],"a":1,"why":"Invert to 1010, then add 1 to get 1011, which stands for −5."},{"q":"Subtracting with a 4-bit adder, A − B gives a final carry of 0. What does that mean?","o":["The answer is exactly zero","There was an overflow error","A is greater than B","A is less than B and the answer is in 2's complement"],"a":3,"why":"A carry of 1 means A ≥ B; a carry of 0 means the result is negative."},{"q":"How do you turn a 74LS83 adder into a subtractor?","o":["Invert B with XOR gates and set the carry in to 1","Swap the A and B inputs","Invert the sum outputs","Set the carry in to 0 and add B"],"a":0,"why":"Inverting B and adding 1 adds the 2's complement of B, which is −B."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Half subtractor","d":"D = A ⊕ B and Bo = A'B. It cannot take a borrow from the bit below.","flow":["A − B","XOR, NOT, AND","D and Bo"],"lvl":"Basic"},{"t":"Full subtractor","d":"Takes a borrow in as well. Two half subtractors and an OR gate make one.","flow":["A − B","− Bin","D and Bout"],"lvl":"Core"},{"t":"Borrow rule","d":"A borrow is needed when you take a 1 away from a 0, so Bout = A'B + Bin(A ⊕ B)'.","flow":["0 − 1","borrow 2","result 1"],"lvl":"Core"},{"t":"2's complement","d":"Invert every bit and add 1. Adding the 2's complement of B is the same as subtracting B.","flow":["B = 0101","invert 1010","+1 = 1011"],"lvl":"Core"},{"t":"One circuit, both jobs","d":"XOR gates on the B inputs invert B when M = 1. M also goes to the carry in, so the same adder adds or subtracts.","flow":["M = 0: A + B","M = 1: A + B' + 1","= A − B"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Binary subtraction</h3><p>Bit by bit: 0 − 0 = 0, 1 − 0 = 1, 1 − 1 = 0, and 0 − 1 = 1 with a borrow of 1 from the next column (because 10 − 1 = 1 in binary). So the difference is 1 when the bits differ (XOR) and the borrow is 1 only for A = 0, B = 1: <b>D = A ⊕ B</b>, <b>Bo = A′B</b>.</p><p>A full subtractor computes A − B − Bin. The difference is still 1 for an odd number of 1s, <b>D = A ⊕ B ⊕ Bin</b>, and the borrow is 1 when B + Bin is larger than A: <b>Bo = A′B + A′Bin + BBin</b> = A′B + Bin(A ⊕ B)′.</p></div>
@@ -130,5 +136,6 @@
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/logiclab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

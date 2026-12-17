@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Digital Logic Design Labs</a> · Codes and Boolean simplification · Lab 07</span>
     <h1>Code Converters: Binary ↔ Gray and BCD ↔ Excess-3</h1>
     <p class="summary">Design and test binary-to-Gray and Gray-to-binary converters with XOR gates, then BCD-to-Excess-3 and back, with gates from K-maps and with the 74LS83 adder.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (7)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (7)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Binary to Gray code converter</a></li>
 <li><a href="#task-2">Gray code to binary converter</a></li>
@@ -77,6 +78,11 @@
   <div class="chips" style="margin-top:1rem"><span>Gray code</span><span>Excess-3</span><span>Don&#x27;t cares</span><span>74LS83</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every circuit on this page has a live model that you can switch. Each truth table was computed by a script from the circuit's Boolean expressions and checked against the expected result before it was put on the page; readings you take on the trainer should match it.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Code converter, K-map solver, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"logic":"c5b47ced"},"tabs":[{"kind":"codes","pack":"logic","label":"Code converter","intro":"Set the 4 input bits, pick a conversion, then step through it bit by bit. The table below shows every code.","cfg":{"mode":"b2g","value":6}},{"kind":"kmap","pack":"logic","label":"K-map solver","intro":"These are the converter outputs from the lab. Codes the input can never take are marked X (don't care).","cfg":{"presets":[{"label":"Gray G2 = B3 ⊕ B2","vars":4,"names":["B3","B2","B1","B0"],"ones":[4,5,6,7,8,9,10,11]},{"label":"Gray G1 = B2 ⊕ B1","vars":4,"names":["B3","B2","B1","B0"],"ones":[2,3,4,5,10,11,12,13]},{"label":"Excess-3 bit E3","vars":4,"names":["A","B","C","D"],"ones":[5,6,7,8,9],"dc":[10,11,12,13,14,15]},{"label":"Excess-3 bit E2","vars":4,"names":["A","B","C","D"],"ones":[1,2,3,4,9],"dc":[10,11,12,13,14,15]},{"label":"Excess-3 bit E1","vars":4,"names":["A","B","C","D"],"ones":[0,3,4,7,8],"dc":[10,11,12,13,14,15]},{"label":"Excess-3 bit E0","vars":4,"names":["A","B","C","D"],"ones":[0,2,4,6,8],"dc":[10,11,12,13,14,15]}]}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What is the Gray code of binary 0110?","o":["0110","0011","0101","1010"],"a":2,"why":"G3 = 0, G2 = 0 ⊕ 1 = 1, G1 = 1 ⊕ 1 = 0, G0 = 1 ⊕ 0 = 1."},{"q":"What is special about the Gray code?","o":["Neighbouring numbers differ in exactly one bit","It uses fewer bits than binary","It has no zero","It can only count to 9"],"a":0,"why":"One bit change per step avoids glitches in position sensors and is why K-maps use Gray order."},{"q":"What is the Excess-3 code of the decimal digit 5?","o":["0101","0110","1001","1000"],"a":3,"why":"Excess-3 is BCD + 3: 5 + 3 = 8 = 1000."},{"q":"In the BCD to Excess-3 converter, why are inputs 1010 to 1111 don't cares?","o":["They give zero output","They are not valid BCD digits, so they never occur","They are reserved for errors","The 74LS83 cannot add them"],"a":1,"why":"BCD only uses 0000 to 1001, so the designer may choose any output for the rest."},{"q":"Which formula converts Gray back to binary?","o":["B<sub>i<\/sub> = G<sub>i+1<\/sub> ⊕ G<sub>i<\/sub>","B<sub>i<\/sub> = B<sub>i+1<\/sub> ⊕ G<sub>i<\/sub>","B<sub>i<\/sub> = G<sub>i<\/sub>'","B<sub>i<\/sub> = G<sub>i<\/sub> + 3"],"a":1,"why":"Each binary bit uses the binary bit just found, so the conversion runs from the MSB down."},{"q":"To make Excess-3 with a 74LS83, what goes on the B inputs?","o":["1100","0110","1111","0011"],"a":3,"why":"The adder adds 3 to the BCD digit on its A inputs."},{"q":"A BCD to Excess-3 board shows 1100 for input 1001. Is it right?","o":["Yes, 9 + 3 = 12 = 1100","No, it should be 1001","No, it should be 0110","No, 1001 is not valid BCD"],"a":0,"why":"Excess-3 of 9 is 12 = 1100."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Binary to Gray","d":"Copy the MSB, then XOR each pair of neighbouring binary bits.","flow":["G3 = B3","G2 = B3 ⊕ B2","G1 = B2 ⊕ B1"],"lvl":"Basic"},{"t":"Gray to binary","d":"Copy the MSB, then XOR each Gray bit with the binary bit found just before it.","flow":["B3 = G3","B2 = B3 ⊕ G2","B1 = B2 ⊕ G1"],"lvl":"Core"},{"t":"BCD","d":"Each decimal digit is written as its own 4-bit group, so 25 is 0010 0101.","flow":["25","2 and 5","0010 0101"],"lvl":"Basic"},{"t":"Excess-3","d":"Excess-3 adds 3 to each BCD digit. It is self-complementing: flipping all bits gives the 9's complement.","flow":["BCD digit","+ 0011","Excess-3"],"lvl":"Core","more":"<p>Digit 2 is 0101 in Excess-3. Flip the bits: 1010, which is the Excess-3 code of 7 = 9 − 2.<\/p>"},{"t":"Don't cares","d":"Inputs that never happen can be 0 or 1 in the K-map, whichever makes bigger groups.","flow":["Unused codes","Mark X","Bigger groups"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Gray code</h3><p>In Gray code, two consecutive numbers differ in <b>one bit only</b> (a unit-distance code). Count 7 to 8 in binary and all four bits change (0111 to 1000); in Gray code only one does (0100 to 1100). Rotary encoders use Gray code so that a reading taken while the shaft is moving is never wildly wrong.</p><p><b>Binary to Gray:</b> keep the MSB, then each Gray bit is the XOR of two neighbouring binary bits: G<sub>i</sub> = B<sub>i+1</sub> ⊕ B<sub>i</sub>. <b>Gray to binary:</b> keep the MSB, then each binary bit is the XOR of the binary bit just found and the next Gray bit: B<sub>i</sub> = B<sub>i+1</sub> ⊕ G<sub>i</sub>.</p><div class="tablewrap we-extra"><table><thead><tr><th>Decimal</th><th>Binary</th><th>Gray</th></tr></thead><tbody><tr><td>0</td><td>0000</td><td>0000</td></tr><tr><td>1</td><td>0001</td><td>0001</td></tr><tr><td>2</td><td>0010</td><td>0011</td></tr><tr><td>3</td><td>0011</td><td>0010</td></tr><tr><td>4</td><td>0100</td><td>0110</td></tr><tr><td>5</td><td>0101</td><td>0111</td></tr><tr><td>6</td><td>0110</td><td>0101</td></tr><tr><td>7</td><td>0111</td><td>0100</td></tr><tr><td>8</td><td>1000</td><td>1100</td></tr><tr><td>9</td><td>1001</td><td>1101</td></tr><tr><td>10</td><td>1010</td><td>1111</td></tr><tr><td>11</td><td>1011</td><td>1110</td></tr><tr><td>12</td><td>1100</td><td>1010</td></tr><tr><td>13</td><td>1101</td><td>1011</td></tr><tr><td>14</td><td>1110</td><td>1001</td></tr><tr><td>15</td><td>1111</td><td>1000</td></tr></tbody></table></div></div>
@@ -148,5 +154,6 @@
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/logiclab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

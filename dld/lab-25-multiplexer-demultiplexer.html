@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Digital Logic Design Labs</a> · Decoders, encoders and multiplexers · Lab 25</span>
     <h1>Multiplexer and Demultiplexer</h1>
     <p class="summary">Build 2:1 and 4:1 multiplexers from gates, use the 74LS157 and 74LS153 multiplexer chips, make an 8:1 multiplexer, demultiplex with gates and with the 74LS139 and 74LS138, and build a full adder from one 74LS153.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (8)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (8)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">2:1 multiplexer with gates</a></li>
 <li><a href="#task-2">The 74LS157 quad 2:1 multiplexer</a></li>
@@ -78,6 +79,11 @@
   <div class="chips" style="margin-top:1rem"><span>MUX</span><span>DEMUX</span><span>74LS153</span><span>74LS157</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every circuit on this page has a live model that you can switch. Each truth table was computed by a script from the circuit's Boolean expressions and checked against the expected result before it was put on the page; readings you take on the trainer should match it.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (MUX and DEMUX, Function from a MUX, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"logic":"c5b47ced"},"tabs":[{"kind":"mux","pack":"logic","label":"MUX and DEMUX","intro":"Pick a mode and size. Click data inputs on the diagram and change the select lines.","cfg":{"modes":["mux","demux"],"sel":2}},{"kind":"mux","pack":"logic","label":"Function from a MUX","intro":"Type the minterms of F. The tab works out what goes on each data input, then lets you test every row.","cfg":{"modes":["func"],"m":[1,2,6,7],"fvars":3}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"A 4:1 multiplexer has S1 S0 = 10. Which input reaches Y?","o":["I1","I3","I2","I0"],"a":2,"why":"Binary 10 is 2, so input I2 is selected."},{"q":"How many select lines does an 8:1 multiplexer need?","o":["3","2","4","8"],"a":0,"why":"2<sup>3<\/sup> = 8, so three select lines pick one of eight inputs."},{"q":"What does a demultiplexer do?","o":["Picks one of several inputs","Adds two numbers","Stores one bit","Sends one data input to one of several outputs"],"a":3,"why":"It is the reverse of a multiplexer."},{"q":"For F(A, B, C) = Σm(1, 2, 6, 7) on a 4:1 MUX with A and B as selects, what goes on I0?","o":["C'","C","0","1"],"a":1,"why":"Rows 0 and 1 (AB = 00) have F = 0 and 1, so F = C there."},{"q":"For the same F, what goes on I3?","o":["0","1","C","C'"],"a":1,"why":"Rows 6 and 7 are both in F, so F = 1 whenever AB = 11."},{"q":"How does a 74LS139 act as a 1:4 demultiplexer?","o":["Tie G' HIGH","Use the select lines as data","Join all outputs","Use the enable input G' as the data input"],"a":3,"why":"The selected output follows G', so the data appears (active LOW) on that output only."},{"q":"Which equation describes a 2:1 multiplexer?","o":["Y = S'I0 + SI1","Y = SI0 + S'I1","Y = I0 + I1","Y = S ⊕ I0"],"a":0,"why":"When S = 0 the first term passes I0, and when S = 1 the second passes I1."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Multiplexer","d":"Many inputs, one output. The select lines choose which input goes through.","flow":["I0 ... I3","select 10","Y = I2"],"lvl":"Basic"},{"t":"Demultiplexer","d":"One input, many outputs. The select lines choose where the data goes.","flow":["D","select 10","Y2 = D"],"lvl":"Basic"},{"t":"Mux equation","d":"Y is an OR of AND terms, one per input, each with its own select pattern.","flow":["S1'S0'I0","+ ... +","S1S0I3"],"lvl":"Core"},{"t":"Functions from a MUX","d":"Put n − 1 variables on the selects. Each data input is 0, 1, the last variable or its complement.","flow":["Truth table","pairs of rows","0, 1, C or C'"],"lvl":"Deeper","more":"<p>For F = Σm(1, 2, 6, 7): I0 = C, I1 = C', I2 = 0, I3 = 1.<\/p>"},{"t":"Demux and decoder","d":"A 1:4 demux with its data held at 1 is a 2-to-4 decoder, so decoder chips double as demuxes.","flow":["Data = 1","Demux","Decoder"],"lvl":"Core"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Multiplexer</h3><p>For a 2:1 MUX, <b>Y = S0′I0 + S0I1</b>: S0 = 0 passes I0, S0 = 1 passes I1. For a 4:1 MUX, <b>Y = S1′S0′I0 + S1′S0I1 + S1S0′I2 + S1S0I3</b>. Each AND gate is opened by one select pattern (a minterm of the selects), so a MUX is a decoder whose outputs gate the data inputs, followed by an OR gate. A 16:1 MUX needs 4 select lines, since 2<sup>4</sup> = 16.</p></div>
@@ -148,5 +154,6 @@
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/logiclab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

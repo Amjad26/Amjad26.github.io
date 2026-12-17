@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Digital Logic Design Labs</a> · Latches and flip-flops · Lab 29</span>
     <h1>Flip-Flops: SR, D (7474), JK (7476) and T</h1>
     <p class="summary">Build a clocked SR flip-flop from NAND gates, test the 7474 D and 7476 JK flip-flops with their preset and clear inputs, make a T flip-flop, convert between flip-flop types and compare level and edge triggering.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Clocked SR flip-flop with NAND gates</a></li>
 <li><a href="#task-2">D flip-flop (7474)</a></li>
@@ -76,6 +77,11 @@
   <div class="chips" style="margin-top:1rem"><span>Flip-flop</span><span>7474</span><span>7476</span><span>Clock</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every circuit on this page has a live model that you can switch. Each truth table was computed by a script from the circuit's Boolean expressions and checked against the expected result before it was put on the page; readings you take on the trainer should match it.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Flip-flop lab, Predict the clock, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"logic":"c5b47ced"},"tabs":[{"kind":"ff","pack":"logic","label":"Flip-flop lab","intro":"Pick a flip-flop, set its inputs and press Clock pulse. Try PRE' and CLR', the toggle state and the forbidden state.","cfg":{"types":["SR","D","JK","T","DT","DJK"]}},{"kind":"ff","pack":"logic","label":"Predict the clock","intro":"Before each clock pulse, guess the new Q. Then press Clock pulse to check.","cfg":{"types":["JK","T","SR","D"],"predict":true}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"A JK flip-flop has J = K = 1 and Q = 0. What is Q after one clock pulse?","o":["0","Unknown","1","It holds 0"],"a":2,"why":"J = K = 1 toggles the output."},{"q":"What is the characteristic equation of a D flip-flop?","o":["Q+ = D","Q+ = D ⊕ Q","Q+ = D'Q","Q+ = DQ'"],"a":0,"why":"A D flip-flop simply copies D at the clock edge."},{"q":"What is the characteristic equation of a JK flip-flop?","o":["Q+ = J + K'Q","Q+ = J ⊕ K","Q+ = JK + Q","Q+ = JQ' + K'Q"],"a":3,"why":"It sets with J, resets with K, toggles with both and holds with neither."},{"q":"How do you make a T flip-flop from a JK flip-flop?","o":["Tie J to 1 and K to 0","Tie J and K together as T","Connect Q' to J","Leave K open"],"a":1,"why":"Then T = 0 holds and T = 1 toggles."},{"q":"The 7474 has PRE' = 0 and CLR' = 1. What is Q?","o":["0","1, at once, without a clock","It waits for the clock","Unknown"],"a":1,"why":"PRE' and CLR' are asynchronous and active LOW: PRE' = 0 sets Q immediately."},{"q":"What makes a D flip-flop act as a T flip-flop?","o":["D = T","D = TQ","D = T + Q","D = T ⊕ Q"],"a":3,"why":"Q+ = D, and we want Q+ = T ⊕ Q."},{"q":"What is the difference between a latch and an edge-triggered flip-flop?","o":["The flip-flop changes only at a clock edge; the latch follows while enabled","The latch needs a clock edge","There is no difference","The flip-flop has no memory"],"a":0,"why":"Level triggering lets the output follow the input for the whole enabled time."},{"q":"A T flip-flop with T = 1 is clocked at 1 kHz. What is the frequency of Q?","o":["1 kHz","2 kHz","500 Hz","250 Hz"],"a":2,"why":"Q toggles once per clock, so one full cycle of Q takes two clocks."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Edge triggering","d":"An edge-triggered flip-flop looks at its inputs only at the clock edge, then holds.","flow":["Inputs set","clock edge","Q updates"],"lvl":"Basic"},{"t":"Four types","d":"SR sets and resets, D copies, JK adds toggle, T only holds or toggles.","flow":["SR","D","JK","T"],"lvl":"Core","more":"<p>SR: Q+ = S + R'Q. D: Q+ = D. JK: Q+ = JQ' + K'Q. T: Q+ = T ⊕ Q.<\/p>"},{"t":"Preset and clear","d":"PRE' and CLR' act at once, without the clock. Keep them HIGH for normal use.","flow":["PRE' = 0","Q = 1 now","no clock needed"],"lvl":"Core"},{"t":"Toggle divides by 2","d":"A T flip-flop with T = 1 flips every clock, so Q has half the clock frequency.","flow":["CLK 1 kHz","toggle","Q 500 Hz"],"lvl":"Deeper"},{"t":"Setup and hold","d":"The input must be steady a little before and after the edge, or the output may be wrong.","flow":["setup","edge","hold"],"lvl":"Deeper"},{"t":"Converting types","d":"Feed a D flip-flop with logic that computes the wanted Q+. D = T ⊕ Q makes a T, D = JQ' + K'Q makes a JK.","flow":["Wanted Q+","logic","into D"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Characteristic equations</h3><p>Each flip-flop type is described by its next state Q+ after a clock edge: <b>SR</b>: Q+ = S + R′Q (S = R = 1 not allowed); <b>D</b>: Q+ = D; <b>JK</b>: Q+ = JQ′ + K′Q (J = K = 1 toggles); <b>T</b>: Q+ = T ⊕ Q.</p><div class="tablewrap we-extra"><table><thead><tr><th>Type</th><th>Inputs → Q+</th><th>Use</th></tr></thead><tbody><tr><td>SR</td><td>00 hold, 01 reset, 10 set, 11 forbidden</td><td>basic set/reset storage</td></tr><tr><td>D</td><td>0 → 0, 1 → 1</td><td>registers, delay by one clock</td></tr><tr><td>JK</td><td>00 hold, 01 reset, 10 set, 11 toggle</td><td>counters, general use</td></tr><tr><td>T</td><td>0 hold, 1 toggle</td><td>counters, frequency division</td></tr></tbody></table></div></div>
@@ -138,5 +144,6 @@
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/logiclab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

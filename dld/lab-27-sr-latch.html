@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Digital Logic Design Labs</a> · Latches and flip-flops · Lab 27</span>
     <h1>SR Latch with NAND and NOR Gates</h1>
     <p class="summary">Build the SR latch from two cross-coupled NOR gates and the S&#x27;R&#x27; latch from two NAND gates, explore the hold and forbidden states, and add an enable to make gated SR and D latches.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (5)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (5)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">SR latch with NOR gates (74LS02)</a></li>
 <li><a href="#task-2">S′R′ latch with NAND gates (74LS00)</a></li>
@@ -75,6 +76,11 @@
   <div class="chips" style="margin-top:1rem"><span>SR latch</span><span>Feedback</span><span>74LS02</span><span>D latch</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every circuit on this page has a live model that you can switch. Each truth table was computed by a script from the circuit's Boolean expressions and checked against the expected result before it was put on the page; readings you take on the trainer should match it.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Latch stepper, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"logic":"c5b47ced"},"tabs":[{"kind":"latch","pack":"logic","label":"Latch stepper","intro":"Change S and R, then press Step to pass the signals through one gate delay. The timing diagram records every step.","cfg":{"types":["nor","nand","gsr","gd"]}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"In a NOR SR latch, what does S = 1, R = 0 do?","o":["Resets Q to 0","Holds Q","Sets Q to 1","Makes Q and Q' both 0"],"a":2,"why":"S is the set input: it forces Q' to 0 and then Q to 1."},{"q":"What happens in a NOR latch when S = R = 0?","o":["It holds the last state","Q becomes 0","Q becomes 1","It oscillates"],"a":0,"why":"Each gate just inverts the other gate's output, which keeps the stored state."},{"q":"Why is S = R = 1 forbidden in a NOR latch?","o":["The chip burns out","Q stays the same","It toggles cleanly","Q and Q' both become 0 and the next state is unpredictable"],"a":3,"why":"Both outputs are forced LOW, and releasing both inputs together starts a race."},{"q":"In a NAND S'R' latch, which input combination is forbidden?","o":["S' = 1, R' = 1","S' = 0, R' = 0","S' = 0, R' = 1","S' = 1, R' = 0"],"a":1,"why":"The NAND latch has active-LOW inputs, so both at 0 asks for set and reset at once."},{"q":"What does the enable input of a gated SR latch do?","o":["It clears Q","When it is 0 the latch ignores S and R","It doubles the speed","It inverts Q"],"a":1,"why":"The input NANDs only pass S and R while EN = 1."},{"q":"Why does a gated D latch have no forbidden state?","o":["It has no feedback","It uses NOR gates","D is always 0","R is made from D', so S and R can never both be 1"],"a":3,"why":"With S = D and R = D', the two inputs are always opposite."},{"q":"A latch has no clock. Why does the widget need a Step button?","o":["To show the gate delays one at a time","Because a latch needs a clock","To charge the outputs","To read the timing diagram"],"a":0,"why":"A real latch settles in nanoseconds; stepping slows it down so you can watch it."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Feedback","d":"Each gate's output feeds the other gate's input. That loop is what remembers a bit.","flow":["Gate 1","feeds Gate 2","feeds Gate 1"],"lvl":"Basic"},{"t":"Two stable states","d":"With no input active, the latch rests at Q = 1 or Q = 0 and stays there. It is bistable.","flow":["Q = 1","or","Q = 0"],"lvl":"Basic"},{"t":"Set and reset","d":"Set forces Q = 1, reset forces Q = 0. Remove the input and the state stays.","flow":["S = 1","Q = 1","S = 0","still 1"],"lvl":"Core"},{"t":"The forbidden input","d":"Asking for set and reset together makes Q = Q'. Releasing both at once gives a race with a random winner.","flow":["S = R = 1","Q = Q' = 0","release","race"],"lvl":"Core"},{"t":"Gated and D latches","d":"An enable decides when the latch listens. A D latch copies D while enabled and holds it when not.","flow":["EN = 1","Q follows D","EN = 0","hold"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Feedback and the two stable states</h3><p>In the NOR latch, Q = (R + Q′)′ and Q′ = (S + Q)′. With S = R = 0 each gate simply inverts the other gate's output, so the pair can rest with Q = 1, Q′ = 0 or with Q = 0, Q′ = 1. Both states are stable, which is why the latch is called <b>bistable</b>. A 1 on S forces Q′ to 0 and then Q to 1 (set); a 1 on R forces Q to 0 (reset). When the input returns to 0, the feedback holds the new state.</p></div>
@@ -135,5 +141,6 @@
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/logiclab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Digital Logic Design Labs</a> · Logic gates on the trainer · Lab 05</span>
     <h1>XOR and XNOR Gates</h1>
     <p class="summary">Verify the exclusive-OR gate on the 74LS86, build it from AND, OR and NOT gates, and make the XNOR (equivalence) gate from an XOR plus an inverter or with the 74LS266.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">XOR gate with the 74LS86</a></li>
 <li><a href="#task-2">XOR from AND, OR and NOT gates</a></li>
@@ -76,6 +77,11 @@
   <div class="chips" style="margin-top:1rem"><span>74LS86</span><span>74LS266</span><span>A⊕B = AB&#x27; + A&#x27;B</span><span>Parity</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every circuit on this page has a live model that you can switch. Each truth table was computed by a script from the circuit's Boolean expressions and checked against the expected result before it was put on the page; readings you take on the trainer should match it.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Gate lab, Build XOR, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"logic":"c5b47ced"},"tabs":[{"kind":"gates","pack":"logic","label":"Gate lab","intro":"Pick XOR or XNOR and click the inputs. With 3 inputs, see that XOR is 1 when an odd number of inputs are 1.","cfg":{"gates":["XOR","XNOR"],"n":2,"maxn":3}},{"kind":"expr","pack":"logic","label":"Build XOR","intro":"F is the gate, G is your circuit from basic gates. The tab tells you if they agree in every row.","cfg":{"presets":[["XOR from AND, OR, NOT","A ^ B","A'B + AB'"],["XNOR from XOR and NOT","(A ^ B)'","A'B' + AB"],["XOR as (A + B)(AB)'","A ^ B","(A + B)(AB)'"],["3-input XOR (odd function)","A ^ B ^ C","A'B'C + A'BC' + AB'C' + ABC"],["Equality comparator","(A ^ B)'","A ⊙ B"]],"cmp":true}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What is A ⊕ B when A = 1 and B = 1?","o":["1","2","0","It depends on the chip"],"a":2,"why":"XOR is 1 only when the inputs are different."},{"q":"Which expression is XOR written with basic gates?","o":["A'B + AB'","AB + A'B'","A + B","(AB)'"],"a":0,"why":"XOR is 1 in the rows 01 and 10, which are the minterms A'B and AB'."},{"q":"Why does the 74LS266 need a pull-up resistor on its output?","o":["It runs at 3.3 V","It has no ground pin","Its inputs are active LOW","Its outputs are open collector and cannot drive HIGH on their own"],"a":3,"why":"An open-collector output only pulls LOW; the resistor to +5 V makes the HIGH level."},{"q":"A 3-input XOR gives 1 when ...","o":["all inputs are 1","an odd number of inputs are 1","exactly two inputs are 1","an even number of inputs are 1"],"a":1,"why":"Each XOR flips the result for every extra 1, so the output tracks odd or even."},{"q":"What is A ⊕ 1?","o":["A","A'","1","0"],"a":1,"why":"XOR with 1 flips the other input, so an XOR can work as a controlled inverter."},{"q":"Which gate is a 1-bit equality comparator?","o":["XOR","NAND","OR","XNOR"],"a":3,"why":"XNOR is 1 when both bits are the same, which means they are equal."},{"q":"You built XNOR as an XOR with a NOT after it, but the LED shows XOR. What is wrong?","o":["The LED is wired to the XOR output, not the inverter output","The XOR chip is faulty","The inputs need pull-ups","XNOR cannot be built this way"],"a":0,"why":"XOR followed by NOT is XNOR, so the LED must take its signal after the inverter."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Exclusive OR","d":"XOR is 1 when the inputs differ. It is OR without the row where both are 1.","flow":["01 or 10","differ","Y = 1"],"lvl":"Basic"},{"t":"XNOR is equality","d":"XNOR is 1 when the inputs are the same, so it tells you if two bits are equal.","flow":["A = B?","XNOR","1 if equal"],"lvl":"Basic"},{"t":"Odd and even","d":"A chain of XORs gives 1 for an odd number of 1s. This is how parity bits are made.","flow":["A ⊕ B","⊕ C","odd count = 1"],"lvl":"Core"},{"t":"Controlled inverter","d":"With one input as a control, XOR passes the other input when the control is 0 and inverts it when the control is 1.","flow":["Control = 0","pass","Control = 1","invert"],"lvl":"Core"},{"t":"XOR from basic gates","d":"Two ANDs, two NOTs and one OR make A'B + AB'. The 74LS86 does it in one gate.","flow":["A'B","AB'","OR them"],"lvl":"Deeper"},{"t":"Open collector","d":"The 74LS266 output transistor only pulls down. A pull-up resistor gives the HIGH level and lets outputs be tied together.","flow":["Output pulls LOW","Resistor to 5 V","HIGH level"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Exclusive-OR</h3><p>Y = A⊕B = AB' + A'B. The output is 1 when exactly one input is 1, so it "excludes" the case A = B = 1 that an OR gate would accept. With more inputs, XOR is 1 when an <b>odd</b> number of inputs are 1. Two handy facts: A⊕0 = A and A⊕1 = A', so an XOR is a controlled inverter.</p></div>
@@ -137,5 +143,6 @@
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/logiclab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

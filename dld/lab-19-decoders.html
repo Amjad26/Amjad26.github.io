@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Digital Logic Design Labs</a> · Decoders, encoders and multiplexers · Lab 19</span>
     <h1>Decoders: 2-to-4 (74LS139) and 3-to-8 (74LS138)</h1>
     <p class="summary">Build a 2-to-4 decoder from gates, test the 74LS139 and 74LS138 decoder chips with their active-low enables and outputs, cascade two 74LS138s into a 4-to-16 decoder and use one as a full adder.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">2-to-4 decoder with logic gates</a></li>
 <li><a href="#task-2">2-to-4 decoder with the 74LS139</a></li>
@@ -76,6 +77,11 @@
   <div class="chips" style="margin-top:1rem"><span>Decoder</span><span>74LS139</span><span>74LS138</span><span>Enable</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every circuit on this page has a live model that you can switch. Each truth table was computed by a script from the circuit's Boolean expressions and checked against the expected result before it was put on the page; readings you take on the trainer should match it.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Decoder lab, Adder from a 138, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"logic":"c5b47ced"},"tabs":[{"kind":"decoder","pack":"logic","label":"Decoder lab","intro":"Pick a decoder, set the inputs and enables, and see which output is selected.","cfg":{"chips":["gates2","139","gates3","138","2x138"]}},{"kind":"decoder","pack":"logic","label":"Adder from a 138","intro":"A 74LS138 and two NAND gates make a full adder. Set the three inputs and check S and C.","cfg":{"chips":["138"],"funcs":[{"name":"S","m":[1,2,4,7]},{"name":"C","m":[3,5,6,7]}]}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"How many outputs does a 3-to-8 decoder have?","o":["3","6","8","16"],"a":2,"why":"n inputs give 2<sup>n<\/sup> outputs, one for each input pattern."},{"q":"The 74LS138 has active-LOW outputs. With input 101 and the chip enabled, what is Y5'?","o":["0","1","Floating","It depends on Y4'"],"a":0,"why":"The selected output goes LOW; all the others stay HIGH."},{"q":"Which enable levels turn the 74LS138 on?","o":["G1 = 0, G2A' = 1, G2B' = 1","All three at 1","All three at 0","G1 = 1, G2A' = 0, G2B' = 0"],"a":3,"why":"G1 is active HIGH and both G2 inputs are active LOW."},{"q":"A 2-to-4 decoder has inputs B (MSB) and A (LSB). Which output is the AND gate B'A?","o":["D0","D1","D2","D3"],"a":1,"why":"B'A is 1 only for input BA = 01, which is the code of D1."},{"q":"How do two 74LS138 chips make a 4-to-16 decoder?","o":["Each chip decodes two inputs","The 4th input D enables one chip and disables the other","The outputs are ORed together","One chip drives the other's A input"],"a":1,"why":"D goes to G2A' of the low chip and G1 of the high chip, so only one chip works at a time."},{"q":"For a full adder from a 74LS138, which outputs feed the sum NAND?","o":["Y3', Y5', Y6', Y7'","Y0', Y7'","All eight","Y1', Y2', Y4', Y7'"],"a":3,"why":"S = Σm(1, 2, 4, 7), and a NAND of active-LOW outputs is an OR of those minterms."},{"q":"Why does a NAND gate collect the outputs of a 74LS138?","o":["A NAND of active-LOW lines is the OR of the selected minterms","NAND gates are cheaper","To invert the enables","Because the 74LS138 has open-collector outputs"],"a":0,"why":"If any chosen output is LOW, the NAND output is HIGH, which is an OR of those minterms."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"What a decoder does","d":"It turns an n-bit code into 2<sup>n<\/sup> lines and activates exactly one of them.","flow":["Code 101","Decoder","Line 5 active"],"lvl":"Basic"},{"t":"Minterm generator","d":"Each output is one minterm of the inputs, so a decoder gives you every minterm at once.","flow":["Y0 = A'B'C'","...","Y7 = ABC"],"lvl":"Core"},{"t":"Active LOW","d":"On the 74LS138 and 74LS139 the selected output goes to 0. A bar or prime on the pin name says so.","flow":["Selected","pin goes LOW","others HIGH"],"lvl":"Core"},{"t":"Enables","d":"A disabled decoder selects nothing. Enables let several chips share the same inputs.","flow":["G1 = 1","G2A' = G2B' = 0","chip works"],"lvl":"Deeper"},{"t":"Any function","d":"OR together the minterm outputs of a function, or NAND them for active-LOW outputs.","flow":["Σm list","pick outputs","NAND them"],"lvl":"Deeper","more":"<p>A full adder needs one 74LS138 and two 4-input NAND gates (a 74LS20).<\/p>"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>What a decoder does</h3><p>A decoder turns a binary code into a "one-hot" output: input 10 (two) activates output 2 and no other. Each output is one minterm of the inputs, for example D2 = B·A′ for a 2-to-4 decoder. An <b>enable</b> input switches the whole decoder on or off; when it is inactive, no output is active, whatever the inputs are.</p></div>
@@ -136,5 +142,6 @@
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/logiclab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Digital Logic Design Labs</a> · Decoders, encoders and multiplexers · Lab 21</span>
     <h1>Encoders, Priority Encoder (74LS148) and Parity Generator</h1>
     <p class="summary">Build a 4-to-2 encoder and a priority encoder from gates, use the 74LS148 priority encoder chip, and make even and odd parity generators and a checker with XOR gates.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (5)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (5)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">4-to-2 encoder with OR gates</a></li>
 <li><a href="#task-2">4-to-2 priority encoder</a></li>
@@ -75,6 +76,11 @@
   <div class="chips" style="margin-top:1rem"><span>Encoder</span><span>Priority</span><span>74LS148</span><span>Parity</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every circuit on this page has a live model that you can switch. Each truth table was computed by a script from the circuit's Boolean expressions and checked against the expected result before it was put on the page; readings you take on the trainer should match it.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Encoder lab, Parity lab, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"logic":"c5b47ced"},"tabs":[{"kind":"encoder","pack":"logic","label":"Encoder lab","intro":"Turn inputs on and see the code. Try two inputs at once on the plain encoder, then on the priority encoder.","cfg":{"mode":"plain"}},{"kind":"parity","pack":"logic","label":"Parity lab","intro":"Set the data bits, then flip bits in the channel to make errors. Watch what the checker catches.","cfg":{"bits":3}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"A 4-to-2 encoder has only D2 active. What is Y1 Y0?","o":["01","11","10","00"],"a":2,"why":"The output is the number of the active input: 2 = 10."},{"q":"Why does a plain encoder give a wrong code when D1 and D2 are both active?","o":["Y1 = D2 + D3 and Y0 = D1 + D3 both become 1, giving 11","It gives 00","It overheats","It always shows the lower input"],"a":0,"why":"The OR gates mix the two codes into 11, which looks like D3."},{"q":"What does the valid output V of a priority encoder tell you?","o":["That the code is even","That two inputs are active","That the chip is powered","That at least one input is active"],"a":3,"why":"Without V you cannot tell 'D0 active' from 'nothing active'; both give 00."},{"q":"A priority encoder has D0, D1 and D3 active. What is Y1 Y0?","o":["01","11","00","10"],"a":1,"why":"The highest active input wins, and that is D3."},{"q":"With even parity, what parity bit goes with the data 101?","o":["1","0","2","It depends on the receiver"],"a":1,"why":"101 already has two 1s, which is even, so the parity bit is 0."},{"q":"An even parity checker gets 1101 (data 110, parity 1). What does it say?","o":["No error","Two errors","It cannot check 4 bits","Error: the number of 1s is odd"],"a":3,"why":"Three 1s is odd, so an even parity checker flags an error."},{"q":"Which error can a single parity bit not detect?","o":["Two bits flipped together","One data bit flipped","The parity bit flipped","Any single error"],"a":0,"why":"Two flips leave the count of 1s even or odd as before."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Encoder","d":"The opposite of a decoder: one active line in, its number out as a code.","flow":["D2 active","Encoder","Y1 Y0 = 10"],"lvl":"Basic"},{"t":"Priority","d":"When several inputs are active, the highest number wins. V = 1 says the code is real.","flow":["D1 and D3","highest wins","11, V = 1"],"lvl":"Core"},{"t":"74LS148","d":"An 8-to-3 priority encoder with active-LOW inputs and outputs. GS' and EO' help to cascade two chips.","flow":["Input 2' LOW","outputs 101","= not 010"],"lvl":"Deeper"},{"t":"Parity bit","d":"One extra bit makes the total number of 1s even (even parity) or odd (odd parity).","flow":["Data 101","P = A ⊕ B ⊕ C","send 1010"],"lvl":"Core"},{"t":"Checker","d":"The receiver XORs all the bits again. For even parity a result of 1 means an error.","flow":["Receive","XOR all bits","0 ok, 1 error"],"lvl":"Basic"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Encoders and priority</h3><p>For a 4-to-2 encoder with inputs D0 to D3, the output code Y1Y0 is the number of the active input. Y1 is 1 for D2 and D3 and Y0 is 1 for D1 and D3, so <b>Y1 = D2 + D3</b> and <b>Y0 = D1 + D3</b>. D0 needs no gate: its code is 00. Two problems follow: "D0 active" and "nothing active" both give 00, and two active inputs give a wrong code (D1 and D2 together give 11, as if D3 were active). A priority encoder solves both: it reports the highest-numbered active input and adds a <b>valid</b> output V that is 1 when any input is active.</p></div>
@@ -130,5 +136,6 @@
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/logiclab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

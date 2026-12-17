@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Digital Logic Design Labs</a> · Logic gates on the trainer · Lab 03</span>
     <h1>NAND and NOR Gates as Universal Gates</h1>
     <p class="summary">Verify the NAND (74LS00) and NOR (74LS02) truth tables, then build NOT, AND, OR, NOR, NAND, XOR and XNOR from one gate type only.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (7)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (7)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">NAND gate with the 74LS00</a></li>
 <li><a href="#task-2">NAND as a universal gate: NOT, AND and OR</a></li>
@@ -77,6 +78,11 @@
   <div class="chips" style="margin-top:1rem"><span>74LS00</span><span>74LS02</span><span>Universal gate</span><span>De Morgan</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every circuit on this page has a live model that you can switch. Each truth table was computed by a script from the circuit's Boolean expressions and checked against the expected result before it was put on the page; readings you take on the trainer should match it.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (NAND/NOR builder, Gate lab, De Morgan check, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"logic":"c5b47ced"},"tabs":[{"kind":"universal","pack":"logic","label":"NAND/NOR builder","intro":"Choose NAND or NOR, pick the gate to build, then click A and B on the diagram. The table checks every row for you.","cfg":{"base":"NAND","target":"OR"}},{"kind":"gates","pack":"logic","label":"Gate lab","intro":"Compare NAND and NOR with AND and OR. The highlighted row is the one you are on.","cfg":{"gates":["NAND","NOR","AND","OR"],"n":2,"maxn":3}},{"kind":"expr","pack":"logic","label":"De Morgan check","intro":"F and G are compared in every row. Change one of them and see where they stop agreeing.","cfg":{"presets":[["De Morgan for NAND","(AB)'","A' + B'"],["De Morgan for NOR","(A + B)'","A'B'"],["A common mistake","(AB)'","A'B'"],["NAND as an OR","(A'B')'","A + B"]],"cmp":true}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"When is the output of a 2-input NAND gate 0?","o":["When either input is 1","Only when both inputs are 0","Only when both inputs are 1","When the inputs differ"],"a":2,"why":"NAND is AND followed by NOT, so it is 0 only in the row where AND is 1."},{"q":"What does a NAND gate with both inputs tied to A give?","o":["A'","A","0","1"],"a":0,"why":"(A·A)' = A', so a NAND with tied inputs is an inverter."},{"q":"Which expression is equal to (A + B)'?","o":["A' + B'","AB","(AB)'","A'B'"],"a":3,"why":"De Morgan: the complement of a sum is the product of the complements."},{"q":"How many NAND gates are needed for an OR gate?","o":["1","3","2","4"],"a":1,"why":"Two NANDs invert A and B, and a third gives (A'B')' = A + B."},{"q":"On the 74LS02, where is the output of gate 1?","o":["Pin 3, with inputs on pins 1 and 2","Pin 1, with inputs on pins 2 and 3","Pin 14","Pin 7"],"a":1,"why":"The 74LS02 is laid out differently from the 74LS00: output first, then the two inputs."},{"q":"Why are NAND and NOR called universal gates?","o":["They work at any voltage","They have the most pins","They are faster than AND and OR","Any Boolean function can be built from just one of them"],"a":3,"why":"NOT, AND and OR can each be made from NAND only or from NOR only, and every function uses those."},{"q":"A NOR gate has one input tied to 0. What does it do to the other input B?","o":["It inverts it: Y = B'","It passes it: Y = B","Y is always 0","Y is always 1"],"a":0,"why":"(0 + B)' = B', so a NOR with a 0 on one input is an inverter."},{"q":"You need A·B but only have NAND gates. What is the fix?","o":["Use one NAND and swap its inputs","Tie both NAND inputs to A","Follow the NAND with a second NAND used as an inverter","Use a NAND with three inputs"],"a":2,"why":"NAND gives (AB)', and inverting that again gives AB."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"NAND and NOR","d":"A NAND is an AND with an inverted output; a NOR is an OR with an inverted output.","flow":["AND","bubble","NAND"],"lvl":"Basic"},{"t":"De Morgan","d":"Breaking the bar changes the operator: (AB)' = A' + B' and (A + B)' = A'B'.","flow":["(AB)'","break the bar","A' + B'"],"lvl":"Core","more":"<p>Check it in the De Morgan tab: change G to <code>A'B'<\/code> and the table shows three wrong rows.<\/p>"},{"t":"Inverter from one gate","d":"Tie the inputs of a NAND or a NOR together and you get NOT.","flow":["A to both inputs","NAND(A, A)","A'"],"lvl":"Basic"},{"t":"OR from NAND","d":"Invert both inputs and NAND them: (A'B')' = A + B.","flow":["A', B'","NAND","A + B"],"lvl":"Core"},{"t":"XOR from 4 NANDs","d":"G1 = (AB)', then G2 = (A·G1)', G3 = (B·G1)', and G4 = (G2·G3)' = A ⊕ B.","flow":["G1 shared","G2 and G3","G4 = A ⊕ B"],"lvl":"Deeper"},{"t":"Why designers like it","d":"A whole circuit from one chip type means fewer chip types in stock and simpler boards.","flow":["Many gate types","One NAND chip","Same function"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>NAND and NOR</h3><p><b>NAND</b> is AND followed by NOT: Y = (A·B)'. It is 0 only when all inputs are 1. <b>NOR</b> is OR followed by NOT: Y = (A+B)'. It is 1 only when all inputs are 0.</p><div class="tablewrap we-extra"><table><thead><tr><th>A</th><th>B</th><th>NAND (A·B)'</th><th>NOR (A+B)'</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td></tr></tbody></table></div></div>
@@ -146,5 +152,6 @@
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/logiclab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

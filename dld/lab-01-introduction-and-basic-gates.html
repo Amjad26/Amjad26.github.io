@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Digital Logic Design Labs</a> · Logic gates on the trainer · Lab 01</span>
     <h1>Introduction to DLD and the Basic Gates (AND, OR, NOT)</h1>
     <p class="summary">Meet the digital logic trainer, the breadboard and 14-pin TTL chips, then wire and test the AND (74LS08), OR (74LS32) and NOT (74LS04) gates.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (7)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (7)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Know the trainer, the breadboard and the IC pins</a></li>
 <li><a href="#task-2">Binary, octal, decimal and hexadecimal</a></li>
@@ -77,6 +78,11 @@
   <div class="chips" style="margin-top:1rem"><span>Logic levels</span><span>74LS08 / 74LS32 / 74LS04</span><span>Truth table</span><span>Number systems</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every circuit on this page has a live model that you can switch. Each truth table was computed by a script from the circuit's Boolean expressions and checked against the expected result before it was put on the page; readings you take on the trainer should match it.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Number bases, Gate lab, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"logic":"c5b47ced"},"tabs":[{"kind":"bases","pack":"logic","label":"Number bases","intro":"Type a number, pick its base, then step through the repeated division. Try 45, 156 and 255 from Task 2.","cfg":{"value":"45","from":"10","to":"2","width":8}},{"kind":"gates","pack":"logic","label":"Gate lab","intro":"Pick AND, OR or NOT, click the inputs and watch the LED. Switch to 3 inputs for Task 6.","cfg":{"gates":["AND","OR","NOT"],"n":2,"maxn":3}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What is 45 in binary?","o":["110101","101011","101101","100101"],"a":2,"why":"45 = 32 + 8 + 4 + 1, so the bits for 32, 8, 4 and 1 are set: 101101."},{"q":"Which hex number equals the binary 1001 1100?","o":["9C","C9","9B","156"],"a":0,"why":"Each group of 4 bits is one hex digit: 1001 = 9 and 1100 = C."},{"q":"An AND gate has inputs A = 1 and B = 0. What is the output?","o":["1","It floats","Same as A","0"],"a":3,"why":"AND gives 1 only when every input is 1."},{"q":"On a 74LS08, which pins carry +5 V and ground?","o":["Pin 1 is VCC and pin 14 is GND","Pin 14 is VCC and pin 7 is GND","Pin 8 is VCC and pin 7 is GND","Pin 7 is VCC and pin 14 is GND"],"a":1,"why":"All the 14-pin gate chips in this course use pin 14 for +5 V and pin 7 for ground."},{"q":"A TTL input reads 1.4 V. How does the gate see it?","o":["As a clear logic 1","It is in the forbidden band, so the result is not reliable","As a clear logic 0","As a short circuit"],"a":1,"why":"TTL accepts below 0.8 V as 0 and above 2.0 V as 1; 1.4 V is in between."},{"q":"What is the largest number that 8 bits can hold?","o":["256","128","127","255"],"a":3,"why":"Eight 1s give 128 + 64 + ... + 1 = 255 = 2<sup>8<\/sup> − 1."},{"q":"Your OR gate LED never lights for any input. What do you check first?","o":["Power on pin 14 and ground on pin 7","Swap the LED colour","Change to a 3-input gate","Add a second OR gate"],"a":0,"why":"A chip with no supply gives wrong outputs whatever the inputs, so check power first."},{"q":"What is the 1's complement of 0110?","o":["0110","1010","1001","0111"],"a":2,"why":"The 1's complement flips every bit, which is what four NOT gates do."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Two levels only","d":"A digital signal is either 0 or 1. The gap between the levels makes digital circuits tolerant of noise.","flow":["Below 0.8 V = 0","Forbidden band","Above 2.0 V = 1"],"lvl":"Basic","more":"<p>TTL outputs are below 0.4 V for a 0 and above 2.4 V for a 1, which leaves a 0.4 V noise margin at each end.<\/p>"},{"t":"Decimal to binary","d":"Divide by 2 again and again and read the remainders from the last to the first.","flow":["45 ÷ 2 = 22 r1","22 ÷ 2 = 11 r0","...","Read upwards"],"lvl":"Basic"},{"t":"Octal and hex","d":"One octal digit stands for 3 bits and one hex digit for 4 bits, so they are short ways to write binary.","flow":["101101","101 101 = 55","0010 1101 = 2D"],"lvl":"Core"},{"t":"AND, OR, NOT","d":"AND needs every input at 1, OR needs any input at 1, NOT flips its single input.","flow":["Inputs","Gate rule","Output LED"],"lvl":"Core","more":"<p>AND: Y = A·B. OR: Y = A + B. NOT: Y = A'.<\/p>"},{"t":"Reading a chip","d":"With the notch on the left, pin 1 is bottom left and the pins count anticlockwise.","flow":["Notch left","Pin 1 bottom left","Pin 14 top left"],"lvl":"Basic"},{"t":"Power first","d":"Connect VCC and GND before the inputs. A floating TTL input or an unpowered chip gives random-looking outputs.","flow":["Check 5 V","Wire 14 and 7","Then inputs"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Analog and digital signals</h3><p>An <b>analog</b> signal can take any value in a range (a microphone voltage, a temperature). A <b>digital</b> signal is allowed only two levels, called <b>0</b> (LOW) and <b>1</b> (HIGH). For the TTL chips in this lab, an input below 0.8 V counts as 0 and an input above 2.0 V counts as 1; outputs are near 0.2 V for 0 and above 2.7 V for 1. The gap between the levels is what makes digital circuits tolerant of noise.</p></div>
@@ -167,5 +173,6 @@ print(int(&quot;101101&quot;, 2), int(&quot;234&quot;, 8), int(&quot;9C&quot;, 1
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/logiclab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>
