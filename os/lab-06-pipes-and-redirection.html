@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,13 +54,13 @@
     <span class="eyebrow"><a href="./">Operating Systems</a> · Pipes, signals, threads and semaphores · Lab 06</span>
     <h1>Pipes and Redirection</h1>
     <p class="summary">Pass data from a parent to a child through a pipe, build ls -l | sort and a three-command pipeline in C with pipe, fork, dup2 and exec, redirect output to a file, and practise &gt;, &gt;&gt;, &lt; and | at the shell.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (8)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (8)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Exercise 1: The parent writes to a pipe, the child reads</a></li>
 <li><a href="#task-2">Exercise 2: Implement ls -l | sort -n +4</a></li>
@@ -78,6 +79,11 @@
   <div class="chips" style="margin-top:1rem"><span>pipe()</span><span>dup2()</span><span>&gt; &gt;&gt; &lt; |</span><span>file descriptors 0 1 2</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every command and C program on this page was run on Ubuntu 24.04 (gcc 13.3) and the output shown is what the terminal really printed. Process IDs, times and the order of lines from parallel processes or threads change from run to run.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (File descriptors, Pipe buffer, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"os-ipc":"354392c3"},"tabs":[{"kind":"os-fd","pack":"os-ipc","label":"File descriptors","intro":"Step through each program and watch both descriptor tables and the pipe's open ends.","cfg":{}},{"kind":"os-pipebuf","pack":"os-ipc","label":"Pipe buffer","intro":"Write and read bytes, close the ends, and turn on O_NONBLOCK to see blocking, EAGAIN, end of file and SIGPIPE.","cfg":{}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"After <code>pipe(fd)<\/code> in a fresh program, what are fd[0] and fd[1]?","o":["0 and 1","1 and 2","3 (read end) and 4 (write end)","4 (read end) and 3 (write end)"],"a":2,"why":"0, 1 and 2 are taken, so the pipe gets the two lowest free numbers. fd[0] is always the read end."},{"q":"What does <code>dup2(fd[1], STDOUT_FILENO)<\/code> do?","o":["Makes descriptor 1 point to the pipe's write end","Closes the pipe","Copies the data in the pipe","Makes fd[1] point to the screen"],"a":0,"why":"Afterwards anything written to 1, such as printf output, goes into the pipe."},{"q":"In the ls -l | sort program, the parent forgot to close fd[1]. What happens?","o":["sort crashes","ls prints to the screen","Nothing changes","sort never sees end of file and waits forever"],"a":3,"why":"A reader gets end of file only when every write end is closed, and sort itself still holds one."},{"q":"Why does exec keep the redirection that dup2 set up?","o":["exec copies the screen","The descriptor table stays the same across exec","sort reads fd 3","The shell sets it again"],"a":1,"why":"exec replaces the program, not the process, so open descriptors stay as they are."},{"q":"With O_NONBLOCK on the write end, what does write() do when the pipe is full?","o":["Blocks","Returns -1 with errno EAGAIN","Throws away old data","Kills the reader"],"a":1,"why":"Without O_NONBLOCK it would sleep until there is room."},{"q":"How many bytes did the lab's test fit into a pipe on Linux?","o":["4096","1024","65536","Unlimited"],"a":2,"why":"The default pipe size on Linux is 64 KB, 65536 bytes."},{"q":"What happens to a process that writes to a pipe whose read ends are all closed?","o":["It gets SIGPIPE, which ends it by default","The write waits","The data goes to a file","Nothing"],"a":0,"why":"With SIGPIPE ignored, write returns -1 with errno EPIPE instead."},{"q":"Which shell command appends ls output to out.txt instead of emptying it first?","o":["ls > out.txt","ls | out.txt","ls < out.txt","ls >> out.txt"],"a":3,"why":"> empties the file first (O_TRUNC), >> adds at the end (O_APPEND)."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Three standard descriptors","d":"Every process starts with 0 for input, 1 for output and 2 for errors, all on the terminal.","flow":["0 stdin","1 stdout","2 stderr"],"lvl":"Basic"},{"t":"A pipe","d":"pipe() makes a one-way channel in the kernel with a read end and a write end.","flow":["pipe(fd)","fd[1]: write","kernel buffer","fd[0]: read"],"lvl":"Basic"},{"t":"Shell pipe in C","d":"The shell builds a | b with pipe, fork, dup2 and exec.","flow":["pipe","fork","dup2","close extra ends","exec"],"lvl":"Core","more":"<p>In the child: <code>dup2(fd[1], 1)<\/code> then exec a. In the parent: <code>dup2(fd[0], 0)<\/code> then exec b.<\/p>"},{"t":"Close unused ends","d":"Each process closes the ends it does not use, or the reader never sees end of file.","flow":["writers = 0","read() returns 0","end of file"],"lvl":"Core"},{"t":"Redirection","d":"> sends output to a file after emptying it, >> appends, < reads input from a file.","flow":["open file","dup2(fd, 1)","close(fd)","exec"],"lvl":"Core"},{"t":"Full and empty","d":"A writer waits while the pipe is full and a reader waits while it is empty.","flow":["full: write waits","empty: read waits","O_NONBLOCK: EAGAIN"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>File descriptors 0, 1 and 2</h3><p>A process reaches every open file, pipe and terminal through a small number, its <b>file descriptor</b>. Three are open from the start: <b>0</b> standard input (the keyboard), <b>1</b> standard output (the screen) and <b>2</b> standard error (also the screen). Programs such as <code>ls</code> and <code>sort</code> just read 0 and write 1; they do not care what those numbers are connected to. Redirection changes the connection before the program starts.</p><div class="tablewrap we-extra"><table><thead><tr><th>Shell</th><th>Meaning</th><th>In C</th></tr></thead><tbody><tr><td><code>cmd &gt; f</code></td><td>stdout to file f, emptied first</td><td><code>open(f, O_WRONLY|O_CREAT|O_TRUNC)</code> then <code>dup2(fd, 1)</code></td></tr><tr><td><code>cmd &gt;&gt; f</code></td><td>stdout appended to f</td><td><code>open(f, O_WRONLY|O_CREAT|O_APPEND)</code> then <code>dup2(fd, 1)</code></td></tr><tr><td><code>cmd &lt; f</code></td><td>stdin read from f</td><td><code>open(f, O_RDONLY)</code> then <code>dup2(fd, 0)</code></td></tr><tr><td><code>a | b</code></td><td>stdout of a into stdin of b</td><td><code>pipe(p)</code>; in a: <code>dup2(p[1], 1)</code>; in b: <code>dup2(p[0], 0)</code></td></tr></tbody></table></div></div>
@@ -456,5 +462,6 @@ hello through the FIFO
 <script src="../assets/js/walk/oskit.js"></script>
 <script src="../assets/js/walk/os11.js"></script>
 <script src="../assets/js/walk/osshell.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,13 +50,13 @@
     <span class="eyebrow"><a href="./">Operating Systems</a> · Interactive lab · Scheduling and storage · Lab 08</span>
     <h1>CPU Scheduling</h1>
     <p class="summary">FCFS, SJF, Priority and Round Robin simulated in C, with waiting time, turnaround and throughput.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (2)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (2)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Assignment 8.2: Simulate four CPU scheduling algorithms</a></li>
 <li><a href="#task-2">Assignment 8.1: Compare the four algorithms</a></li>
 <li><a href="#exercises">Exercise questions</a></li>
@@ -67,6 +68,11 @@
   <div class="chips" style="margin-top:1rem"><span>burst</span><span>waiting time</span><span>quantum</span><span>Gantt</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task is an assignment or example from the lab manual. Try it on your own Linux system first, then open <b>Show the solution</b>: the commands or the C program, exactly what the terminal printed when it was run on Ubuntu, and an explanation. Single-process programs can also be replayed line by line.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Gantt chart, Compare all, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"os-proc":"bd898624"},"tabs":[{"kind":"os-sched","pack":"os-proc","label":"Gantt chart","intro":"Pick an algorithm, edit the table, then play the chart to see the ready queue at each moment.","cfg":{"preset":"lab","alg":"fcfs"}},{"kind":"os-schedcmp","pack":"os-proc","label":"Compare all","intro":"Run every algorithm on the same processes and compare the averages.","cfg":{"preset":"lab"}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"P1=6, P2=8, P3=7, P4=3 all arrive at 0. What is the average waiting time with FCFS?","o":["7.00","10.25","9.00","13.25"],"a":1,"why":"Waits are 0, 6, 14 and 21. Their sum 41 divided by 4 is 10.25."},{"q":"With the same processes, in which order does SJF run them?","o":["P1 P2 P3 P4","P4 P3 P1 P2","P2 P4 P1 P3","P4 P1 P3 P2"],"a":3,"why":"Shortest burst first: 3, 6, 7, then 8."},{"q":"What is the average waiting time for SJF in the lab example?","o":["7.00","10.25","13.25","9.00"],"a":0,"why":"Waits are P4 0, P1 3, P3 9, P2 16. The sum 28 divided by 4 is 7."},{"q":"Priorities are P1=3, P2=1, P3=4, P4=2 and 1 is the highest. Which runs first?","o":["P1","P4","P2","P3"],"a":2,"why":"P2 has priority 1, the highest. The order is P2, P4, P1, P3."},{"q":"Round Robin with time slice 4: what runs from time 12 to 15?","o":["P1","P4","P2","P3"],"a":1,"why":"The chart is P1 0-4, P2 4-8, P3 8-12, then P4 needs only 3 units: 12-15."},{"q":"How is turnaround time worked out?","o":["Finish time minus arrival time","Burst minus waiting","Start time minus arrival","Finish time minus burst"],"a":0,"why":"Waiting time is then turnaround minus burst."},{"q":"Which algorithm gives the shortest average waiting time when all jobs arrive together?","o":["FCFS","Round Robin","Priority","SJF"],"a":3,"why":"Running short jobs first is proven to give the smallest average waiting time, but long jobs can starve."},{"q":"Why might you still choose Round Robin over SJF?","o":["It always has the lowest waiting time","Every process gets the CPU soon, so response time is good","It needs no time slice","It never switches"],"a":1,"why":"Each process waits at most (n - 1) slices before its next turn, which suits interactive systems."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"The ready queue","d":"Processes that can run wait in the ready queue. The scheduler picks the next one each time the CPU is free.","flow":["arrive","ready queue","CPU","done"],"lvl":"Basic"},{"t":"FCFS","d":"First come, first served: run them in arrival order. Simple, but one long job makes everyone wait (the convoy effect).","flow":["P1 0-6","P2 6-14","P3 14-21","P4 21-24"],"lvl":"Basic"},{"t":"SJF and SRTF","d":"Shortest job first picks the smallest burst. SRTF is the preemptive form: a new shorter job takes the CPU at once.","flow":["P4 3","P1 6","P3 7","P2 8"],"lvl":"Core"},{"t":"Priority","d":"Each process has a priority number and the highest priority runs first. Low ones can starve unless aging raises them.","flow":["P2 (1)","P4 (2)","P1 (3)","P3 (4)"],"lvl":"Core"},{"t":"Round Robin","d":"Each process gets a time slice in turn. When it runs out, the process goes to the back of the queue.","flow":["P1 4","P2 4","P3 4","P4 3","P1 P2 P3 again"],"lvl":"Core","more":"<p>A very small slice means many context switches. A very large one turns RR into FCFS.<\/p>"},{"t":"The measures","d":"Turnaround = finish - arrival. Waiting = turnaround - burst. Response = first run - arrival. Throughput = jobs / total time.","flow":["turnaround","waiting","response","throughput"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Assignment 8.2: Simulate four CPU scheduling algorithms</h2>
   <div class="stmt"><p>Write a program for each scheduling algorithm that reads the number of processes and their burst times (and priorities, or the time slice), and prints the waiting and turnaround time of each process, the averages and the throughput. All processes arrive at time 0. Use the same four processes for each: P1 = 6, P2 = 8, P3 = 7, P4 = 3 time units, with priorities 3, 1, 4, 2 and a time slice of 4.</p></div>
@@ -315,5 +321,6 @@ Throughput              = 4 processes / 24 units = 0.167</pre><div class="sol-an
 <script src="../assets/js/walk/oopsol.js"></script>
 <script src="../assets/js/walk/osshell.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

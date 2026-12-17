@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,13 +50,13 @@
     <span class="eyebrow"><a href="./">Operating Systems</a> · Interactive lab · Linux and the shell · Lab 02</span>
     <h1>Installation Methods</h1>
     <p class="summary">Installing Linux and Windows from USB, DVD or as a virtual machine, and checking the installed system.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (3)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (3)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Assignment 2.2: Install Ubuntu in VirtualBox</a></li>
 <li><a href="#task-2">Assignment 2.1: Ways to install Linux and Windows</a></li>
 <li><a href="#task-3">Task: Check the installed system</a></li>
@@ -68,6 +69,11 @@
   <div class="chips" style="margin-top:1rem"><span>VirtualBox</span><span>ISO</span><span>uname -a</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task is an assignment or example from the lab manual. Try it on your own Linux system first, then open <b>Show the solution</b>: the commands or the C program, exactly what the terminal printed when it was run on Ubuntu, and an explanation. Single-process programs can also be replayed line by line.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (VM planner, Put steps in order, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"os-tools":"d35d5601"},"tabs":[{"kind":"os-vm","pack":"os-tools","label":"VM planner","intro":"Set your computer's resources and the virtual machine's. The planner checks the choices the way the lab explains them.","cfg":{}},{"kind":"os-order","pack":"os-tools","label":"Put steps in order","intro":"Tap the steps in the order you would do them, then check. Switch lists with the menu.","cfg":{"sets":[{"name":"Create the virtual machine","q":"Order the VirtualBox steps.","steps":["Download the Ubuntu ISO file","Click New in VirtualBox","Name the VM and choose Linux, Ubuntu (64-bit)","Give it 4096 MB of RAM and 2 CPUs","Create a 25 GB VDI disk, dynamically allocated","Attach the ISO to the optical drive","Start the VM"],"why":"The ISO must exist before you can attach it, and the hardware is set before the first start."},{"name":"Install Ubuntu","q":"Order the steps of the installer.","steps":["Boot from the ISO","Choose Install Ubuntu","Pick the language and keyboard","Choose Erase disk and install","Pick the time zone","Create your user and password","Restart and remove the ISO"],"why":"Erase disk here only wipes the empty virtual disk, not your real one."},{"name":"Check the new system","q":"Order the first commands you run after login.","steps":["Open a terminal","sudo apt update","sudo apt upgrade","uname -a","free -h","df -h"],"why":"Update the package list before upgrading. The last three show the kernel, memory and disk."}]}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What is an ISO file?","o":["A virus scanner","A disk image holding the whole installer","A VirtualBox setting","A Linux command"],"a":1,"why":"An ISO is a copy of a whole DVD or USB installer in one file. VirtualBox can boot from it as if it were a disc."},{"q":"What does a dynamically allocated 25 GB virtual disk use on the host at first?","o":["25 GB at once","Nothing ever","Only the space the guest has really written","50 GB"],"a":2,"why":"The file grows as the guest writes data, up to 25 GB. A fixed size disk takes all 25 GB at once."},{"q":"Your laptop has 8 GB of RAM. Which amount is a sensible choice for the Ubuntu VM?","o":["4096 MB","8192 MB","512 MB","16384 MB"],"a":0,"why":"Half of the host's RAM leaves enough for the host. Giving all 8 GB would starve the host."},{"q":"Which way of installing Linux keeps Windows and lets you pick one at start-up?","o":["A virtual machine","PXE network boot","A live USB only","Dual boot"],"a":3,"why":"Dual boot puts both systems on the disk and a boot menu (GRUB) chooses one."},{"q":"Inside the VM, the installer says Erase disk and install Ubuntu. What does it erase?","o":["Your real hard disk","The empty virtual disk file","The ISO file","VirtualBox itself"],"a":1,"why":"The guest only sees its virtual disk, so only that file is wiped."},{"q":"Which command shows how much memory the new system has, in readable units?","o":["df -h","uname -a","free -h","ls -l"],"a":2,"why":"free -h shows RAM and swap. df -h shows disk space and uname -a the kernel version."},{"q":"Which setting in the computer's firmware must be on for 64-bit guests in VirtualBox?","o":["Hardware virtualisation (VT-x or AMD-V)","Secure Boot","Fast Boot","Num Lock"],"a":0,"why":"Without VT-x or AMD-V, VirtualBox only offers 32-bit guests or refuses to start the VM."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Ways to install","d":"Linux can be installed from a USB stick or DVD, inside a virtual machine, next to Windows (dual boot), or over the network (PXE).","flow":["USB or DVD","Virtual machine","Dual boot","PXE"],"lvl":"Basic"},{"t":"Host and guest","d":"The host is your real computer. The guest is the system running inside the virtual machine, on hardware that VirtualBox imitates.","flow":["Host OS","VirtualBox","Guest Ubuntu"],"lvl":"Basic"},{"t":"Sizing the VM","d":"Give the guest enough to work but leave the rest for the host.","flow":["2 CPUs","4096 MB RAM","25 GB disk"],"lvl":"Core","more":"<p>Ubuntu Desktop asks for at least 4 GB of RAM and 25 GB of disk.<\/p>"},{"t":"Dynamic or fixed disk","d":"A dynamic disk grows as data is written. A fixed disk takes its full size at once but can be a little faster.","flow":["Dynamic: grows","Fixed: all at once"],"lvl":"Core"},{"t":"First commands","d":"After installing, update the system and check what you have.","flow":["apt update","apt upgrade","uname -a","free -h, df -h"],"lvl":"Basic"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Assignment 2.2: Install Ubuntu in VirtualBox</h2>
   <div class="stmt"><p>Write the steps to install VirtualBox and then Ubuntu inside it as a virtual machine.</p></div>
@@ -129,5 +135,6 @@ Filesystem      Size  Used Avail Use% Mounted on
 <script src="../assets/js/walk/oopsol.js"></script>
 <script src="../assets/js/walk/osshell.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

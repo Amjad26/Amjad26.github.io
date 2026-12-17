@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Operating Systems</a> · Sockets and message queues · Lab 13</span>
     <h1>Connection-Oriented Communication with TCP Sockets, Little and Big Endian</h1>
     <p class="summary">Build a TCP echo server and client on port 8888, test the server with nc, fix the manual&#x27;s string bugs, see what happens with no server or a busy port, and find out whether the machine is little or big endian.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (5)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (5)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">TCP echo server and client</a></li>
 <li><a href="#task-2">Test the server without the client (telnet or nc)</a></li>
@@ -74,6 +75,11 @@
   <div class="chips" style="margin-top:1rem"><span>socket</span><span>accept</span><span>port 8888</span><span>htonl</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every command and C program on this page was run on Ubuntu 24.04 (gcc 13.3) and the output shown is what the terminal really printed. Process IDs, times and the order of lines from parallel processes or threads change from run to run.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Socket calls, Echo bug, Byte order, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"os-ipc":"354392c3"},"tabs":[{"kind":"os-sock","pack":"os-ipc","label":"Socket calls","intro":"Press the calls for the server and the client in any order. Play the normal order, then try wrong orders and read the errors.","cfg":{}},{"kind":"os-echo","pack":"os-ipc","label":"Echo bug","intro":"Send hello, then hi, and look at both buffers. Then switch to the corrected programs.","cfg":{}},{"kind":"os-endian","pack":"os-ipc","label":"Byte order","intro":"Type a number and see its bytes on little and big endian machines and on the network.","cfg":{}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"In which order does a TCP server call these functions?","o":["bind, socket, listen, accept","socket, listen, bind, accept","socket, bind, listen, accept","socket, accept, bind, listen"],"a":2,"why":"Make the socket, give it a port, mark it as listening, then wait for a client."},{"q":"The client calls connect() but no server is listening on port 8888. What error does it get?","o":["Connection refused","Address already in use","Broken pipe","No such file or directory"],"a":0,"why":"ECONNREFUSED: the other machine answered that nothing listens on that port."},{"q":"You start a second copy of the server on port 8888. What does bind() say?","o":["Connection refused","Permission denied","Nothing, it works","Address already in use"],"a":3,"why":"Only one socket can be bound to a TCP port at a time."},{"q":"The client sends hello and then hi. The server echoes strlen(buffer) bytes without clearing it. What comes back the second time?","o":["hi","hillo","hello","ih"],"a":1,"why":"recv wrote hi over the start of hello, and strlen counted to the old end."},{"q":"Why must the client add '\\0' after recv() before printing the reply?","o":["recv() does not add one; it only returns the number of bytes","TCP removes it","printf needs two","To flush the socket"],"a":0,"why":"The return value of recv, not strlen, says how many bytes are valid."},{"q":"How is 0x12345678 stored in memory on an x86 (little endian) machine?","o":["12 34 56 78","87 65 43 21","78 56 34 12","34 12 78 56"],"a":2,"why":"Little endian puts the lowest byte first. Network order is big endian: 12 34 56 78."},{"q":"Why does the server write htons(8888) into sin_port?","o":["To encrypt the port","To check the port is free","Ports must be negative","Port numbers travel in network byte order, which is big endian"],"a":3,"why":"Without it, an x86 machine would really use port 0xB822 = 47138."},{"q":"The client sends two messages quickly, and the server calls recv() once. What can it get?","o":["Always only the first message","Both messages joined together","An error","Only the second"],"a":1,"why":"TCP is a byte stream with no message boundaries."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Server side","d":"A server makes a socket, binds it to a port, listens, then accepts each client on a new socket.","flow":["socket","bind 8888","listen","accept"],"lvl":"Basic"},{"t":"Client side","d":"A client makes a socket and connects to the server's address and port.","flow":["socket","connect","send","recv"],"lvl":"Basic"},{"t":"Ending a connection","d":"When one side closes, the other side's recv() returns 0.","flow":["client: close","server: recv = 0","Client disconnected"],"lvl":"Core"},{"t":"A byte stream","d":"TCP keeps the bytes in order but not message boundaries, and adds no '\\0'.","flow":["send hello","send world","recv: helloworld"],"lvl":"Core"},{"t":"Byte order","d":"Little endian stores the lowest byte first, big endian the highest. The network uses big endian.","flow":["0x12345678","LE: 78 56 34 12","BE: 12 34 56 78"],"lvl":"Core"},{"t":"Converting","d":"htons and htonl turn host order into network order; ntohs and ntohl turn it back.","flow":["htons(8888)","on the wire","ntohs()"],"lvl":"Deeper","more":"<p>On a big endian machine these calls do nothing, so using them always is safe.<\/p>"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>The server and client calls</h3><p><b>Server:</b> <code>socket()</code> creates the endpoint, <code>bind()</code> gives it an address and port, <code>listen()</code> marks it as waiting for connections (the number is the queue length), and <code>accept()</code> blocks until a client connects and returns a <b>new</b> socket for that one client. <b>Client:</b> <code>socket()</code> then <code>connect()</code> to the server's address and port. After that both sides use <code>send/recv</code> (or <code>write/read</code>) and finally <code>close()</code>. A <b>port</b> is a 16-bit number that picks out one program on a machine; ports below 1024 need root.</p></div>
@@ -430,5 +436,6 @@ Byte Order:                              Little Endian</pre></div><div class="ge
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/vendor/prism-cpp.js"></script>
 <script src="../assets/js/site.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

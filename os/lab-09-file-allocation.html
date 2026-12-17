@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,13 +50,13 @@
     <span class="eyebrow"><a href="./">Operating Systems</a> · Interactive lab · Scheduling and storage · Lab 09</span>
     <h1>File Storage Allocation</h1>
     <p class="summary">Contiguous, linked and indexed allocation of disk blocks, simulated in C.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (1)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (1)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Assignment 9: Implement the three file storage allocation techniques</a></li>
 <li><a href="#exercises">Exercise questions</a></li>
   </ol></nav>
@@ -66,6 +67,11 @@
   <div class="chips" style="margin-top:1rem"><span>blocks</span><span>fragmentation</span><span>index block</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task is an assignment or example from the lab manual. Try it on your own Linux system first, then open <b>Show the solution</b>: the commands or the C program, exactly what the terminal printed when it was run on Ubuntu, and an explanation. Single-process programs can also be replayed line by line.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Contiguous, Linked and indexed, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"os-proc":"bd898624"},"tabs":[{"kind":"os-alloc","pack":"os-proc","label":"Contiguous","intro":"Press Run the lab's example, then add and delete files to see holes appear.","cfg":{"method":"cont"}},{"kind":"os-alloc","pack":"os-proc","label":"Linked and indexed","intro":"Switch between linked and indexed, run the lab's example, then read one block of a file and count the disk reads.","cfg":{"method":"linked"}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"On a 20-block disk, A takes blocks 0-3 and B takes 6-10. Can C get 3 blocks starting at 9?","o":["Yes","Only if A is deleted","Yes, it shares blocks with B","No, blocks 9 and 10 belong to B"],"a":3,"why":"Contiguous allocation needs every block from the start to be free."},{"q":"What is external fragmentation?","o":["Free space split into small holes, none big enough for a file","A file stored in one block","A damaged disk","Unused space inside a block"],"a":0,"why":"There may be enough free blocks in total, but not side by side."},{"q":"Used blocks are 1, 2, 5, 9, 10 and 15. With linked allocation, which blocks does a 4-block file A get, taking the lowest free first?","o":["0 1 2 3","0 3 4 6","3 4 6 7","0 3 4 5"],"a":1,"why":"Skip the used blocks: 0, 3, 4 and 6 are the first four free ones."},{"q":"To read block 3 of a linked file, how many blocks must be read?","o":["1","2","3","4"],"a":3,"why":"You must follow the chain through blocks 0, 1 and 2 to find block 3."},{"q":"Indexed allocation with used blocks 0, 3, 4, 11: A gets index block 6 and 3 data blocks. Which data blocks?","o":["1, 2, 5","7, 8, 9","0, 1, 2","5, 6, 7"],"a":0,"why":"The lowest free blocks other than the index block 6 are 1, 2 and 5."},{"q":"What extra space does indexed allocation need?","o":["None","A pointer in every data block","One index block per file","A copy of every file"],"a":2,"why":"The index block holds the list of the file's data blocks."},{"q":"Which method allows the fastest direct access to block k of a file?","o":["Linked","Contiguous","Neither","All are the same"],"a":1,"why":"In contiguous allocation block k is simply start + k. Indexed needs one extra read of the index block."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Blocks","d":"A disk is divided into numbered blocks of equal size. A file is stored in one or more blocks.","flow":["block 0","block 1","...","block 19"],"lvl":"Basic"},{"t":"Contiguous","d":"The file gets a run of blocks side by side. The directory keeps the start and the length.","flow":["A: start 0, len 4","blocks 0 1 2 3"],"lvl":"Core","more":"<p>Fast to read, but hard to grow, and free space breaks into holes.<\/p>"},{"t":"Linked","d":"Each block holds a pointer to the next one. The directory keeps the first and last block.","flow":["0 -> 3","3 -> 4","4 -> 6","6 -> null"],"lvl":"Core"},{"t":"Indexed","d":"One index block lists all the data blocks of the file.","flow":["index block 6","[1, 2, 5]"],"lvl":"Core"},{"t":"Choosing","d":"Contiguous is fastest but fragments; linked has no fragmentation but slow direct access; indexed gives direct access at the cost of an index block.","flow":["speed","space","growth"],"lvl":"Deeper","more":"<p>Real systems such as ext4 use extents: short contiguous runs listed in an index.<\/p>"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Assignment 9: Implement the three file storage allocation techniques</h2>
   <div class="stmt"><p>Simulate a disk of 20 blocks and allocate files with each technique: contiguous (an array), linked (a linked list of blocks) and indexed (an index block). Print where each file is stored.</p></div>
@@ -204,5 +210,6 @@ File name, index block and number of data blocks: B 8 4
 <script src="../assets/js/walk/oopsol.js"></script>
 <script src="../assets/js/walk/osshell.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

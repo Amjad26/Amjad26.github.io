@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Operating Systems</a> · Sockets and message queues · Lab 16</span>
     <h1>Messages and Queues: System V Message Queues</h1>
     <p class="summary">A producer and a consumer that talk through a System V message queue: send and receive typed messages, read the queue statistics with msgctl, compare blocking and non-blocking receives, fill the queue until the sender blocks, and remove it.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (4)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (4)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Producer and consumer with a message type</a></li>
 <li><a href="#task-2">Message types: exact, any, and lowest first</a></li>
@@ -73,6 +74,11 @@
   <div class="chips" style="margin-top:1rem"><span>msgget</span><span>msgsnd</span><span>msgrcv</span><span>msgctl</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every command and C program on this page was run on Ubuntu 24.04 (gcc 13.3) and the output shown is what the terminal really printed. Process IDs, times and the order of lines from parallel processes or threads change from run to run.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Message queue, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"os-ipc":"354392c3"},"tabs":[{"kind":"os-mq","pack":"os-ipc","label":"Message queue","intro":"Send messages with different types, then receive with type 0, a positive type and a negative type. Try a blocking receive and fill the queue.","cfg":{}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What does msgrcv take when the type argument is 0?","o":["The first message of type 0 only","The first message in the queue, whatever its type","The last message","Nothing"],"a":1,"why":"0 means any type, oldest first."},{"q":"The queue holds types 3, 1, 2, 3 (in that order). What does msgrcv with type 2 take?","o":["The first type 3","The type 1","The type 2","Nothing"],"a":2,"why":"A positive type asks for the first message of exactly that type."},{"q":"The queue holds types 3, 1, 3. What does msgrcv with type -3 take first?","o":["The type 1 message","The first type 3","The last type 3","All three"],"a":0,"why":"A negative type takes the lowest type up to 3, so types work as priorities."},{"q":"No message matches and IPC_NOWAIT is set. What does msgrcv do?","o":["Blocks","Returns 0","Removes the queue","Returns -1 with errno ENOMSG"],"a":3,"why":"Without IPC_NOWAIT it would sleep until a matching message arrived."},{"q":"Each message has 35 bytes of text. Two messages sit in the queue. What does ipcs -q show as used-bytes?","o":["35","70","86","16384"],"a":1,"why":"Only the data counts, not the long mtype field: 2 times 35 = 70."},{"q":"Sixteen 1000-byte messages are in a queue with the default limit of 16384 bytes. What happens to a 17th with IPC_NOWAIT?","o":["It is sent","It replaces the oldest","msgsnd fails with EAGAIN","The queue grows"],"a":2,"why":"16000 + 1000 would pass the limit. Without IPC_NOWAIT the sender would sleep."},{"q":"What does msgctl(id, IPC_RMID, NULL) do?","o":["Removes the queue and all its messages","Reads the statistics","Empties the queue but keeps it","Changes the permissions"],"a":0,"why":"ipcrm -q id does the same from the shell."},{"q":"How is a message queue different from a pipe?","o":["A queue is faster","A queue can only hold one message","A pipe keeps types","A queue keeps each message separate and gives it a type"],"a":3,"why":"A pipe is a byte stream. A queue keeps whole messages, and they wait even if no process is reading."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"A queue in the kernel","d":"A message queue is a list of messages kept by the kernel. Sender and receiver need not run at the same time.","flow":["msgsnd","kernel queue","msgrcv"],"lvl":"Basic"},{"t":"Same key, same queue","d":"Both programs call ftok in the same folder, so they get the same key, and msgget returns the same queue.","flow":["ftok(\".\", 'Q')","msgget(key)","id 2"],"lvl":"Core"},{"t":"Choosing by type","d":"msgrcv's type picks the message: 0 any, positive exactly that type, negative the lowest type up to that value.","flow":["0: any","5: exactly 5","-3: lowest <= 3"],"lvl":"Core"},{"t":"Waiting or not","d":"By default msgrcv waits for a match and msgsnd waits for room. IPC_NOWAIT makes them fail at once.","flow":["no match","ENOMSG","queue full","EAGAIN"],"lvl":"Core"},{"t":"Limits","d":"On Linux a queue holds at most 16384 bytes of data by default (msg_qbytes).","flow":["16 x 1000 bytes","38 x 10 bytes","16380 used"],"lvl":"Deeper"},{"t":"Cleaning up","d":"Queues stay in the kernel until removed with msgctl IPC_RMID or ipcrm -q.","flow":["ipcs -q","ipcrm -q 2"],"lvl":"Basic"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>The four calls</h3><p><code>msgget(key, flags)</code> creates (with <code>IPC_CREAT</code>) or opens a queue and returns its id. <code>msgsnd(id, &amp;msg, size, flags)</code> adds a message; <code>size</code> counts only the data, not the <code>long mtype</code> at the start of the structure. <code>msgrcv(id, &amp;msg, maxsize, type, flags)</code> removes a message and returns the number of data bytes. <code>msgctl(id, cmd, &amp;ds)</code> controls the queue: <code>IPC_STAT</code> copies the kernel's <code>struct msqid_ds</code> (number of messages, bytes used, maximum size, last sender and receiver), <code>IPC_SET</code> changes permissions or the size limit, and <code>IPC_RMID</code> deletes the queue.</p></div>
@@ -312,5 +318,6 @@ Usage: ./producer type [count]   (type must be &gt; 0)</pre></div><div class="ge
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/vendor/prism-cpp.js"></script>
 <script src="../assets/js/site.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

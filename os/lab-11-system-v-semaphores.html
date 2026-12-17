@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,13 +54,13 @@
     <span class="eyebrow"><a href="./">Operating Systems</a> · Pipes, signals, threads and semaphores · Lab 11</span>
     <h1>System V IPC: Semaphores and the Producer-Consumer Problem</h1>
     <p class="summary">Run the manual&#x27;s producer-consumer program, see why plain variables are not semaphores, then solve the problem with real System V semaphores and shared memory between two processes, and create, inspect and remove a semaphore set.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (5)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (5)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Exercise 1: The manual&#x27;s producer-consumer program</a></li>
 <li><a href="#task-2">Producer and consumer as two processes with System V semaphores</a></li>
@@ -75,6 +76,11 @@
   <div class="chips" style="margin-top:1rem"><span>semget</span><span>semop</span><span>shmget</span><span>ipcs</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every command and C program on this page was run on Ubuntu 24.04 (gcc 13.3) and the output shown is what the terminal really printed. Process IDs, times and the order of lines from parallel processes or threads change from run to run.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Bounded buffer, Semaphore set, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"os-ipc":"354392c3"},"tabs":[{"kind":"os-bb","pack":"os-ipc","label":"Bounded buffer","intro":"Step the producer and consumer. Then switch the producer to the wrong order and run it until the buffer is full.","cfg":{"n":5}},{"kind":"os-semp","pack":"os-ipc","label":"Semaphore set","intro":"Three processes share one System V semaphore. Step them, read ipcs, and remove the set while one is waiting.","cfg":{"init":1}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"In the bounded buffer, what are the starting values of mutex, empty and full for N slots?","o":["0, 0, N","1, N, 0","1, 0, N","N, 1, 0"],"a":1,"why":"mutex starts free, every slot starts empty, and no slot is full yet."},{"q":"The producer does P(mutex) before P(empty) and the buffer is full. What happens?","o":["It works normally","The consumer takes two items","Deadlock: the producer sleeps holding the mutex and the consumer cannot get it","The buffer grows"],"a":2,"why":"Always wait for the counting semaphore before taking the mutex."},{"q":"What does semop with sem_op = -1 do when the value is 0?","o":["Makes it -1","Returns 0 at once","Removes the set","Puts the process to sleep until the value is above 0"],"a":3,"why":"This is P, the wait operation."},{"q":"Two programs run in the same folder and both call <code>ftok(\".\", 'S')<\/code>. Why do they get the same semaphore set?","o":["ftok gives the same key for the same path and id, and semget finds the set by key","They share memory","They are parent and child","The kernel picks one at random"],"a":0,"why":"In the lab both runs printed key 0x5300a203 and id 4."},{"q":"What happens to a System V semaphore set when the program that made it ends?","o":["It is removed","It stays in the kernel until IPC_RMID or ipcrm","It is saved to disk","It is given to init"],"a":1,"why":"ipcs -s still lists it after the program has ended."},{"q":"Which command lists the semaphore sets in the kernel?","o":["ps -s","ls /sem","ipcs -s","semctl"],"a":2,"why":"ipcs -s shows key, semid, owner, perms and nsems."},{"q":"Why is the manual's semaphore written with ordinary variables not a real semaphore?","o":["It is too slow","It uses too much memory","It works only with threads","Testing and changing the variable are separate steps, so two processes can both pass"],"a":3,"why":"A real P is atomic: the kernel tests and changes the value in one step."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"A semaphore","d":"An integer kept by the kernel that changes only through two atomic operations, P and V.","flow":["P: -1 or sleep","V: +1 or wake"],"lvl":"Basic"},{"t":"Mutual exclusion","d":"A semaphore that starts at 1 lets only one process at a time into the critical section.","flow":["P(mutex)","critical section","V(mutex)"],"lvl":"Basic"},{"t":"Counting slots","d":"empty counts free slots and full counts filled slots, so the producer sleeps when the buffer is full and the consumer when it is empty.","flow":["P(empty)","put item","V(full)"],"lvl":"Core"},{"t":"Order matters","d":"Take the counting semaphore first and the mutex second. The other order can deadlock.","flow":["P(empty)","P(mutex)","put","V(mutex), V(full)"],"lvl":"Core"},{"t":"System V calls","d":"semget makes or finds a set, semctl sets or reads or removes it, semop does P and V.","flow":["semget","semctl SETVAL","semop","semctl IPC_RMID"],"lvl":"Deeper"},{"t":"Kernel objects stay","d":"IPC objects live in the kernel until removed, even after the programs end.","flow":["ipcs -s","ipcrm -s id"],"lvl":"Core"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Binary and counting semaphores</h3><p>A <b>binary semaphore</b> only takes the values 0 and 1 and is used as a lock (mutex): 1 means free, 0 means someone is inside the critical section. A <b>counting semaphore</b> can hold any value from 0 up and counts resources, for example free slots in a buffer. What makes a semaphore different from an ordinary <code>int</code> is that the test and the change happen as one <b>atomic</b> step inside the kernel, and a process that finds the value 0 is put to sleep instead of spinning.</p></div>
@@ -593,5 +599,6 @@ counter = 1000000 (expected 1000000)</pre></div><div class="sol-answer"><p>The s
 <script src="../assets/js/walk/dsakit.js"></script>
 <script src="../assets/js/walk/oskit.js"></script>
 <script src="../assets/js/walk/os14.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

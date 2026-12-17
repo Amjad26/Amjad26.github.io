@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,13 +50,13 @@
     <span class="eyebrow"><a href="./">Operating Systems</a> · Interactive lab · Processes and communication · Lab 12</span>
     <h1>Named Pipes (FIFO)</h1>
     <p class="summary">mkfifo, and two unrelated programs passing messages through a FIFO.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (2)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (2)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Example: Create a FIFO from the shell</a></li>
 <li><a href="#task-2">Assignment 12: Two unrelated programs talk through a FIFO</a></li>
 <li><a href="#exercises">Exercise questions</a></li>
@@ -67,6 +68,11 @@
   <div class="chips" style="margin-top:1rem"><span>mkfifo</span><span>FIFO</span><span>open()</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task is an assignment or example from the lab manual. Try it on your own Linux system first, then open <b>Show the solution</b>: the commands or the C program, exactly what the terminal printed when it was run on Ubuntu, and an explanation. Single-process programs can also be replayed line by line.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Writer and reader, FIFO terminal, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"os":"cb757b8b","os-ipc":"354392c3"},"tabs":[{"kind":"os-fifo","pack":"os-ipc","label":"Writer and reader","intro":"Step the two programs in any order. See open() wait for the other side, and see what one read() returns when several messages are waiting.","cfg":{}},{"kind":"os-term","pack":"os","label":"FIFO terminal","intro":"Make and inspect named pipes at the shell.","cfg":{"cwd":"~/lab12","files":{"~/lab12":null},"taskTitle":"FIFO checklist","tasks":[{"t":"Make a FIFO called <code>myfifo<\/code> that everyone can read and write","eg":"mkfifo -m a=rw myfifo","exists":"~/lab12/myfifo","type":"p"},{"t":"List it with <code>ls -l<\/code> and find the p at the start","eg":"ls -l","out":"^p"},{"t":"Ask <code>file<\/code> what it is","eg":"file myfifo","out":"fifo"},{"t":"Remove it like any file","eg":"rm myfifo","gone":"~/lab12/myfifo"}]}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"How is a FIFO different from a pipe made with pipe()?","o":["It has a name in the file system, so unrelated processes can use it","It is two-way","It keeps data after reboot","It is faster"],"a":0,"why":"A pipe needs a common ancestor. A FIFO is found by its path."},{"q":"Which shell command makes a FIFO called myfifo?","o":["touch -p myfifo","pipe myfifo","mkfifo myfifo","ln -p myfifo"],"a":2,"why":"mknod myfifo p also works. From C, use mkfifo(\"myfifo\", 0666)."},{"q":"The writer opens the FIFO with O_WRONLY before any reader has opened it. What happens?","o":["open fails","open blocks until a reader opens it","The data is lost","It opens a new file"],"a":1,"why":"Opening a FIFO waits for the other end so the data always has somewhere to go."},{"q":"What does ls -l show as the first letter for a FIFO?","o":["d","l","-","p"],"a":3,"why":"p stands for pipe. Its size is always 0, because the data lives in the kernel."},{"q":"The writer has closed its end and the FIFO is empty. What does the reader's read() return?","o":["-1","0, end of file","It blocks forever","The last message again"],"a":1,"why":"No writer and no data means end of file, so the lab's reader leaves its loop."},{"q":"The writer sends three strings before the reader reads. One read(fd, buf, 100) returns 52 bytes. Why does a plain printf(\"%s\", buf) show only the first string?","o":["read() lost the others","printf stops at the first '\\0'","The buffer is too small","FIFOs keep one message"],"a":1,"why":"The '\\0' after each string ends the string for printf. The lab's reader walks through buf string by string."},{"q":"Why does the lab's reader call unlink(fifo) at the end?","o":["To close the descriptor","To flush the data","To remove the FIFO's name from /tmp","To wake the writer"],"a":2,"why":"A FIFO stays in the file system until it is deleted, like any file."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"A pipe with a name","d":"A FIFO looks like a file, but data written to it goes through a kernel buffer, as in a pipe.","flow":["mkfifo /tmp/myfifo","writer opens","reader opens"],"lvl":"Basic"},{"t":"open waits","d":"Opening for writing waits for a reader, and opening for reading waits for a writer.","flow":["writer: open","waits...","reader: open","both go on"],"lvl":"Core"},{"t":"A byte stream","d":"A FIFO does not keep message boundaries. The '\\0' after each string is what separates them.","flow":["write 21","write 27","write 4","read gets 52"],"lvl":"Core"},{"t":"End of file","d":"When every writer has closed, read() returns 0 and the reader stops.","flow":["writer: close","read() = 0","reader: unlink"],"lvl":"Core"},{"t":"Pipe or FIFO","d":"pipe(): no name, related processes, gone when closed. FIFO: a path, any processes, stays until deleted.","flow":["pipe()","mkfifo()"],"lvl":"Basic"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Example: Create a FIFO from the shell</h2>
   <div class="stmt"><p>Create a named pipe with <code>mkfifo</code>, look at it with ls, and pass a line through it from one command to another.</p></div>
@@ -166,5 +172,6 @@ received: bye</pre></div></div><div class="sol-answer"><ol><li>Both programs cal
 <script src="../assets/js/walk/oopsol.js"></script>
 <script src="../assets/js/walk/osshell.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

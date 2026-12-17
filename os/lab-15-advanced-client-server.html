@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Operating Systems</a> · Sockets and message queues · Lab 15</span>
     <h1>Advanced Client-Server Programs</h1>
     <p class="summary">A character increment server, an integer increment server that sends numbers in network byte order, and a multithreaded server that serves many clients at once, all built with one Makefile.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (5)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (5)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">The Makefile</a></li>
 <li><a href="#task-2">Exercise 2: Character increment</a></li>
@@ -74,6 +75,11 @@
   <div class="chips" style="margin-top:1rem"><span>send/recv</span><span>htonl</span><span>pthread_create</span><span>make</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every command and C program on this page was run on Ubuntu 24.04 (gcc 13.3) and the output shown is what the terminal really printed. Process IDs, times and the order of lines from parallel processes or threads change from run to run.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Increment servers, Iterative or threads, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"os-ipc":"354392c3"},"tabs":[{"kind":"os-incr","pack":"os-ipc","label":"Increment servers","intro":"Try characters, then integers. Make the client and server use different byte orders and switch htonl off to see the numbers break.","cfg":{"server":"be"}},{"kind":"os-servers","pack":"os-ipc","label":"Iterative or threads","intro":"Describe the clients and compare when each one is served by an iterative and a concurrent server.","cfg":{}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"The character server gets 'z' and adds 1. What does it send back?","o":["a","{","A","z1"],"a":1,"why":"There is no wrap round: '{' follows 'z' in the ASCII table."},{"q":"Why does the character server need no byte order conversion?","o":["Each character is one byte","ASCII is big endian","chars are sent as text","It uses UDP"],"a":0,"why":"Byte order only matters for values that take two or more bytes."},{"q":"The integer server adds 1 to 2147483647 in an int32_t. What does it send back?","o":["2147483648","0","An error","-2147483648"],"a":3,"why":"The largest 32-bit signed integer wraps round to the smallest."},{"q":"A little endian client sends 5 as raw bytes to a big endian server with no htonl. What does the server read?","o":["5","83886080","-5","0"],"a":1,"why":"The bytes 05 00 00 00 read highest byte first give 0x05000000 = 83886080."},{"q":"What is an iterative server?","o":["One that serves one client at a time","One that makes a thread per client","One that uses UDP","One that never ends"],"a":0,"why":"Other clients wait in the listen backlog until their turn."},{"q":"Three clients each need 1 second and connect at once. About how long until all are done with an iterative server?","o":["1 second","0.3 seconds","3 seconds","6 seconds"],"a":2,"why":"They are served one after another: 1 + 1 + 1."},{"q":"Why does the threaded server give each thread its own malloc'd struct with the client's fd?","o":["Threads cannot share memory","malloc is faster","To save stack space","If they shared one variable, the next accept could change it before the thread reads it"],"a":3,"why":"The main thread overwrites a shared variable on the next accept."},{"q":"Why read 4 bytes with MSG_WAITALL or in a loop?","o":["recv() may return fewer bytes than asked for","To skip the header","To convert byte order","To make it faster"],"a":0,"why":"TCP can split the 4 bytes across two recv calls."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Doing work","d":"The server receives data, changes it and sends the result back.","flow":["client: A","server: A + 1","client: B"],"lvl":"Basic"},{"t":"Sending integers","d":"Send a fixed-size int32_t in network byte order and convert it back on the other side.","flow":["htonl(n)","4 bytes","ntohl","n + 1"],"lvl":"Core"},{"t":"Overflow","d":"An int32_t holds -2147483648 to 2147483647. One more than the top wraps round to the bottom.","flow":["2147483647","+ 1","-2147483648"],"lvl":"Deeper"},{"t":"Iterative server","d":"Accept a client, serve it until it leaves, then accept the next.","flow":["accept","serve","close","accept next"],"lvl":"Core"},{"t":"Concurrent server","d":"The main thread only accepts. Each client gets its own thread (or process) that serves it.","flow":["accept","pthread_create","serve","accept again"],"lvl":"Core","more":"<p>Use <code>pthread_detach<\/code> so a finished thread frees its resources without a join.<\/p>"},{"t":"Makefile for many programs","d":"One Makefile can build every program with a pattern rule and clean them up.","flow":["all: progs","%: %.c","make clean"],"lvl":"Basic"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Iterative and concurrent servers</h3><p>An <b>iterative</b> server handles one client at a time: it accepts a client, serves it until it leaves, then accepts the next. Other clients can connect (the kernel queues them, up to the <code>listen</code> backlog) but get no answer until their turn. A <b>concurrent</b> server keeps accepting while earlier clients are still being served, either with <code>fork()</code> (a process per client) or with <code>pthread_create()</code> (a thread per client, cheaper and with shared memory).</p></div>
@@ -486,5 +492,6 @@ Makefile  charclient.c  charserver.c  intclient.c  intserver.c  mtserver.c</pre>
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/vendor/prism-cpp.js"></script>
 <script src="../assets/js/site.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

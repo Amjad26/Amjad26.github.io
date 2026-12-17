@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,13 +54,13 @@
     <span class="eyebrow"><a href="./">Operating Systems</a> · Processes and files · Lab 03</span>
     <h1>Process Creation with fork, exec and wait</h1>
     <p class="summary">Create processes with fork(), replace a child&#x27;s program with exec(), make the parent wait(), build chains and fans of processes, and watch zombies and orphans appear.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (10)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (10)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Exercise 1: A child process with fork()</a></li>
 <li><a href="#task-2">Exercise 2: Implementing wait()</a></li>
@@ -80,6 +81,11 @@
   <div class="chips" style="margin-top:1rem"><span>fork()</span><span>execl / execvp</span><span>wait()</span><span>zombie and orphan</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every command and C program on this page was run on Ubuntu 24.04 (gcc 13.3) and the output shown is what the terminal really printed. Process IDs, times and the order of lines from parallel processes or threads change from run to run.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (fork() tree, Zombies and orphans, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"os-proc":"bd898624"},"tabs":[{"kind":"os-fork","pack":"os-proc","label":"fork() tree","intro":"Choose a program, guess how many processes it makes and how many lines it prints, then check and play the tree.","cfg":{"prog":"two"}},{"kind":"os-pstate","pack":"os-proc","label":"Zombies and orphans","intro":"Step through each case and watch the ps listing: who waits, who becomes a zombie, and who adopts an orphan.","cfg":{}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What does fork() return in the child process?","o":["The child's PID","0","-1","The parent's PID"],"a":1,"why":"The child gets 0. The parent gets the child's PID, and -1 means fork failed."},{"q":"How many processes run <code>printf<\/code> in <code>fork(); fork(); printf(\"hello\\n\");<\/code>?","o":["2","3","4","8"],"a":2,"why":"Each fork doubles the processes: 1, then 2, then 4. Each of the 4 prints one line."},{"q":"A loop calls fork() 3 times with no break. How many processes are there at the end, counting the first one?","o":["8","3","4","6"],"a":0,"why":"Every process that exists runs the rest of the loop, so the number doubles each time: 2 to the power 3 is 8."},{"q":"After fork, the child does <code>global++<\/code>. What does the parent then see in global?","o":["The new value","A random value","An error","The old value"],"a":3,"why":"The child has its own copy of memory. Changes in one process do not show in the other."},{"q":"A child has ended but its parent has not called wait(). What is the child now?","o":["An orphan","A daemon","A zombie","A thread"],"a":2,"why":"It is dead but its exit status still waits in the process table. ps shows it with state Z."},{"q":"The parent ends while the child is still sleeping. What does the child's getppid() return afterwards?","o":["0","1 (or a subreaper's PID)","Its own PID","-1"],"a":1,"why":"The orphan is adopted by init, PID 1. Some desktops use another adopting process, so the number can differ."},{"q":"The child calls <code>exit(7)<\/code>. Which macro gives 7 to the parent from wait's status?","o":["WEXITSTATUS(status)","WIFEXITED(status)","status / 7","getpid()"],"a":0,"why":"WIFEXITED says whether it ended normally; WEXITSTATUS gives the exit code."},{"q":"A process calls <code>execl(\"/bin/ls\", \"ls\", \"-l\", NULL)<\/code> and it works. What happens to the code after the execl line?","o":["It runs after ls ends","It runs in a new thread","It runs first","It never runs"],"a":3,"why":"exec replaces the program in the same process. It only returns if it fails."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"fork makes a copy","d":"fork() makes a new process that is a copy of the caller. Both go on from the line after fork.","flow":["One process","fork()","Parent + child"],"lvl":"Basic"},{"t":"Telling them apart","d":"fork returns twice: 0 in the child and the child's PID in the parent.","flow":["pid = fork()","pid == 0: child","pid > 0: parent","pid < 0: error"],"lvl":"Basic"},{"t":"Counting processes","d":"n forks one after another give 2 to the power n processes, because every copy goes on to fork too.","flow":["1","2","4","8"],"lvl":"Core","more":"<p>A chain (the parent breaks out of the loop) and a fan (the child breaks out) each make exactly n processes.<\/p>"},{"t":"wait and exit","d":"A parent calls wait() to sleep until a child ends and to collect its exit status.","flow":["child: exit(7)","parent: wait(&s)","WEXITSTATUS = 7"],"lvl":"Core"},{"t":"Zombie and orphan","d":"A zombie is a dead child whose parent has not waited yet. An orphan is a live child whose parent has ended; init adopts it.","flow":["Child dies first","Zombie (Z)","Parent waits","Gone"],"lvl":"Deeper"},{"t":"exec replaces","d":"exec loads a new program into the same process. The PID and open files stay; the old code is gone.","flow":["fork()","child: exec ls","parent: wait()"],"lvl":"Core"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>fork(): one call, two returns</h3><p><code>fork()</code> makes a copy of the calling process: same code, same variables, same open files. From then on there are two processes running the same program. fork returns <b>0</b> in the child, the child's <b>PID</b> (a positive number) in the parent, and <b>-1</b> if no child could be made. That return value is the only way the two copies can tell which one they are. <code>getpid()</code> gives a process its own ID and <code>getppid()</code> its parent's.</p></div>
@@ -522,5 +528,6 @@ parent: child 9602 exited with code 7</pre></div><div class="sol-answer"><p>exit
 <script src="../assets/js/walk/dsakit.js"></script>
 <script src="../assets/js/walk/oskit.js"></script>
 <script src="../assets/js/walk/os06.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

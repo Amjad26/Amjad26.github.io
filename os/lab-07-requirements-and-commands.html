@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,13 +50,13 @@
     <span class="eyebrow"><a href="./">Operating Systems</a> · Interactive lab · Files and system calls · Lab 07</span>
     <h1>H/S Requirements and Execution</h1>
     <p class="summary">Hardware and software needs of UNIX, Linux and Windows, common commands, and process, file and I/O system calls.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#practise">Practise</a><a href="#task-1">Tasks (4)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#practise">Practise</a><a href="#task-1">Tasks (4)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#practise">Practise in a browser terminal</a></li>
 <li><a href="#task-1">Task 1: Hardware and software requirements</a></li>
 <li><a href="#task-2">Assignment 7.1: Overview of various operating systems</a></li>
@@ -70,6 +71,11 @@
   <div class="chips" style="margin-top:1rem"><span>chmod</span><span>grep</span><span>open()</span><span>read()</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task is an assignment or example from the lab manual. Try it on your own Linux system first, then open <b>Show the solution</b>: the commands or the C program, exactly what the terminal printed when it was run on Ubuntu, and an explanation. Single-process programs can also be replayed line by line.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (chmod calculator, File offset, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"os":"cb757b8b","os-tools":"d35d5601"},"tabs":[{"kind":"os-chmod","pack":"os","label":"chmod calculator","intro":"Tick the boxes or type an octal mode. The tool shows the ls -l letters and the chmod command; try a umask too.","cfg":{"mode":"644","type":"f"}},{"kind":"os-offset","pack":"os-tools","label":"File offset","intro":"Run the lab's system calls one by one and watch the file offset move with write, lseek and read.","cfg":{}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What permissions does <code>chmod 600 old.txt<\/code> give?","o":["rw-r--r--","rw-------","rwxrwxrwx","r--------"],"a":1,"why":"6 is rw- for the owner, and 0 gives nothing to the group and others."},{"q":"What does chmod 755 mean for a program?","o":["Everyone can read and run it; only the owner can change it","Only the owner can do anything","Everyone can change it","Nobody can run it"],"a":0,"why":"7 = rwx for the owner, 5 = r-x for the group and for others."},{"q":"With umask 022, which permissions does a new file get?","o":["777","755","666","644"],"a":3,"why":"New files start from 666 and the umask removes write for group and others."},{"q":"Which minimum requirement belongs to Windows 11 but not to Windows 10?","o":["A keyboard","1 GB of RAM","TPM 2.0 and Secure Boot","A CD drive"],"a":2,"why":"Windows 11 asks for a supported 64-bit CPU, 4 GB of RAM, 64 GB of disk, Secure Boot and TPM 2.0."},{"q":"A program writes 32 bytes with write() to a new file. Where is the offset now?","o":["0","31","33","32"],"a":3,"why":"Each write moves the offset forward by the number of bytes written."},{"q":"What does <code>lseek(fd, 10, SEEK_SET)<\/code> do?","o":["Moves the offset to byte 10 from the start","Reads 10 bytes","Moves 10 bytes back from the end","Deletes the first 10 bytes"],"a":0,"why":"SEEK_SET counts from the start; SEEK_CUR from where you are; SEEK_END from the end."},{"q":"Which system call creates a new process?","o":["open()","fork()","read()","stat()"],"a":1,"why":"fork() is a process call. open, read and stat work on files."},{"q":"What does <code>echo 22/7 | bc<\/code> print?","o":["3.14","3.142857","3","22/7"],"a":2,"why":"bc works with whole numbers by default (scale 0). With scale=6 it would print 3.142857."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Requirements","d":"Each system needs a minimum CPU, RAM and disk. Newer Windows versions need much more than older ones.","flow":["XP: 64 MB RAM","10: 1-2 GB RAM","11: 4 GB, TPM 2.0"],"lvl":"Basic"},{"t":"Permission bits","d":"Each file has read, write and execute bits for the owner, the group and everyone else.","flow":["rwx","r-x","r-x","= 755"],"lvl":"Basic","more":"<p>r = 4, w = 2, x = 1. Add them for each group of three.<\/p>"},{"t":"umask","d":"The umask removes bits from new files and folders.","flow":["file 666","minus 022","= 644"],"lvl":"Core"},{"t":"File system calls","d":"A C program works with files through a few system calls that use a file descriptor.","flow":["open","write","lseek","read","close"],"lvl":"Core"},{"t":"The file offset","d":"The kernel keeps a position for each open file. read and write start there and move it on.","flow":["write 32: at 32","lseek 10: at 10","read 22: at 32"],"lvl":"Deeper"},{"t":"Three kinds of calls","d":"Process calls (fork, exec, wait), file calls (open, read, close) and I/O control calls (ioctl, fcntl).","flow":["process","file","device / I/O"],"lvl":"Core"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="practise"><h2>Practise in a browser terminal</h2><p>A small Linux-like terminal that runs in your browser, with a home folder of practice files. Try the commands of this lab: <code>cat</code>, <code>grep</code>, <code>chmod</code>, <code>date</code>, <code>cal</code>, <code>echo</code>, <code>uname -a</code>, <code>ps</code>, <code>df -h</code>. Type <code>help</code> to see everything it understands. Nothing you do here touches a real computer, and <b>Reset</b> puts the files back.</p><div class="osshell" data-start="uname -a"></div></section>
 <section id="task-1" class="task">
   <h2>Task 1: Hardware and software requirements</h2>
@@ -241,5 +247,6 @@ unlink(): data.txt deleted</pre></div><div class="sol-answer"><table class="ans"
 <script src="../assets/js/walk/oopsol.js"></script>
 <script src="../assets/js/walk/osshell.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

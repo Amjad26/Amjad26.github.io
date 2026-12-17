@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,13 +50,13 @@
     <span class="eyebrow"><a href="./">Operating Systems</a> · Interactive lab · Linux and the shell · Lab 04</span>
     <h1>Shell Commands: less and file</h1>
     <p class="summary">Read text files with less, and find out what any file contains with file.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#practise">Practise</a><a href="#task-1">Tasks (2)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#practise">Practise</a><a href="#task-1">Tasks (2)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#practise">Practise in a browser terminal</a></li>
 <li><a href="#task-1">Assignment 4.1: View a text file with less</a></li>
 <li><a href="#task-2">Assignment 4.2: Ask file what a file contains</a></li>
@@ -68,6 +69,11 @@
   <div class="chips" style="margin-top:1rem"><span>less</span><span>/search</span><span>file</span><span>ELF</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task is an assignment or example from the lab manual. Try it on your own Linux system first, then open <b>Show the solution</b>: the commands or the C program, exactly what the terminal printed when it was run on Ubuntu, and an explanation. Single-process programs can also be replayed line by line.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (less pager, file detective, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"os-tools":"d35d5601"},"tabs":[{"kind":"os-less","pack":"os-tools","label":"less pager","intro":"Click the pager and use less keys: Space, b, g, G, /word, n and q. Type in the key box on a phone.","cfg":{}},{"kind":"os-magic","pack":"os-tools","label":"file detective","intro":"Pick a file. Guess what <code>file<\/code> will say from its first bytes, then rename it and see if the answer changes.","cfg":{}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"In less, which key moves forward one screen?","o":["b","Space","q","G"],"a":1,"why":"Space goes forward a screen and b goes back. q quits and G jumps to the end."},{"q":"How do you search for the word pipes in less?","o":["Type /pipes and press Enter","Type ?pipes only after quitting","Press s then pipes","less cannot search"],"a":0,"why":"/ starts a forward search. n then jumps to the next match."},{"q":"Why is less better than cat for a 2000-line file?","o":["less changes the file","cat cannot open big files","less shows one screen at a time and can scroll back","less is faster to type"],"a":2,"why":"cat prints everything at once, so the start scrolls away. less lets you move around."},{"q":"How does the file command mostly decide a file's type?","o":["From the extension","From the file size","From the owner","From the first bytes (the magic number) and the contents"],"a":3,"why":"file reads the start of the file. Renaming logo.png to logo.txt does not change its answer."},{"q":"A file starts with the bytes 7f 45 4c 46. What is it?","o":["An ELF program or library","A PNG picture","A zip archive","A shell script"],"a":0,"why":"7f followed by the letters ELF marks the Linux executable format."},{"q":"What does <code>file<\/code> say about a file that starts with <code>#!/bin/bash<\/code>?","o":["ASCII text only","Bourne-Again shell script","ELF executable","data"],"a":1,"why":"#! names the program that runs the script, and file reports it as a bash script."},{"q":"What does file say about an empty file?","o":["data","ASCII text","empty","It gives an error"],"a":2,"why":"With no bytes to look at, file simply reports empty."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"A pager","d":"less shows a long text one screen at a time. It never changes the file.","flow":["less notes.txt","Space / b","/word, n","q"],"lvl":"Basic"},{"t":"Moving in less","d":"g goes to the first line and G to the last. j and k move one line.","flow":["g: top","j / k: one line","G: end"],"lvl":"Basic"},{"t":"Magic numbers","d":"Many formats start with fixed bytes that name them. file compares the start of the file with a list of these.","flow":["89 50 4e 47 = PNG","50 4b = zip","7f 45 4c 46 = ELF"],"lvl":"Core"},{"t":"Names do not decide","d":"On Linux an extension is just part of the name. Rename a picture to .txt and it is still a picture.","flow":["logo.png","mv to logo.txt","file: PNG image"],"lvl":"Core"},{"t":"Text or data","d":"When no magic matches, file checks whether the bytes look like text. If they do not, it says data.","flow":["Magic? no","Text? no","data"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="practise"><h2>Practise in a browser terminal</h2><p>A small Linux-like terminal that runs in your browser, with a home folder of practice files. Try the commands of this lab: <code>less Documents/notes.txt</code>, <code>file *</code>, <code>file projects/os-lab/*</code>. Type <code>help</code> to see everything it understands. Nothing you do here touches a real computer, and <b>Reset</b> puts the files back.</p><div class="osshell" data-start="file *"></div></section>
 <section id="task-1" class="task">
   <h2>Assignment 4.1: View a text file with less</h2>
@@ -136,5 +142,6 @@ notes-link:                          symbolic link to ../../Documents/notes.txt
 <script src="../assets/js/walk/oopsol.js"></script>
 <script src="../assets/js/walk/osshell.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

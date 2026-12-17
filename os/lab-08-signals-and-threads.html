@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,13 +54,13 @@
     <span class="eyebrow"><a href="./">Operating Systems</a> · Pipes, signals, threads and semaphores · Lab 08</span>
     <h1>Signals and Threads</h1>
     <p class="summary">Block and unblock SIGINT, run two threads that print A and B, multiply a matrix with one thread per row synchronised by a condition variable, copy a file asynchronously with a completion signal, and compare thread IDs.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Exercise 1: Block and unblock SIGINT</a></li>
 <li><a href="#task-2">Exercise 2: Two threads printing A and B</a></li>
@@ -76,6 +77,11 @@
   <div class="chips" style="margin-top:1rem"><span>sigprocmask</span><span>SIGINT</span><span>pthread_create</span><span>pthread_cond_wait</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every command and C program on this page was run on Ubuntu 24.04 (gcc 13.3) and the output shown is what the terminal really printed. Process IDs, times and the order of lines from parallel processes or threads change from run to run.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Signal lab, Race condition, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"os-proc":"bd898624"},"tabs":[{"kind":"os-signal","pack":"os-proc","label":"Signal lab","intro":"Choose what the process does with each signal, block some, then send signals and read what happens.","cfg":{"blocked":["SIGINT"]}},{"kind":"os-race","pack":"os-proc","label":"Race condition","intro":"Step the two threads by hand. Make them lose an update, then turn on the mutex and try again.","cfg":{}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"You press Ctrl+C while SIGINT is blocked with sigprocmask. What happens?","o":["The signal is lost","The process ends at once","The signal stays pending and is delivered when it is unblocked","The signal goes to the parent"],"a":2,"why":"In the lab, Unblocking SIGINT... is printed and the program then ends with the pending SIGINT."},{"q":"Which two signals can never be caught, blocked or ignored?","o":["SIGINT and SIGTERM","SIGKILL and SIGSTOP","SIGUSR1 and SIGUSR2","SIGCHLD and SIGCONT"],"a":1,"why":"The kernel always lets these two work, so a process can always be killed or stopped."},{"q":"Ctrl+C is pressed three times while SIGINT is blocked. How many times is it delivered after unblocking?","o":["Once","Three times","Never","Twice"],"a":0,"why":"Standard signals are kept as a set, not a queue: pending once is pending once."},{"q":"What does Ctrl+Z send?","o":["SIGINT","SIGKILL","SIGQUIT","SIGTSTP"],"a":3,"why":"SIGTSTP stops the job. fg or SIGCONT lets it go on."},{"q":"Two threads run <code>counter++<\/code> once each without a mutex. Which final values are possible?","o":["Only 2","1 or 2","0, 1 or 2","Only 1"],"a":1,"why":"counter++ is load, add, store. If both load 0 before either stores, one update is lost and the result is 1."},{"q":"What do all threads of a process share?","o":["Their stacks","Their registers","Global variables, heap and open files","Their thread IDs"],"a":2,"why":"Each thread has its own stack and registers but shares the rest of the process."},{"q":"Why compare thread IDs with pthread_equal() instead of ==?","o":["== is slower","pthread_t may be a structure, so == may not work","IDs are strings","== compares process IDs"],"a":1,"why":"POSIX does not say pthread_t is a number, so portable code uses pthread_equal."},{"q":"Why must pthread_cond_wait be called inside a while loop that tests the condition?","o":["To use less CPU","Because it only works in loops","Because a thread can wake up when the condition is still false","To release the mutex"],"a":2,"why":"Spurious wake-ups and other threads can change the state, so the condition is tested again after waking."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"What a signal is","d":"A signal is a short message from the kernel to a process, such as Ctrl+C (SIGINT) or a bad memory access (SIGSEGV).","flow":["event","kernel","signal to process"],"lvl":"Basic"},{"t":"Three choices","d":"For most signals a process can take the default action, ignore the signal or run a handler.","flow":["default","SIG_IGN","handler"],"lvl":"Basic"},{"t":"Blocked and pending","d":"A blocked signal is not lost: it waits as pending and is delivered as soon as it is unblocked.","flow":["block SIGINT","Ctrl+C: pending","unblock","delivered"],"lvl":"Core"},{"t":"Threads","d":"Threads are flows of execution inside one process. They share memory, so they can work on the same data.","flow":["pthread_create","work","pthread_join"],"lvl":"Core"},{"t":"Race condition","d":"counter++ is three steps. Two threads that interleave them can lose an update.","flow":["T1 load 0","T2 load 0","T1 store 1","T2 store 1"],"lvl":"Core"},{"t":"Mutex and condition variable","d":"A mutex lets one thread at a time into the critical section. A condition variable lets a thread sleep until another one signals.","flow":["lock","while (!ready) wait","work","unlock"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Signals: sent, blocked, pending, delivered</h3><p>A signal is identified by a number and a name: <code>SIGINT</code> (2) is sent by Ctrl+C, <code>SIGKILL</code> (9) cannot be caught, <code>SIGSEGV</code> marks a bad memory access, <code>SIGRTMIN</code> to <code>SIGRTMAX</code> are free for programs. For each signal a process either takes the <b>default action</b> (for SIGINT: end the process), <b>ignores</b> it, or runs a <b>handler</b> function set with <code>sigaction</code>. A process can also <b>block</b> signals with <code>sigprocmask</code>: a blocked signal is not lost but stays <b>pending</b> and is delivered as soon as it is unblocked.</p></div>
@@ -636,5 +642,6 @@ with    mutex: counter = 2000000 (expected 2000000)</pre></div><div class="sol-a
 <script src="../assets/js/walk/dsakit.js"></script>
 <script src="../assets/js/walk/oskit.js"></script>
 <script src="../assets/js/walk/os13.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

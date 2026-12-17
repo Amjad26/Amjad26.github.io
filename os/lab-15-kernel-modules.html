@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,13 +50,13 @@
     <span class="eyebrow"><a href="./">Operating Systems</a> · Interactive lab · Threads and the kernel · Lab 15</span>
     <h1>Linux Kernel Module Programming</h1>
     <p class="summary">Write a module, build it with make, and load and remove it with insmod, lsmod, modinfo, dmesg and rmmod.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (2)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (2)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Write, build, load and remove a kernel module</a></li>
 <li><a href="#task-2">Task: Look at the modules already loaded</a></li>
 <li><a href="#exercises">Exercise questions</a></li>
@@ -67,6 +68,11 @@
   <div class="chips" style="margin-top:1rem"><span>printk</span><span>insmod</span><span>rmmod</span><span>dmesg</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task is an assignment or example from the lab manual. Try it on your own Linux system first, then open <b>Show the solution</b>: the commands or the C program, exactly what the terminal printed when it was run on Ubuntu, and an explanation. Single-process programs can also be replayed line by line.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Module console, Module steps, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"os-tools":"d35d5601"},"tabs":[{"kind":"os-kmod","pack":"os-tools","label":"Module console","intro":"Build and load the hello module with the lab's commands: make, sudo insmod, lsmod, modinfo, dmesg and sudo rmmod.","cfg":{}},{"kind":"os-order","pack":"os-tools","label":"Module steps","intro":"Put the life of a module in order.","cfg":{"sets":[{"name":"Build, load, unload","q":"Order the steps.","steps":["Write hello.c with module_init and module_exit","Write the Makefile with obj-m += hello.o","Run make to get hello.ko","sudo insmod hello.ko","Read the message with sudo dmesg","sudo rmmod hello","See the goodbye message in dmesg"],"why":"The module is built against the running kernel's headers, loaded, and later removed."},{"name":"Inside the kernel","q":"Order what the kernel does.","steps":["insmod reads hello.ko","The kernel checks and links the module","hello_init() runs","The module appears in lsmod","rmmod asks to remove it","hello_exit() runs","The module's memory is freed"],"why":"If the init function returns an error, the module is not loaded at all."}]}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Which command loads hello.ko into the running kernel?","o":["sudo insmod hello.ko","./hello.ko","make load","modinfo hello.ko"],"a":0,"why":"insmod loads one file. modprobe loads a module by name together with the modules it needs."},{"q":"Where does printk's output go?","o":["To the terminal that ran insmod","To a file in the current folder","To the kernel log, read with dmesg","Nowhere"],"a":2,"why":"printk writes to the kernel's ring buffer. dmesg prints it."},{"q":"What does a module's init function return when it loads correctly?","o":["1","0","-1","The module's size"],"a":1,"why":"A negative error code makes insmod fail and the module is not loaded."},{"q":"Which line in the Makefile tells the kernel build system to make hello.ko?","o":["gcc hello.c","insmod += hello.o","all: hello.c","obj-m += hello.o"],"a":3,"why":"obj-m lists objects to build as loadable modules."},{"q":"Which command lists the modules loaded now?","o":["ls /modules","lsmod","ps -m","dmesg -l"],"a":1,"why":"lsmod reads /proc/modules and shows name, size and which modules use each one."},{"q":"Why do insmod and rmmod need sudo?","o":["Loading code into the kernel can change anything, so only root may do it","They are slow","They write to /tmp","They use the network"],"a":0,"why":"A module runs with full kernel privileges."},{"q":"Why can a kernel module not call printf?","o":["It has no screen","printf is too slow","The C library is a user-space library; the kernel has its own functions such as printk","printf needs root"],"a":2,"why":"Modules link against the kernel, not against libc."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"What a module is","d":"A module is a piece of kernel code that can be loaded and removed while the system runs, such as a driver.","flow":["hello.ko","insmod","part of the kernel"],"lvl":"Basic"},{"t":"Two entry points","d":"module_init names the function that runs on load and module_exit the one that runs on removal.","flow":["load: hello_init()","unload: hello_exit()"],"lvl":"Core"},{"t":"Building","d":"A small Makefile hands the work to the kernel's own build system with obj-m.","flow":["obj-m += hello.o","make -C kernel dir","hello.ko"],"lvl":"Core"},{"t":"The life cycle","d":"Load with insmod, check with lsmod and dmesg, remove with rmmod.","flow":["insmod","lsmod","dmesg","rmmod"],"lvl":"Basic"},{"t":"Kernel rules","d":"Kernel code has no C library, no floating point by default, and a bug can crash the whole system.","flow":["printk not printf","kmalloc not malloc","test in a VM"],"lvl":"Deeper"},{"t":"Licence and info","d":"MODULE_LICENSE, MODULE_AUTHOR and MODULE_DESCRIPTION fill in what modinfo shows.","flow":["MODULE_LICENSE","modinfo hello.ko"],"lvl":"Core","more":"<p>A module without a GPL-compatible licence taints the kernel and cannot use some kernel functions.<\/p>"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Write, build, load and remove a kernel module</h2>
   <div class="stmt"><p>Write a “hello” kernel module and its Makefile, build it with make, load it with insmod, check it with lsmod, modinfo and dmesg, and remove it with rmmod.</p></div>
@@ -170,5 +176,6 @@ me@ubuntu:~$ sudo modprobe -r vboxsf     # remove a module and the unused module
 <script src="../assets/js/walk/oopsol.js"></script>
 <script src="../assets/js/walk/osshell.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

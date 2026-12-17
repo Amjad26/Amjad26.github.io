@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,13 +54,13 @@
     <span class="eyebrow"><a href="./">Operating Systems</a> · Linux, the shell and C tools · Lab 02</span>
     <h1>Linux Commands, Compiling with gcc and Debugging with gdb</h1>
     <p class="summary">Practise the basic Linux commands, write and compile C programs with gcc, find crashes and wrong results with gdb, and build a multi-file program with make.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (9)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (9)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Exercise 1: Basic Linux commands</a></li>
 <li><a href="#task-2">Exercise 2: Write, compile and run a C program</a></li>
@@ -79,6 +80,11 @@
   <div class="chips" style="margin-top:1rem"><span>gcc -Wall -g</span><span>gdb</span><span>segmentation fault</span><span>make</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every command and C program on this page was run on Ubuntu 24.04 (gcc 13.3) and the output shown is what the terminal really printed. Process IDs, times and the order of lines from parallel processes or threads change from run to run.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (gdb debugger, gcc stages, make rebuilds, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"os-tools":"d35d5601"},"tabs":[{"kind":"os-gdb","pack":"os-tools","label":"gdb debugger","intro":"Pick a program and type gdb commands such as <code>b main<\/code>, <code>run<\/code>, <code>n<\/code>, <code>s<\/code>, <code>p j<\/code> and <code>bt<\/code>. Find each bug the way the lab does.","cfg":{"progs":["fact","fixed","largest","seg","app"]}},{"kind":"os-gcc","pack":"os-tools","label":"gcc stages","intro":"Step through what <code>gcc hello.c -o hello<\/code> really does, one stage at a time.","cfg":{}},{"kind":"os-make","pack":"os-tools","label":"make rebuilds","intro":"Change a file with touch or rm, then run make and predict which commands it runs.","cfg":{}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Which gcc option adds the debugging information gdb needs to show line numbers and variables?","o":["-o","-g","-c","-Wall"],"a":1,"why":"-g stores the line table and variable names in the program. Without it gdb can still run it but shows only addresses."},{"q":"In gdb, what is the difference between <code>next<\/code> and <code>step<\/code>?","o":["next goes into a called function, step does not","They are the same","step goes into a called function, next runs it as one line","step runs to the end"],"a":2,"why":"step enters the function on the current line; next treats the whole call as one line."},{"q":"The factorial program gave 786408 for 5. In gdb, <code>p j<\/code> printed 32767 before the loop. What was the bug?","o":["j was never given a starting value","The loop ran too few times","printf used the wrong format","5 is too big for an int"],"a":0,"why":"An uninitialised local variable holds whatever was on the stack. 32767 times 24 is 786408."},{"q":"A program stops with SIGSEGV at line 6. Which command shows which functions were active when it crashed?","o":["info b","list","bt","finish"],"a":2,"why":"bt (backtrace) prints the call stack from the crashing function up to main."},{"q":"Which gcc stage turns hello.i into hello.s?","o":["The preprocessor","The linker","The assembler","The compiler proper"],"a":3,"why":"cpp makes .i, cc1 compiles it to assembly .s, as turns that into the object file .o and ld links the program."},{"q":"You run make twice without changing anything. What does the second make do?","o":["Rebuilds everything","Prints that the target is up to date","Deletes the program","Rebuilds only main.o"],"a":1,"why":"make compares times. Every target is newer than its sources, so there is nothing to do."},{"q":"You edit fun.c only. Which commands does make run for the app with main.o and fun.o?","o":["Compile fun.c, then link app","Compile both files, then link","Only link app","Nothing"],"a":0,"why":"fun.o is older than fun.c, so it is rebuilt, and app is relinked because fun.o changed. main.o is still up to date."},{"q":"Which gdb command changes a variable while the program is paused?","o":["p j","watch j","info locals","set var j = 1"],"a":3,"why":"set var changes the value in the running program. p only prints and watch stops when the value changes."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Four stages of gcc","d":"gcc runs four tools in turn. You can stop after any of them with -E, -S or -c.","flow":["hello.c","hello.i (-E)","hello.s (-S)","hello.o (-c)","hello (link)"],"lvl":"Core","more":"<p><code>gcc -save-temps hello.c<\/code> keeps all the in-between files.<\/p>"},{"t":"Compile for debugging","d":"Build with -g so gdb can show your source lines and variable names.","flow":["gcc -g x.c -o x","gdb ./x","b main","run"],"lvl":"Basic"},{"t":"Breakpoints","d":"A breakpoint pauses the program at a line or function so you can look at the variables.","flow":["b 12","run","info locals","c"],"lvl":"Basic"},{"t":"Stepping","d":"next runs one line, step goes into a function call, finish runs to the end of the current function and shows its return value.","flow":["n","s","finish"],"lvl":"Core"},{"t":"Reading a crash","d":"When a program gets SIGSEGV, gdb stops at the bad line. bt shows how it got there and p shows the bad pointer.","flow":["SIGSEGV","bt","p buf","0x0 = NULL"],"lvl":"Deeper"},{"t":"make","d":"make reads a Makefile of targets, their sources and the commands to build them, and rebuilds only what is older than its sources.","flow":["touch fun.c","make","gcc -c fun.c","gcc -o app ..."],"lvl":"Core","more":"<p>Each recipe line must start with a Tab character.<\/p>"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>The shape of a command</h3><p>Every command line is <code>command [options] [arguments]</code>. In <code>ls -l data.txt</code>, <code>ls</code> is the command, <code>-l</code> an option that changes how it works, and <code>data.txt</code> the argument it works on. Options start with <code>-</code> and can be combined (<code>ls -la</code>). <code>man command</code> opens the full manual page and <code>command --help</code> prints a short summary.</p></div>
@@ -596,5 +602,6 @@ Quit anyway? (y or n) y</pre></div><div class="gen-explain"><p class="sol-label"
 <script src="../assets/js/walk/dsakit.js"></script>
 <script src="../assets/js/walk/oskit.js"></script>
 <script src="../assets/js/walk/os07.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>
