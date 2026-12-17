@@ -394,4 +394,30 @@
   <url><loc>https://amjad26.github.io/iot/lab-22-raspberry-pi-ds18b20-temperature.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
   <url><loc>https://amjad26.github.io/iot/lab-23-raspberry-pi-dc-and-stepper-motor.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
   <url><loc>https://amjad26.github.io/iot/lab-24-raspberry-pi-bluetooth-home-automation.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cc/</loc><lastmod>2026-12-17</lastmod><priority>0.9</priority></url>
+  <url><loc>https://amjad26.github.io/cc/lab-01-nfa-to-dfa.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cc/lab-02-scanner-with-lex.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cc/lab-03-predictive-parsing-table.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cc/lab-04-slr-parsing-table.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cc/lab-05-unification-algorithm.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cc/lab-06-lr-parsers-clr-lalr.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cc/lab-07-parser-with-yacc.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cc/lab-08-code-generation.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cc/lab-09-code-optimization.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cc/lab-10-lex-programs.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cc/lab-11-recursive-descent-parser.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cc/lab-12-first-and-follow.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cg/</loc><lastmod>2026-12-17</lastmod><priority>0.9</priority></url>
+  <url><loc>https://amjad26.github.io/cg/lab-01-line-drawing-dda-bresenham.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cg/lab-02-circle-and-ellipse-drawing.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cg/lab-03-2d-transformations.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cg/lab-04-line-clipping-cohen-sutherland.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cg/lab-05-polygon-clipping-sutherland-hodgman.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cg/lab-06-window-to-viewport-mapping.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cg/lab-07-3d-transformations.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cg/lab-08-projections-of-3d-objects.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cg/lab-09-colour-model-conversion.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cg/lab-10-motion-and-shape-tweening.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cg/lab-11-guide-layer-masking-onion-skin.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cg/lab-12-image-editing-tools.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
 </urlset>

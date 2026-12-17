@@ -21,7 +21,7 @@ Contactless sensing · Biomedical AI · IoT and embedded systems · Cybersecurit
 
 ## Featured: Interactive Lab Manuals
 
-<a href="https://amjad26.github.io/"><img src="readme-assets/labs-card.svg" alt="Interactive Lab Manuals: 22 subjects and 371 labs at amjad26.github.io" width="100%"></a>
+<a href="https://amjad26.github.io/"><img src="readme-assets/labs-card.svg" alt="Interactive Lab Manuals: 24 subjects and 395 labs at amjad26.github.io" width="100%"></a>
 
 <div align="center">
 
@@ -31,7 +31,7 @@ Contactless sensing · Biomedical AI · IoT and embedded systems · Cybersecurit
 
 Free lab manuals I built as interactive pages for my students, from programming fundamentals, data structures and databases to networks, data communication, operating systems, assembly, web, mobile and AI. Step through ciphers, trees and packets one move at a time, edit code and see the result, and check every task against a tested solution. Every lab also has a Try it yourself section with interactive tools, a quiz and concept cards. The source of every page is in this repository.
 
-<img src="readme-assets/stats.svg" alt="24 journal articles, 7 in Q1 journals, co-authors in 13 countries, 371 interactive labs built" width="100%">
+<img src="readme-assets/stats.svg" alt="24 journal articles, 7 in Q1 journals, co-authors in 13 countries, 395 interactive labs built" width="100%">
 
 ## About
 
@@ -43,7 +43,7 @@ researcher = {
     "teaches": "Computer Science",
     "studies": "PhD Computer Science, KFUEIT (2023 to present)",
     "senses":  ["UWB radar", "cameras", "pressure sensors", "microphones"],
-    "builds":  "371 interactive labs across 22 subjects",
+    "builds":  "395 interactive labs across 24 subjects",
 }
 ```
 
@@ -266,6 +266,18 @@ Live: https://amjad26.github.io/dl/
 Internet of Things (iot/): 24 labs, 15 on Arduino and 9 on Raspberry Pi. They cover LEDs and buttons, RGB colours, analog sensors, temperature and humidity with an LCD, servo, DC and stepper motors, a relay, motion and distance sensors, a traffic light, a flow meter and Bluetooth home automation, with wiring, code and calculators to try.
 
 Live: https://amjad26.github.io/iot/
+
+### Compiler Construction Labs
+
+Compiler Construction (cc/): 12 labs. They turn an NFA into a DFA, write a scanner for C in LEX, build LL(1), SLR, canonical LR and LALR parsing tables, compute FIRST and FOLLOW sets, write a recursive descent parser and a yacc calculator, unify terms, generate three address and register code, and optimise it. Every program was compiled and run for its output, and each lab has step by step tools for automata, scanners, parse tables and optimisation.
+
+Live: https://amjad26.github.io/cc/
+
+### Computer Graphics and Multimedia Labs
+
+Computer Graphics and Multimedia (cg/): 12 labs. They draw lines with DDA and Bresenham and circles and ellipses with the midpoint method, apply 2D and 3D transformations, clip lines and polygons, map a window to a viewport, project 3D objects and convert between RGB, HSV and CMY, with the pictures each C++ program draws. The multimedia labs cover motion and shape tweening, guide layers, masks, onion skin and image editing tools, all running in the browser.
+
+Live: https://amjad26.github.io/cg/
 
 ### Advanced Database Labs
 
