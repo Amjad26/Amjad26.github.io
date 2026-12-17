@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,13 +50,13 @@
     <span class="eyebrow"><a href="./">Data Structures and Algorithms</a> · Interactive lab · Linked structures · Lab 09</span>
     <h1>Stacks and Queues Using Arrays</h1>
     <p class="summary">Implement the Stack ADT (LIFO) and a circular Queue ADT (FIFO) on top of an array.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (2)</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (2)</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Program 1: Array stack</a></li>
 <li><a href="#task-2">Program 2: Circular array queue</a></li>
   </ol></nav>
@@ -66,6 +67,11 @@
   <div class="chips" style="margin-top:1rem"><span>push</span><span>pop</span><span>front</span><span>rear</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for tested programs in Java, C++ and Python, their real output and a line-by-line replay. Pick a language with the tabs above the code; your choice applies to every solution and to its replay. Every solution was compiled with javac or g++ (C++17) or run with Python 3, with the input shown, and all three print the same output; where the manual's code had mistakes, the solution fixes them and says so.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Run the lab's stack and circular queue operations on fixed-size arrays and watch top, front and rear move.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Array stack, Circular queue, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"dsa":"16a7467f"},"tabs":[{"kind":"dsa-sq","pack":"dsa","label":"Array stack","intro":"The lab's steps have run on a stack of size 4: the push of F finds the stack full. Try your own pushes and pops.","cfg":{"impl":"astack","cap":4,"script":"push A; push B; push C; size; pop; push D; push E; push F; pop; push G; peek","x":"H"}},{"kind":"dsa-sq","pack":"dsa","label":"Circular queue","intro":"A queue of size 5 where rear wraps round to index 0. The display matches the lab: removed slots show null.","cfg":{"impl":"aqueue","cap":5,"script":"insert A; insert B; insert C; show; remove; remove; insert D; insert E; insert F; show; remove; peek; insert G; show; size","x":"H"}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"A stack is a LIFO structure. What does LIFO mean?","o":["List in, first out","Least important, first out","Last in, first out","Last in, final out"],"a":2,"why":"The value pushed most recently is popped first."},{"q":"In an array stack of size 4, top is 3. What happens on push?","o":["The stack is full: overflow","top becomes 4 and the value is stored","The bottom value is removed","top goes back to 0"],"a":0,"why":"Indexes 0 to 3 are all in use."},{"q":"What does peek do?","o":["Removes the top value","Empties the structure","Counts the values","Returns the top (or front) value without removing it"],"a":3,"why":"pop removes; peek only looks."},{"q":"In a circular queue of size 5, rear is 4. Where does the next insert go if there is room?","o":["Nowhere","Index 0","Index 5","Index 4"],"a":1,"why":"rear = (rear + 1) % 5 = 0."},{"q":"A queue is FIFO. Which value does remove return?","o":["The one inserted first","The one inserted last","The largest","A random one"],"a":0,"why":"First in, first out, like a line of people."},{"q":"Why use a circular queue instead of a plain array queue?","o":["It never gets full","It is faster to search","Slots freed at the front can be reused","It is sorted"],"a":2,"why":"Without wrapping, the rear would hit the end even with empty slots at the front."},{"q":"How is the size of the array stack worked out?","o":["top","top + 1","top − 1","capacity − top"],"a":1,"why":"top is the index of the last value, starting from −1 when empty."},{"q":"After inserting A, B, C into an empty circular queue of size 5 and removing twice, what is at the front?","o":["A","B","null","C"],"a":3,"why":"A and B are removed in order."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Stack","d":"Push adds on top, pop removes from the top. Last in, first out.","flow":["push","top","pop"],"lvl":"Basic"},{"t":"Array stack","d":"Keep an index top, starting at −1. push: a[++top] = x. pop: return a[top--].","flow":["top = -1","a[++top] = x","a[top--]"],"lvl":"Core"},{"t":"Overflow and underflow","d":"Pushing onto a full stack overflows; popping an empty one underflows. Check first.","flow":["full?","empty?"],"lvl":"Core"},{"t":"Queue","d":"Insert at the rear, remove from the front. First in, first out.","flow":["rear in","front out"],"lvl":"Basic"},{"t":"Circular queue","d":"front and rear move forward with % capacity, so they wrap round to 0.","flow":["rear + 1","% capacity","wraps to 0"],"lvl":"Deeper","more":"<p>Keeping a count of items makes full and empty easy to tell apart.<\/p>"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Program 1: Array stack</h2>
   <div class="stmt"><p>Implement the Stack interface (push, pop, peek, isEmpty, isFull, size) with an array, and test it with a stack of size 4.</p></div>
@@ -542,5 +548,6 @@ Queue size: 4</pre><div class="sol-anim" data-trace="lab09_t2" data-dir="dsa"><b
 <script src="../assets/js/walk/dsa09.js"></script>
 <script src="../assets/js/walk/oopsol.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

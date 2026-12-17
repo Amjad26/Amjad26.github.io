@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,13 +50,13 @@
     <span class="eyebrow"><a href="./">Data Structures and Algorithms</a> · Interactive lab · Linked structures · Lab 10</span>
     <h1>Stacks and Queues Using Linked Lists</h1>
     <p class="summary">Implement a stack and a queue with singly linked nodes: no fixed size and no wasted space.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (2)</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (2)</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Program 1: Linked stack</a></li>
 <li><a href="#task-2">Program 2: Linked queue</a></li>
   </ol></nav>
@@ -66,6 +67,11 @@
   <div class="chips" style="margin-top:1rem"><span>top</span><span>front</span><span>rear</span><span>garbage collector</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for tested programs in Java, C++ and Python, their real output and a line-by-line replay. Pick a language with the tabs above the code; your choice applies to every solution and to its replay. Every solution was compiled with javac or g++ (C++17) or run with Python 3, with the input shown, and all three print the same output; where the manual's code had mistakes, the solution fixes them and says so.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Build a stack and a queue from linked nodes, so they grow with no fixed size, and compare them with the array versions.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Linked stack, Linked queue, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"dsa":"16a7467f"},"tabs":[{"kind":"dsa-sq","pack":"dsa","label":"Linked stack","intro":"The lab's steps have run: push 20, 35, 40, pop, push 65, 70, 75, pop, peek, push 90. The top is drawn on the left.","cfg":{"impl":"lstack","script":"push 20; push 35; push 40; show; pop; push 65; push 70; push 75; pop; peek; push 90; show","x":"15"}},{"kind":"dsa-sq","pack":"dsa","label":"Linked queue","intro":"Nodes join at the rear and leave from the front. These are the lab's steps.","cfg":{"impl":"lqueue","script":"insert A; insert B; insert C; insert D; remove; peek; insert E; insert F; remove; size; show","x":"G"}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"In a linked stack, where are push and pop done?","o":["Both at the front (top) of the list","Push at the end, pop at the front","Both at the end","Anywhere"],"a":0,"why":"Working at the head makes both O(1)."},{"q":"After push 20, 35, 40 the stack is shown top first. What does it show?","o":["[20 35 40]","[35 40 20]","[40]","[40 35 20]"],"a":3,"why":"The last value pushed is on top."},{"q":"When is a linked stack full?","o":["When it has a tail","Only when memory runs out","After 10 pushes","When top is null"],"a":1,"why":"Nodes are created as needed."},{"q":"A linked queue keeps two references. Which?","o":["front and rear","top and bottom","head only","prev and next"],"a":0,"why":"Insert at rear and remove at front are then both O(1)."},{"q":"The queue holds A B C D. After remove and peek, what does peek return?","o":["D","C","B","A"],"a":2,"why":"remove takes A, so B is at the front."},{"q":"What is the cost of push on a linked stack?","o":["O(n²)","O(1)","O(n)","O(log n)"],"a":1,"why":"Make a node and link it in front of top."},{"q":"What extra cost does a linked structure have compared with an array?","o":["Slower push","A fixed size","It must be sorted","Memory for a pointer in every node"],"a":3,"why":"Each node stores a reference as well as its data."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Linked stack","d":"top points to the first node. push puts a node in front; pop moves top to the next node.","flow":["new.next = top","top = new"],"lvl":"Basic"},{"t":"Linked queue","d":"front points to the first node and rear to the last. Insert after rear, remove at front.","flow":["front","...","rear"],"lvl":"Core"},{"t":"No fixed size","d":"A linked stack or queue grows one node at a time, so it never overflows like an array of fixed size.","flow":["new node","link it"],"lvl":"Core"},{"t":"Empty checks","d":"The structure is empty when top (or front) is null. When the last node leaves a queue, set rear to null too.","flow":["front = null","rear = null"],"lvl":"Deeper"},{"t":"Array or linked?","d":"Arrays are compact and fast; linked versions grow freely but use extra memory per node.","flow":["array: fixed","linked: grows"],"lvl":"Basic"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Program 1: Linked stack</h2>
   <div class="stmt"><p>Implement push, pop, peek and display for a stack of linked nodes, where top refers to the last item pushed.</p><p class="sol-note">Expected output in the lab manual:</p><pre class="sol-out sheet">Contents of Stack: [ 40 35 20 ]
@@ -528,5 +534,6 @@ size(): 4</pre><div class="sol-anim" data-trace="lab10_t2" data-dir="dsa"><butto
 <script src="../assets/js/walk/dsa10.js"></script>
 <script src="../assets/js/walk/oopsol.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

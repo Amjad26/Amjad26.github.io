@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,13 +50,13 @@
     <span class="eyebrow"><a href="./">Data Structures and Algorithms</a> · Interactive lab · Recursion and trees · Lab 12</span>
     <h1>Recurrences</h1>
     <p class="summary">Follow a doubly recursive function call by call and count how fast the number of calls grows.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (2)</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (2)</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Exercise 1: Stack trace for fun3(4)</a></li>
 <li><a href="#task-2">Exercise 2: Stack trace for fun3(5)</a></li>
   </ol></nav>
@@ -66,6 +67,11 @@
   <div class="chips" style="margin-top:1rem"><span>recursion</span><span>call stack</span><span>T(i)</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for tested programs in Java, C++ and Python, their real output and a line-by-line replay. Pick a language with the tabs above the code; your choice applies to every solution and to its replay. Every solution was compiled with javac or g++ (C++17) or run with Python 3, with the input shown, and all three print the same output; where the manual's code had mistakes, the solution fixes them and says so.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Watch fun3 grow its tree of calls on the stack, and solve divide and conquer recurrences with the master theorem.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Stack trace, Master theorem, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"dsa":"16a7467f"},"tabs":[{"kind":"dsa-rec","pack":"dsa","label":"Stack trace","intro":"fun3 calls itself twice before it prints. Step through to see the stack grow and shrink. fun3(4) makes 41 calls.","cfg":{"fn":"fun3","fns":["fun3","fun","fib","fact"],"arg":7}},{"kind":"dsa-master","pack":"dsa","label":"Master theorem","intro":"For T(n) = aT(n/b) + n^k log^p n. fun3's recurrence T(i) = 1 + T(i + 1) + T(i + 2) is not of this form, so it needs another method.","cfg":{"presets":[[2,2,1,0],[1,2,0,0],[8,2,2,0],[7,2,2,0],[2,2,1,1],[3,4,1,0],[2,2,0,0]]}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"How many calls does fun3(4) make?","o":["10","41","20","25"],"a":1,"why":"T(i) = 1 + T(i + 1) + T(i + 2) with T(10) = T(11) = 1 gives 41."},{"q":"What is the first value fun3(4) prints?","o":["9","4","10","5"],"a":0,"why":"Nothing prints until the calls reach i = 9, whose two calls stop at once."},{"q":"Why does fun3(10) print nothing?","o":["It is never called","It prints before the calls","The test i &lt; 10 is false, so the body is skipped","10 is too big for int"],"a":2,"why":"That is the base case."},{"q":"Which recurrence does merge sort follow?","o":["T(n) = 2T(n − 1)","T(n) = 2T(n/2) + n","T(n) = T(n − 1) + 1","T(n) = T(n/2) + 1"],"a":1,"why":"Two halves, plus a linear merge."},{"q":"What does the master theorem give for T(n) = 2T(n/2) + n?","o":["Θ(n)","Θ(n²)","Θ(log n)","Θ(n log n)"],"a":3,"why":"log₂ 2 = 1 equals k = 1, so each level does n work over log n levels."},{"q":"What is T(n) = T(n/2) + 1 (binary search)?","o":["Θ(n)","Θ(n log n)","Θ(log n)","Θ(1)"],"a":2,"why":"One unit of work on each of log n levels."},{"q":"For T(n) = 8T(n/2) + n², which part wins?","o":["The leaves: Θ(n³)","The top level: Θ(n²)","They tie: Θ(n² log n)","Neither"],"a":0,"why":"log₂ 8 = 3 is bigger than k = 2."},{"q":"What happens to the frames of a recursive call when it returns?","o":["It stays for later","It moves to the heap","It is copied to main","Its frame is popped off the call stack"],"a":3,"why":"The caller then carries on from where it stopped."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Recurrence","d":"A recurrence defines a function using itself on smaller inputs, such as T(n) = 2T(n/2) + n.","flow":["T(n)","uses T(n/2)","base case"],"lvl":"Basic"},{"t":"Call stack","d":"Each call pushes a frame. A call that makes two calls must wait for both to return before it carries on.","flow":["fun3(4)","fun3(5)","fun3(6)","..."],"lvl":"Core"},{"t":"Call trees","d":"Two recursive calls per call make a tree, and the number of calls can grow exponentially, like Fibonacci.","flow":["1 call","2 calls","4 calls"],"lvl":"Core"},{"t":"Master theorem","d":"For T(n) = aT(n/b) + n^k, compare log_b a with k: bigger means leaves win, equal adds a log, smaller means the top wins.","flow":["log_b a vs k","case 1, 2, 3"],"lvl":"Deeper"},{"t":"Recursion tree","d":"Draw the calls level by level and add up the work on each level to solve a recurrence by hand.","flow":["level 0","level 1","sum levels"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Exercise 1: Stack trace for fun3(4)</h2>
   <div class="stmt"><p>Write the stack trace for fun3(4):</p><pre class="sol-out sheet">public static void fun3(int i) {
@@ -318,5 +324,6 @@ Total calls: 25</pre><div class="sol-anim" data-trace="lab12_t2" data-dir="dsa">
 <script src="../assets/js/walk/dsa12.js"></script>
 <script src="../assets/js/walk/oopsol.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

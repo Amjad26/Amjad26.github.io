@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,13 +50,13 @@
     <span class="eyebrow"><a href="./">Data Structures and Algorithms</a> · Interactive lab · Arrays, searching and sorting · Lab 06</span>
     <h1>Array: Maximum and Minimum</h1>
     <p class="summary">Find the smallest and largest values of an array in one pass, returning both at once.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (2)</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (2)</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Program 1: getMinMax()</a></li>
 <li><a href="#task-2">Program 2: The example data set</a></li>
   </ol></nav>
@@ -66,6 +67,11 @@
   <div class="chips" style="margin-top:1rem"><span>min</span><span>max</span><span>one pass</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for tested programs in Java, C++ and Python, their real output and a line-by-line replay. Pick a language with the tabs above the code; your choice applies to every solution and to its replay. Every solution was compiled with javac or g++ (C++17) or run with Python 3, with the input shown, and all three print the same output; where the manual's code had mistakes, the solution fixes them and says so.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Find the largest and smallest values in an array and count the comparisons each method needs.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Min-max stepper, Divide and conquer, Count comparisons, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"dsa":"16a7467f"},"tabs":[{"kind":"dsa-minmax","pack":"dsa","label":"Min-max stepper","intro":"The first array is the lab's. Switch methods to compare how many comparisons each one makes.","cfg":{"method":"manual","vals":[1000,11,445,1,330,3000]}},{"kind":"dsa-minmax","pack":"dsa","label":"Divide and conquer","intro":"Split the array, solve each half, and combine the answers with two comparisons. This is the lab's second array.","cfg":{"method":"dc","vals":[23,2,4,10,19,15,21,41,3,24,1,20,19,15,22,11,4]}},{"kind":"dsa-minmax","pack":"dsa","label":"Count comparisons","intro":"The comparisons each method needs as n grows.","cfg":{"mode":"count"}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"How many comparisons do two separate loops (one for min, one for max) need for n values?","o":["n","3n/2","2(n − 1)","n − 1"],"a":2,"why":"Each loop compares n − 1 values."},{"q":"In the lab method, why can one comparison be enough for a value?","o":["It skips every other value","If it is bigger than max, it cannot also be smaller than min","The array is sorted","min and max are the same"],"a":1,"why":"The else if only runs when the first test fails."},{"q":"For which input does the lab method use the most comparisons?","o":["Values in increasing order","All values equal to the first","Random values","Values in decreasing order"],"a":3,"why":"Each new value fails the max test, so the min test runs too."},{"q":"When the divide and conquer method meets exactly two values, how many comparisons does it make?","o":["2","3","1","0"],"a":2,"why":"One comparison decides which is min and which is max."},{"q":"How many comparisons does divide and conquer need for n = 8?","o":["10","14","7","16"],"a":0,"why":"3n/2 − 2 = 10 when n is a power of 2."},{"q":"Combining the results of two halves takes how many comparisons?","o":["1","n","0","2: min with min and max with max"],"a":3,"why":"Each half reports its own min and max."},{"q":"Comparing values in pairs uses about how many comparisons?","o":["n²","3n/2","2n","n log n"],"a":1,"why":"Three comparisons for every two values."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Straightforward","d":"Keep a best-so-far min and max and compare each value with both: up to 2(n − 1) comparisons.","flow":["min = a[0]","max = a[0]","compare each"],"lvl":"Basic"},{"t":"The if / else if trick","d":"A new value bigger than max is never smaller than min, so test min only when needed.","flow":["> max?","else < min?"],"lvl":"Core"},{"t":"Divide and conquer","d":"Split in half, find min and max of each half, then combine with 2 comparisons.","flow":["split","solve halves","combine"],"lvl":"Core"},{"t":"The recurrence","d":"T(n) = 2T(n/2) + 2 with T(2) = 1 gives T(n) = 3n/2 − 2.","flow":["2T(n/2)","+ 2","3n/2 − 2"],"lvl":"Deeper"},{"t":"Pairs","d":"Compare two values with each other first; only the larger can be a new max and only the smaller a new min.","flow":["pair","larger vs max","smaller vs min"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Program 1: getMinMax()</h2>
   <div class="stmt"><p>Write a function that returns both the minimum and the maximum of an array, using a small class to hold the pair. Test it with {1000, 11, 445, 1, 330, 3000}.</p></div>
@@ -248,5 +254,6 @@ Sorted: [1, 2, 3, 4, 4, 10, 11, 15, 15, 19, 19, 20, 21, 22, 23, 24, 41]</pre><di
 <script src="../assets/js/walk/dsa06.js"></script>
 <script src="../assets/js/walk/oopsol.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

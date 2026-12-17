@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,13 +50,13 @@
     <span class="eyebrow"><a href="./">Data Structures and Algorithms</a> · Interactive lab · Linked structures · Lab 08</span>
     <h1>Linked List Implementation</h1>
     <p class="summary">Build singly, doubly and circular linked lists, and insert and delete at the start and the end of each.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (4)</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (4)</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Program 1: Singly linked list</a></li>
 <li><a href="#task-2">Program 2: Doubly linked list</a></li>
 <li><a href="#task-3">Program 3: Circular singly linked list</a></li>
@@ -68,6 +69,11 @@
   <div class="chips" style="margin-top:1rem"><span>node</span><span>next</span><span>previous</span><span>circular</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for tested programs in Java, C++ and Python, their real output and a line-by-line replay. Pick a language with the tabs above the code; your choice applies to every solution and to its replay. Every solution was compiled with javac or g++ (C++17) or run with Python 3, with the input shown, and all three print the same output; where the manual's code had mistakes, the solution fixes them and says so.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Build singly, doubly and circular linked lists and watch the links change with every insert and delete.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (List playground, Circular lists, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"dsa":"16a7467f"},"tabs":[{"kind":"dsa-list","pack":"dsa","label":"List playground","intro":"The lab's steps have run: insert 20 and 10 at the start, 30 and 40 at the end, then delete from each end. Carry on with the buttons.","cfg":{"type":"sll","script":"is 20; is 10; ie 30; ie 40; ds; de","x":"50"}},{"kind":"dsa-list","pack":"dsa","label":"Circular lists","intro":"In a circular list the last node points back to the first. Switch to the doubly linked version to add links back.","cfg":{"type":"csll","script":"ie 10; ie 20; ie 30; ie 40; ds; de","x":"50"}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What does the last node of a singly linked list point to?","o":["The first node","Itself","The second-last node","null"],"a":3,"why":"null marks the end of the list."},{"q":"What is the cost of inserting at the start of a linked list?","o":["O(log n)","O(n²)","O(1)","O(n)"],"a":2,"why":"Only the new node and head change."},{"q":"Why is deleting the last node of a singly linked list O(n)?","o":["You must walk to the node before it to set its next to null","Memory must be cleared","Every node moves","The list must be sorted"],"a":0,"why":"Nodes do not know their previous node."},{"q":"What does a doubly linked list add to each node?","o":["A second data value","An index number","A link to the head","A link to the previous node"],"a":3,"why":"That lets you walk the list backwards and delete from the end in O(1)."},{"q":"In a circular singly linked list, what does the last node's next point to?","o":["Itself","The first node","null","The middle node"],"a":1,"why":"There is no null at the end."},{"q":"After inserting 20 then 10 at the start, what is the list?","o":["10 → 20 → null","20 → 10 → null","10 → null","20 → null"],"a":0,"why":"Each insert at the start puts the new node in front."},{"q":"What is one advantage of a linked list over an array?","o":["It uses less memory per element","It is always sorted","Inserting at the front needs no shifting","Access to element i is O(1)"],"a":2,"why":"An array must shift every element to make room at the front."},{"q":"How do you know you have walked all the way round a circular list?","o":["The list length is reached first","You are back at the head node","next becomes null","The value is 0"],"a":1,"why":"There is no null, so stop when you return to the start."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Node","d":"A node holds data and a reference (pointer) to the next node.","flow":["data","next"],"lvl":"Basic"},{"t":"Head and null","d":"The list is reached through head. The last node's next is null.","flow":["head","10","20","null"],"lvl":"Basic"},{"t":"Insert at start","d":"new.next = head; head = new. Constant time.","flow":["new.next = head","head = new"],"lvl":"Core"},{"t":"Delete at end","d":"In a singly list, walk to the second-last node and set its next to null: O(n).","flow":["walk","second last","next = null"],"lvl":"Core"},{"t":"Doubly linked","d":"Each node also has prev, so you can walk both ways and remove the tail in O(1).","flow":["prev","data","next"],"lvl":"Core"},{"t":"Circular","d":"The last node links back to the first, so any node can be a starting point.","flow":["10","20","30","back to 10"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Program 1: Singly linked list</h2>
   <div class="stmt"><p>Write insertAtStart, insertAtEnd, deleteFromStart and deleteFromEnd for a singly linked list. Each node holds data and a reference to the next node; the last node's next is null.</p></div>
@@ -886,5 +892,6 @@ delete from end  : 20 &lt;-&gt; 30 &lt;-&gt; (back to 20)</pre><div class="sol-a
 <script src="../assets/js/walk/dsa08.js"></script>
 <script src="../assets/js/walk/oopsol.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

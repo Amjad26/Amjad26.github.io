@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,13 +50,13 @@
     <span class="eyebrow"><a href="./">Data Structures and Algorithms</a> · Interactive lab · Recursion and trees · Lab 15</span>
     <h1>AVL Trees</h1>
     <p class="summary">Keep a binary search tree balanced: rotate after every insertion and deletion so subtree heights differ by at most one.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (2)</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (2)</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Program 1: Insertion into an AVL tree</a></li>
 <li><a href="#task-2">Program 2: Deletion from an AVL tree</a></li>
   </ol></nav>
@@ -66,6 +67,11 @@
   <div class="chips" style="margin-top:1rem"><span>AVL</span><span>rotation</span><span>height</span><span>O(log n)</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for tested programs in Java, C++ and Python, their real output and a line-by-line replay. Pick a language with the tabs above the code; your choice applies to every solution and to its replay. Every solution was compiled with javac or g++ (C++17) or run with Python 3, with the input shown, and all three print the same output; where the manual's code had mistakes, the solution fixes them and says so.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Insert and delete in an AVL tree and see the rotations that keep it balanced, with each node's balance factor shown.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (AVL insert, AVL delete, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"dsa":"16a7467f"},"tabs":[{"kind":"dsa-tree","pack":"dsa","label":"AVL insert","intro":"Built from the lab's values 30 80 50 40 20 60 70 10 90 95. The log names each rotation. Insert 15 and 85 next.","cfg":{"mode":"avl","vals":"30 80 50 40 20 60 70 10 90 95","order":"in","x":"15"}},{"kind":"dsa-tree","pack":"dsa","label":"AVL delete","intro":"The lab deletes 50, then 10, then 20. These have already run; check the log and try more deletions.","cfg":{"mode":"avl","vals":"30 80 50 40 20 60 70 10 90 95","ops":"del 50; del 10; del 20","order":"level","x":"40"}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What is the balance factor of a node?","o":["Its value minus the root","Height of the left subtree minus height of the right","Number of children","Its depth"],"a":1,"why":"AVL keeps it at −1, 0 or 1 for every node."},{"q":"Inserting 10, 20, 30 in that order causes which case at 10?","o":["LL: a single right rotation","LR: a double rotation","No rotation","RR: a single left rotation"],"a":3,"why":"The new node is in the right subtree of the right child."},{"q":"Inserting 30, 10, 20 causes which case at 30?","o":["RR","RL","LR: left rotation at 10, then right rotation at 30","LL"],"a":2,"why":"The new node is in the right subtree of the left child."},{"q":"After the lab's ten inserts, what is the root?","o":["50","30","60","40"],"a":0,"why":"The rotations along the way leave 50 at the top."},{"q":"Why is search in an AVL tree O(log n)?","o":["It is sorted like an array","It has no leaves","It uses hashing","Its height stays about log n"],"a":3,"why":"Balancing stops the tree turning into a chain."},{"q":"After deleting 50 from the lab's tree, which value becomes the root?","o":["80","60, the in-order successor","40","30"],"a":1,"why":"50 had two children, so its successor took its place."},{"q":"How many rotations can one AVL insert need at most?","o":["One single or one double rotation","As many as the height","None","Two double rotations"],"a":0,"why":"Fixing the lowest unbalanced node restores the height above it."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"AVL rule","d":"For every node, the heights of its two subtrees differ by at most 1.","flow":["bf = hL − hR","−1, 0 or 1"],"lvl":"Basic"},{"t":"Single rotations","d":"LL needs a right rotation; RR needs a left rotation. The middle node moves up.","flow":["LL: rotate right","RR: rotate left"],"lvl":"Core"},{"t":"Double rotations","d":"LR: rotate left at the child, then right at the node. RL is the mirror.","flow":["LR","left at child","right at node"],"lvl":"Core"},{"t":"After insert","d":"Walk back up from the new node, update heights, and rotate at the first node out of balance.","flow":["insert","update heights","rotate"],"lvl":"Deeper"},{"t":"After delete","d":"Delete as in a BST, then rebalance on the way up. A delete can need rotations at several levels.","flow":["BST delete","check each level","rotate"],"lvl":"Deeper"},{"t":"Why balance","d":"A balanced tree keeps search, insert and delete at O(log n) in the worst case.","flow":["height log n","O(log n)"],"lvl":"Basic"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Program 1: Insertion into an AVL tree</h2>
   <div class="stmt"><p>Insert 30, 80, 50, 40, 20, 60, 70, 10, 90, 95 into an AVL tree, print it in sorted order, insert 15 and 85, and search for 82.</p><p class="sol-note">Expected output in the lab manual:</p><pre class="sol-out sheet">AVL Tree nodes in sorted order:
@@ -707,5 +713,6 @@ root = 60, height = 3</pre><div class="sol-anim" data-trace="lab15_t2" data-dir=
 <script src="../assets/js/walk/dsa15.js"></script>
 <script src="../assets/js/walk/oopsol.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

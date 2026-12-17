@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,13 +50,13 @@
     <span class="eyebrow"><a href="./">Data Structures and Algorithms</a> · Interactive lab · Getting started · Lab 03</span>
     <h1>Time Complexity and Asymptotic Notation</h1>
     <p class="summary">Count the instructions a loop executes, write T(n), and prove Θ bounds by finding the constants c1, c2 and n0.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (7)</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (7)</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Task 1: Count a simple loop</a></li>
 <li><a href="#task-2">Task 2: Nested loops</a></li>
 <li><a href="#task-3">Task 3: A doubling loop</a></li>
@@ -71,6 +72,11 @@
   <div class="chips" style="margin-top:1rem"><span>T(n)</span><span>O(log n)</span><span>Θ(n²)</span><span>c1, c2, n0</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for tested programs in Java, C++ and Python, their real output and a line-by-line replay. Pick a language with the tabs above the code; your choice applies to every solution and to its replay. Every solution was compiled with javac or g++ (C++17) or run with Python 3, with the input shown, and all three print the same output; where the manual's code had mistakes, the solution fixes them and says so.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Count how many times each line of a loop runs, compare growth rates, and check a Theta claim with real constants.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Step counter, Growth grapher, Theta checker, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"dsa":"16a7467f"},"tabs":[{"kind":"dsa-count","pack":"dsa","label":"Step counter","intro":"Pick a loop from the lab and change n. The table counts each line the way the lab does, and compares the total with T(n).","cfg":{"preset":"single","n":12}},{"kind":"dsa-growth","pack":"dsa","label":"Growth grapher","intro":"Tick the functions to compare. The calculator below works out Task 5: how long n² log₂ n steps take at 10¹⁰ steps per second.","cfg":{"n":16,"funcs":["log n","n","n log n","n²","2ⁿ"],"expr":"n^2 log2 n","at":"1e7","speed":"1e10"}},{"kind":"dsa-growth","pack":"dsa","label":"Theta checker","intro":"Change c1, c2 and n0 and see whether c1·g(n) ≤ f(n) ≤ c2·g(n) holds. Try g(n) = n^3 for Task 7.","cfg":{"mode":"theta","f":"15n^2 + n","g":"n^2","c1":15,"c2":16,"n0":1}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"For <code>for (i = 0; i &lt;= n; i++) m = 5;<\/code>, how many times does the test run?","o":["n","n + 1","2n","n + 2"],"a":3,"why":"i takes the values 0 to n (n + 1 passes) and the final failing test adds one."},{"q":"With T(n) = 2n + 3, what is T(12)?","o":["15","27","24","26"],"a":1,"why":"2 × 12 + 3 = 27."},{"q":"How many rounds does <code>for (i = 1; i &lt;= n; i = i * 2)<\/code> make for n = 4?","o":["3","4","2","5"],"a":0,"why":"i is 1, 2 and 4, then 8 fails: ⌊log₂ 4⌋ + 1 = 3."},{"q":"A loop runs exactly 15 times whatever n is. What is its growth?","o":["O(log n)","O(15n)","O(1)","O(n)"],"a":2,"why":"A fixed amount of work does not grow with n."},{"q":"Which grows fastest for large n?","o":["n²","2ⁿ","n³","n log n"],"a":1,"why":"Any exponential eventually beats any polynomial."},{"q":"Which constants prove 15n² + n = Θ(n²)?","o":["c1 = 16, c2 = 15, n0 = 1","c1 = 0, c2 = 1, n0 = 1","No constants work","c1 = 15, c2 = 16, n0 = 1"],"a":3,"why":"15n² ≤ 15n² + n ≤ 16n² for every n ≥ 1."},{"q":"Why is 15n² + n not Θ(n³)?","o":["Θ only works for n²","n³ is not a function","No positive c1 keeps c1·n³ below it for all large n","It is bigger than n³"],"a":2,"why":"15n² + n divided by n³ shrinks toward 0."},{"q":"About how long do n² log₂ n steps take for n = 10⁷ at 10¹⁰ steps a second?","o":["About 3,900 minutes (2.7 days)","About 1 second","About 39 minutes","About 1 year"],"a":0,"why":"10¹⁴ × 23.25 ≈ 2.3 × 10¹⁵ steps, or about 232,500 seconds."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"T(n)","d":"T(n) counts the basic steps a piece of code runs for input size n.","flow":["code","count steps","T(n)"],"lvl":"Basic"},{"t":"Counting a loop","d":"A loop test runs once more than the body, because the last test is the one that fails.","flow":["n + 1 bodies","n + 2 tests"],"lvl":"Core"},{"t":"Doubling and halving","d":"A counter that doubles or halves each round reaches its limit after about log₂ n rounds.","flow":["1, 2, 4, 8","log₂ n rounds"],"lvl":"Core"},{"t":"Big O","d":"O(g) is an upper bound on growth: f(n) ≤ c·g(n) for all n ≥ n0.","flow":["f(n)","≤ c·g(n)","n ≥ n0"],"lvl":"Core"},{"t":"Theta","d":"f(n) = Θ(g(n)) when c1·g(n) ≤ f(n) ≤ c2·g(n) for all n ≥ n0: the same growth rate.","flow":["c1·g","≤ f ≤","c2·g"],"lvl":"Deeper","more":"<p>A quick test: if f(n)/g(n) settles to a positive number as n grows, f = Θ(g).<\/p>"},{"t":"Growth order","d":"1 < log n < n < n log n < n² < n³ < 2ⁿ < n! for large n.","flow":["log n","n","n²","2ⁿ"],"lvl":"Basic"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Task 1: Count a simple loop</h2>
   <div class="stmt"><p>Execute the code and take n = 12 as input. The count variable gives the number of instructions executed. Compare it with T(n) = 2n + 3.</p><pre class="sol-out sheet">for (i = 0; i &lt;= n; i++) {   // n + 2
@@ -466,5 +472,6 @@ The upper bound holds (so 15n^2 + n = O(n^3)), but no c1 makes the lower bound h
 <script src="../assets/js/walk/dsa03.js"></script>
 <script src="../assets/js/walk/oopsol.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,13 +50,13 @@
     <span class="eyebrow"><a href="./">Data Structures and Algorithms</a> · Interactive lab · Graphs · Lab 16</span>
     <h1>Graphs</h1>
     <p class="summary">Traverse a graph breadth-first and depth-first, and find minimum-cost paths and a minimum spanning tree.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (4)</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (4)</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Program 1: Breadth-first search</a></li>
 <li><a href="#task-2">Program 2: Depth-first search</a></li>
 <li><a href="#task-3">Program 3: Dijkstra&#x27;s shortest paths</a></li>
@@ -68,6 +69,11 @@
   <div class="chips" style="margin-top:1rem"><span>BFS</span><span>DFS</span><span>Dijkstra</span><span>Prim</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for tested programs in Java, C++ and Python, their real output and a line-by-line replay. Pick a language with the tabs above the code; your choice applies to every solution and to its replay. Every solution was compiled with javac or g++ (C++17) or run with Python 3, with the input shown, and all three print the same output; where the manual's code had mistakes, the solution fixes them and says so.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Run breadth-first and depth-first search, Dijkstra's shortest paths and Prim's spanning tree on the lab's graphs.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (BFS and DFS, Dijkstra, Prim's MST, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"dsa":"16a7467f"},"tabs":[{"kind":"dsa-graph","pack":"dsa","label":"BFS and DFS","intro":"The lab's graph: 6 vertices with edges 0-1, 0-2, 1-3, 1-4, 2-5 and 4-5. Neighbours are taken in increasing order.","cfg":{"algo":"bfs","algos":["bfs","dfs"],"adj":"0 1 1 0 0 0; 1 0 0 1 1 0; 1 0 0 0 0 1; 0 1 0 0 0 0; 0 1 0 0 0 1; 0 0 1 0 1 0"}},{"kind":"dsa-graph","pack":"dsa","label":"Dijkstra","intro":"The lab's directed cost matrix with source 0. Each step picks the closest vertex not yet done.","cfg":{"algo":"dij","algos":["dij"],"adj":"0 4 1 0 0; 0 0 0 1 0; 0 2 0 5 0; 0 0 0 0 3; 0 0 0 0 0"}},{"kind":"dsa-graph","pack":"dsa","label":"Prim's MST","intro":"The lab's weighted graph, starting from vertex 0. Each step adds the cheapest edge that reaches a new vertex.","cfg":{"algo":"prim","algos":["prim"],"adj":"0 2 0 6 0; 2 0 3 8 5; 0 3 0 0 7; 6 8 0 0 9; 0 5 7 9 0"}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Which structure does BFS use?","o":["A stack","A heap","A tree","A queue"],"a":3,"why":"Vertices are visited in the order they were discovered."},{"q":"What is the BFS order from 0 for the lab's graph?","o":["0 2 5 4 1 3","0 1 2 5 4 3","0 1 2 3 4 5","0 1 3 4 5 2"],"a":2,"why":"First 0's neighbours 1 and 2, then their new neighbours 3, 4 and 5."},{"q":"What is the DFS order from 0 for the lab's graph?","o":["0 1 3 4 5 2","0 1 2 3 4 5","0 2 5 4 1 3","0 1 4 3 5 2"],"a":0,"why":"DFS goes as deep as it can: 0, 1, 3, back, 4, 5, 2."},{"q":"What is the shortest distance from 0 to 4 in the lab's Dijkstra graph?","o":["8","9","3","7"],"a":3,"why":"0 → 2 → 1 → 3 → 4 costs 1 + 2 + 1 + 3 = 7."},{"q":"Why can Dijkstra's algorithm fail with negative edge weights?","o":["It only works on trees","A vertex marked done might later get a shorter path","It cannot store negatives","It needs a queue"],"a":1,"why":"It assumes distances only grow along a path."},{"q":"What is the total weight of the lab's minimum spanning tree?","o":["16","18","13","21"],"a":0,"why":"Edges 0-1 (2), 1-2 (3), 1-4 (5) and 0-3 (6)."},{"q":"How many edges does a spanning tree of n vertices have?","o":["n + 1","n(n − 1)/2","n − 1","n"],"a":2,"why":"It connects every vertex with no cycles."},{"q":"In an adjacency matrix, what does a 0 at row u, column v mean here?","o":["The edge is two-way","There is no edge from u to v","The edge has weight 0","u equals v"],"a":1,"why":"Any positive number is the edge's weight."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Adjacency matrix","d":"M[u][v] holds the weight of the edge from u to v, or 0 for no edge. Undirected graphs give a symmetric matrix.","flow":["row u","column v","weight"],"lvl":"Basic"},{"t":"BFS","d":"Visit the start, then all its neighbours, then theirs, using a queue. It finds fewest-edge paths.","flow":["queue","visit","add neighbours"],"lvl":"Core"},{"t":"DFS","d":"Go as deep as possible before backing up, using recursion or a stack.","flow":["visit","go deeper","back up"],"lvl":"Core"},{"t":"Dijkstra","d":"Repeatedly take the closest unfinished vertex and relax its outgoing edges.","flow":["pick closest","mark done","relax edges"],"lvl":"Deeper"},{"t":"Prim","d":"Grow a tree from the start vertex by adding the cheapest edge that reaches a new vertex.","flow":["tree","cheapest edge out","add vertex"],"lvl":"Deeper"},{"t":"Visited marks","d":"Mark a vertex as visited so cycles do not make the search loop forever.","flow":["visited?","skip","else visit"],"lvl":"Basic"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Program 1: Breadth-first search</h2>
   <div class="stmt"><p>Write code for breadth-first search: visit the start vertex, then all its neighbours, then their neighbours, using a queue.</p></div>
@@ -444,5 +450,6 @@ Total weight = 16</pre><div class="sol-anim" data-trace="lab16_t4" data-dir="dsa
 <script src="../assets/js/walk/dsa16.js"></script>
 <script src="../assets/js/walk/oopsol.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

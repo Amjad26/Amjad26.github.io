@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,13 +50,13 @@
     <span class="eyebrow"><a href="./">Data Structures and Algorithms</a> · Interactive lab · Recursion and trees · Lab 14</span>
     <h1>Binary Search Trees</h1>
     <p class="summary">Create, search, copy and count the leaves of a binary search tree, and insert and delete keys.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (2)</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (2)</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Program 1: Create, count leaves and copy</a></li>
 <li><a href="#task-2">Program 2: Insert, delete and search</a></li>
   </ol></nav>
@@ -66,6 +67,11 @@
   <div class="chips" style="margin-top:1rem"><span>BST</span><span>inorder successor</span><span>leaf</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for tested programs in Java, C++ and Python, their real output and a line-by-line replay. Pick a language with the tabs above the code; your choice applies to every solution and to its replay. Every solution was compiled with javac or g++ (C++17) or run with Python 3, with the input shown, and all three print the same output; where the manual's code had mistakes, the solution fixes them and says so.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Insert, search and delete in a binary search tree, using the lab's values, and see each case of deletion.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (BST playground, Deletion cases, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"dsa":"16a7467f"},"tabs":[{"kind":"dsa-tree","pack":"dsa","label":"BST playground","intro":"Built from the lab's values: 45 25 15 10 20 30 65 55 50 60 75 80. Try searching for 66, deleting 55 and inserting 44.","cfg":{"mode":"bst","vals":"45 25 15 10 20 30 65 55 50 60 75 80","order":"in","x":"66"}},{"kind":"dsa-tree","pack":"dsa","label":"Deletion cases","intro":"The log shows the three cases: a leaf, a node with one child, and a node with two children.","cfg":{"mode":"bst","vals":"45 25 15 10 20 30 65 55 50 60 75 80","ops":"del 10; del 15; del 65","order":"pre","x":"30"}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"In a binary search tree, where are values smaller than a node?","o":["Above it","Anywhere","In its left subtree","In its right subtree"],"a":2,"why":"Left is smaller, right is larger."},{"q":"How many leaves does the lab's tree have?","o":["12","6","4","5"],"a":1,"why":"10, 20, 30, 50, 60 and 80 have no children."},{"q":"Searching for 66 in the lab's tree follows which path before failing?","o":["45 → 25 → 30","45 → 65 → 55 → 60","45 → 65","45 → 65 → 75"],"a":3,"why":"66 > 45, 66 > 65, then 66 < 75 and 75 has no left child."},{"q":"Deleting 55, which has two children, replaces it with what?","o":["Its left child 50","Nothing; it cannot be deleted","Its in-order successor 60","Its parent 65"],"a":2,"why":"The successor is the smallest value in the right subtree."},{"q":"What does an inorder walk of a BST give?","o":["The values in sorted order","The values in insertion order","The root first","Only the leaves"],"a":0,"why":"Left, node, right visits values from small to large."},{"q":"What is the worst-case search time in a BST with n nodes?","o":["O(log n)","O(1)","O(n log n)","O(n)"],"a":3,"why":"If values are inserted in sorted order the tree becomes a chain."},{"q":"How do you delete a leaf?","o":["Move its child up","Set its parent's link to null","Swap it with the root","Rebuild the tree"],"a":1,"why":"A leaf has no children to look after."},{"q":"Where is the smallest value in a BST?","o":["Keep going left from the root","At the root","Keep going right","In the last leaf inserted"],"a":0,"why":"There is nothing smaller than a node with no left child."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"BST rule","d":"Every value in the left subtree is smaller and every value in the right subtree is larger.","flow":["left < node","node < right"],"lvl":"Basic"},{"t":"Search and insert","d":"Start at the root and go left or right by comparing. Insert where you fall off the tree.","flow":["compare","go left/right","empty: insert"],"lvl":"Core"},{"t":"Delete: 0 or 1 child","d":"A leaf is removed. A node with one child is replaced by that child.","flow":["leaf: remove","one child: link past"],"lvl":"Core"},{"t":"Delete: 2 children","d":"Copy the in-order successor (smallest on the right) into the node, then delete the successor.","flow":["find successor","copy key","delete successor"],"lvl":"Deeper"},{"t":"Height matters","d":"Search takes about as many steps as the tree's height: log n if balanced, n if it is a chain.","flow":["balanced: log n","chain: n"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Program 1: Create, count leaves and copy</h2>
   <div class="stmt"><p>Write a Java program that uses recursive functions (a) to create a binary search tree, (b) to count the number of leaf nodes and (c) to copy the tree.</p></div>
@@ -529,5 +535,6 @@ Inorder, after insertion of 44: 10 15 20 25 30 44 45 50 60 65 75 80</pre><div cl
 <script src="../assets/js/walk/dsa14.js"></script>
 <script src="../assets/js/walk/oopsol.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

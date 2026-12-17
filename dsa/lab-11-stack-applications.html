@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,13 +50,13 @@
     <span class="eyebrow"><a href="./">Data Structures and Algorithms</a> · Interactive lab · Linked structures · Lab 11</span>
     <h1>Stack Applications</h1>
     <p class="summary">Convert infix expressions to postfix with an operator stack, and evaluate postfix expressions with an operand stack.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (2)</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (2)</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Program 1: Infix to postfix</a></li>
 <li><a href="#task-2">Program 2: Evaluate a postfix expression</a></li>
   </ol></nav>
@@ -66,6 +67,11 @@
   <div class="chips" style="margin-top:1rem"><span>precedence</span><span>operator stack</span><span>a b +</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for tested programs in Java, C++ and Python, their real output and a line-by-line replay. Pick a language with the tabs above the code; your choice applies to every solution and to its replay. Every solution was compiled with javac or g++ (C++17) or run with Python 3, with the input shown, and all three print the same output; where the manual's code had mistakes, the solution fixes them and says so.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Use a stack to turn infix expressions into postfix and prefix, to evaluate them, and to check brackets.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Infix converter, Evaluator, Bracket checker, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"dsa":"16a7467f"},"tabs":[{"kind":"dsa-expr","pack":"dsa","label":"Infix converter","intro":"The lab's long example is loaded. Switch to prefix to see the reverse, convert, reverse method.","cfg":{"mode":"post","modes":["post","pre"],"presets":["a+b*(c^d-e)^(f+g*h)-i","a+b*c","(a+b)*(c-d)","a^b^c","a-b-c"]}},{"kind":"dsa-expr","pack":"dsa","label":"Evaluator","intro":"Type numbers split by spaces. The first value popped is the right operand.","cfg":{"mode":"evalpost","modes":["evalpost","evalpre"],"presets":["2 3 4 * +","5 1 2 + 4 * + 3 -","7 2 /","- * 2 3 4"]}},{"kind":"dsa-expr","pack":"dsa","label":"Bracket checker","intro":"A stack holds every opening bracket until its partner arrives.","cfg":{"mode":"br","modes":["br"],"presets":["{a + [b * (c - d)]}","(a + b))","([)]","((a)"]}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What is the postfix form of <code>a+b*c<\/code>?","o":["a b + c *","+ a * b c","a + b c *","a b c * +"],"a":3,"why":"* has higher precedence, so b*c is done first."},{"q":"Which operator has the highest precedence in the lab?","o":["-","^","*","+"],"a":1,"why":"^ is 3, * and / are 2, + and - are 1."},{"q":"Why does ^ not pop another ^ from the stack?","o":["^ groups right to left: a^b^c means a^(b^c)","^ has the lowest precedence","^ is not an operator","It always pops"],"a":0,"why":"Popping equal ^ would make it group left to right."},{"q":"What is the value of the postfix <code>2 3 4 * +<\/code>?","o":["24","9","14","20"],"a":2,"why":"3 × 4 = 12, then 2 + 12 = 14."},{"q":"When evaluating postfix <code>7 2 /<\/code>, which value is popped first?","o":["The operator","2, the right operand","7, the left operand","Both at once"],"a":1,"why":"Pop A (top) = 2, then B = 7, and work out B / A."},{"q":"What is the prefix form of <code>(a+b)*c<\/code>?","o":["+ a * b c","a b + c *","* a + b c","* + a b c"],"a":3,"why":"The operator comes before its two operands."},{"q":"Is <code>([)]<\/code> balanced?","o":["Yes, because the counts match","Only in Java","No: ( is closed by ]","Yes"],"a":2,"why":"Each closing bracket must match the most recent opening one."},{"q":"What should the stack hold after checking a balanced expression?","o":["Nothing","One bracket","All the operands","The result"],"a":0,"why":"Every opening bracket was popped by its partner."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Infix, postfix, prefix","d":"Infix puts the operator between operands (a+b), postfix after (a b +) and prefix before (+ a b).","flow":["a + b","a b +","+ a b"],"lvl":"Basic"},{"t":"Converting to postfix","d":"Operands go straight out. Operators wait on a stack until something of lower precedence or a closing bracket pushes them out.","flow":["operand: out","operator: stack","end: pop all"],"lvl":"Core"},{"t":"Associativity","d":"Most operators group left to right, so equal precedence pops. ^ groups right to left, so it does not.","flow":["a-b-c","(a-b)-c","a^b^c","a^(b^c)"],"lvl":"Deeper"},{"t":"Evaluating postfix","d":"Push numbers. For an operator, pop A then B and push B op A.","flow":["push","pop A, B","push B op A"],"lvl":"Core"},{"t":"Prefix by reversing","d":"Reverse the infix and swap brackets, convert to postfix, then reverse the result.","flow":["reverse","convert","reverse"],"lvl":"Deeper"},{"t":"Bracket matching","d":"Push opening brackets. A closing bracket must match the top, which is popped.","flow":["( [ {","match top","empty at end"],"lvl":"Basic"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Program 1: Infix to postfix</h2>
   <div class="stmt"><p>Scan the infix expression from left to right. Output operands; push an operator when it has higher precedence than the top of the stack (or the stack is empty or holds a ‘(’); otherwise pop operators of greater or equal precedence first. Push ‘(’; on ‘)’ pop and output until ‘(’. At the end, pop everything.</p></div>
@@ -302,5 +308,6 @@ Result = 37</pre><div class="sol-anim" data-trace="lab11_t2" data-dir="dsa"><but
 <script src="../assets/js/walk/dsa11.js"></script>
 <script src="../assets/js/walk/oopsol.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,13 +50,13 @@
     <span class="eyebrow"><a href="./">Data Structures and Algorithms</a> · Interactive lab · Recursion and trees · Lab 13</span>
     <h1>Binary Trees</h1>
     <p class="summary">Build a linked binary tree from an array, and traverse it inorder, preorder, postorder and level by level, with and without recursion.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (2)</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (2)</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Program 1: Recursive and non-recursive traversals</a></li>
 <li><a href="#task-2">Program 2: Level order traversal</a></li>
   </ol></nav>
@@ -66,6 +67,11 @@
   <div class="chips" style="margin-top:1rem"><span>preorder</span><span>inorder</span><span>postorder</span><span>level order</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for tested programs in Java, C++ and Python, their real output and a line-by-line replay. Pick a language with the tabs above the code; your choice applies to every solution and to its replay. Every solution was compiled with javac or g++ (C++17) or run with Python 3, with the input shown, and all three print the same output; where the manual's code had mistakes, the solution fixes them and says so.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Turn the lab's array into a binary tree and walk it in preorder, inorder, postorder and level order.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Array to tree, Build your own, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"dsa":"16a7467f"},"tabs":[{"kind":"dsa-tree","pack":"dsa","label":"Array to tree","intro":"The lab's array is loaded: the children of index i are at 2i + 1 and 2i + 2, and - marks an empty place.","cfg":{"mode":"array","arr":"E C G A D F H - B","order":"pre"}},{"kind":"dsa-tree","pack":"dsa","label":"Build your own","intro":"Insert values to grow a search tree, then walk it in each order. Inorder gives the values sorted.","cfg":{"mode":"bst","vals":"50 30 70 20 40 60 80","order":"level","x":"45"}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"In the array form, where are the children of index i?","o":["2i + 1 and 2i + 2","i + 1 and i + 2","2i and 2i − 1","i/2 and i/2 + 1"],"a":0,"why":"The root is at 0, its children at 1 and 2, and so on."},{"q":"Which order visits the root before its subtrees?","o":["Postorder","Level order","Preorder","Inorder"],"a":2,"why":"Pre means before."},{"q":"For the lab's tree, what is the inorder walk?","o":["E C G A D F H B","A B C D E F G H","E C A B D G F H","B A D C F H G E"],"a":1,"why":"Inorder visits left subtree, root, then right subtree."},{"q":"For the lab's tree, what is the postorder walk?","o":["A B C D E F G H","E C A B D G F H","E C G A D F H B","B A D C F H G E"],"a":3,"why":"Postorder visits the root last, so E comes at the end."},{"q":"Which structure does level order traversal use?","o":["Recursion only","A sorted array","A queue","A stack"],"a":2,"why":"Children join the back of the queue and are visited in turn."},{"q":"Non-recursive preorder, inorder and postorder use which structure?","o":["A stack","A queue","A heap","A hash table"],"a":0,"why":"The stack does the job of the call stack."},{"q":"In the lab's array, B is at index 8. What is its parent?","o":["C, at index 1","D, at index 4","E, at index 0","A, at index 3"],"a":3,"why":"The parent of i is at (i − 1) / 2, rounded down: (8 − 1) / 2 = 3."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Binary tree","d":"Each node has at most two children, called left and right. The top node is the root.","flow":["root","left","right"],"lvl":"Basic"},{"t":"Array form","d":"Store the root at 0. The children of i are at 2i + 1 and 2i + 2; the parent is at (i − 1) / 2.","flow":["i","2i + 1","2i + 2"],"lvl":"Core"},{"t":"Three depth-first orders","d":"Preorder: root, left, right. Inorder: left, root, right. Postorder: left, right, root.","flow":["pre: N L R","in: L N R","post: L R N"],"lvl":"Core"},{"t":"Level order","d":"Visit the tree row by row using a queue.","flow":["root","row 1","row 2"],"lvl":"Basic"},{"t":"Without recursion","d":"An explicit stack replaces the call stack for preorder, inorder and postorder.","flow":["push","go left","pop, visit"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Program 1: Recursive and non-recursive traversals</h2>
   <div class="stmt"><p>Write Java programs that use recursive and non-recursive functions to traverse the binary tree in preorder, inorder and postorder. The tree is given as an array where the children of index i are at 2i + 1 and 2i + 2.</p><p class="sol-note">Expected output in the lab manual:</p><pre class="sol-out sheet">Recursive Binary Tree Traversals:
@@ -505,5 +511,6 @@ print()</code></pre></div></div></div><p class="sol-note">Output (the same in al
 <script src="../assets/js/walk/dsa13.js"></script>
 <script src="../assets/js/walk/oopsol.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

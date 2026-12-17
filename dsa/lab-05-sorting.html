@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,13 +50,13 @@
     <span class="eyebrow"><a href="./">Data Structures and Algorithms</a> · Interactive lab · Arrays, searching and sorting · Lab 05</span>
     <h1>Array Sorting</h1>
     <p class="summary">Bubble, selection, insertion, quick, merge, heap, radix and tree sort, each traced on a small array.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (9)</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (9)</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Program 1: Bubble sort</a></li>
 <li><a href="#task-2">Program 2: Selection sort</a></li>
 <li><a href="#task-3">Exercise: The kth smallest number</a></li>
@@ -73,6 +74,11 @@
   <div class="chips" style="margin-top:1rem"><span>O(n²)</span><span>O(n log n)</span><span>heap</span><span>radix</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for tested programs in Java, C++ and Python, their real output and a line-by-line replay. Pick a language with the tabs above the code; your choice applies to every solution and to its replay. Every solution was compiled with javac or g++ (C++17) or run with Python 3, with the input shown, and all three print the same output; where the manual's code had mistakes, the solution fixes them and says so.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Step through eight sorting algorithms on the lab's arrays, then race them on bigger data and compare the work.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Sort stepper, Sort race, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"dsa":"16a7467f"},"tabs":[{"kind":"dsa-sort","pack":"dsa","label":"Sort stepper","intro":"Pick an algorithm and the array the lab uses for it is loaded. Watch the comparisons and moves add up.","cfg":{"algo":"quick","data":{"bubble":[27,49,35,37,15,75,63,65],"selection":[49,27,65,37,15,75,63,60],"insertion":[49,27,65,37,15,75,63,60],"quick":[65,35,15,90,75,45,40,60,95,25,85,55],"merge":[75,40,10,90,50,95,55,15,65],"heap":[50,20,30,10,40,70,60],"radix":[3305,99,52367,125,10,12345,7,35,7509,3,345],"tree":[55,22,99,77,11,88,44,66,33]}}},{"kind":"dsa-sort","pack":"dsa","label":"Sort race","intro":"Run every algorithm on the same data and compare comparisons and moves. Try sorted and reversed data too.","cfg":{"race":true,"n":100}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Bubble sort with an early stop is given an already sorted array of n values. How many passes does it make?","o":["1","n − 1","n","0"],"a":0,"why":"The first pass makes no swaps, so it stops."},{"q":"How does insertion sort place each new value?","o":["It finds the global minimum","It splits the array in half","It slides it left past larger values in the sorted part","It swaps it with the last element"],"a":2,"why":"Like sorting cards in your hand."},{"q":"What is the worst-case time of quick sort?","o":["O(log n)","O(n²)","O(n log n)","O(n)"],"a":1,"why":"If the pivot is always the smallest or largest value, each split removes only one element."},{"q":"Merge sort always takes O(n log n) time. What does it need that in-place sorts do not?","o":["A sorted input","A pivot","Only integers","Extra memory to merge the halves"],"a":3,"why":"Merging copies values into a temporary array."},{"q":"In heap sort for smallest-first order, which value sits at the root of the heap?","o":["The median","The last inserted","The largest","The smallest"],"a":2,"why":"A max-heap puts the largest at the root, which is then moved to the end."},{"q":"Radix sort (LSD) on base-10 numbers uses how many queues?","o":["10","2","n","1"],"a":0,"why":"One queue for each digit 0 to 9, used once per digit place."},{"q":"What does an in-order walk of a binary search tree give?","o":["The values in insertion order","Only the leaves","The values in reverse insertion order","The values in sorted order"],"a":3,"why":"That is how tree sort works."},{"q":"Which of these is stable and O(n log n) in the worst case?","o":["Heap sort","Merge sort","Quick sort","Selection sort"],"a":1,"why":"Merge sort keeps equal values in their original order and never degrades."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Simple sorts","d":"Bubble, selection and insertion sort use nested loops: O(n²) comparisons in the worst case.","flow":["bubble","selection","insertion"],"lvl":"Basic"},{"t":"Divide and conquer sorts","d":"Quick sort and merge sort split the array, sort the parts and combine them: about n log n work.","flow":["split","sort parts","combine"],"lvl":"Core"},{"t":"Heap sort","d":"Build a heap, then repeatedly move the root to the end and fix the heap. O(n log n), in place.","flow":["build heap","swap root","sift down"],"lvl":"Core"},{"t":"Radix sort","d":"Sort by the last digit, then the next, using queues for each digit. No comparisons at all.","flow":["ones digit","tens digit","hundreds"],"lvl":"Deeper","more":"<p>Each pass must keep the order of equal digits (be stable), or earlier passes are lost.<\/p>"},{"t":"Tree sort","d":"Insert every value into a binary search tree, then read it in order.","flow":["insert all","in-order walk","sorted"],"lvl":"Core"},{"t":"Counting the work","d":"Comparisons and moves tell you how much an algorithm does, whatever computer runs it.","flow":["comparisons","moves","compare"],"lvl":"Basic"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Program 1: Bubble sort</h2>
   <div class="stmt"><p>Sort {27, 49, 35, 37, 15, 75, 63, 65} with bubble sort. After each pass the largest remaining element is in place; if a pass makes no exchanges, the array is sorted and the sort stops early.</p></div>
@@ -1076,5 +1082,6 @@ bst.display()</code></pre></div></div></div><p class="sol-note">Output (the same
 <script src="../assets/js/walk/dsa05.js"></script>
 <script src="../assets/js/walk/oopsol.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

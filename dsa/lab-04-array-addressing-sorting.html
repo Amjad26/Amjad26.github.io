@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,13 +50,13 @@
     <span class="eyebrow"><a href="./">Data Structures and Algorithms</a> · Interactive lab · Arrays, searching and sorting · Lab 04</span>
     <h1>Arrays: Addressing, Searching and Sorting</h1>
     <p class="summary">Calculate where array elements sit in memory, trace bubble sort, reverse selection and quick sort, and search with linear and binary search.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (7)</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (7)</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Task 1: Array addresses in memory</a></li>
 <li><a href="#task-2">Task 2: Trace bubble sort</a></li>
 <li><a href="#task-3">Task 3: Selection sort in decreasing order</a></li>
@@ -71,6 +72,11 @@
   <div class="chips" style="margin-top:1rem"><span>base address</span><span>row major</span><span>binary search</span><span>quick sort</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for tested programs in Java, C++ and Python, their real output and a line-by-line replay. Pick a language with the tabs above the code; your choice applies to every solution and to its replay. Every solution was compiled with javac or g++ (C++17) or run with Python 3, with the input shown, and all three print the same output; where the manual's code had mistakes, the solution fixes them and says so.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Work out where an array element lives in memory, then step through searching and sorting on the lab's data.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Address calculator, Sort stepper, Search stepper, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"dsa":"16a7467f"},"tabs":[{"kind":"dsa-addr","pack":"dsa","label":"Address calculator","intro":"The examples are the lab's six questions: bases given in binary, one block per element, 27 elements in 1D and 11 rows × 5 columns in 2D.","cfg":{"presets":[{"name":"(a) arr[20], base 10011₂","dim":1,"base":"10011","radix":2,"size":1,"n":27,"i":20},{"name":"(b) arr[25], base 11110₂","dim":1,"base":"11110","radix":2,"size":1,"n":27,"i":25},{"name":"(c) arr[30], base 10011₂","dim":1,"base":"10011","radix":2,"size":1,"n":27,"i":30},{"name":"(d) arr[10][2], column major, base 28","dim":2,"base":"28","radix":10,"size":1,"rows":11,"cols":5,"order":"col","i":10,"j":2},{"name":"(e) arr[7][3], row major, base 100","dim":2,"base":"100","radix":10,"size":1,"rows":11,"cols":5,"order":"row","i":7,"j":3},{"name":"(f) arr[10][5], row major","dim":2,"base":"100","radix":10,"size":1,"rows":11,"cols":5,"order":"row","i":10,"j":5},{"name":"int array, 4 bytes each","dim":1,"base":"1000","radix":10,"size":4,"n":10,"i":6}]}},{"kind":"dsa-sort","pack":"dsa","label":"Sort stepper","intro":"The lab's series is loaded. Tick <b>largest first<\/b> for the decreasing selection sort and quick sort tasks.","cfg":{"algo":"bubble","algos":["bubble","selection","quick"],"vals":[77,55,21,56,155,79,11,10,3,2,1]}},{"kind":"dsa-search","pack":"dsa","label":"Search stepper","intro":"Linear search works on any array. Binary search needs sorted values and halves the range each step.","cfg":{"mode":"binary","vals":[1,2,3,10,11,21,55,56,77,79,155],"key":56}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"For a 1D array with base 19 and one block per element, what is the address of arr[20]?","o":["40","39","20","19"],"a":1,"why":"base + i × size = 19 + 20 × 1."},{"q":"What is the binary number 10011 in decimal?","o":["19","11","35","10011"],"a":0,"why":"16 + 2 + 1 = 19."},{"q":"Which formula gives arr[i][j] in row-major order for an array with C columns?","o":["base + i + j","base × i × j","base + (i × C + j) × size","base + (j × R + i) × size"],"a":2,"why":"Each full row before row i holds C elements."},{"q":"In column-major order with 11 rows and base 28, where is arr[10][2]?","o":["138","60","70","40"],"a":1,"why":"28 + (2 × 11 + 10) = 60."},{"q":"The array has 27 elements. What about arr[30]?","o":["Its address is base + 30","It wraps to arr[3]","It is arr[26]","It is out of range: there is no such element"],"a":3,"why":"Valid indexes run from 0 to 26."},{"q":"What must be true before binary search?","o":["The key is in the middle","The values are all different","The array is sorted","The array has an odd length"],"a":2,"why":"Binary search drops the half that cannot hold the key, which needs order."},{"q":"After one pass of bubble sort (smallest first), where is the largest value?","o":["At the last position","At the first position","In the middle","It has not moved"],"a":0,"why":"Each pass carries the largest remaining value to the end."},{"q":"Which sort finds the smallest (or largest) remaining value and swaps it into place each pass?","o":["Bubble sort","Quick sort","Binary search","Selection sort"],"a":3,"why":"Selection sort makes at most one swap per pass."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Address of arr[i]","d":"Elements sit next to each other, so arr[i] is at base + i × element size.","flow":["base","+ i × size","address"],"lvl":"Basic"},{"t":"Row major","d":"C, C++ and Java store a 2D array row after row: arr[i][j] is at base + (i × C + j) × size.","flow":["row 0","row 1","row 2"],"lvl":"Core"},{"t":"Column major","d":"Some languages store column after column: arr[i][j] is at base + (j × R + i) × size.","flow":["col 0","col 1","col 2"],"lvl":"Core"},{"t":"Linear search","d":"Check each element in turn. Up to n comparisons; works on unsorted data.","flow":["a[0]?","a[1]?","...","found"],"lvl":"Basic"},{"t":"Binary search","d":"On sorted data, check the middle and keep only the half that can hold the key: about log₂ n steps.","flow":["low","mid","high"],"lvl":"Core"},{"t":"Quick sort","d":"Pick a pivot, move smaller values to its left and larger to its right, then sort each side the same way.","flow":["pivot","partition","sort both sides"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Task 1: Array addresses in memory</h2>
   <div class="stmt"><p>A 1D array of 27 elements and a 2D array of 11 rows × 5 columns, both indexed from 0, are stored in a RAM of 239 blocks, one block per element. Calculate the RAM address of each element:</p><pre class="sol-out sheet">a  arr[20]      base 10011   limit 27
@@ -566,5 +572,6 @@ for key in [60, 13]:
 <script src="../assets/js/walk/dsa04.js"></script>
 <script src="../assets/js/walk/oopsol.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,13 +50,13 @@
     <span class="eyebrow"><a href="./">Data Structures and Algorithms</a> · Interactive lab · Arrays, searching and sorting · Lab 07</span>
     <h1>2D Arrays: Matrix Multiplication</h1>
     <p class="summary">Multiply a matrix by a scalar and by another matrix with three nested loops.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (2)</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (2)</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Program 1: Multiply two matrices</a></li>
 <li><a href="#task-2">Program 2: Scalar multiplication</a></li>
   </ol></nav>
@@ -66,6 +67,11 @@
   <div class="chips" style="margin-top:1rem"><span>m × n</span><span>dot product</span><span>c[i][j]</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task shows the program or exercise from the lab manual. Try it yourself first, then open <b>Show the solution</b> for tested programs in Java, C++ and Python, their real output and a line-by-line replay. Pick a language with the tabs above the code; your choice applies to every solution and to its replay. Every solution was compiled with javac or g++ (C++17) or run with Python 3, with the input shown, and all three print the same output; where the manual's code had mistakes, the solution fixes them and says so.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Multiply matrices one cell at a time, and see why the inner sizes must match.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Multiply stepper, Other operations, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"dsa":"16a7467f"},"tabs":[{"kind":"dsa-matrix","pack":"dsa","label":"Multiply stepper","intro":"The lab's 2 × 3 and 3 × 2 matrices are loaded. Each step works out one cell from a row of A and a column of B.","cfg":{"op":"mul","a":"2 3 4; 4 5 6","b":"5 4; 4 3; 3 2"}},{"kind":"dsa-matrix","pack":"dsa","label":"Other operations","intro":"Scale, add, subtract or transpose. The scalar task from the lab is loaded: 2 × A.","cfg":{"op":"scalar","a":"4 0; 1 -9","b":"1 2; 3 4","k":2}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"A is 2 × 3 and B is 3 × 2. What is the shape of A × B?","o":["It cannot be multiplied","2 × 2","3 × 3","2 × 3"],"a":1,"why":"The outer sizes give the result: 2 rows and 2 columns."},{"q":"When can A (r × n) be multiplied by B (m × c)?","o":["When r = c","When r = m","Always","When n = m"],"a":3,"why":"Each row of A must be as long as each column of B."},{"q":"Using the lab's matrices, what is C[0][0] of A × B?","o":["22","28","34","10"],"a":2,"why":"2·5 + 3·4 + 4·3 = 10 + 12 + 12 = 34."},{"q":"How many multiplications does multiplying an r × n matrix by an n × c matrix take?","o":["r × n × c","r + n + c","r × c","n²"],"a":0,"why":"Each of the r × c cells needs n multiplications."},{"q":"What is 2 × A for A = [[4, 0], [1, −9]]?","o":["[[6, 2], [3, −7]]","[[8, 0], [1, −9]]","[[4, 0], [2, −18]]","[[8, 0], [2, −18]]"],"a":3,"why":"Every element is doubled."},{"q":"Is A × B always equal to B × A?","o":["Only when both are zero","No, matrix multiplication is not commutative","Yes, always","Only for 2 × 2 matrices"],"a":1,"why":"Often B × A has a different shape or does not exist."},{"q":"How many nested loops does the usual matrix multiplication use?","o":["3","1","2","4"],"a":0,"why":"Loops for i, j and the running sum over k: O(n³) for n × n matrices."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Shape rule","d":"A (r × n) times B (n × c) gives C (r × c). The inner sizes must match.","flow":["r × n","n × c","r × c"],"lvl":"Basic"},{"t":"One cell","d":"C[i][j] is the sum of A[i][k] × B[k][j] for every k: row i of A against column j of B.","flow":["row i of A","column j of B","sum of products"],"lvl":"Core"},{"t":"Three loops","d":"for i, for j, for k: C[i][j] += A[i][k] * B[k][j]. That is O(n³) for square matrices.","flow":["i","j","k","n³"],"lvl":"Core"},{"t":"Scalar and add","d":"k × A multiplies every element. A + B adds matching elements and needs equal shapes.","flow":["k × a[i][j]","a[i][j] + b[i][j]"],"lvl":"Basic"},{"t":"Transpose","d":"The transpose swaps rows and columns: T[j][i] = A[i][j].","flow":["A: 2 × 3","Aᵀ: 3 × 2"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Program 1: Multiply two matrices</h2>
   <div class="stmt"><p>Multiply the 2 × 3 matrix {{2, 3, 4}, {4, 5, 6}} by the 3 × 2 matrix {{5, 4}, {4, 3}, {3, 2}} and print both matrices and the result.</p></div>
@@ -213,5 +219,6 @@ for row in r:
 <script src="../assets/js/walk/dsa07.js"></script>
 <script src="../assets/js/walk/oopsol.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>
