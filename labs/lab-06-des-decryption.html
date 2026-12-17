@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,12 +50,12 @@
     <span class="eyebrow"><a href="./">Information security</a> · Interactive lab · Modern cryptography · Lab 06</span>
     <h1>DES Decryption</h1>
     <p class="summary">Run the same network with the round keys reversed and recover the plaintext.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#aim">Aim</a><a href="#background">Theory</a><a href="#how">Explore</a><a href="#procedure">Procedure</a><a href="#solution">Solution</a><a href="#viva">Viva</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#aim">Aim</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#background">Theory</a><a href="#how">Explore</a><a href="#procedure">Procedure</a><a href="#solution">Solution</a><a href="#viva">Viva</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section><div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#aim">Aim and objectives</a></li>
+<li><a href="#aim">Aim and objectives</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#background">Theory</a></li>
 <li><a href="#how">How DES decryption works</a></li>
 <li><a href="#explorer">Reverse-key DES</a></li>
@@ -72,6 +73,11 @@
     <div><h3>You need</h3><ul><li>Python 3 with IDE</li><li>Ciphertext and key from Lab 5</li></ul></div>
   </div>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Reverse the keys, ECB versus CBC, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"sec":"22b0b53a"},"tabs":[{"kind":"feistel","pack":"sec","label":"Reverse the keys","intro":"The block below is the toy cipher's output for 4869 with key A5C3. Decrypt it with the round keys reversed, then untick the box to see what goes wrong.","cfg":{"mode":"dec","block":"4C1D","key":"A5C3","rounds":4}},{"kind":"blockmodes","pack":"sec","label":"ECB versus CBC","intro":"The same toy block cipher encrypts a picture in two modes. Change the key and compare what leaks.","cfg":{"view":"image","key":"secret"}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"How does DES decryption differ from encryption?","o":["It uses a different set of S-boxes","The round keys are used in reverse order, K16 first","It runs 32 rounds","It skips the permutations"],"a":1,"why":"Same structure, same S-boxes, only the key order changes."},{"q":"Why can a Feistel round be undone even if f cannot be inverted?","o":["f is always its own inverse","Rᵢ₋₁ = Lᵢ and Lᵢ₋₁ = Rᵢ ⊕ f(Lᵢ, Kᵢ), so only f's output is needed, never its inverse","The key is stored in the block","It cannot be undone"],"a":1,"why":"XORing the same f value a second time cancels it."},{"q":"What happens if you decrypt with a key that differs by one bit?","o":["The plaintext comes out with one bit wrong","The output looks like random data","DES refuses to run","Only the last byte is wrong"],"a":1,"why":"The avalanche effect spreads the difference through every round key, so the result is garbage."},{"q":"Ciphertext 85E813540F0AB405 with key 133457799BBCDFF1 decrypts to…","o":["0123456789ABCDEF","133457799BBCDFF1","85E813540F0AB405","FFFFFFFFFFFFFFFF"],"a":0,"why":"That is the textbook example: the Lab 05 plaintext comes back."},{"q":"In ECB mode, two identical plaintext blocks give…","o":["two identical ciphertext blocks","two different ciphertext blocks","one shorter block","an error"],"a":0,"why":"ECB encrypts every block on its own with the same key, so repeats in the plaintext show in the ciphertext."},{"q":"What does CBC do that ECB does not?","o":["Uses a longer key","XORs each plaintext block with the previous ciphertext block before encrypting","Skips every second block","Encrypts each bit separately"],"a":1,"why":"The first block is XORed with a random IV, so equal blocks no longer encrypt the same way."},{"q":"Why is the Feistel structure convenient for implementation?","o":["It needs no key","Encryption and decryption share the same code or hardware","It is always faster than AES","It works without XOR"],"a":1,"why":"Only the order of the round keys changes, so one circuit does both jobs."},{"q":"Triple DES with three independent keys runs DES how?","o":["Encrypt three times with the same key","Encrypt, decrypt, encrypt with keys K1, K2, K3","Decrypt, encrypt, decrypt with one key","Encrypt with a 168-bit block"],"a":1,"why":"EDE with three keys stretched DES's life before AES replaced it."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Same machine, keys reversed","d":"Decryption runs the identical DES structure with K16 first and K1 last.","flow":["IP","rounds K16…K1","swap","FP"],"lvl":"Basic"},{"t":"Why reversing works","d":"Each round only XORs f into one half. XOR the same value again and it cancels.","flow":["L ⊕ f","⊕ f again","= L"],"lvl":"Core","more":"<p>Rᵢ₋₁ = Lᵢ and Lᵢ₋₁ = Rᵢ ⊕ f(Lᵢ, Kᵢ).<\/p>"},{"t":"Wrong key","d":"A one-bit change in the key changes many round keys, and the avalanche effect turns the output into noise.","flow":["key ± 1 bit","new round keys","garbage out"],"lvl":"Core"},{"t":"ECB leaks patterns","d":"Encrypting each block on its own means equal blocks stay equal, so pictures keep their outlines.","flow":["same block","same key","same cipher block"],"lvl":"Deeper"},{"t":"CBC chains blocks","d":"Each block is XORed with the previous ciphertext block (the first with an IV) before encryption.","flow":["P1 ⊕ IV","→ C1","P2 ⊕ C1","→ C2"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="background">
   <h2>Theory</h2>
   <p>DES decryption follows the same Feistel structure as encryption, except that the round keys are applied in reverse order. This symmetry is an advantage of Feistel designs, because the same hardware or code can perform both operations.</p>
@@ -199,5 +205,6 @@ print(&quot;Matches original:&quot;, plain == bytes.fromhex(&quot;0123456789ABCD
 <script src="../assets/js/walk/des_walk.js"></script>
 <script src="../assets/js/walk/lab06.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

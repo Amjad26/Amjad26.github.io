@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,12 +50,12 @@
     <span class="eyebrow"><a href="./">Information security</a> · Interactive lab · Classical ciphers · Lab 04</span>
     <h1>Vigenère and Rail Fence Ciphers</h1>
     <p class="summary">Encrypt with a repeating keyword, then scramble positions on a zigzag fence.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#aim">Aim</a><a href="#background">Theory</a><a href="#vigenere">Explore</a><a href="#procedure">Procedure</a><a href="#solution">Solution</a><a href="#viva">Viva</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#aim">Aim</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#background">Theory</a><a href="#vigenere">Explore</a><a href="#procedure">Procedure</a><a href="#solution">Solution</a><a href="#viva">Viva</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section><div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#aim">Aim and objectives</a></li>
+<li><a href="#aim">Aim and objectives</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#background">Theory</a></li>
 <li><a href="#vigenere">Vigenère cipher</a></li>
 <li><a href="#railfence">Rail Fence cipher</a></li>
@@ -72,6 +73,11 @@
     <div><h3>You need</h3><ul><li>Python 3 with IDE</li></ul></div>
   </div>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Rail fence steps, Break Vigenère, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"sec":"22b0b53a"},"tabs":[{"kind":"rail-fence","pack":"sec","label":"Rail fence steps","intro":"Press Play to watch the zig-zag being written and read. Switch to Decrypt to see how the rails are refilled.","cfg":{"text":"WEAREDISCOVEREDFLEEATONCE","rails":3}},{"kind":"vig-crack","pack":"sec","label":"Break Vigenère","intro":"This ciphertext was made with a secret keyword. Follow the three steps to find the key length, then the key, then read the message.","cfg":{"plain":"Information security is the practice of protecting data from people who should not see it or change it. A cipher turns a readable message into text that looks like nonsense, and only someone with the right key can turn it back. Classical ciphers such as Caesar and Vigenere were used for centuries, but statistics can break them, because every language has letters that appear more often than others. In English the letter E is the most common, followed by T, A and O. A careful attacker counts the letters in a long message and compares the counts with normal English text. When the key is short and repeats many times, the same pattern returns again and again, and that repetition gives the key length away.","key":"LEMON"}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What is ATTACKATDAWN encrypted with Vigenère and key LEMON?","o":["LXFOPVEFRNHR","LXFOPVEFRNHA","ATTACKLEMONS","MYGPQWFGSOIS"],"a":0,"why":"A+L=L, T+E=X, T+M=F, A+O=O, C+N=P, and the key repeats."},{"q":"Which formula decrypts a Vigenère letter?","o":["Pᵢ = (Cᵢ + Kᵢ) mod 26","Pᵢ = (Cᵢ − Kᵢ + 26) mod 26","Pᵢ = Cᵢ × Kᵢ mod 26","Pᵢ = Kᵢ − Cᵢ"],"a":1,"why":"Subtract the key letter. Adding 26 before mod keeps the value from going negative."},{"q":"The rail fence cipher is a…","o":["substitution cipher","transposition cipher","public-key cipher","hash function"],"a":1,"why":"It only moves letters to new positions. Every plaintext letter is still in the ciphertext."},{"q":"What is HELLOWORLD with 2 rails?","o":["HLOOLELWRD","HELLOWORLD","DLROWOLLEH","HOLELWRDLO"],"a":0,"why":"Rail 1 gets letters 1, 3, 5, 7, 9 (H L O O L) and rail 2 the rest (E L W R D)."},{"q":"Why do letter frequencies not change under rail fence?","o":["Because the key is short","Because letters are moved, not replaced","Because it adds X letters","They do change"],"a":1,"why":"A transposition keeps every letter, so the counts stay exactly the same. That is how analysts spot one."},{"q":"A ciphertext's index of coincidence is about 0.066 when split into 5 columns, and about 0.042 for other lengths. What is the likely key length?","o":["1","5","13","26"],"a":1,"why":"Each column is then a Caesar cipher, which keeps English statistics (about 0.066)."},{"q":"Kasiski's method looks at…","o":["the first letter of the ciphertext","distances between repeated groups of letters","the number of spaces","the longest word"],"a":1,"why":"Repeats often happen when the same plaintext meets the same part of the key, so the distance is a multiple of the key length."},{"q":"What do you need to decrypt a rail fence message?","o":["The number of rails","A keyword","The letter frequencies","A 5 × 5 square"],"a":0,"why":"With the number of rails you can rebuild the zig-zag and refill each rail."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Vigenère in one line","d":"Each letter is shifted by the matching keyword letter, and the keyword repeats along the message.","flow":["P = ATTACK","K = LEMONL","C = LXFOPV"],"lvl":"Basic","more":"<p>Cᵢ = (Pᵢ + Kᵢ) mod 26 and Pᵢ = (Cᵢ − Kᵢ + 26) mod 26.<\/p>"},{"t":"Find the key length","d":"Split the text into L columns. When L is right, every column looks like English text with a Caesar shift.","flow":["guess L","split columns","IoC ≈ 0.066?"],"lvl":"Deeper"},{"t":"Then the key","d":"Solve each column like a Caesar cipher: the shift whose letter counts best match English is one key letter.","flow":["column 1","best shift","key letter"],"lvl":"Deeper"},{"t":"Zig-zag writing","d":"Rail fence writes letters diagonally down and up across n rails, then reads each rail left to right.","flow":["write zig-zag","read rail 1","read rail 2…"],"lvl":"Basic"},{"t":"Substitution vs transposition","d":"Substitution changes which letters appear. Transposition keeps the letters and changes their order.","flow":["Vigenère: new letters","Rail fence: new order"],"lvl":"Core","more":"<p>Mixing both kinds of step is the core idea behind modern block ciphers such as DES.<\/p>"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="background">
   <h2>Theory</h2>
   <p>The Vigenere cipher is a polyalphabetic substitution cipher. Each plaintext letter is shifted by the value of the corresponding keyword letter, and the keyword repeats across the message. Encryption uses Ci = (Pi + Ki) mod 26 and decryption uses Pi = (Ci - Ki) mod 26. It resists simple frequency analysis much better than the Caesar cipher.</p><p>The Rail Fence cipher is a transposition cipher. The plaintext is written in a zig-zag across a number of rails and the ciphertext is read off row by row. The letters are unchanged, only their positions move.</p>
@@ -299,5 +305,6 @@ print(&quot;Rail fence:&quot;, rc, &quot;-&gt;&quot;, rail_decrypt(rc, 3))</code
 <script src="../assets/js/fx.js"></script>
 <script src="../assets/js/walk/lab04.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,12 +50,12 @@
     <span class="eyebrow"><a href="./">Information security</a> · Interactive lab · Modern cryptography · Lab 05</span>
     <h1>DES Encryption</h1>
     <p class="summary">Follow a 64-bit block through the initial permutation, 16 Feistel rounds and the final permutation.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#aim">Aim</a><a href="#background">Theory</a><a href="#how">Explore</a><a href="#procedure">Procedure</a><a href="#solution">Solution</a><a href="#viva">Viva</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#aim">Aim</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#background">Theory</a><a href="#how">Explore</a><a href="#procedure">Procedure</a><a href="#solution">Solution</a><a href="#viva">Viva</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section><div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#aim">Aim and objectives</a></li>
+<li><a href="#aim">Aim and objectives</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#background">Theory</a></li>
 <li><a href="#how">How DES works</a></li>
 <li><a href="#explorer">Round-by-round DES</a></li>
@@ -72,6 +73,11 @@
     <div><h3>You need</h3><ul><li>Python 3 with IDE</li><li>A DES library or hand-written implementation of the round functions</li></ul></div>
   </div>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (S-box lookup, Feistel rounds, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"sec":"22b0b53a"},"tabs":[{"kind":"sbox","pack":"sec","label":"S-box lookup","intro":"Flip the six input bits and watch which row and column of the S-box they choose. Then test yourself with the table hidden.","cfg":{"box":1,"input":27}},{"kind":"feistel","pack":"sec","label":"Feistel rounds","intro":"A tiny 16-bit Feistel cipher. Step through the rounds and check that reversing the round keys decrypts.","cfg":{"mode":"enc","block":"4869","key":"A5C3","rounds":4}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What is DES's block size and effective key length?","o":["64-bit block, 56-bit key","56-bit block, 64-bit key","128-bit block, 128-bit key","64-bit block, 64-bit key"],"a":0,"why":"The key is written as 64 bits, but every eighth bit is a parity bit, so 56 bits are secret."},{"q":"How many rounds does DES use?","o":["8","10","16","32"],"a":2,"why":"DES runs 16 Feistel rounds between the initial and final permutations."},{"q":"In S1, input 011011 has outer bits 01 and middle bits 1101. What is the output?","o":["5 (0101)","13 (1101)","1 (0001)","9 (1001)"],"a":0,"why":"Row 1, column 13 of S1 holds 5."},{"q":"What does the expansion step E do in the round function?","o":["Turns 48 bits into 32","Turns the 32-bit right half into 48 bits so it can be XORed with the round key","Swaps the halves","Drops the parity bits"],"a":1,"why":"The round key is 48 bits, so R is expanded from 32 to 48 bits by repeating some bits."},{"q":"Which part of DES is non-linear and gives most of its strength?","o":["The initial permutation","The S-boxes","The XOR with the key","The final swap"],"a":1,"why":"Permutations and XOR are linear. The S-box table lookups are not, which defeats simple algebraic attacks."},{"q":"In one Feistel round, which is right?","o":["Lᵢ = Lᵢ₋₁ and Rᵢ = Rᵢ₋₁ ⊕ Kᵢ","Lᵢ = Rᵢ₋₁ and Rᵢ = Lᵢ₋₁ ⊕ f(Rᵢ₋₁, Kᵢ)","Lᵢ = f(Lᵢ₋₁) and Rᵢ = f(Rᵢ₋₁)","Lᵢ = Rᵢ₋₁ ⊕ Kᵢ and Rᵢ = Lᵢ₋₁"],"a":1,"why":"The old right half becomes the new left half, and the new right half is the old left half XOR f."},{"q":"Each key-schedule round rotates the halves C and D left by…","o":["always 1","always 2","1 in rounds 1, 2, 9 and 16, otherwise 2","the round number"],"a":2,"why":"Four rounds shift by 1 and twelve by 2, a total of 28, so C and D return to their start after round 16."},{"q":"Why is DES considered insecure today?","o":["Its S-boxes are secret","A 56-bit key can be found by brute force","It cannot be decrypted","It only works on text"],"a":1,"why":"2⁵⁶ is about 7.2 × 10¹⁶ keys. In 1998 a purpose-built machine found a DES key in about 56 hours."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Block and key","d":"DES encrypts 64-bit blocks with a 56-bit key (64 bits with parity).","flow":["64-bit plaintext","56-bit key","64-bit ciphertext"],"lvl":"Basic"},{"t":"The overall shape","d":"Initial permutation, 16 Feistel rounds, swap the halves, final permutation.","flow":["IP","16 rounds","swap","FP = IP⁻¹"],"lvl":"Basic"},{"t":"Inside f","d":"The right half is expanded, XORed with the round key, squeezed through eight S-boxes and permuted.","flow":["E: 32→48","⊕ Kᵢ","S-boxes: 48→32","P"],"lvl":"Core"},{"t":"S-box lookup","d":"Each S-box takes 6 bits: the outer two pick one of 4 rows, the middle four one of 16 columns. The cell gives 4 bits.","flow":["6 bits in","row + column","4 bits out"],"lvl":"Core"},{"t":"Key schedule","d":"PC-1 drops parity bits and splits the key into C and D. Each round rotates them and PC-2 picks 48 bits.","flow":["PC-1: 64→56","rotate C, D","PC-2: 56→48"],"lvl":"Deeper"},{"t":"Avalanche","d":"Changing one plaintext or key bit changes about half of the output bits after a few rounds.","flow":["flip 1 bit","rounds mix it","≈ 32 bits differ"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="background">
   <h2>Theory</h2>
   <p>DES is a symmetric block cipher that encrypts 64-bit blocks using a 56-bit secret key (64 bits including parity bits). It uses a Feistel structure. The plaintext is permuted by an Initial Permutation (IP), split into two 32-bit halves, and passed through 16 rounds, each applying key mixing, S-box substitution and permutation. A Final Permutation (FP) ends the process.</p><p>The same structure is used for decryption, with the round keys applied in reverse order.</p>
@@ -206,5 +212,6 @@ print(&quot;Ciphertext (bin):&quot;, to_bits(ciphertext))</code></pre></div>
 <script src="../assets/js/walk/des_walk.js"></script>
 <script src="../assets/js/walk/lab05.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

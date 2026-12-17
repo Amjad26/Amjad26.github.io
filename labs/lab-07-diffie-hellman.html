@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,12 +50,12 @@
     <span class="eyebrow"><a href="./">Information security</a> · Interactive lab · Modern cryptography · Lab 07</span>
     <h1>Diffie–Hellman Key Exchange</h1>
     <p class="summary">Two people agree on a shared secret while an eavesdropper watches every message.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#aim">Aim</a><a href="#background">Theory</a><a href="#theory">Explore</a><a href="#procedure">Procedure</a><a href="#solution">Solution</a><a href="#viva">Viva</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#aim">Aim</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#background">Theory</a><a href="#theory">Explore</a><a href="#procedure">Procedure</a><a href="#solution">Solution</a><a href="#viva">Viva</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section><div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#aim">Aim and objectives</a></li>
+<li><a href="#aim">Aim and objectives</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#background">Theory</a></li>
 <li><a href="#theory">The protocol</a></li>
 <li><a href="#exchange">Alice, Bob and Eve</a></li>
@@ -72,6 +73,11 @@
     <div><h3>You need</h3><ul><li>Python 3 with IDE</li></ul></div>
   </div>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Square and multiply, Man in the middle, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"sec":"22b0b53a"},"tabs":[{"kind":"modexp","pack":"sec","label":"Square and multiply","intro":"See how g^a mod p is computed quickly from the bits of the exponent. The default is Alice's 5^6 mod 23.","cfg":{"b":"5","e":"6","m":"23"}},{"kind":"dh-mitm","pack":"sec","label":"Man in the middle","intro":"Step through a normal exchange, then tick the box to let Mallory sit between Alice and Bob.","cfg":{"p":23,"g":5,"a":6,"b":15,"m1":7,"m2":11,"mitm":true,"secret":"MEET AT NOON"}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"With p = 23, g = 5 and Alice's private key a = 6, what is A?","o":["8","6","15","30"],"a":0,"why":"5⁶ = 15625 and 15625 mod 23 = 8."},{"q":"Which values can an eavesdropper see?","o":["a and b","p, g, A and B","only the shared secret","nothing at all"],"a":1,"why":"p and g are public, and A and B travel over the open network. a, b and the secret never do."},{"q":"Why do Alice and Bob get the same secret?","o":["They both send it","Bᵃ = (gᵇ)ᵃ = gᵃᵇ = (gᵃ)ᵇ = Aᵇ mod p","Because p is prime","Because Eve tells them"],"a":1,"why":"Both are g raised to ab, just computed in a different order."},{"q":"What hard problem stops Eve finding a from A?","o":["Factoring a large number","The discrete logarithm problem","Sorting","Brute-forcing a password"],"a":1,"why":"Given g, p and gᵃ mod p, finding a is the discrete logarithm problem, believed hard for large p."},{"q":"How does a man-in-the-middle attack defeat plain Diffie-Hellman?","o":["She solves the discrete log","She replaces A and B with her own values and makes a key with each side","She guesses the prime","She slows the network down"],"a":1,"why":"Plain DH does not check who sent a public value, so Mallory can swap them."},{"q":"What fixes the man-in-the-middle problem?","o":["A bigger g","Authenticating the public values, for example with signatures or certificates","Sending a and b as well","Using p = 2"],"a":1,"why":"TLS signs the server's key exchange so a swapped value is detected."},{"q":"Square and multiply computes 5¹³ mod 23 from the bits of 13 = 1101₂. How many multiplications does it use, squarings included?","o":["6","12","13","4"],"a":0,"why":"3 squarings plus 3 multiplies for the three 1 bits. Multiplying 5 by itself again and again would take 12."},{"q":"What is g if 'g is a primitive root modulo p'?","o":["g divides p","The powers of g produce every number from 1 to p − 1","g is larger than p","g is even"],"a":1,"why":"Then every public key value is possible and none is easier to guess."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Public setup","d":"Alice and Bob agree on a prime p and a generator g. Anyone may know them.","flow":["p = 23","g = 5","public"],"lvl":"Basic"},{"t":"Private to public","d":"Each side picks a secret exponent and sends g to that power mod p.","flow":["a = 6","A = 5⁶ mod 23","A = 8"],"lvl":"Basic"},{"t":"Shared secret","d":"Each side raises the other's public value to its own secret. Both reach g^(ab) mod p.","flow":["Bᵃ mod p","= gᵃᵇ","= Aᵇ mod p"],"lvl":"Core"},{"t":"Fast powers","d":"Square and multiply reads the exponent's bits, so even 2048-bit exponents need only a few thousand steps.","flow":["bits of e","square","multiply on 1"],"lvl":"Core"},{"t":"Discrete log","d":"Going back from gᵃ mod p to a has no known fast method for large p. That is DH's security.","flow":["A = gᵃ mod p","find a?","too slow"],"lvl":"Deeper"},{"t":"Man in the middle","d":"Without authentication an attacker swaps the public values and holds a key with each side.","flow":["A → Mallory","M1 → Bob","two keys"],"lvl":"Deeper","more":"<p>The fix is to sign the public values, which is what TLS certificates do.<\/p>"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="background">
   <h2>Theory</h2>
   <p>Diffie-Hellman allows two parties to agree on a shared secret over an insecure channel. Both parties agree on a public prime p and a generator g. Alice picks a private value a and sends A = g^a mod p. Bob picks a private value b and sends B = g^b mod p. Each side then computes the shared secret, which equals g^(ab) mod p. The protocol underpins secure channels such as SSL/TLS.</p>
@@ -274,5 +280,6 @@ print(&quot;Secrets match:&quot;, shared_alice == shared_bob)</code></pre></div>
 <script src="../assets/js/fx.js"></script>
 <script src="../assets/js/walk/lab07.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

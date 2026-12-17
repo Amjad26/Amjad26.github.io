@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,12 +50,12 @@
     <span class="eyebrow"><a href="./">Information security</a> · Interactive lab · Classical ciphers · Lab 02</span>
     <h1>Caesar and Polyalphabetic Ciphers</h1>
     <p class="summary">Shift letters by a key, break it by trying all 25 shifts, then see why many alphabets beat one.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#aim">Aim</a><a href="#background">Theory</a><a href="#caesar">Explore</a><a href="#procedure">Procedure</a><a href="#solution">Solution</a><a href="#viva">Viva</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#aim">Aim</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#background">Theory</a><a href="#caesar">Explore</a><a href="#procedure">Procedure</a><a href="#solution">Solution</a><a href="#viva">Viva</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section><div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#aim">Aim and objectives</a></li>
+<li><a href="#aim">Aim and objectives</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#background">Theory</a></li>
 <li><a href="#caesar">Caesar cipher</a></li>
 <li><a href="#polyalphabetic">Polyalphabetic ciphers</a></li>
@@ -72,6 +73,11 @@
     <div><h3>You need</h3><ul><li>Python 3 with IDE</li><li>Sample plaintext files or strings for testing</li></ul></div>
   </div>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Cipher wheel, Keyword steps, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"sec":"22b0b53a"},"tabs":[{"kind":"cipher-wheel","pack":"sec","label":"Cipher wheel","intro":"Move the key to turn the inner wheel, then press Play to follow each letter round the wheel.","cfg":{"shift":3,"text":"HELLO"}},{"kind":"poly-steps","pack":"sec","label":"Keyword steps","intro":"Watch each plaintext letter meet its key letter. Switch to Autokey to see a key stream that never repeats.","cfg":{"text":"Attack at dawn","key":"lemon","mode":"repeat"}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"With a shift of 3, what is HELLO in Caesar cipher?","o":["KHOOR","EBIIL","IFMMP","KHOOP"],"a":0,"why":"Each letter moves 3 places on: H→K, E→H, L→O, O→R."},{"q":"How many keys does the Caesar cipher have that actually change the text?","o":["26","25","52","26! (factorial)"],"a":1,"why":"Shifts 1 to 25. A shift of 0 (or 26) leaves the text unchanged."},{"q":"Which formula decrypts a Caesar letter x with key n?","o":["(x + n) mod 26","(x × n) mod 26","(x − n) mod 26","x mod (26 − n)"],"a":2,"why":"Decryption shifts back by n, and mod 26 wraps negative results round to the end of the alphabet."},{"q":"Why does frequency analysis break the Caesar cipher?","o":["The key is written in the ciphertext","The letter counts keep their shape and only move sideways","It uses only capital letters","The ciphertext is longer than the plaintext"],"a":1,"why":"One fixed shift maps each letter to one cipher letter, so the most common cipher letter is probably E moved by the key."},{"q":"With the repeating keyword LEMON, what is the first cipher letter of ATTACK?","o":["A","M","E","L"],"a":3,"why":"A = 0 plus key letter L = 11 gives 11, which is L."},{"q":"What makes a cipher polyalphabetic?","o":["It uses several substitution alphabets chosen by position","It works on pairs of letters","It moves letters to new positions","It uses both upper and lower case"],"a":0,"why":"The key letter at each position picks a different alphabet, so one plaintext letter can map to many cipher letters."},{"q":"In ROT13, what happens if you encrypt a message twice?","o":["You get ROT26 gibberish","You get the original message","The message is reversed","Every letter becomes A"],"a":1,"why":"13 + 13 = 26, a full turn of the wheel, so ROT13 undoes itself."},{"q":"In the lab's <code>poly_encrypt<\/code>, what happens to the keyword position at a space?","o":["It moves on by one","It resets to the start","It does not move","The space is encrypted too"],"a":2,"why":"Only letters use up a key letter. Spaces and punctuation are copied and the key position stays where it is."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Shift cipher","d":"Caesar replaces each letter with the one n places further on, wrapping from Z back to A.","flow":["H = 7","7 + 3 = 10","10 = K"],"lvl":"Basic","more":"<p>E(x) = (x + n) mod 26 and D(x) = (x − n) mod 26.<\/p>"},{"t":"Tiny key space","d":"Only 25 useful keys exist, so an attacker simply tries them all and reads which one makes sense.","flow":["try shift 1","try shift 2","…","readable text"],"lvl":"Basic"},{"t":"Frequency fingerprint","d":"One fixed shift keeps the shape of the letter-frequency chart. The tallest bar is usually E in disguise.","flow":["count letters","find the peak","peak − E = key"],"lvl":"Core"},{"t":"Many alphabets","d":"A polyalphabetic cipher changes the shift with every letter according to a keyword, so one letter can become several.","flow":["A + L → L","A + O → O","same A, new letter"],"lvl":"Core"},{"t":"Autokey","d":"Autokey starts with a keyword and then uses the plaintext itself as the key, so the key stream never repeats.","flow":["keyword","+ plaintext","= key stream"],"lvl":"Deeper","more":"<p>Key QUEENLY on ATTACKATDAWN gives the key stream QUEENLYATTACK… and the ciphertext QNXEPVYTWTWP.<\/p>"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="background">
   <h2>Theory</h2>
   <p>The Caesar cipher is one of the oldest encryption methods. It is a substitution cipher in which each letter is replaced by the letter a fixed number of positions down the alphabet. With a shift of 3, A becomes D and B becomes E. The key is the shift value. Because only 25 non-trivial shifts exist, the cipher can be broken by trying all of them.</p><p>A polyalphabetic cipher uses more than one substitution alphabet. The shift changes from letter to letter according to a keyword, so the same plaintext letter can map to different ciphertext letters. This removes the single-frequency pattern that makes the Caesar cipher easy to break.</p>
@@ -338,5 +344,6 @@ print(&quot;Polyalphabetic:&quot;, p, &quot;-&gt;&quot;, poly_decrypt(p, &quot;l
 <script src="../assets/js/fx.js"></script>
 <script src="../assets/js/walk/lab02.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

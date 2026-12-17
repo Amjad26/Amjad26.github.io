@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,12 +50,12 @@
     <span class="eyebrow"><a href="./">Information security</a> · Interactive lab · Multimedia security · Lab 14</span>
     <h1>Audio Encryption</h1>
     <p class="summary">Sample and quantise a voice signal, then encrypt it with XOR and with AES-CBC.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#aim">Aim</a><a href="#background">Theory</a><a href="#digital">Explore</a><a href="#procedure">Procedure</a><a href="#solution">Solution</a><a href="#viva">Viva</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#aim">Aim</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#background">Theory</a><a href="#digital">Explore</a><a href="#procedure">Procedure</a><a href="#solution">Solution</a><a href="#viva">Viva</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section><div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#aim">Aim and objectives</a></li>
+<li><a href="#aim">Aim and objectives</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#background">Theory</a></li>
 <li><a href="#digital">Digital voice: sampling and quantisation</a></li>
 <li><a href="#encryption">Voice encryption</a></li>
@@ -73,6 +74,11 @@
     <div><h3>You need</h3><ul><li>Python 3 with IDE</li><li>NumPy and a WAV-file library</li><li>A cryptography library that provides AES</li><li>A microphone or a sample voice recording</li></ul></div>
   </div>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Scramble a tone, Padding and CBC, XOR on one sample, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"sec":"22b0b53a","sec-net":"f6cbf666"},"tabs":[{"kind":"audio-scramble","pack":"sec-net","label":"Scramble a tone","intro":"A short generated tone is stored as 8-bit samples. Encrypt it three ways and compare the waveforms and the correlation.","cfg":{"mode":"xor1","key":90,"notes":{"xor1":"The same key byte hits every sample, so bits the key leaves alone keep the wave's shape. A correlation far from 0 means the sound still partly survives.","xorks":"Each sample gets its own key byte, so the encrypted samples look like noise and the correlation is near 0. Reusing the same keystream for two recordings would be a serious mistake.","shuffle":"Moving blocks of samples around in time keeps each short piece intact, so parts of the sound survive. Real systems use proper encryption such as AES."}}},{"kind":"blockmodes","pack":"sec","label":"Padding and CBC","intro":"Type a message and see how PKCS7 fills the last block and how CBC chains the blocks, as in the lab's AES part.","cfg":{"view":"padding","text":"HELLO VOICE DATA","block":16,"key":"secret"}},{"kind":"xor-bits","pack":"sec-net","label":"XOR on one sample","intro":"Click bits to change an 8-bit audio sample or the key. XOR twice with the same key returns the sample.","cfg":{"a":200,"k":90,"label":"Sample"}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"How many levels can an 8-bit audio sample take?","o":["8","128","256","65,536"],"a":2,"why":"2⁸ = 256. 16-bit audio has 2¹⁶ = 65,536 levels."},{"q":"What does a sampling rate of 44,100 Hz mean?","o":["44,100 bits per sample","44,100 samples are taken every second","The sound lasts 44.1 seconds","The loudest sound is 44,100"],"a":1,"why":"Sampling measures the wave at regular instants: 44,100 times a second for CD quality."},{"q":"What is quantisation?","o":["Measuring the wave at regular times","Rounding each sample to the nearest allowed level","Encrypting the samples","Removing silence"],"a":1,"why":"Rounding causes a small quantisation error. More bits mean smaller error."},{"q":"Why is XOR with a single key byte weak for audio?","o":["It changes the sampling rate","Every sample gets the same bit flips, so much of the waveform's structure survives","It cannot be decrypted","It makes the file bigger"],"a":1,"why":"Bits where the key is 0 are untouched in every sample."},{"q":"In AES-CBC, what is the IV for?","o":["It is the secret key","It makes the first block (and so every block) encrypt differently each time","It pads the last block","It stores the sample rate"],"a":1,"why":"The IV is random and stored with the ciphertext. It does not need to be secret."},{"q":"A 13-byte message is padded with PKCS7 to a 16-byte block. What is added?","o":["Three bytes of 0x00","Three bytes of 0x03","One byte of 0x03","Sixteen bytes of 0x10"],"a":1,"why":"PKCS7 adds N bytes each of value N, here 3 bytes of 0x03."},{"q":"What block size does AES use?","o":["64 bits","128 bits","256 bits","It depends on the key"],"a":1,"why":"AES always uses 128-bit blocks. The key can be 128, 192 or 256 bits."},{"q":"A 16-byte message is padded with PKCS7 for 16-byte blocks. What happens?","o":["Nothing is added","A whole extra block of sixteen 0x10 bytes is added","One byte 0x01 is added","The message is cut"],"a":1,"why":"Padding is always added, so the receiver can always remove it without guessing."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Sampling","d":"A microphone's wave is measured many times a second. The sampling rate is how many.","flow":["analogue wave","sample at 8 kHz…","numbers"],"lvl":"Basic"},{"t":"Quantisation","d":"Each sample is rounded to one of 2ⁿ levels. More bits mean less rounding error.","flow":["8-bit: 256","16-bit: 65,536","less error"],"lvl":"Basic"},{"t":"XOR stream","d":"Encrypt each sample with sample ⊕ key. The same key decrypts. A single repeated key byte leaks structure.","flow":["sample","⊕ key","cipher sample"],"lvl":"Core"},{"t":"AES in CBC mode","d":"AES encrypts 128-bit blocks. CBC XORs each block with the previous ciphertext block, starting from a random IV.","flow":["P1 ⊕ IV","AES → C1","P2 ⊕ C1 …"],"lvl":"Core"},{"t":"PKCS7 padding","d":"The last block is filled with N bytes of value N, so the receiver knows exactly what to remove.","flow":["13 bytes","+ 03 03 03","16 bytes"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="background">
   <h2>Theory</h2>
   <p>Human voice is an analogue signal. It is converted to digital form by sampling, which takes snapshots of the wave at regular intervals, and by quantization, which rounds each sample to a discrete level. The sampling rate, bit depth and number of channels define the digital audio.</p><p>XOR encryption combines each byte of audio with a key byte, which is fast but weak if the key is reused. AES is a modern block cipher and provides much stronger protection for voice data.</p>
@@ -523,5 +529,6 @@ plt.show()</code></pre></div>
 <script src="../assets/js/fx.js"></script>
 <script src="../assets/js/walk/lab14.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

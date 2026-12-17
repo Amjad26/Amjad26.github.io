@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,12 +50,12 @@
     <span class="eyebrow"><a href="./">Information security</a> · Interactive lab · Multimedia security · Lab 12</span>
     <h1>Image Encryption</h1>
     <p class="summary">Scramble rows and columns for confusion, then XOR pixels for diffusion.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#aim">Aim</a><a href="#background">Theory</a><a href="#intro">Explore</a><a href="#procedure">Procedure</a><a href="#solution">Solution</a><a href="#viva">Viva</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#aim">Aim</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#background">Theory</a><a href="#intro">Explore</a><a href="#procedure">Procedure</a><a href="#solution">Solution</a><a href="#viva">Viva</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section><div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#aim">Aim and objectives</a></li>
+<li><a href="#aim">Aim and objectives</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#background">Theory</a></li>
 <li><a href="#intro">Why images need their own approach</a></li>
 <li><a href="#scheme">A row-and-column scheme</a></li>
@@ -73,6 +74,11 @@
     <div><h3>You need</h3><ul><li>Python 3 with IDE</li><li>NumPy and Pillow (or an equivalent image library)</li><li>A sample image</li></ul></div>
   </div>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Cipher image lab, XOR on one pixel, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"sec-net":"f6cbf666"},"tabs":[{"kind":"img-lab","pack":"sec-net","label":"Cipher image lab","intro":"Pick a method and a key. Compare the histograms and the neighbour correlation, and try a wrong decryption key.","cfg":{"mode":"xor1","key":90,"notes":{"xor1":"One key byte only relabels the grey levels: the histogram keeps its shape (just shuffled along the axis) and neighbouring pixels stay correlated. This is the weakness the lab page points out.","xorks":"A different key byte for every pixel flattens the histogram and breaks the link between neighbours. That is diffusion.","shuffle":"Shuffling moves pixels but never changes their values, so the histogram is exactly the same as the plain image's. That is confusion only.","both":"Shuffle (confusion) plus a keystream (diffusion), as in the lab solution: the histogram is flat and neighbours are unrelated."}}},{"kind":"xor-bits","pack":"sec-net","label":"XOR on one pixel","intro":"Click bits to change the pixel or the key, and check that XOR with the same key twice gives the pixel back.","cfg":{"a":150,"k":90,"label":"Pixel"}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"A grayscale pixel is stored in 8 bits. What range of values can it hold?","o":["0 to 100","0 to 255","1 to 256","−128 to 128"],"a":1,"why":"2⁸ = 256 levels, from 0 (black) to 255 (white)."},{"q":"What is 150 XOR 90?","o":["240","60","204","150"],"a":2,"why":"10010110 ⊕ 01011010 = 11001100 = 204."},{"q":"Why does XOR decryption work with the same key?","o":["(A ⊕ K) ⊕ K = A","XOR is the same as addition mod 256","The key is stored in the image","It only works for even keys"],"a":0,"why":"XOR with K twice flips the same bits twice, which cancels out."},{"q":"Swapping rows and columns of an image changes its histogram how?","o":["It becomes flat","Not at all: only positions change, not values","It is reversed","Every bar doubles"],"a":1,"why":"Permutation is confusion only. The pixel values are all still there."},{"q":"Which property should a good cipher image have?","o":["High correlation between neighbouring pixels","A flat histogram and almost no correlation between neighbours","The same histogram as the plain image","Visible edges"],"a":1,"why":"Then the cipher image tells an attacker nothing about the original's structure."},{"q":"Which step gives diffusion in the lab's scheme?","o":["Row swapping","Column swapping","XOR with key values","Saving as PNG"],"a":2,"why":"XOR changes the values themselves. Row and column swaps only move them (confusion)."},{"q":"Why is XOR with one fixed key byte weak for images?","o":["It is too slow","Every pixel with the same value still gets the same cipher value, so shapes survive","It changes the image size","It cannot be decrypted"],"a":1,"why":"Equal pixels stay equal, so large flat areas and outlines remain visible."},{"q":"What should happen when the encryption key changes by 1?","o":["Almost nothing","About one pixel changes","Almost every cipher pixel changes","The image turns white"],"a":2,"why":"Key sensitivity: a good scheme gives a completely different cipher image."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Image as numbers","d":"A grayscale image is a matrix of values from 0 to 255. Encryption changes positions, values or both.","flow":["pixels","matrix 0..255","encrypt"],"lvl":"Basic"},{"t":"Confusion","d":"Moving pixels (row swaps, column swaps, a key-seeded shuffle) breaks the picture's shape.","flow":["rows","columns","positions scrambled"],"lvl":"Core"},{"t":"Diffusion","d":"XOR with key values changes every pixel's value, so the histogram flattens.","flow":["pixel","⊕ key byte","new value"],"lvl":"Core"},{"t":"XOR undoes itself","d":"Applying XOR with the same key a second time returns the original pixel.","flow":["A ⊕ K","⊕ K again","= A"],"lvl":"Basic"},{"t":"Measuring it","d":"Compare histograms, the correlation of neighbouring pixels and how much the cipher changes when the key changes by 1.","flow":["histogram flat?","correlation ≈ 0?","key sensitive?"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="background">
   <h2>Theory</h2>
   <p>Image encryption converts a plain image into a cipher image that cannot be understood without the key. Images contain strong correlations between neighbouring pixels and a lot of redundancy, so text-based algorithms are less efficient on them. Image encryption methods therefore work on pixel positions and intensity values, and are judged by how well the cipher image hides the structure of the original.</p>
@@ -299,5 +305,6 @@ plt.show()</code></pre></div>
 <script src="../assets/js/fx.js"></script>
 <script src="../assets/js/walk/lab12.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

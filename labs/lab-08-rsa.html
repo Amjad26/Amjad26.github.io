@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,12 +50,12 @@
     <span class="eyebrow"><a href="./">Information security</a> · Interactive lab · Modern cryptography · Lab 08</span>
     <h1>RSA Key Generation, Encryption and Decryption</h1>
     <p class="summary">Choose primes, derive the key pair and encrypt student grades with a public key.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#aim">Aim</a><a href="#background">Theory</a><a href="#theory">Explore</a><a href="#procedure">Procedure</a><a href="#solution">Solution</a><a href="#viva">Viva</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#aim">Aim</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#background">Theory</a><a href="#theory">Explore</a><a href="#procedure">Procedure</a><a href="#solution">Solution</a><a href="#viva">Viva</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section><div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#aim">Aim and objectives</a></li>
+<li><a href="#aim">Aim and objectives</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#background">Theory</a></li>
 <li><a href="#theory">How RSA works</a></li>
 <li><a href="#builder">RSA key builder</a></li>
@@ -72,6 +73,11 @@
     <div><h3>You need</h3><ul><li>Python 3 with IDE</li><li>Optional: a big-integer or cryptography library</li></ul></div>
   </div>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Sign and verify, Break a small key, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"sec":"22b0b53a"},"tabs":[{"kind":"rsa-sign","pack":"sec","label":"Sign and verify","intro":"Alice signs with her private key and Bob checks with her public key. Tamper with the message or the signature and watch verification fail.","cfg":{"p":"61","q":"53","e":"17","text":"Pay Ali 500"}},{"kind":"rsa-factor","pack":"sec","label":"Break a small key","intro":"Eve sees only the public key and the ciphertext. Watch her factor n and rebuild the private key.","cfg":{"p":101,"q":113,"e":17,"text":"RSA"}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"With p = 61 and q = 53, what are n and φ(n)?","o":["n = 3233, φ(n) = 3120","n = 3120, φ(n) = 3233","n = 114, φ(n) = 112","n = 3233, φ(n) = 3232"],"a":0,"why":"n = 61 × 53 = 3233 and φ(n) = 60 × 52 = 3120."},{"q":"Which condition must e satisfy?","o":["e is prime and larger than n","1 &lt; e &lt; φ(n) and gcd(e, φ(n)) = 1","e = d","e divides φ(n)"],"a":1,"why":"e needs an inverse modulo φ(n), which exists only when they share no factor."},{"q":"With e = 17 and φ(n) = 3120, what is d?","o":["2753","17","3103","1"],"a":0,"why":"17 × 2753 = 46801 = 15 × 3120 + 1, so 17 × 2753 ≡ 1 (mod 3120)."},{"q":"How is a message M encrypted with the public key (e, n)?","o":["C = Mᵈ mod n","C = Mᵉ mod n","C = M × e mod n","C = M + e"],"a":1,"why":"Encrypt with the public exponent, decrypt with C^d mod n."},{"q":"To sign a message, Alice uses…","o":["Bob's public key","her own private key","her own public key","Bob's private key"],"a":1,"why":"Only she has her private key, and anyone can check the signature with her public key."},{"q":"If Eve can factor n into p and q, what can she do?","o":["Nothing more","Compute φ(n) and then d, so she can decrypt everything","Only read the first byte","Change e"],"a":1,"why":"d comes straight from φ(n) = (p − 1)(q − 1), which needs p and q."},{"q":"Why is encrypting each character separately ('textbook RSA') unsafe?","o":["It is too slow","The same character always gives the same number, so frequency analysis works","It needs n below 255","It cannot be decrypted"],"a":1,"why":"Without random padding such as OAEP, equal inputs give equal outputs."},{"q":"What is the usual public exponent in real RSA keys?","o":["3","17","65537","2048"],"a":2,"why":"65537 = 2¹⁶ + 1 is prime and makes encryption fast."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Two keys","d":"The public key (e, n) is shared with everyone. The private key (d, n) is kept secret.","flow":["(e, n) public","(d, n) private"],"lvl":"Basic"},{"t":"Key generation","d":"Choose primes p and q, compute n and φ(n), pick e and find d as the inverse of e.","flow":["p, q","n = pq","φ = (p−1)(q−1)","d = e⁻¹ mod φ"],"lvl":"Core"},{"t":"Encrypt and decrypt","d":"C = Mᵉ mod n and M = Cᵈ mod n. It works because e × d ≡ 1 (mod φ(n)).","flow":["M = 65","C = 2790","Cᵈ → 65"],"lvl":"Core","more":"<p>With n = 3233, e = 17, d = 2753: 65¹⁷ mod 3233 = 2790 and 2790²⁷⁵³ mod 3233 = 65.<\/p>"},{"t":"Signatures","d":"Sign with your private key, verify with your public key. A changed message no longer matches.","flow":["hash(m)","s = hᵈ mod n","sᵉ = h?"],"lvl":"Core"},{"t":"Factoring is the lock","d":"Anyone who factors n can compute d. With 2048-bit n no known method finishes.","flow":["n","find p, q","φ(n)","d"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="background">
   <h2>Theory</h2>
   <p>RSA is an asymmetric algorithm. Its security relies on the difficulty of factoring the product of two large primes. The public key (e, n) encrypts data and the private key (d, n) decrypts it. Key generation computes n = p x q, the totient phi(n) = (p-1)(q-1), a public exponent e coprime with phi(n), and the private exponent d with e x d = 1 mod phi(n). Encryption is C = M^e mod n and decryption is M = C^d mod n.</p>
@@ -275,5 +281,6 @@ print(&quot;Decrypted :&quot;, decrypted, &quot;matches:&quot;, decrypted == mes
 <script src="../assets/js/fx.js"></script>
 <script src="../assets/js/walk/lab08.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

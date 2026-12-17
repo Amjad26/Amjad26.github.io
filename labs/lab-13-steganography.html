@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,12 +50,12 @@
     <span class="eyebrow"><a href="./">Information security</a> · Interactive lab · Multimedia security · Lab 13</span>
     <h1>LSB Steganography</h1>
     <p class="summary">Hide a text message in the lowest bit of each pixel and measure the damage with PSNR.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#aim">Aim</a><a href="#background">Theory</a><a href="#intro">Explore</a><a href="#procedure">Procedure</a><a href="#solution">Solution</a><a href="#viva">Viva</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#aim">Aim</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#background">Theory</a><a href="#intro">Explore</a><a href="#procedure">Procedure</a><a href="#solution">Solution</a><a href="#viva">Viva</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section><div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#aim">Aim and objectives</a></li>
+<li><a href="#aim">Aim and objectives</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#background">Theory</a></li>
 <li><a href="#intro">Hiding, not scrambling</a></li>
 <li><a href="#lsb">The least significant bit</a></li>
@@ -74,6 +75,11 @@
     <div><h3>You need</h3><ul><li>Python 3 with IDE</li><li>NumPy and Pillow</li><li>A cover image</li></ul></div>
   </div>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Embed bit by bit, Capacity vs quality, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"sec-net":"f6cbf666"},"tabs":[{"kind":"lsb-steps","pack":"sec-net","label":"Embed bit by bit","intro":"Type a short message and step through every bit as it replaces a pixel's least significant bit. The lab solution's zero byte marks the end.","cfg":{"text":"Hi"}},{"kind":"stego-capacity","pack":"sec-net","label":"Capacity vs quality","intro":"Set the image size and how many low bits you use. See how much fits, and what it does to the image (MSE and PSNR).","cfg":{"w":256,"h":256,"k":1}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What is the main difference between steganography and cryptography?","o":["Steganography is stronger","Steganography hides that a message exists, cryptography hides what it says","Cryptography needs images","They are the same thing"],"a":1,"why":"A stego image looks like an ordinary picture, so nobody looks for a message."},{"q":"What is the 8-bit pattern of 'A' (ASCII 65)?","o":["01000001","10000010","01100001","00100001"],"a":0,"why":"65 = 64 + 1 = 01000001."},{"q":"A pixel is 150 (10010110) and the message bit is 1. What is the new pixel?","o":["150","151","149","255"],"a":1,"why":"(150 & 254) | 1 = 150 | 1 = 151. Only the last bit changes."},{"q":"By how much can LSB embedding change one pixel?","o":["At most 1","At most 2","At most 128","By any amount"],"a":0,"why":"Only the lowest bit changes, so the value moves by 0 or 1."},{"q":"How many characters fit in a 256 × 256 grayscale image with 1 LSB per pixel and a zero byte at the end?","o":["65,536","8,192","8,191","256"],"a":2,"why":"65,536 pixels give 65,536 bits = 8,192 bytes, and one byte is the end marker."},{"q":"Why must the stego image be saved as PNG and not JPEG?","o":["PNG files are smaller","JPEG compression changes pixel values and destroys the hidden bits","JPEG cannot store grayscale","PNG is encrypted"],"a":1,"why":"PNG is lossless, so every bit survives."},{"q":"What does a higher PSNR mean?","o":["More distortion","Less distortion between cover and stego image","A larger file","A longer message"],"a":1,"why":"PSNR = 10 · log₁₀(255² / MSE). Smaller MSE gives larger PSNR."},{"q":"What happens if you use the lowest 4 bits of each pixel instead of 1?","o":["Four times the capacity, but changes of up to 15 that may become visible","No change at all","Capacity halves","The image becomes encrypted"],"a":0,"why":"Each extra bit doubles the largest change, which lowers PSNR."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Hide, not scramble","d":"The stego image looks normal. Only someone who knows where to look reads the message.","flow":["cover image","+ message bits","stego image"],"lvl":"Basic"},{"t":"Text to bits","d":"Each character's ASCII code becomes 8 bits.","flow":["'A'","65","01000001"],"lvl":"Basic"},{"t":"Replace the LSB","d":"new pixel = (pixel & 254) | bit. The other seven bits stay the same.","flow":["150 = …0110","& 254, | 1","151 = …0111"],"lvl":"Core"},{"t":"Marking the end","d":"The lab solution adds a zero byte after the message. The page tool stores a 16-bit length first instead.","flow":["message bytes","+ 00000000","stop here"],"lvl":"Core"},{"t":"Capacity and quality","d":"More bits per pixel hold more data but change pixels more. MSE and PSNR measure the damage.","flow":["k bits","capacity × k","PSNR falls"],"lvl":"Deeper","more":"<p>A PSNR above about 40 dB is normally invisible.<\/p>"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="background">
   <h2>Theory</h2>
   <p>Steganography hides the existence of a message inside a digital carrier, while cryptography hides only its meaning. In LSB steganography, secret bits replace the least significant bit of each pixel in a cover image, producing a stego image. Because a change to the lowest bit alters the pixel value by at most one, the stego image looks almost identical to the cover image.</p>
@@ -289,5 +295,6 @@ plt.show()</code></pre></div>
 <script src="../assets/js/fx.js"></script>
 <script src="../assets/js/walk/lab13.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,12 +50,12 @@
     <span class="eyebrow"><a href="./">Information security</a> · Interactive lab · Classical ciphers · Lab 03</span>
     <h1>Playfair Cipher</h1>
     <p class="summary">Build the 5×5 key square and encrypt letter pairs by row, column and rectangle rules.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#aim">Aim</a><a href="#background">Theory</a><a href="#theory">Explore</a><a href="#procedure">Procedure</a><a href="#solution">Solution</a><a href="#viva">Viva</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#aim">Aim</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#background">Theory</a><a href="#theory">Explore</a><a href="#procedure">Procedure</a><a href="#solution">Solution</a><a href="#viva">Viva</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section><div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#aim">Aim and objectives</a></li>
+<li><a href="#aim">Aim and objectives</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#background">Theory</a></li>
 <li><a href="#theory">How Playfair works</a></li>
 <li><a href="#analysis">Frequency, entropy and brute force</a></li>
@@ -72,6 +73,11 @@
     <div><h3>You need</h3><ul><li>Python 3 with IDE</li><li>Standard libraries (collections, math)</li></ul></div>
   </div>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Rule drill, Pair patterns, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"sec":"22b0b53a"},"tabs":[{"kind":"playfair-drill","pack":"sec","label":"Rule drill","intro":"A pair is outlined in the key square. Pick the rule, type the two output letters and press Check.","cfg":{"key":"PLAYFAIR","text":"Hide the gold in the tree stump"}},{"kind":"digraph-freq","pack":"sec","label":"Pair patterns","intro":"Compare letter and pair counts before and after Playfair, and see which plaintext pairs repeat.","cfg":{"key":"PLAYFAIR","text":"Information security protects data from unauthorised access. The Playfair cipher encrypts pairs of letters, so single letter frequencies are hidden, but common pairs such as TH and HE still leave patterns that an attacker can count. Words such as the, this and that appear again and again, and every time they give the same cipher pairs."}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Why does the Playfair square treat I and J as one letter?","o":["J is never used in English","A 5 × 5 square has room for only 25 letters","It makes decryption faster","I and J sound the same"],"a":1,"why":"26 letters do not fit in 25 cells, so one pair of letters shares a cell."},{"q":"How is the plaintext BALLOON split into pairs?","o":["BA LL OO N","BA LX LO ON","BA LL ON OX","BAL LOON"],"a":1,"why":"LL cannot stay in one pair, so X goes between them: BA LX LO ON."},{"q":"Two letters are in the same row. How are they encrypted?","o":["Each takes the letter below it","Each takes the letter to its right, wrapping round","They swap places","Each takes the letter at the other's column"],"a":1,"why":"Same row: move right. Same column: move down. Otherwise use the rectangle rule."},{"q":"With keyword PLAYFAIR the third row of the square is E G H K M. What does HE encrypt to?","o":["KG","GE","KM","EK"],"a":0,"why":"H and E are in the same row, so each moves one place right: H→K and E→G."},{"q":"For a pair in different rows and columns (the rectangle rule), each letter is replaced by…","o":["the letter below it","the letter in its own row and the other letter's column","the letter in the other letter's row and its own column","the letter diagonally opposite in the square"],"a":1,"why":"Stay in your own row and move to the column of the other letter."},{"q":"How do you decrypt a pair that sits in the same column?","o":["Take the letter below each","Take the letter above each","Use the rectangle rule","Swap the two letters"],"a":1,"why":"Decryption undoes encryption, so down becomes up (and right becomes left)."},{"q":"Why is Playfair still breakable?","o":["The key square can be read from the ciphertext","The same plaintext pair always gives the same cipher pair","It only works on short messages","It keeps spaces"],"a":1,"why":"Common pairs such as TH, HE and IN show up as common cipher pairs that an attacker can count."},{"q":"About how many different 5 × 5 key squares are there?","o":["25","26²","25! ≈ 1.55 × 10²⁵","2⁵⁶"],"a":2,"why":"Any arrangement of 25 letters is a key: 25 factorial. Brute force is hopeless, but digraph statistics still work."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Build the square","d":"Write the keyword without repeats, then the rest of the alphabet without J.","flow":["PLAYFAIR","PLAYFIR","+ BCDEGHK…","5 × 5 square"],"lvl":"Basic"},{"t":"Prepare the pairs","d":"Capitals only, split into pairs, put X between a doubled letter and pad a single last letter with X.","flow":["BALLOON","BA LL OO N","BA LX LO ON"],"lvl":"Basic"},{"t":"Same row or column","d":"In one row take the letter to the right, in one column the letter below, wrapping round the edge.","flow":["find both","same row?","shift right"],"lvl":"Core"},{"t":"Rectangle rule","d":"Otherwise the two letters mark corners of a rectangle. Each one moves along its own row to the other corner.","flow":["row of A","column of B","new letter"],"lvl":"Core"},{"t":"Digraph weakness","d":"Single-letter counts are hidden, but the same pair always encrypts the same way, and reversed pairs give reversed outputs.","flow":["TH → QM","HT → MQ","count pairs"],"lvl":"Deeper","more":"<p>That is why Playfair was broken with pair statistics, not by trying all 25! squares.<\/p>"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="background">
   <h2>Theory</h2>
   <p>The Playfair cipher is a manual symmetric technique and one of the first digraph substitution ciphers. A 5x5 matrix is built from a keyword with I and J treated as one letter. The plaintext is split into pairs. If both letters are in the same row, each is replaced by the letter to its right. If they are in the same column, each is replaced by the letter below. Otherwise each letter is replaced by the letter in its row and in the other letter&#x27;s column.</p><p>Because the cipher works on pairs, single-letter frequency analysis is less effective than against the Caesar cipher. Shannon entropy measures how evenly the ciphertext symbols are distributed.</p>
@@ -386,5 +392,6 @@ print(&quot;Playfair matrix key space (25!):&quot;, math.factorial(25))</code></
 <script src="../assets/js/fx.js"></script>
 <script src="../assets/js/walk/lab03.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>
