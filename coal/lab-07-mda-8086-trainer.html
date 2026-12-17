@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,13 +50,13 @@
     <span class="eyebrow"><a href="./">Computer Organization &amp; Assembly Language</a> · Interactive lab · The 8086 trainer kit · Lab 07</span>
     <h1>Introduction to the 8086 Trainer Kit</h1>
     <p class="summary">The MDA-8086 board: its parts, kit mode and PC mode, and what each key does.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (1)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (1)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Get to know the MDA-8086 trainer</a></li>
 <li><a href="#exercises">Exercise questions</a></li>
   </ol></nav>
@@ -66,6 +67,11 @@
   <div class="chips" style="margin-top:1rem"><span>MDA-8086</span><span>8255</span><span>monitor</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task is an assignment or example from the lab manual. Try it yourself first, then open <b>Show the solution</b>: the program or the commands, the exact output, and an explanation. Every program can also be run in a simulator on this page, one instruction at a time, with the registers, flags and memory in view.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (MDA-8086 kit, Hand assembler, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"asm":"de21d2f7","asm-hw":"f1e66725","asm-tools":"93fb786f"},"tabs":[{"kind":"asm-kit","pack":"asm-hw","label":"MDA-8086 kit","cfg":{"presets":[{"name":"MOV AL,3E then AND AL,0F","code":"MOV AL,3E\nAND AL,0F\nNOP\nINT 3"},{"name":"Add two numbers","code":"MOV AL,25\nMOV BL,15\nADD AL,BL\nINT 3"}],"autoload":false},"intro":"A simulated keypad and LCD. Press AD, type 0000, :, 1000, DA, then a byte and + for each address; STP runs one instruction and REG shows the registers."},{"kind":"asm-hasm","pack":"asm-tools","label":"Hand assembler","cfg":{"code":"MOV AL,25\nMOV BL,15\nADD AL,BL\nINT 3","start":"0000:1000"},"intro":"The kit has no assembler, so every instruction is typed as machine code. Type instructions here to get their bytes and the keys to press."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"At what clock speed does the MDA-8086's processor run?","o":["8 MHz","4.9152 MHz","11.0592 MHz","1 MHz"],"a":1,"why":"The kit's 8086 runs at 4.9152 MHz."},{"q":"Which key chooses a memory address on the kit?","o":["DA","GO","AD","REG"],"a":2,"why":"AD (address) takes a segment, then : and an offset."},{"q":"What does STP do?","o":["Stops the kit","Executes one instruction at CS:IP and stops","Stores a byte","Steps to the next address"],"a":1,"why":"STP is a single step, like T in DEBUG."},{"q":"Why does a trainer kit need a monitor program in ROM?","o":["To run Windows","To hold the user's program","To read the keys, drive the display and load, step or run programs","To store data"],"a":2,"why":"Without the monitor the CPU would have nothing to run at power on."},{"q":"Which part gives the kit its parallel ports for the 7-segment display and dot matrix?","o":["8251A","8259","8284","8255A"],"a":3,"why":"The 8255A is the programmable parallel interface."},{"q":"Why are instructions entered as hex bytes on the kit?","o":["The kit has no assembler","Hex runs faster","The LCD shows only hex","The keypad has no letters"],"a":0,"why":"There is no assembler on board, so you translate each instruction to machine code yourself."},{"q":"In PC mode, how do you talk to the kit?","o":["Through its keypad","Through a terminal program over the serial port","Through a USB stick","Through the LCD"],"a":1,"why":"PC mode uses RS-232 and the serial monitor's commands."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Trainer kit","d":"A board with a processor, memory, keypad, display and I/O, run by a monitor program in ROM.","flow":["8086 CPU","RAM, ROM","keypad, LCD","8255 ports"],"lvl":"Basic"},{"t":"Enter a program","d":"AD picks the address, DA stores a byte and + moves to the next address.","flow":["AD 0000:1000","DA B0","+ 3E","+ ..."],"lvl":"Basic"},{"t":"Run and step","d":"STP runs one instruction; GO runs until INT 3 (CC) or until MON is pressed.","flow":["STP: one","GO: until INT 3","REG: look"],"lvl":"Core"},{"t":"Machine code","d":"With no assembler on board, every instruction is typed as its bytes, such as B0 3E for MOV AL,3E.","flow":["MOV AL,3E","B0 3E"],"lvl":"Core"},{"t":"Kit mode or PC mode","d":"Kit mode uses the keypad and LCD. PC mode connects a terminal over RS-232 to the serial monitor.","flow":["keypad","or","terminal"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Get to know the MDA-8086 trainer</h2>
   <div class="stmt"><p>Describe the MDA-8086 trainer kit: what it contains, how it is operated and what each key does.</p></div>
@@ -100,5 +106,6 @@
 <script src="../assets/js/walk/coal07.js"></script>
 <script src="../assets/js/walk/coalsol.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

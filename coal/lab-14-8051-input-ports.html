@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,13 +50,13 @@
     <span class="eyebrow"><a href="./">Computer Organization &amp; Assembly Language</a> · Interactive lab · The 8051 microcontroller · Lab 14</span>
     <h1>8051 Ports and Delays</h1>
     <p class="summary">Ports P0 to P3, toggling them every quarter second, and working out a delay from machine cycles.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (1)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (1)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Task 1: Toggle P0, P1 and P2 every quarter of a second</a></li>
 <li><a href="#exercises">Exercise questions</a></li>
   </ol></nav>
@@ -66,6 +67,11 @@
   <div class="chips" style="margin-top:1rem"><span>P0</span><span>DJNZ</span><span>CPL</span><span>delay</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task is an assignment or example from the lab manual. Try it yourself first, then open <b>Show the solution</b>: the program or the commands, the exact output, and an explanation. Every program can also be run in a simulator on this page, one instruction at a time, with the registers, flags and memory in view.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (8051 board, Delay calculator, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"asm":"de21d2f7","asm-hw":"f1e66725"},"tabs":[{"kind":"asm-b51","pack":"asm-hw","label":"8051 board","cfg":{"presets":[{"name":"Toggle P0, P1, P2","code":"        ORG 0\nBACK:   MOV A,#55H      ; 0101 0101\n        MOV P0,A\n        MOV P1,A\n        MOV P2,A\n        ACALL QDELAY    ; wait a quarter of a second\n        CPL A           ; 1010 1010: every bit toggled\n        MOV P0,A\n        MOV P1,A\n        MOV P2,A\n        ACALL QDELAY\n        SJMP BACK\nQDELAY: MOV R5,#12      ; 12 x 240 x 240 = 691,200 passes of DJNZ\nL3:     MOV R4,#240\nL2:     MOV R3,#240\nL1:     DJNZ R3,L1\n        DJNZ R4,L2\n        DJNZ R5,L3\n        RET\n        END\n"},{"name":"Make P1 an input","code":"        ORG 0\n        MOV P1,#0FFH    ; 1s in the latch: P1 can be read\nBACK:   MOV A,P1        ; read the pins\n        MOV P2,A        ; show them on P2\n        SJMP BACK\n        END"}],"leds":["P0","P1","P2"],"switches":true,"chip":"ds"},"intro":"The toggle program from the lab. Run it and watch all three ports swap between 55h and AAh every quarter of a second."},{"kind":"asm-delay51","pack":"asm-hw","label":"Delay calculator","cfg":{"counts":[12,240,240],"target":250},"intro":"Pick the chip and the crystal, then set the three loop counts. The total includes the MOV, DJNZ, ACALL and RET cycles."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What does <code>CPL A<\/code> do to A = 55h?","o":["A = 00h","A = AAh","A = 5Ah","A = FFh"],"a":1,"why":"CPL inverts every bit: 0101 0101 becomes 1010 1010."},{"q":"On the DS89C420 with 11.0592 MHz, how long is one machine cycle?","o":["1.085 µs","12 µs","90.42 ns","4 ns"],"a":2,"why":"One clock per machine cycle: 1 / 11.0592 MHz = 90.42 ns."},{"q":"On a classic 8051 with the same crystal, one machine cycle is:","o":["1.085 µs","90.42 ns","11.0592 µs","4 µs"],"a":0,"why":"12 clocks per machine cycle: 12 / 11.0592 MHz = 1.085 µs."},{"q":"How many passes of the inner DJNZ make 0.25 s on the DS89C420?","o":["250,000","2,764,800","57,600","691,200"],"a":3,"why":"0.25 s / (4 × 90.42 ns) = 691,200 = 12 × 240 × 240."},{"q":"How do you make P1 an input port?","o":["Write 00h to it","Write FFh to it, then read it","Use CPL P1","It is always an output"],"a":1,"why":"A latch holding 1 lets the pin be pulled low from outside, so it can be read."},{"q":"Why does Port 0 need pull-up resistors on a bare chip?","o":["Its pins are open drain and cannot drive a 1","It is faster","To protect the LEDs","Port 0 is input only"],"a":0,"why":"Open-drain pins only pull low, so a resistor to +5 V gives the high level."},{"q":"Why is each half period 251.57 ms instead of exactly 250 ms?","o":["The crystal is wrong","DJNZ takes 5 cycles","The outer loops, the call and the port writes add cycles","The LEDs are slow"],"a":2,"why":"Only the inner DJNZ was counted; the rest adds about 1.6 ms."},{"q":"After reset, what is in every port latch?","o":["00h","55h","Random","FFh"],"a":3,"why":"Reset writes FFh, which is why ports start out usable as inputs."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Toggle every bit","d":"Write a pattern, wait, write its complement with CPL A, wait, repeat.","flow":["A = 55h","ports = A","delay","CPL A"],"lvl":"Basic"},{"t":"Machine cycle","d":"DS89C4x0: 1 clock per cycle. Classic 8051: 12 clocks per cycle.","flow":["11.0592 MHz","90.42 ns","or 1.085 µs"],"lvl":"Core"},{"t":"Delay from counts","d":"Inner passes × DJNZ cycles × cycle time gives the delay; the counts multiply.","flow":["12 × 240 × 240","× 4 cycles","× 90.42 ns","≈ 0.25 s"],"lvl":"Core"},{"t":"Input port","d":"Write 1s to the latch, then read the pins with MOV A,P1.","flow":["MOV P1,#0FFH","MOV A,P1"],"lvl":"Basic"},{"t":"Port 0 pull-ups","d":"P0 pins are open drain, so they need external resistors to give a 1.","flow":["open drain","10 kΩ to +5 V"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Task 1: Toggle P0, P1 and P2 every quarter of a second</h2>
   <div class="stmt"><p>Write a program for the DS89C420 to toggle all the bits of P0, P1 and P2 every 1/4 of a second.</p></div>
@@ -122,5 +128,6 @@ L1:     DJNZ R3,L1
 <script src="../assets/js/walk/coal14.js"></script>
 <script src="../assets/js/walk/coalsol.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,13 +50,13 @@
     <span class="eyebrow"><a href="./">Computer Organization &amp; Assembly Language</a> · Interactive lab · Driving hardware · Lab 12</span>
     <h1>Dot Matrix Display</h1>
     <p class="summary">Rows, columns and colours of an 8 × 8 LED matrix, and scanning it to show a word.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (3)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (3)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Sample program: light the first column</a></li>
 <li><a href="#task-2">Task 1: Second column in alternate colours</a></li>
 <li><a href="#task-3">Task 2: Show the word KARACHI</a></li>
@@ -68,6 +69,11 @@
   <div class="chips" style="margin-top:1rem"><span>dot matrix</span><span>scan</span><span>persistence</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task is an assignment or example from the lab manual. Try it yourself first, then open <b>Show the solution</b>: the program or the commands, the exact output, and an explanation. Every program can also be run in a simulator on this page, one instruction at a time, with the registers, flags and memory in view.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Dot matrix editor, MDA-8086 kit, 8255 control word, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"asm":"de21d2f7","asm-hw":"f1e66725"},"tabs":[{"kind":"asm-dot","pack":"asm-hw","label":"Dot matrix editor","cfg":{"letter":"K"},"intro":"Click dots to draw a picture. The table gives the byte for each column, with bit 0 as the top row."},{"kind":"asm-kit","pack":"asm-hw","label":"MDA-8086 kit","cfg":{"dev":"dot","presets":[{"name":"Sample: first column","code":"MOV AL,80\nOUT 1E,AL\nMOV AL,01\nOUT 1C,AL\nMOV AL,00\nOUT 1A,AL\nMOV AL,FF\nOUT 18,AL\nINT 3"},{"name":"Task 1: alternate colours","code":"MOV AL,80\nOUT 1E,AL\nMOV AL,02\nOUT 1C,AL\nMOV AL,55\nOUT 1A,AL\nMOV AL,AA\nOUT 18,AL\nINT 3"},{"name":"Task 2: KARACHI","code":"MOV AL,80\nOUT 1E,AL       ; second 8255: all outputs\nMOV AL,FF\nOUT 18,AL       ; red rows off\nSTART: MOV SI,1200\nMOV DH,07       ; seven letters\nLETTER: MOV BX,00C0   ; 192 scans per letter\nSCAN: PUSH SI\nMOV AH,01       ; column 1\nMOV CX,0008\nCOLUMN: MOV AL,00\nOUT 1C,AL       ; columns off first\nMOV AL,[SI]\nNOT AL          ; 0 lights a row\nOUT 1A,AL       ; green rows\nMOV AL,AH\nOUT 1C,AL       ; this column on\nPUSH CX\nMOV CX,0040\nHOLD: LOOP HOLD\nPOP CX\nINC SI\nSHL AH,1        ; next column\nLOOP COLUMN\nPOP SI\nDEC BX\nJNZ SCAN\nADD SI,0008     ; next letter\nDEC DH\nJNZ LETTER\nJMP START\nORG 1200\nDB 00,7F,08,14,22,41,00,00\nDB 00,7E,09,09,09,7E,00,00\nDB 00,7F,09,19,29,46,00,00\nDB 00,7E,09,09,09,7E,00,00\nDB 00,3E,41,41,41,22,00,00\nDB 00,7F,08,08,08,7F,00,00\nDB 00,00,41,7F,41,00,00,00"}]},"intro":"Run a program with STP or GO and watch the dot matrix. KARACHI scans the columns, so press GO for it."},{"kind":"asm-ppi","pack":"asm-hw","label":"8255 control word","cfg":{"ports":{"A (red rows)":"18h","B (green rows)":"1Ah","C (columns)":"1Ch","Control":"1Eh"}},"intro":"The dot matrix uses the second 8255. Build its control word and check the port addresses."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Which port selects the columns of the dot matrix?","o":["18h","1Ah","1Ch","1Eh"],"a":2,"why":"Port C at 1Ch selects columns, with a 1 turning a column on."},{"q":"To light a row of green LEDs, the bit on port 1Ah must be:","o":["1","0","Toggled","Either"],"a":1,"why":"The row ports light a row with a 0."},{"q":"Which byte on port 1Ch selects column 2?","o":["02","20","01","FD"],"a":0,"why":"Column 1 is bit 0, so column 2 is bit 1: 0000 0010."},{"q":"Writing 00 to both row ports for one column shows:","o":["Nothing","Only red","Only green","Red and green together, which looks orange"],"a":3,"why":"Both LEDs of each dot light, and the colours mix."},{"q":"Why must the program scan the columns one at a time?","o":["The 8255 has only one port","All columns share the same row lines","To save power only","The LEDs would burn out"],"a":1,"why":"If two columns were on, both would show the same row pattern."},{"q":"K's first column byte is 7F. What does it draw?","o":["A dot at the top","A line across","Nothing","A full vertical line in rows 1 to 7"],"a":3,"why":"7F = 0111 1111: bits 0 to 6 are on, so seven rows light in that column."},{"q":"Why does the program write 00 to port 1Ch before changing the rows?","o":["To turn the columns off so no ghost of the last column appears","To reset the 8255","To select column 0","OUT needs it"],"a":0,"why":"Changing rows while the old column is still on would flash the new pattern there briefly."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Rows and columns","d":"64 dots share 8 column lines and 8 row lines for each colour.","flow":["columns: 1Ch","red rows: 18h","green rows: 1Ah"],"lvl":"Basic"},{"t":"Active levels","d":"A 1 turns a column on; a 0 on a row port lights that row's LED.","flow":["column bit 1","row bit 0","dot lit"],"lvl":"Basic"},{"t":"Scanning","d":"Light column 1 with its pattern, then column 2, and so on, many times a second.","flow":["column on","rows out","hold","next column"],"lvl":"Core"},{"t":"Font table","d":"Each letter is 8 bytes, one per column, with bit 0 as the top row.","flow":["DB 00,7F,08 ...","bit 0 = top"],"lvl":"Core"},{"t":"Persistence of vision","d":"If every column is refreshed 50 or more times a second, the eye sees a steady picture.","flow":["8 columns","about 500 changes/s","steady letter"],"lvl":"Deeper"},{"t":"Mixing colours","d":"Red and green together look orange or yellow.","flow":["red row 0","green row 0","orange"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Sample program: light the first column</h2>
   <div class="stmt"><p>Write a program that initialises the dot-matrix display and lights its first column.</p></div>
@@ -112,5 +118,6 @@
 <script src="../assets/js/walk/coal12.js"></script>
 <script src="../assets/js/walk/coalsol.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

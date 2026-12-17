@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Assembly Language Labs</a> · Getting started with EMU8086 · Lab 02</span>
     <h1>Registers, MOV, ORG and RET</h1>
     <p class="summary">The 8086 registers, bytes and words, and the first instructions: MOV to copy data, ORG 100h to place a .COM program, RET to end it.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (5)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (5)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Explore the EMU8086 register window</a></li>
 <li><a href="#task-2">Understand the MOV instruction (solved example)</a></li>
@@ -75,6 +76,11 @@
   <div class="chips" style="margin-top:1rem"><span>AX = AH:AL</span><span>MOV</span><span>ORG 100h</span><span>RET</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every program on this page was assembled and run by the 8086 simulator built into the site, which produced the screen output, registers and memory shown; things that only emu8086 itself shows are labelled "What you should see in emu8086".</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (8086 stepper, Register calculator, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"asm":"de21d2f7","asm-tools":"93fb786f"},"tabs":[{"kind":"asm-sim","pack":"asm","label":"8086 stepper","cfg":{"presets":[{"name":"Task 2: MOV basics","code":"ORG 100h\nMOV AL, 05h\nMOV BL, 03h\nMOV CL, AL\nRET\n"},{"name":"MOV between registers","code":"ORG 100h\nMOV AX, 1234h\nMOV BX, AX\nMOV CL, 0Ah\nMOV DL, CL\nRET\n"},{"name":"Build AX from AH and AL, swap","code":"ORG 100h\nMOV AH, 12h        ; high byte\nMOV AL, 34h        ; low byte: now AX = 1234h\nMOV BX, 5678h\nMOV CX, AX         ; swap AX and BX using CX as a helper\nMOV AX, BX\nMOV BX, CX\nRET\n"},{"name":"Split AX into BH and BL","code":"ORG 100h           ; a .COM program starts at offset 0100h\nMOV AX, 0ABCDh     ; any work: AX = ABCDh\nMOV BH, AH         ; BH = ABh\nMOV BL, AL         ; BL = CDh\nRET                ; back to DOS\n"}]},"intro":"Step through the small .COM programs and check each register after every MOV."},{"kind":"asm-alu","pack":"asm-tools","label":"Register calculator","cfg":{"presets":[{"ins":"MOV AX, 1234h","AX":"0000"},{"ins":"MOV AL, 0FFh","AX":"1234"},{"ins":"MOV BX, AX","AX":"5678","BX":"0000"},{"ins":"XCHG AX, BX","AX":"1234","BX":"5678"},{"ins":"MOV CL, AH","AX":"ABCD"}]},"intro":"Set the registers, type one instruction and see what changes, bit by bit."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"After <code>MOV AX, 1234h<\/code>, what is in AL?","o":["12h","34h","1234h","00h"],"a":1,"why":"AL is the low byte of AX, so it holds 34h."},{"q":"Which instruction is not allowed on the 8086?","o":["<code>MOV AX, BX<\/code>","<code>MOV AL, 5<\/code>","<code>MOV DS, 1234h<\/code>","<code>MOV DS, AX<\/code>"],"a":2,"why":"A number cannot go straight into a segment register; load it into AX first."},{"q":"What does <code>ORG 100h<\/code> do?","o":["Moves the CPU to address 100h","Tells the assembler to count addresses from 100h","Reserves 100h bytes","Ends the program"],"a":1,"why":"ORG is a directive: it sets where the assembler starts counting, which matches how DOS loads a .COM file."},{"q":"How big is a word on the 8086?","o":["8 bits","16 bits","32 bits","4 bits"],"a":1,"why":"A word is two bytes, 16 bits, the size of the 8086's registers."},{"q":"Which register holds the offset of the next instruction?","o":["SP","BX","IP","SI"],"a":2,"why":"The CPU fetches from CS:IP."},{"q":"Why can a .COM program end with RET?","o":["RET switches the PC off","RET pops 0000h into IP, and the PSP has INT 20h at offset 0","RET always returns to the editor","RET clears all registers"],"a":1,"why":"DOS leaves 0000h on the stack, so RET jumps to offset 0 where INT 20h ends the program."},{"q":"Which line has a size mismatch?","o":["<code>MOV AX, BL<\/code>","<code>MOV AL, BL<\/code>","<code>MOV AX, BX<\/code>","<code>MOV CL, 0Ah<\/code>"],"a":0,"why":"AX is 16 bits and BL is 8 bits; both operands of MOV must be the same size."},{"q":"At the start of a .COM program, SP is:","o":["0000h","0100h","FFFFh","FFFEh"],"a":3,"why":"SP = FFFEh, the top of the 64 KB segment, with the word 0000h stored there."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Byte halves","d":"AX, BX, CX and DX each split into a high and a low byte. Changing AL changes the low half of AX.","flow":["AX = 1234h","AH = 12h","AL = 34h"],"lvl":"Basic"},{"t":"Register groups","d":"General purpose (AX to DX), segment (CS, DS, SS, ES), pointer and index (SP, BP, SI, DI), and IP with FLAGS.","flow":["general","segment","pointer, index","IP, FLAGS"],"lvl":"Basic"},{"t":"MOV copies","d":"MOV copies the source into the destination and leaves the source unchanged.","flow":["MOV BX, AX","AX stays","BX = AX"],"lvl":"Core"},{"t":"MOV rules","d":"No memory to memory, no number straight into a segment register, no mixed sizes, and CS is never a destination.","flow":["number","AX","DS"],"lvl":"Core","more":"MOV AX, 1234h then MOV DS, AX is the usual way."},{"t":"ORG 100h and RET","d":"A .COM program is loaded at offset 100h after the PSP. RET pops 0000h and lands on INT 20h, which ends the program.","flow":["ORG 100h","run","RET","INT 20h"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Bit, byte and word</h3><p>A <b>bit</b> is 0 or 1. A <b>byte</b> is 8 bits (00h to FFh). A <b>word</b> is 16 bits, 2 bytes (0000h to FFFFh). The 8086 is a 16-bit processor: its registers and its data bus carry one word at a time.</p><p>The four general purpose registers can also be used as two separate bytes: <code>AX = AH:AL</code>, <code>BX = BH:BL</code>, <code>CX = CH:CL</code>, <code>DX = DH:DL</code>. Writing <code>MOV AX, 1234h</code> puts 12h in AH and 34h in AL. Changing AL changes the low half of AX.</p></div>
@@ -167,5 +173,6 @@ RET</code></pre></div><p class="sol-note">Output: the program prints nothing. It
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/vendor/prism-nasm.js"></script>
 <script src="../assets/js/site.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

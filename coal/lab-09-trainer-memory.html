@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,13 +50,13 @@
     <span class="eyebrow"><a href="./">Computer Organization &amp; Assembly Language</a> · Interactive lab · The 8086 trainer kit · Lab 09</span>
     <h1>Accessing Memory on the Trainer</h1>
     <p class="summary">Words in memory, MOV to and from addresses, and the effect of ADD, SUB, SHL, SHR, AND, OR, XOR and NOT.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (2)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (2)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Task 1: Read and write memory</a></li>
 <li><a href="#task-2">Task 2: Arithmetic, shifts and logic on AL and DL</a></li>
 <li><a href="#exercises">Exercise questions</a></li>
@@ -67,6 +68,11 @@
   <div class="chips" style="margin-top:1rem"><span>[200]</span><span>SHL</span><span>SHR</span><span>XOR</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task is an assignment or example from the lab manual. Try it yourself first, then open <b>Show the solution</b>: the program or the commands, the exact output, and an explanation. Every program can also be run in a simulator on this page, one instruction at a time, with the registers, flags and memory in view.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (MDA-8086 kit, Flags calculator, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"asm":"de21d2f7","asm-hw":"f1e66725","asm-tools":"93fb786f"},"tabs":[{"kind":"asm-kit","pack":"asm-hw","label":"MDA-8086 kit","cfg":{"presets":[{"name":"Task 1: read and write memory","code":"MOV AX,[0200]\nMOV BX,[0300]\nADD AX,BX\nMOV [0200],BX\nSUB AX,BX\nNOP","mem":[["0200","05 00"],["0300","06 00"]]},{"name":"Task 2: AL, BL, DL and CL","code":"MOV AL,AA\nMOV BL,F0\nMOV DL,8A\nMOV CL,03\nADD AL,BL\nSUB AL,BL\nSHL DL,CL\nSHR DL,CL\nAND AL,BL\nOR AL,BL\nXOR AL,BL\nNOT AL\nNOP"}]},"intro":"Memory 0200 and 0300 already hold 0005 and 0006 (low byte first). Press STP and REG, or look at the memory row as MOV [0200],BX changes it."},{"kind":"asm-alu","pack":"asm-tools","label":"Flags calculator","cfg":{"presets":[{"ins":"ADD AL, BL","AX":"00AA","BX":"00F0","CX":"0003","DX":"008A"},{"ins":"SUB AL, BL","AX":"009A","BX":"00F0","CX":"0003","DX":"008A","flags":"CF SF PF"},{"ins":"SHL DL, CL","AX":"00AA","BX":"00F0","CX":"0003","DX":"008A"},{"ins":"SHR DL, CL","AX":"00AA","BX":"00F0","CX":"0003","DX":"0050"},{"ins":"AND AL, BL","AX":"00AA","BX":"00F0"},{"ins":"OR AL, BL","AX":"00A0","BX":"00F0"},{"ins":"XOR AL, BL","AX":"00F0","BX":"00F0"},{"ins":"NOT AL","AX":"0000"}]},"intro":"Task 2 one instruction at a time. Press Use results as start to carry the registers on to the next instruction."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"The word 0005 is stored at address 0200. Which byte is at 0200?","o":["00","05","50","02"],"a":1,"why":"Little-endian: the low byte 05 goes at the lower address."},{"q":"What is the machine code of <code>MOV AX,[0200]<\/code>?","o":["A1 00 02","A1 02 00","8B 02 00","B8 00 02"],"a":0,"why":"A1 is MOV AX,[address], followed by the address low byte first."},{"q":"AL = AA and BL = F0. After <code>ADD AL,BL<\/code>:","o":["AL = 9A, CF = 1","AL = 19A","AL = 5A, CF = 0","AL = 9A, CF = 0"],"a":0,"why":"AA + F0 = 19A; AL keeps 9A and the carry sets CF."},{"q":"DL = 8A, CL = 3. After <code>SHL DL,CL<\/code>, DL is:","o":["45","51","50","D0"],"a":2,"why":"1000 1010 shifted left 3 gives 0101 0000; the top three bits are lost."},{"q":"Then <code>SHR DL,CL<\/code> gives:","o":["8A","0A","11","50"],"a":1,"why":"0101 0000 shifted right 3 is 0000 1010; the lost bits do not come back."},{"q":"After <code>XOR AL,BL<\/code> with AL = F0 and BL = F0, which flag is set?","o":["CF","OF","SF","ZF"],"a":3,"why":"A value XOR itself is 0, so ZF = 1."},{"q":"<code>NOT AL<\/code> with AL = 00 gives FF. What happens to ZF, which was 1?","o":["It stays 1, because NOT changes no flags","It becomes 0","It becomes random","It becomes CF"],"a":0,"why":"NOT inverts the bits and leaves every flag alone."},{"q":"Why load CL with 3 before <code>SHL DL,CL<\/code>?","o":["CL must hold the result","SHL needs CL to be cleared","The 8086 can shift only by 1 or by CL","It is just a habit"],"a":2,"why":"An 8086 shift count other than 1 must be in CL."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Little-endian","d":"A word is stored low byte first: 0005 at 0200 is the bytes 05 00.","flow":["0005","0200: 05","0201: 00"],"lvl":"Basic"},{"t":"Direct memory","d":"MOV AX,[0200] reads the word at offset 0200; MOV [0200],BX writes BX there.","flow":["[0200]","DS:0200","AX"],"lvl":"Basic"},{"t":"Store data first","d":"On the kit, put the data in memory with AD and DA before running the program that reads it.","flow":["AD 0000:0200","DA 05 + 00","run"],"lvl":"Core"},{"t":"Carry and borrow","d":"ADD sets CF on a carry out; SUB sets CF on a borrow. AA + F0 and 9A - F0 both set CF.","flow":["AA + F0","19A","CF = 1"],"lvl":"Core"},{"t":"Shifts lose bits","d":"Bits shifted off one end are gone; shifting back fills with zeros.","flow":["8A","SHL 3: 50","SHR 3: 0A"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Task 1: Read and write memory</h2>
   <div class="stmt"><p>Put some data at memory locations 200 and 300 (for example 0005 and 0006), then enter and step through:</p><pre class="sol-out sheet">MOV AX,[200]
@@ -117,5 +123,6 @@ viii) NOT AL</pre></div>
 <script src="../assets/js/walk/coal09.js"></script>
 <script src="../assets/js/walk/coalsol.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

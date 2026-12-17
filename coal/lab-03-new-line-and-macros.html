@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,13 +50,13 @@
     <span class="eyebrow"><a href="./">Computer Organization &amp; Assembly Language</a> · Interactive lab · Programs under DOS · Lab 03</span>
     <h1>New Line and Macros</h1>
     <p class="summary">Keyboard input with function 01h, carriage return and line feed, and macros for repeated code.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (1)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (1)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Task 1: Read a character and show it on a new line</a></li>
 <li><a href="#exercises">Exercise questions</a></li>
   </ol></nav>
@@ -66,6 +67,11 @@
   <div class="chips" style="margin-top:1rem"><span>01h</span><span>0Dh 0Ah</span><span>MACRO</span><span>ENDM</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task is an assignment or example from the lab manual. Try it yourself first, then open <b>Show the solution</b>: the program or the commands, the exact output, and an explanation. Every program can also be run in a simulator on this page, one instruction at a time, with the registers, flags and memory in view.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (8086 stepper, Control codes, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"asm":"de21d2f7","asm-tools":"93fb786f"},"tabs":[{"kind":"asm-sim","pack":"asm","label":"8086 stepper","cfg":{"presets":[{"name":"Read a key, show it on a new line","code":".model small\n.stack 100h\n\nnew_line macro          ; carriage return + line feed\n    mov ah,02h\n    mov dl,0dh          ; CR: back to column 0\n    int 21h\n    mov dl,0ah          ; LF: down one line\n    int 21h\nendm\n\nexit_dos macro          ; return to DOS\n    mov ah,4ch\n    int 21h\nendm\n\n.code\nmain proc\n    mov ah,01h          ; DOS 01h: wait for a key, echo it, return it in AL\n    int 21h\n    mov bl,al           ; save it: the macro below changes AH, AL and DL\n    new_line\n    mov ah,02h          ; display the saved character\n    mov dl,bl\n    int 21h\n    exit_dos\nmain endp\nend main\n","input":"k"}]},"intro":"Run the program, type a key in the key box, and watch the macros expand into MOV and INT lines in the listing."},{"kind":"asm-ascii","pack":"asm-tools","label":"Control codes","cfg":{"text":"k$","pick":107},"intro":"Look up the codes that move the cursor: 0Dh, 0Ah and the rest are in the control codes table."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Which INT 21h function reads a key and echoes it?","o":["01h","02h","09h","4Ch"],"a":0,"why":"Function 01h waits for a key, shows it and returns its code in AL."},{"q":"What does a carriage return (0Dh) do?","o":["Moves down one line","Moves the cursor back to column 0","Clears the screen","Ends the string"],"a":1,"why":"CR goes back to the start of the same line; LF moves down."},{"q":"To start a new line with function 02h you print:","o":["0Ah then 24h","Only 0Ah","0Dh then 0Ah","20h twice"],"a":2,"why":"DOS needs both: carriage return to column 0, then line feed down one line."},{"q":"After function 01h returns, where is the character?","o":["DL","AH","BL","AL"],"a":3,"why":"The key's ASCII code comes back in AL."},{"q":"How is a macro used by the assembler?","o":["Its text is copied in wherever its name appears","It is called with CALL","It runs once at the start","It is stored in the data segment"],"a":0,"why":"A macro is expanded in place; there is no CALL or RET."},{"q":"Which pair of words marks a macro?","o":["PROC and ENDP","MACRO and ENDM","SEGMENT and ENDS","BEGIN and END"],"a":1,"why":"A macro starts with name MACRO and ends with ENDM."},{"q":"A new_line macro uses function 02h, which changes AL. What can go wrong?","o":["Nothing, macros save registers","The program stops","A character read into AL before it is lost","DL is cleared"],"a":2,"why":"Function 02h leaves AL set to the character it printed, so copy a read key to another register first."},{"q":"Which function reads a key without showing it?","o":["02h","09h","4Ch","08h"],"a":3,"why":"Function 08h reads a key with no echo."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Read a key","d":"Function 01h of INT 21h waits for a key, echoes it and returns its ASCII code in AL.","flow":["MOV AH, 01h","INT 21h","AL = code"],"lvl":"Basic"},{"t":"New line","d":"Print 0Dh to go back to column 0, then 0Ah to go down one line.","flow":["0Dh: column 0","0Ah: next line"],"lvl":"Basic"},{"t":"Print a character","d":"Function 02h prints the character whose code is in DL.","flow":["MOV DL, char","MOV AH, 02h","INT 21h"],"lvl":"Core"},{"t":"Macros","d":"A macro names a block of code. The assembler copies the block in at every place the name is used.","flow":["MACRO","body","ENDM","use by name"],"lvl":"Core"},{"t":"Macro or procedure","d":"A macro costs no CALL or RET but makes the program longer each time it is used; a procedure exists once.","flow":["macro: copied","proc: CALL, RET"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Task 1: Read a character and show it on a new line</h2>
   <div class="stmt"><p>Write a program that takes a single character as input and displays it on a new line.</p></div>
@@ -128,5 +134,6 @@ k</pre></div><div class="sim-launch asm-run" data-cfg="{&quot;input&quot;: &quot
 <script src="../assets/js/walk/coal03.js"></script>
 <script src="../assets/js/walk/coalsol.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

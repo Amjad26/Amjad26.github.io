@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,13 +50,13 @@
     <span class="eyebrow"><a href="./">Computer Organization &amp; Assembly Language</a> · Interactive lab · The 8086 trainer kit · Lab 10</span>
     <h1>Trainer Serial Monitor Commands</h1>
     <p class="summary">PC mode and the monitor commands E, D, R, F and M to enter, dump, fill and move memory.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#practise">Practise</a><a href="#task-1">Tasks (3)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#practise">Practise</a><a href="#task-1">Tasks (3)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#practise">Practise the serial monitor</a></li>
 <li><a href="#task-1">Task 1: Store data and display the registers</a></li>
 <li><a href="#task-2">Task 2: Enter, display and change</a></li>
@@ -69,6 +70,11 @@
   <div class="chips" style="margin-top:1rem"><span>E</span><span>D</span><span>R</span><span>F</span><span>M</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task is an assignment or example from the lab manual. Try it yourself first, then open <b>Show the solution</b>: the program or the commands, the exact output, and an explanation. Every program can also be run in a simulator on this page, one instruction at a time, with the registers, flags and memory in view.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Serial monitor, Segment:offset, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"asm":"de21d2f7","asm-hw":"f1e66725","asm-tools":"93fb786f"},"tabs":[{"kind":"asm-mon","pack":"asm-hw","label":"Serial monitor","cfg":{"demo":[{"name":"Task 1","lines":["E 0000:1000","AB","CD","EF","34","","D 0000:1000 10","R"]},{"name":"Task 2","lines":["E 0000:0000","00","01","02","03","04","05","06","07","08","09","0A","0B","0C","0D","0E","0F","10","11","12","13","14","15","16","17","18","19","1A","1B","1C","1D","1E","1F","20","","D 0000:0000 30","R AX","1234","R BX","4567","R CX","7788","R DX","1111","R SI","0100","R DI","0200","R BP","0300","R"]},{"name":"Task 3","lines":["F 0000:4000,100,56781234","D 0000:4000 20","D 0000:40F0 10","M 0000:4000,100,0000:2000","D 0000:2000 20","F 0000:0000,100,0427","D 0000:0000 20"]}]},"intro":"Type the commands from the lab and press Enter, or let a Type for me button type a whole task. Reset kit starts again with memory full of FF."},{"kind":"asm-ea","pack":"asm-tools","label":"Segment:offset","cfg":{"mode":"phys","seg":"0000","off":"1000"},"intro":"The monitor takes addresses as segment:offset. Check which physical byte each one names."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Which command stores bytes into memory one at a time?","o":["D","E","R","M"],"a":1,"why":"E shows the old byte and a ?; you type the new one."},{"q":"What does <code>D 0000:1000 10<\/code> show?","o":["10 decimal bytes","Registers from 1000","One byte","16 bytes starting at 0000:1000"],"a":3,"why":"The length is hex: 10h = 16 bytes."},{"q":"How do you stop entering data with E?","o":["Type Q","Press Enter on an empty line","Type 00","Press RES"],"a":1,"why":"An empty answer ends E and returns to the prompt."},{"q":"<code>F 0000:4000,100,56781234<\/code> fills how many bytes?","o":["100","4","256","1024"],"a":2,"why":"100h = 256 bytes, the four-byte pattern repeated 64 times."},{"q":"After <code>M 0000:4000,100,0000:2000<\/code>, what is at 0000:2000?","o":["FF","The first byte of the block at 4000, 56","Nothing changes","00"],"a":1,"why":"M copies the block, so 2000 now starts 56 78 12 34."},{"q":"What is the physical address of 0000:1000?","o":["10000h","00100h","01000h","1000:0000"],"a":2,"why":"0000h × 10h + 1000h = 01000h."},{"q":"<code>R AX<\/code> shows <code>AX = 0000<\/code> and waits. What happens if you type 1234 and press Enter?","o":["AX becomes 1234","Memory 1234 is shown","Nothing, R only reads","IP becomes 1234"],"a":0,"why":"R with a register name lets you change that register."},{"q":"Why should you press RES after changing bytes at 0000:0000?","o":["To save the data","The display needs it","That area holds the interrupt vector table","Memory there is read only"],"a":2,"why":"Offsets 0000 to 03FF hold the interrupt vectors the kit itself needs."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"E: enter","d":"E addr shows each byte and a ?. Type a new byte, or press Enter alone to stop.","flow":["E 0000:1000","FF ? AB","Enter"],"lvl":"Basic"},{"t":"D: dump","d":"D addr len prints 16 bytes per line, with a - after the eighth byte.","flow":["D addr len","16 bytes a line"],"lvl":"Basic"},{"t":"R: registers","d":"R shows every register and the flags; R name shows one and lets you change it.","flow":["R","R AX","type new value"],"lvl":"Core"},{"t":"F and M","d":"F repeats a pattern over a block; M copies a block to another address. Lengths are hex.","flow":["F addr,len,data","M from,len,to"],"lvl":"Core"},{"t":"Segment:offset","d":"0000:1000 and 0100:0000 name the same physical byte, 01000h.","flow":["seg × 10h","+ offset","01000h"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="practise"><h2>Practise the serial monitor</h2><p>The monitor commands in a terminal on this page: <code>E 0000:1000</code> (then a byte and Enter for each location, an empty line to stop), <code>D 0000:1000 20</code>, <code>R</code>, <code>R AX</code>, <code>F 0000:4000,100,56781234</code>, <code>M 0000:4000,100,0000:2000</code> and <code>G 0000:1000</code>. Type <code>?</code> for the list.</p><div class="dbgcon" data-mode="monitor"></div></section>
 <section id="task-1" class="task">
   <h2>Task 1: Store data and display the registers</h2>
@@ -202,5 +208,6 @@ IP=1000  FL=0000 = . . . . . . . . .</pre></div><p class="sol-note">Type these c
 <script src="../assets/js/walk/coal10.js"></script>
 <script src="../assets/js/walk/coalsol.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

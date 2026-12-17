@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,13 +50,13 @@
     <span class="eyebrow"><a href="./">Computer Organization &amp; Assembly Language</a> · Interactive lab · The 8051 microcontroller · Lab 15</span>
     <h1>8051 Ports as Input and Output</h1>
     <p class="summary">Reading switches on one port and showing them on LEDs on another, and single-bit input and output.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (2)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (2)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Task 1: Read switches on P1 and show them on P2</a></li>
 <li><a href="#task-2">Extra: light the LEDs only while a switch is on</a></li>
 <li><a href="#exercises">Exercise questions</a></li>
@@ -67,6 +68,11 @@
   <div class="chips" style="margin-top:1rem"><span>MOV A,P1</span><span>MOV P2,A</span><span>JNB</span><span>SETB</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task is an assignment or example from the lab manual. Try it yourself first, then open <b>Show the solution</b>: the program or the commands, the exact output, and an explanation. Every program can also be run in a simulator on this page, one instruction at a time, with the registers, flags and memory in view.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (8051 board, Intel HEX file, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"asm":"de21d2f7","asm-hw":"f1e66725"},"tabs":[{"kind":"asm-b51","pack":"asm-hw","label":"8051 board","cfg":{"presets":[{"name":"Switches to LEDs","code":"        ORG 0\n        MOV A,#0\n        MOV P2,A        ; P2 is an output: writing to it drives the LEDs\n        MOV A,#0FFH\n        MOV P1,A        ; 1s in P1 make it an input\nBACK:   MOV A,P1        ; read the switches\n        MOV P2,A        ; show them on the LEDs\n        SJMP BACK       ; keep doing it\n        END\n","sw":165},{"name":"One switch, two LEDs","code":"        ORG 0\n        MOV P2,#0       ; all LEDs off\n        SETB P1.0       ; P1.0 is an input\nAGAIN:  JNB P1.0,OFF    ; jump if the switch reads 0\n        SETB P2.0       ; switch on: P2.0 on, P2.7 off\n        CLR P2.7\n        SJMP AGAIN\nOFF:    CLR P2.0        ; switch off: P2.0 off, P2.7 on\n        SETB P2.7\n        SJMP AGAIN\n        END\n","sw":255},{"name":"The manual's slip","code":"        ORG 0\n        MOV A,#0\n        MOV P2,A        ; P2 is an output: writing to it drives the LEDs\n        MOV A,#0FFH\n        MOV P1,A        ; 1s in P1 make it an input\nBACK:   MOV A,P1        ; read the switches\n        MOV A,P2        ; the slip: reads P2 instead\n        SJMP BACK       ; keep doing it\n        END\n","sw":165}],"leds":["P2"],"switches":true,"chip":"ds"},"intro":"Press Run, then flip the switches on P1 and watch port 2 follow. Try the manual's slip to see why the LEDs never change."},{"kind":"asm-ihex","pack":"asm-hw","label":"Intel HEX file","cfg":{"lines":[":0E0000007400F5A074FFF590E590F5A080FA6D",":00000001FF"],"bytes":"75 A0 00 D2 90"},"intro":"The HEX lines for the two programs. Check each checksum, or make a record from bytes of your own."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Why does the program write FFh to P1 before reading it?","o":["To turn the LEDs off","A pin whose latch holds 0 always reads 0","To clear the accumulator","P1 is output only"],"a":1,"why":"Writing 1s lets the switches pull the pins high or low."},{"q":"The manual's loop has <code>MOV A,P2<\/code> after <code>MOV A,P1<\/code>. What goes wrong?","o":["The switches are never read","Nothing","A is overwritten with P2, and nothing is sent to the LEDs","P1 becomes an output"],"a":2,"why":"The line must be MOV P2,A to send the switches to the LEDs."},{"q":"Switches on P1 read A5h. After <code>MOV A,P1<\/code> and <code>MOV P2,A<\/code>, P2 is:","o":["A5h","5Ah","FFh","00h"],"a":0,"why":"The byte is copied straight across."},{"q":"<code>JNB P1.0,OFF<\/code> jumps when:","o":["P1.0 is 1","Any bit of P1 is 0","P1 is 00h","P1.0 is 0"],"a":3,"why":"JNB means jump if the bit is not set."},{"q":"Which instruction turns on only bit 0 of P2, leaving the rest alone?","o":["<code>MOV P2,#01H<\/code>","<code>SETB P2.0<\/code>","<code>ORL A,#01H<\/code>","<code>CPL P2<\/code>"],"a":1,"why":"SETB works on one bit and does not touch the other seven."},{"q":"In the one-switch program, P1.0 reads 1. What does P2 show?","o":["80h","00h","01h","FFh"],"a":2,"why":"SETB P2.0 and CLR P2.7 give 0000 0001."},{"q":"What makes a pin an output on the 8051?","o":["A direction register","Writing to the port","A jumper","An interrupt"],"a":1,"why":"There is no direction register: writing drives the pin from the latch."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Input then output","d":"Make P1 an input with FFh, then copy it to P2 in a loop.","flow":["P1 = FFh","A = P1","P2 = A","repeat"],"lvl":"Basic"},{"t":"Pins and latch","d":"MOV A,P1 reads the pins. A latch holding 0 pulls the pin low, so it always reads 0.","flow":["latch = 1","switch drives pin","read pin"],"lvl":"Core"},{"t":"Bit instructions","d":"SETB, CLR, CPL, JB and JNB act on one port bit only.","flow":["SETB P2.0","JNB P1.0, OFF"],"lvl":"Core"},{"t":"Debug by reading","d":"A swapped operand (MOV A,P2) reads instead of writes: check the direction of each MOV.","flow":["MOV dest, src","MOV P2, A"],"lvl":"Basic"},{"t":"HEX records","d":"The assembler turns the program into records; the loader writes them into flash.","flow":[":0E 0000 00","data","checksum"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Task 1: Read switches on P1 and show them on P2</h2>
   <div class="stmt"><p>Write a program that takes input from the switches on port 1 and displays it on port 2. The manual gives:</p><pre class="sol-out sheet">        ORG 0
@@ -135,5 +141,6 @@ OFF:    CLR P2.0        ; switch off: P2.0 off, P2.7 on
 <script src="../assets/js/walk/coal15.js"></script>
 <script src="../assets/js/walk/coalsol.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

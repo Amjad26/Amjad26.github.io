@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,13 +50,13 @@
     <span class="eyebrow"><a href="./">Computer Organization &amp; Assembly Language</a> · Interactive lab · The 8051 microcontroller · Lab 13</span>
     <h1>Exploring the 8051 Trainer Board</h1>
     <p class="summary">Microcontrollers, the MDE 8051 board, and downloading and running a first program.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (1)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (1)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Task 1: Test, download and run a program on the 8051 trainer</a></li>
 <li><a href="#exercises">Exercise questions</a></li>
   </ol></nav>
@@ -66,6 +67,11 @@
   <div class="chips" style="margin-top:1rem"><span>8051</span><span>Intel HEX</span><span>loader</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task is an assignment or example from the lab manual. Try it yourself first, then open <b>Show the solution</b>: the program or the commands, the exact output, and an explanation. Every program can also be run in a simulator on this page, one instruction at a time, with the registers, flags and memory in view.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (8051 board, Intel HEX file, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"asm":"de21d2f7","asm-hw":"f1e66725"},"tabs":[{"kind":"asm-b51","pack":"asm-hw","label":"8051 board","cfg":{"presets":[{"name":"Walking LED on P2","code":"        ORG 0\n        MOV A,#01H      ; one LED on\nAGAIN:  MOV P2,A        ; show the pattern on the LEDs of port 2\n        ACALL DELAY\n        RL A            ; move the lit LED one place left\n        SJMP AGAIN\nDELAY:  MOV R5,#4       ; 4 x 200 x 250 passes of DJNZ\nD3:     MOV R4,#200\nD2:     MOV R3,#250\nD1:     DJNZ R3,D1\n        DJNZ R4,D2\n        DJNZ R5,D3\n        RET\n        END\n"},{"name":"Walk the other way (RR A)","code":"        ORG 0\n        MOV A,#80H      ; one LED on\nAGAIN:  MOV P2,A        ; show the pattern on the LEDs of port 2\n        ACALL DELAY\n        RR A            ; move the lit LED one place right\n        SJMP AGAIN\nDELAY:  MOV R5,#4       ; 4 x 200 x 250 passes of DJNZ\nD3:     MOV R4,#200\nD2:     MOV R3,#250\nD1:     DJNZ R3,D1\n        DJNZ R4,D2\n        DJNZ R5,D3\n        RET\n        END\n"}],"leds":["P2"],"chip":"ds"},"intro":"The walking LED program from the lab. Press Run to watch port 2 in real time, or Step to go one instruction at a time."},{"kind":"asm-ihex","pack":"asm-hw","label":"Intel HEX file","cfg":{"lines":[":100000007401F5A011092380F97D047CC87BFADB1B",":06001000FEDCFADDF62221",":00000001FF"]},"intro":"This is the file the assembler made for the walking LED. Click a record to see its fields and check its checksum."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Where does an 8051 program start after reset?","o":["0100h","1000h","0000h","FFFFh"],"a":2,"why":"The program counter is 0000h after reset, so programs begin with ORG 0."},{"q":"What does <code>RL A<\/code> do to A = 01h?","o":["A = 00h","A = 02h","A = 80h","A = 10h"],"a":1,"why":"Rotate left moves every bit one place up; bit 7 goes round to bit 0."},{"q":"After A = 80h, the next <code>RL A<\/code> gives:","o":["01h","00h","40h","FFh"],"a":0,"why":"Bit 7 wraps round to bit 0, so the LED starts again at the right end."},{"q":"How many times does the inner DJNZ run in one call of DELAY?","o":["454","4 × 200","200 + 250 + 4","200,000"],"a":3,"why":"4 × 200 × 250 = 200,000 passes."},{"q":"In <code>:06001000FEDCFADDF62221<\/code>, what does 06 mean?","o":["The record holds 6 data bytes","The load address is 06","It is record type 6","The checksum is 06"],"a":0,"why":"The first byte after : is the data byte count."},{"q":"What is the last record of an Intel HEX file?","o":["<code>:10000000<\/code>","<code>:00000001FF<\/code>","<code>:FFFFFFFF<\/code>","A blank line"],"a":1,"why":"Record type 01 marks the end of file."},{"q":"A microcontroller differs from a microprocessor because it:","o":["Is always faster","Cannot run assembly","Has memory, ports and timers on the same chip","Has no registers"],"a":2,"why":"The 8051 puts CPU, ROM or flash, RAM, ports and timers on one chip."},{"q":"Why is the DS89C4x0 about 6 times faster than a classic 8051 here?","o":["It has a bigger crystal","It skips DJNZ","It runs from RAM","It needs 1 clock per machine cycle instead of 12"],"a":3,"why":"DJNZ takes 4 one-clock cycles instead of 2 twelve-clock cycles."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Microcontroller","d":"CPU, flash, RAM, four ports and timers on one chip.","flow":["CPU","flash + RAM","P0 to P3","timers"],"lvl":"Basic"},{"t":"Port output","d":"MOV P2,A sends A to the eight pins of port 2, which drive the LEDs.","flow":["MOV P2, A","8 LEDs"],"lvl":"Basic"},{"t":"Walking LED","d":"Start with 01, show it, wait, rotate left, repeat.","flow":["A = 01","MOV P2, A","delay","RL A"],"lvl":"Core"},{"t":"Nested DJNZ","d":"Three loops inside each other multiply their counts: 4 × 200 × 250.","flow":["R5 = 4","R4 = 200","R3 = 250","200,000 passes"],"lvl":"Core"},{"t":"Intel HEX","d":"Each record: count, address, type, data, checksum. The checksum makes the byte sum 0.","flow":[":count addr type","data","checksum"],"lvl":"Deeper"},{"t":"Download","d":"Assemble to .hex, load it with the board's loader, then reset in run mode.","flow":["assemble","send .hex","reset","runs at 0000"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Task 1: Test, download and run a program on the 8051 trainer</h2>
   <div class="stmt"><p>How do you test, download and run a program on the MDE 8051 trainer board? Connect the board to a PC with HyperTerminal and run a first program.</p></div>
@@ -115,5 +121,6 @@ D1:     DJNZ R3,D1
 <script src="../assets/js/walk/coal13.js"></script>
 <script src="../assets/js/walk/coalsol.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,13 +50,13 @@
     <span class="eyebrow"><a href="./">Computer Organization &amp; Assembly Language</a> · Interactive lab · Driving hardware · Lab 11</span>
     <h1>7-Segment Display</h1>
     <p class="summary">The 8255 control word, OUT, segment codes, and counting 0 to 9 with a delay loop.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (2)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (2)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Sample program: show 3 on the 7-segment display</a></li>
 <li><a href="#task-2">Task 1: Display the digits 0 to 9</a></li>
 <li><a href="#exercises">Exercise questions</a></li>
@@ -67,6 +68,11 @@
   <div class="chips" style="margin-top:1rem"><span>OUT</span><span>80h</span><span>B0</span><span>delay</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task is an assignment or example from the lab manual. Try it yourself first, then open <b>Show the solution</b>: the program or the commands, the exact output, and an explanation. Every program can also be run in a simulator on this page, one instruction at a time, with the registers, flags and memory in view.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Segment codes, MDA-8086 kit, 8255 control word, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"asm":"de21d2f7","asm-hw":"f1e66725"},"tabs":[{"kind":"asm-seg7","pack":"asm-hw","label":"Segment codes","cfg":{"digit":3},"intro":"Click the segments to build a code, or pick a digit. A segment lights when its bit is 0."},{"kind":"asm-kit","pack":"asm-hw","label":"MDA-8086 kit","cfg":{"dev":"seg7","presets":[{"name":"Sample: show 3","code":"MOV AL,80\nOUT 1F,AL\nMOV AL,B0\nOUT 19,AL\nINT 3"},{"name":"Task 1: count 0 to 9","code":"MOV AL,80\nOUT 1F,AL       ; 8255: all ports are outputs\nSTART: MOV SI,1100   ; SI -> table of codes\nMOV CX,000A     ; ten digits\nNEXT: MOV AL,[SI]\nOUT 19,AL       ; show this digit\nCALL DELAY\nINC SI\nLOOP NEXT\nJMP START\nDELAY: PUSH CX\nMOV DX,0002\nOUTER: MOV CX,0000   ; 65536 turns\nINNER: LOOP INNER\nDEC DX\nJNZ OUTER\nPOP CX\nRET\nORG 1100\nDB C0,F9,A4,B0,99,92,82,F8,80,90"},{"name":"Show E","code":"MOV AL,80\nOUT 1F,AL\nMOV AL,86\nOUT 19,AL\nINT 3"}]},"intro":"The sample shows 3. The counting program needs GO: each digit stays for about 0.45 s at 4.9152 MHz."},{"kind":"asm-ppi","pack":"asm-hw","label":"8255 control word","cfg":{"ports":{"A (segments)":"19h","Control":"1Fh"}},"intro":"Build the control word bit by bit. 80h makes ports A, B and C outputs in mode 0."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"On the kit's display, a segment lights when its bit is:","o":["1","0","Either, it toggles","Set by the control word"],"a":1,"why":"The display is common-anode, so a 0 pulls the cathode low and the segment lights."},{"q":"Which code shows the digit 3?","o":["B0","4F","F9","C0"],"a":0,"why":"B0 = 1011 0000: a, b, c, d and g are 0, so they light."},{"q":"What does <code>OUT 1F,AL<\/code> with AL = 80h do?","o":["Shows 8 on the display","Turns all segments off","Sets all 8255 ports to output, mode 0","Reads the keypad"],"a":2,"why":"1Fh is the control port and 80h is a mode-set word with every port as output."},{"q":"Which code shows 0?","o":["3F","FF","00","C0"],"a":3,"why":"All segments except g light: only bit 6 (g) and the dp bit 7 are 1, giving C0."},{"q":"Writing 00h to port 19h would show:","o":["Nothing","8 with the decimal point lit","0","The letter E"],"a":1,"why":"Every bit is 0, so all seven segments and the dot light."},{"q":"Why does the counting program call DELAY between digits?","o":["The 8255 needs time to reset","OUT only works after a delay","DELAY saves CX","Without it each digit shows for microseconds and they blur into 8"],"a":3,"why":"The CPU is far faster than the eye, so each digit must be held."},{"q":"Why does DELAY start with PUSH CX and end with POP CX?","o":["The outer loop uses CX as its digit counter and DELAY reuses CX","To make the delay longer","PUSH is needed before LOOP","CX holds the code"],"a":0,"why":"The inner LOOP changes CX, so DELAY saves and restores the caller's count."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Common anode","d":"All segment anodes go to +5 V, so a 0 on a port bit lights that segment.","flow":["bit = 0","segment on"],"lvl":"Basic"},{"t":"Bit for each segment","d":"Bit 0 is a, bit 1 b, up to bit 6 g; bit 7 is the decimal point.","flow":["a = bit 0","g = bit 6","dp = bit 7"],"lvl":"Basic"},{"t":"Set up the 8255","d":"Write 80h to the control port 1Fh once, then send codes to port A at 19h.","flow":["80h to 1Fh","code to 19h"],"lvl":"Core"},{"t":"Code table","d":"Keep the ten codes in memory and walk through them with SI.","flow":["MOV SI,1100","MOV AL,[SI]","OUT 19,AL","INC SI"],"lvl":"Core"},{"t":"Delay loop","d":"A loop that runs many times wastes time so each digit can be seen.","flow":["MOV CX,0000","LOOP 65536 times","DEC DX, JNZ"],"lvl":"Deeper","more":"LOOP with CX = 0 runs 65536 times, because CX is decremented first and wraps to FFFFh."}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Sample program: show 3 on the 7-segment display</h2>
   <div class="stmt"><p>Write a program that displays a digit on the 7-segment display of the MDA-8086.</p></div>
@@ -106,5 +112,6 @@
 <script src="../assets/js/walk/coal11.js"></script>
 <script src="../assets/js/walk/coalsol.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

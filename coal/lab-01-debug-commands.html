@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,13 +50,13 @@
     <span class="eyebrow"><a href="./">Computer Organization &amp; Assembly Language</a> · Interactive lab · DEBUG and the 8086 · Lab 01</span>
     <h1>Exploring the Debugger</h1>
     <p class="summary">Registers, MOV, ADD and SUB, and the DEBUG commands A, D, E, R, T and U: enter data, assemble, trace and un-assemble a program.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#practise">Practise</a><a href="#task-1">Tasks (6)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#practise">Practise</a><a href="#task-1">Tasks (6)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#practise">Practise DEBUG in your browser</a></li>
 <li><a href="#task-1">Task 1: Display memory locations 120, 133 and 122</a></li>
 <li><a href="#task-2">Task 2: Edit the locations with E</a></li>
@@ -72,6 +73,11 @@
   <div class="chips" style="margin-top:1rem"><span>DEBUG</span><span>MOV</span><span>ADD</span><span>machine code</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task is an assignment or example from the lab manual. Try it yourself first, then open <b>Show the solution</b>: the program or the commands, the exact output, and an explanation. Every program can also be run in a simulator on this page, one instruction at a time, with the registers, flags and memory in view.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (8086 stepper, Machine code, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"asm":"de21d2f7","asm-tools":"93fb786f"},"tabs":[{"kind":"asm-sim","pack":"asm","label":"8086 stepper","cfg":{"presets":[{"name":"Task 4: add three bytes","code":"; Task 4: add the bytes at 120h, 133h and 122h\nORG 100h\nMOV AL, [120h]\nADD AL, [133h]\nADD AL, [122h]   ; AL = 02 + 04 + 03 = 09\nRET\nORG 120h\nDB 02h, 00h, 03h ; offsets 120h, 121h, 122h\nORG 133h\nDB 04h\n"},{"name":"Task 5: subtract and store","code":"; Task 5: subtract, store, then add\nORG 100h\nMOV AL, [120h]\nSUB AL, [133h]   ; 02 - 04 = FE, a borrow sets CF\nMOV [120h], AL\nADD AL, [122h]   ; FE + 03 = 01, a carry sets CF\nRET\nORG 120h\nDB 02h, 00h, 03h\nORG 133h\nDB 04h\n"},{"name":"Task 6: ACT 1.1 to 1.4","code":"; Task 6 (ACT 1.1 to 1.4): watch IP grow by each instruction's size\nORG 100h\nMOV AX, 2864h\nADD AX, 3749h    ; AX = 5FADh\nMOV BX, AX\nSUB BX, 2805h    ; BX = 37A8h\nNOP\nRET\n"}]},"intro":"Step through the lab's DEBUG programs and watch AL, IP and the flags change after each instruction."},{"kind":"asm-hasm","pack":"asm-tools","label":"Machine code","cfg":{"code":"mov ax,2864\nadd ax,3749\nmov bx,ax\nsub bx,2805\nnop","start":"0D62:0100","hex":true},"intro":"Type instructions the DEBUG way (all numbers hex) and see each one's bytes, like the U command shows them."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"In DEBUG, what does <code>d 120 L 1<\/code> do?","o":["Deletes the byte at 120","Dumps one byte starting at offset 120","Dumps 120 bytes","Sets DS to 120"],"a":1,"why":"D dumps memory and L gives the length, here one byte."},{"q":"Which DEBUG command writes the bytes 02 03 into memory starting at 120?","o":["<code>a 120 02 03<\/code>","<code>d 120 02 03<\/code>","<code>e 120 02 03<\/code>","<code>r 120 02 03<\/code>"],"a":2,"why":"E (enter) stores a list of bytes from the given address."},{"q":"What does <code>MOV AL,[120]<\/code> do?","o":["Copies the byte stored at offset 120 into AL","Puts the number 120h into AL","Copies AL to offset 120","Adds 120h to AL"],"a":0,"why":"Square brackets mean the memory location at that offset (direct addressing)."},{"q":"AL = 02 and the byte at 133 is 04. After <code>SUB AL,[133]<\/code>, AL is:","o":["02","FE","FC","00"],"a":1,"why":"02 minus 04 wraps round in 8 bits to FE, which is -2 in two's complement."},{"q":"Why do DEBUG programs start at offset 100h?","o":["The CPU cannot run code below 100h","DEBUG builds .COM programs and DOS loads them after the 256-byte PSP","Offset 100h is where the stack starts","It is only a habit"],"a":1,"why":"Offsets 0 to FFh hold the program segment prefix, so a .COM program starts at 100h."},{"q":"<code>MOV AX,2864<\/code> starts at 0100. Where does the next instruction start?","o":["0101","0102","0104","0103"],"a":3,"why":"MOV AX,imm16 is 3 bytes (B8 64 28), so IP becomes 0103."},{"q":"DEBUG shows <code>NG<\/code> and <code>CY<\/code> in its flag list. What do they mean?","o":["Sign flag set and carry flag set","No carry and negative zero","Interrupts disabled and carry clear","Overflow set and parity even"],"a":0,"why":"NG means SF = 1 and CY means CF = 1; PL and NC are their clear forms."},{"q":"A student types <code>mov ax,2864h<\/code> in DEBUG and gets an error. Why?","o":["AX cannot hold 2864","MOV needs a third operand","DEBUG reads every number as hex and does not accept the h suffix","Lower case is not allowed"],"a":2,"why":"In DEBUG all numbers are already hex, so the h is an error."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Registers","d":"AX, BX, CX and DX are 16-bit registers that split into high and low bytes such as AH and AL.","flow":["AX","AH (high)","AL (low)"],"lvl":"Basic"},{"t":"DEBUG commands","d":"At the - prompt, single letters work on memory and registers: D dumps, E enters, A assembles, U unassembles, R shows registers, T traces.","flow":["a 100","type code","t","r"],"lvl":"Basic"},{"t":"Direct addressing","d":"A number in square brackets names a memory location in the data segment, not the number itself.","flow":["[120]","DS:0120","byte in AL"],"lvl":"Core"},{"t":"CS:IP","d":"The next instruction is at CS:IP. IP grows by the size of each instruction as it runs.","flow":["CS:IP","fetch bytes","IP += size"],"lvl":"Core","more":"IP grew by 3, 3, 2 and 4 bytes in Task 6."},{"t":"Wrap round and CF","d":"A byte holds 00 to FF. A result outside that range wraps round and the carry flag records the carry or borrow.","flow":["02 - 04","= FE","CF = 1"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="practise"><h2>Practise DEBUG in your browser</h2><p>A DEBUG console that runs on this page. It understands <code>r</code>, <code>a</code>, <code>u</code>, <code>d</code>, <code>e</code>, <code>f</code>, <code>t</code>, <code>p</code>, <code>g</code>, <code>h</code> and <code>?</code>; all numbers are hexadecimal. Try <code>a 100</code>, type a few instructions and an empty line, then <code>t</code>. Nothing here touches a real computer, and <b>Reset</b> starts again.</p><div class="dbgcon" data-mode="debug"></div></section>
 <section id="task-1" class="task">
   <h2>Task 1: Display memory locations 120, 133 and 122</h2>
@@ -225,5 +231,6 @@ DS=0D62  ES=0D62  SS=0D62  CS=0D62  IP=010C   NV UP EI PL NZ NA PO NC
 <script src="../assets/js/walk/coal01.js"></script>
 <script src="../assets/js/walk/coalsol.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>
