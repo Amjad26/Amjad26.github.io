@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Applications of ICT Labs</a> · Microsoft Office · Lab 03</span>
     <h1>MS Excel Basics</h1>
     <p class="summary">Find your way around an Excel workbook: enter and select data, fill series with the fill handle, and write your first formulas and the SUM function.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (2)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (2)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Data entry and selecting a range</a></li>
 <li><a href="#task-2">AutoFill and basic calculations</a></li>
@@ -72,6 +73,11 @@
   <div class="chips" style="margin-top:1rem"><span>Cell reference</span><span>Fill handle</span><span>= formulas</span><span>SUM</span></div>
   <p class="sol-note" style="margin-top:1.25rem">C++ programs on this page were compiled with g++ and run, and their real output is shown. Word, PowerPoint, Flowgorithm and chatbot steps cannot be run here, so their results are described as what you should see. Excel results were computed and can be checked in the small sheet in the page.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (What AutoFill does, Copying a formula, Order of operations, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"aict":"5c750c84"},"tabs":[{"kind":"autofill","pack":"aict","label":"What AutoFill does","intro":"Type one or two starting values and see what dragging the fill handle produces. Try the buttons for the cases from the lab.","cfg":{"a":"2","b":"4","n":7,"tries":[["2","4"],["17/08",""],["Sunday","Monday"],["Quiz 1",""],["5",""],["Jan",""],["Item",""]]}},{"kind":"fill-refs","pack":"aict","label":"Copying a formula","intro":"Fill a formula down or right and see how each reference moves. Press F4 to lock part of a reference with $.","cfg":{"rows":14,"cols":10,"presets":[{"name":"J10: =I8+I9 copied down","cell":"J10","formula":"=I8+I9","dir":"down","n":3,"cells":{"I8":2,"I9":4,"I10":6,"I11":8,"I12":10,"I13":12,"I14":14}},{"name":"Running total with $I$8","cell":"J8","formula":"=SUM($I$8:I8)","dir":"down","n":6,"cells":{"I8":2,"I9":4,"I10":6,"I11":8,"I12":10,"I13":12,"I14":14}},{"name":"Times table: =$A2*B$1","cell":"B2","formula":"=$A2*B$1","dir":"right","n":4,"cells":{"B1":1,"C1":2,"D1":3,"E1":4,"F1":5,"A2":7,"A3":8}}]}},{"kind":"xl-steps","pack":"aict","label":"Order of operations","intro":"Pick or type a formula and watch Excel work it out one operation at a time.","cfg":{"cells":{"I8":2,"I9":4,"A5":8},"presets":[{"name":"=3+5","formula":"=3+5"},{"name":"=I8+I9","formula":"=I8+I9"},{"name":"=SUM(I8:I9)","formula":"=SUM(I8:I9)"},{"name":"=2+3*4^2","formula":"=2+3*4^2"},{"name":"=(2+3)*4","formula":"=(2+3)*4"},{"name":"=-2^2","formula":"=-2^2"},{"name":"=(I8+I9)/2*A5","formula":"=(I8+I9)/2*A5"},{"name":"=10/(I8-2)","formula":"=10/(I8-2)"}]}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"I8 holds 2 and I9 holds 4. You select both and drag the fill handle down to I14. What is in I14?","o":["4","2","14","16"],"a":2,"why":"Two numbers set a step of 2, so the series is 2, 4, 6, 8, 10, 12, 14."},{"q":"You type 5 in one cell and drag the fill handle down. What do you get?","o":["5, 6, 7, ...","5, 5, 5, ...","5, 10, 15, ...","An error"],"a":1,"why":"A single number is copied. Hold Ctrl while dragging, or give two values, to make a series."},{"q":"J10 holds =I8+I9. You copy it to J11. What formula is in J11?","o":["=I8+I9","=I9+I10","=J8+J9","=I8+I10"],"a":1,"why":"Relative references move with the formula: one row down, so I8 becomes I9 and I9 becomes I10."},{"q":"What does the $ do in =$A$1?","o":["Formats the cell as money","Locks the column and the row so the reference does not move when copied","Makes the formula faster","Turns the value into text"],"a":1,"why":"An absolute reference stays the same wherever the formula is copied."},{"q":"What is the result of =2+3*4?","o":["20","14","24","9"],"a":1,"why":"Multiplication comes before addition: 3 × 4 = 12, then 2 + 12 = 14."},{"q":"In Excel, what does =-2^2 give?","o":["-4","4","0","An error"],"a":1,"why":"Excel applies the minus sign to the 2 before the power, so it is (-2)² = 4. Write =-(2^2) to get -4."},{"q":"Which key cycles a reference through A1, $A$1, A$1 and $A1 while you edit a formula?","o":["F2","F4","F9","Tab"],"a":1,"why":"F4 cycles the reference at the cursor. F2 starts editing a cell."},{"q":"You type 17/08 in a cell and press Enter. What does Excel do?","o":["Divides 17 by 8","Stores it as text","Recognises it as a date (17 August)","Shows an error"],"a":2,"why":"Excel reads day/month as a date and shows 17-Aug; dates are right-aligned like numbers."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Cells and ranges","d":"A cell is named by column letter and row number, such as I8. A range such as I8:I14 is every cell from the first to the last.","flow":["I8","to I14","I8:I14"],"lvl":"Basic"},{"t":"The fill handle","d":"Dragging the small square at a selection's corner continues a pattern or copies a value or formula.","flow":["select 2 and 4","drag the handle","6, 8, 10, ..."],"lvl":"Basic","more":"<p>Built-in lists such as day and month names continue and wrap round.<\/p>"},{"t":"Formulas start with =","d":"Anything that starts with = is calculated. The cell shows the result; the formula bar shows the formula.","flow":["=I8+I9","Enter","cell shows 6"],"lvl":"Basic"},{"t":"Relative references","d":"A reference like I8 moves when you copy the formula, keeping the same distance from the formula cell.","flow":["=I8+I9 in J10","copy down 1 row","=I9+I10"],"lvl":"Core"},{"t":"Absolute references","d":"A $ locks the column, the row or both. Use it for a value every copy must use, such as a rate in one cell.","flow":["=A2*$B$1","copy down","=A3*$B$1"],"lvl":"Core"},{"t":"Order of operations","d":"Excel works out brackets first, then negation, %, ^, then * and /, then + and -, left to right.","flow":["=2+3*4^2","=2+3*16","=2+48 = 50"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Workbook, worksheet, cell, range</h3><p>The cell you are in is the <b>active cell</b>; its name shows in the <b>Name Box</b> left of the formula bar, and its content (or formula) shows in the <b>formula bar</b>. A <b>range</b> is a rectangle of cells written with a colon: <code>I8:I14</code> means I8 down to I14. Sheet tabs at the bottom switch between worksheets; <b>File</b> &gt; <b>New</b> &gt; <b>Blank workbook</b> (<kbd>Ctrl</kbd>+<kbd>N</kbd>) makes a new workbook.</p></div>
@@ -471,5 +477,6 @@ function MiniSheet(host, opt) {
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/codelab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>
