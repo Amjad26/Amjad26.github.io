@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,13 +54,13 @@
     <span class="eyebrow"><a href="./">Database Systems Labs</a> · Querying and changing data · Lab 07</span>
     <h1>DML: INSERT, UPDATE and DELETE</h1>
     <p class="summary">Add rows with INSERT, change them with UPDATE and remove them with DELETE, checking the table with SELECT after every step, and see why the WHERE clause decides everything for UPDATE and DELETE.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (8)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (8)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Create the Student table</a></li>
 <li><a href="#task-2">INSERT: add rows</a></li>
@@ -78,6 +79,11 @@
   <div class="chips" style="margin-top:1rem"><span>INSERT</span><span>UPDATE</span><span>DELETE</span><span>WHERE</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every query on this page was checked by translating it to SQLite and running it on the sample tables; the result tables are the real output of that run. Statements that only SQL Server has (databases and files, logins and permissions, sp_rename, connection code) are shown with a description of what you should see, not a made-up log.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Add, change and remove rows, and check first with a SELECT so you only touch the rows you mean.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (DML playground, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"sql":"14860ac4","sqlfn":"1aa157b3"},"tabs":[{"kind":"sql-play","pack":"sql","label":"DML playground","cfg":{"setup":"CREATE TABLE Student (ID INT PRIMARY KEY, Name VARCHAR(50), Age INT, City VARCHAR(50));\nINSERT INTO Student (ID, Name, Age, City) VALUES (1, 'Ali', 20, 'Lahore'), (2, 'Sara', 21, 'Karachi'), (3, 'Usman', 22, 'Lahore'), (4, 'Hina', 20, 'Multan');","watch":["Student"],"start":"SELECT * FROM Student WHERE City = 'Lahore';","tries":[{"t":"Insert one","sql":"INSERT INTO Student (ID, Name, Age, City) VALUES (5, 'Ayesha', 19, 'Islamabad');"},{"t":"Insert some columns","sql":"INSERT INTO Student (ID, Name) VALUES (7, 'Zain');\nSELECT * FROM Student;"},{"t":"Update one","sql":"UPDATE Student SET Name = 'Asad' WHERE ID = 1;"},{"t":"Update many","sql":"UPDATE Student SET Age = Age + 1, City = 'Lahore City' WHERE City = 'Lahore';"},{"t":"Update without WHERE","sql":"UPDATE Student SET City = 'Lahore';"},{"t":"Delete by condition","sql":"DELETE FROM Student WHERE Age < 21;"},{"t":"Safe delete","sql":"BEGIN TRAN;\nDELETE FROM Student;\nSELECT COUNT(*) AS rows_left FROM Student;\nROLLBACK;\nSELECT COUNT(*) AS rows_back FROM Student;"}],"tasks":[{"t":"Add a student with ID 6, named Bilal, aged 23, from Quetta.","ref":"INSERT INTO Student VALUES (6, 'Bilal', 23, 'Quetta');","check":"SELECT * FROM Student ORDER BY ID"},{"t":"Move Hina to Lahore.","ref":"UPDATE Student SET City = 'Lahore' WHERE Name = 'Hina';","check":"SELECT * FROM Student ORDER BY ID"},{"t":"Delete every student from Karachi.","ref":"DELETE FROM Student WHERE City = 'Karachi';","check":"SELECT * FROM Student ORDER BY ID"},{"t":"Make every student one year older.","ref":"UPDATE Student SET Age = Age + 1;","check":"SELECT ID, Age FROM Student ORDER BY ID"}]},"intro":"Changed rows are highlighted. Each Run starts from your script, so feel free to experiment."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Which part of an UPDATE decides which rows change?","o":["FROM","VALUES","SET","WHERE"],"a":3,"why":"SET says what to change; WHERE says which rows."},{"q":"<code>INSERT INTO Student (ID, Name) VALUES (7, 'Zain');<\/code> What is Zain's Age?","o":["20","0","NULL (or the column's default)","An error"],"a":2,"why":"Columns you leave out get their DEFAULT, or NULL if there is none."},{"q":"What happens with <code>UPDATE Student SET City = 'Lahore';<\/code>?","o":["Every student's city becomes Lahore","Only the first row changes","SQL Server asks to confirm","Nothing, WHERE is missing"],"a":0,"why":"UPDATE without WHERE changes every row."},{"q":"How do you remove only Sara's age but keep her row?","o":["DROP Age WHERE Name = 'Sara'","TRUNCATE Age","DELETE Age FROM Student WHERE Name = 'Sara'","UPDATE Student SET Age = NULL WHERE Name = 'Sara'"],"a":3,"why":"DELETE removes whole rows; set one value to NULL with UPDATE."},{"q":"What is the safest habit before a DELETE?","o":["Use TRUNCATE instead","Run a SELECT with the same WHERE first","Drop the table","Turn off constraints"],"a":1,"why":"The SELECT shows exactly which rows the DELETE will remove."},{"q":"After <code>DELETE FROM Student WHERE Age &lt; 21;<\/code> on Ali 20, Sara 21, Usman 22, Hina 20, who is left?","o":["Sara and Usman","Only Usman","Nobody","Ali and Hina"],"a":0,"why":"Ali and Hina are 20, so they are removed; 21 is not less than 21."},{"q":"Fix: <code>INSERT INTO Student VALUES (8, 'Omar', 'Lahore');<\/code> gives an error. Why?","o":["INSERT needs WHERE","Text needs double quotes","The table has 4 columns but only 3 values were given","IDs must be above 100"],"a":2,"why":"Without a column list you must give a value for every column, in order."},{"q":"Which can undo a DELETE in SQL Server?","o":["COMMIT","ROLLBACK, if the DELETE was inside BEGIN TRAN","UNDO DELETE","Nothing, ever"],"a":1,"why":"Inside an open transaction ROLLBACK brings the rows back."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"INSERT","d":"INSERT adds new rows. Name the columns, then give the values in the same order.","flow":["Columns","VALUES","New row"],"lvl":"Basic"},{"t":"UPDATE","d":"UPDATE changes values in rows that already exist. SET gives new values; WHERE chooses the rows.","flow":["WHERE picks rows","SET new values"],"lvl":"Basic"},{"t":"DELETE","d":"DELETE removes whole rows that match WHERE. Without WHERE it empties the table but keeps it.","flow":["WHERE","Rows removed"],"lvl":"Basic"},{"t":"Check first","d":"Run SELECT with the same WHERE before UPDATE or DELETE. If the rows look right, change SELECT to UPDATE or DELETE.","flow":["SELECT","Check rows","UPDATE or DELETE"],"lvl":"Core"},{"t":"Transactions","d":"BEGIN TRAN starts a group of changes. COMMIT keeps them; ROLLBACK undoes them all.","flow":["BEGIN TRAN","Changes","COMMIT or ROLLBACK"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Syntax</h3><div class="codeblock" data-name="dml_syntax.sql"><pre><code class="language-sql">INSERT INTO table_name (column1, column2, ...) VALUES (value1, value2, ...);
@@ -190,5 +196,6 @@ SELECT COUNT(*) AS rows_left FROM Student;</code></pre></div><p class="sol-note"
 <script src="../assets/js/walk/sqlkit.js"></script>
 <script src="../assets/js/walk/dbs06.js"></script>
 <script src="../assets/js/walk/sqlrun.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

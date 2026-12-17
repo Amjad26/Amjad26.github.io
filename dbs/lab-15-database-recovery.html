@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,13 +50,13 @@
     <span class="eyebrow"><a href="./">Database Systems</a> · Interactive lab · Protecting data · Lab 15</span>
     <h1>Database Recovery</h1>
     <p class="summary">Restore a database from a backup chain, to a point in time, and check backups first.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (4)</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (4)</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Task 1: Restore a full backup</a></li>
 <li><a href="#task-2">Task 2: Restore full, differential and log backups</a></li>
 <li><a href="#task-3">Task 3: Restore to a point in time</a></li>
@@ -68,6 +69,11 @@
   <div class="chips" style="margin-top:1rem"><span>RESTORE</span><span>NORECOVERY</span><span>STOPAT</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task is an example or exercise from the lab manual. Try it in SQL Server Management Studio first, then open <b>Show the solution</b> for the T-SQL, the result, a step-by-step view of how the database evaluates it, and a playground that runs it in your browser. Solutions were checked by translating them to SQLite and running them on the sample tables shown on each page.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Restore a database from its backup chain, and stop just before a mistake with STOPAT.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Restore planner, Which option?, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"sqladmin":"867d2bc7","sqlviz":"7cce1027"},"tabs":[{"kind":"backup-tl","pack":"sqladmin","label":"Restore planner","cfg":{"from":8,"to":14,"events":[["full",8],["log",9],["diff",9.5],["log",10],["log",11]],"model":"FULL","now":11.5,"mistake":10.5},"intro":"Someone deleted rows at 10:30. The plan restores up to 10:29 with STOPAT. Damage a backup to see the plan change."},{"kind":"classify","pack":"sqlviz","label":"Which option?","cfg":{"q":"Which RESTORE option or command fits?","cats":["NORECOVERY","RECOVERY","STOPAT","REPLACE","VERIFYONLY"],"items":[{"t":"More backups still have to be applied after this one.","c":0,"why":"NORECOVERY leaves the database restoring so more backups can follow."},{"t":"This is the last backup; bring the database online.","c":1,"why":"RECOVERY rolls back unfinished work and opens the database."},{"t":"Rebuild the database as it was at 10:29.","c":2,"why":"STOPAT stops replaying the log at a time you choose."},{"t":"Write over the existing database with the same name.","c":3,"why":"REPLACE overwrites a database that already exists."},{"t":"Check that a backup file can be read, without restoring it.","c":4,"why":"VERIFYONLY tests the backup set."},{"t":"Restore the differential before the last log backups.","c":0,"why":"Every step but the last uses NORECOVERY."}]}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"In what order are backups restored?","o":["Full, then latest differential, then the logs after it","Differential, then full","Any order","Logs, then full, then differential"],"a":0,"why":"Start from the full backup, add the newest differential, then each later log backup."},{"q":"Which option goes on every restore step except the last?","o":["REPLACE","STATS","RECOVERY","NORECOVERY"],"a":3,"why":"NORECOVERY keeps the database ready for the next backup."},{"q":"A mistake happened at 10:30. What do you put in the last RESTORE LOG?","o":["Nothing","STOPAT = '... 10:29:00'","STOPAT = '... 10:31:00'","WITH REPLACE only"],"a":1,"why":"Stop just before the mistake."},{"q":"What does RESTORE HEADERONLY show?","o":["The backup sets in the file","Only the log","The server name","The rows of a table"],"a":0,"why":"HEADERONLY lists the backup sets; FILELISTONLY lists the files inside."},{"q":"Do you need the log backups taken before the latest differential?","o":["Only in SIMPLE","Yes, all of them","No, the differential already covers them","Only the first one"],"a":2,"why":"The differential holds every change since the full backup."},{"q":"After restoring with NORECOVERY, the database shows 'Restoring...'. Why?","o":["The restore failed","It is waiting for more backups or a RECOVERY step","It is offline for good","It needs a reboot"],"a":1,"why":"Run RESTORE DATABASE name WITH RECOVERY to open it."},{"q":"Can the SIMPLE recovery model restore to 10:29?","o":["Only with REPLACE","Only on weekends","Yes","No, it has no log backups"],"a":3,"why":"Point-in-time restore needs log backups."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Restore chain","d":"Full backup, then the newest differential, then every log backup after it, in order.","flow":["Full","Diff","Logs"],"lvl":"Basic"},{"t":"NORECOVERY","d":"Keeps the database closed and ready for the next backup. Use it on every step but the last.","flow":["Restore","Restoring...","Next file"],"lvl":"Core"},{"t":"RECOVERY","d":"The last step: unfinished transactions are rolled back and the database comes online.","flow":["Last file","RECOVERY","Online"],"lvl":"Core"},{"t":"Point in time","d":"With STOPAT the log is replayed only up to a moment, for example just before a wrong DELETE.","flow":["Log replay","STOPAT","Before mistake"],"lvl":"Core"},{"t":"Tail-log backup","d":"If the log file survived a crash, back it up first (WITH NORECOVERY) so the last minutes are not lost.","flow":["Crash","Tail log","Restore all"],"lvl":"Deeper"},{"t":"Check backups","d":"RESTORE VERIFYONLY, HEADERONLY and FILELISTONLY test and describe a backup before you rely on it.","flow":["VERIFYONLY","HEADERONLY"],"lvl":"Basic"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Task 1: Restore a full backup</h2>
   <div class="stmt"><p>Restore the database from its full backup, replacing the current copy.</p></div>
@@ -119,5 +125,6 @@ RESTORE VERIFYONLY FROM DISK = &#x27;C:\backup\adventureworks.bak&#x27;;</code><
 <script src="../assets/js/walk/dbs15.js"></script>
 <script src="../assets/js/walk/sqlrun.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,13 +50,13 @@
     <span class="eyebrow"><a href="./">Database Systems</a> · Interactive lab · Programming the server · Lab 13</span>
     <h1>Stored Procedures</h1>
     <p class="summary">Write procedures with input and output parameters and call them with EXEC.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (4)</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (4)</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Task 1: A procedure with no parameters</a></li>
 <li><a href="#task-2">Task 2: IN and OUT parameters</a></li>
 <li><a href="#task-3">Task 3: An IN OUT parameter</a></li>
@@ -68,6 +69,11 @@
   <div class="chips" style="margin-top:1rem"><span>CREATE PROCEDURE</span><span>EXEC</span><span>OUTPUT</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task is an example or exercise from the lab manual. Try it in SQL Server Management Studio first, then open <b>Show the solution</b> for the T-SQL, the result, a step-by-step view of how the database evaluates it, and a playground that runs it in your browser. Solutions were checked by translating them to SQLite and running them on the sample tables shown on each page.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Step through stored procedures line by line and watch parameters and OUTPUT values change.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Procedure runner, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"sql":"14860ac4","sqlfn":"1aa157b3"},"tabs":[{"kind":"proc-run","pack":"sqlfn","label":"Procedure runner","cfg":{"db":"employees","presets":[{"t":"No parameters","sql":"CREATE PROCEDURE greetings\nAS\nBEGIN\n  PRINT 'Hello World!';\nEND\nGO\nEXEC greetings;"},{"t":"IN and OUT: findMin","sql":"CREATE PROCEDURE findMin @x INT, @y INT, @z INT OUTPUT\nAS\nBEGIN\n  IF @x < @y SET @z = @x;\n  ELSE SET @z = @y;\nEND\nGO\nDECLARE @a INT = 23, @b INT = 45, @c INT;\nEXEC findMin @a, @b, @c OUTPUT;\nPRINT 'Minimum of (23, 45) : ' + CAST(@c AS VARCHAR(10));"},{"t":"IN OUT: squareNum","sql":"CREATE PROCEDURE squareNum @x INT OUTPUT\nAS\nBEGIN\n  SET @x = @x * @x;\nEND\nGO\nDECLARE @a INT = 23;\nEXEC squareNum @a OUTPUT;\nPRINT 'Square of (23): ' + CAST(@a AS VARCHAR(10));"},{"t":"Forgot OUTPUT","sql":"CREATE PROCEDURE squareNum @x INT OUTPUT\nAS\nBEGIN\n  SET @x = @x * @x;\nEND\nGO\nDECLARE @a INT = 23;\nEXEC squareNum @a;\nPRINT 'Square of (23): ' + CAST(@a AS VARCHAR(10));"},{"t":"Query a table","sql":"CREATE PROCEDURE EmployeesAbove @minSal DECIMAL(10,2)\nAS\nBEGIN\n  SELECT Emp_name, Emp_Sal FROM Employee_Test\n  WHERE Emp_Sal > @minSal;\nEND\nGO\nEXEC EmployeesAbove 1150;"},{"t":"Default value","sql":"CREATE PROCEDURE raise @amount INT = 100\nAS\nBEGIN\n  PRINT 'Raise by ' + CAST(@amount AS VARCHAR(10));\nEND\nGO\nEXEC raise;\nEXEC raise @amount = 250;"}]},"intro":"Press Next to run one line at a time. The variables table shows the caller's and the procedure's values separately."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"How do you run a stored procedure in SQL Server?","o":["EXEC name","CALL name()","SELECT name","RUN name"],"a":0,"why":"EXEC (or EXECUTE) runs a stored procedure."},{"q":"After <code>EXEC findMin 23, 45, @c OUTPUT<\/code>, what is @c?","o":["68","45","23","NULL"],"a":2,"why":"23 is less than 45, so @z gets 23 and passes back to @c."},{"q":"What happens if you call <code>EXEC squareNum @a<\/code> without OUTPUT?","o":["@a becomes 529","@a stays 23","An error always","@a becomes NULL"],"a":1,"why":"Without OUTPUT in the call, the new value is not copied back."},{"q":"Which keyword marks a parameter that sends a value back?","o":["BACK","OUT ONLY","RETURN","OUTPUT"],"a":3,"why":"OUTPUT (or OUT) on the parameter and in the EXEC call."},{"q":"Why are stored procedures useful?","o":["They need no permissions","They replace tables","Reusable, stored on the server, and can be granted EXECUTE instead of table rights","They make SELECT faster than indexes"],"a":2,"why":"Users can run a procedure without direct rights on the tables."},{"q":"<code>EXEC EmployeesAbove 1150<\/code> returns how many employees from Employee_Test?","o":["3","4","5","2"],"a":0,"why":"Rick 1200, Stephen 1300 and Maria 1400 earn more than 1150."},{"q":"Fix: <code>PRINT 'Total: ' + @c<\/code> fails when @c is INT. What works?","o":["PRINT 'Total: ' & @c","PRINT 'Total: ', @c","PRINT CONCAT @c","PRINT 'Total: ' + CAST(@c AS VARCHAR(10))"],"a":3,"why":"SQL Server tries to turn the text into a number; cast the number to text first."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Stored procedure","d":"A named block of T-SQL saved in the database and run with EXEC.","flow":["CREATE PROCEDURE","Stored","EXEC"],"lvl":"Basic"},{"t":"Parameters","d":"Input parameters pass values in. Give them in order or by name: @x = 5.","flow":["Caller","@param","Procedure"],"lvl":"Core"},{"t":"OUTPUT","d":"An OUTPUT parameter copies its value back to the caller's variable, if the call also says OUTPUT.","flow":["Caller var","Procedure","Back to caller"],"lvl":"Core"},{"t":"Variables","d":"DECLARE @a INT creates a variable; SET @a = 5 gives it a value; PRINT shows a message.","flow":["DECLARE","SET","PRINT"],"lvl":"Basic"},{"t":"Why use them","d":"Less network traffic, one place for business rules, and EXECUTE permission without table permissions.","flow":["Reuse","Security","Speed"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Task 1: A procedure with no parameters</h2>
   <div class="stmt"><p>Create a procedure greetings that prints “Hello World!”, run it, then drop it.</p></div>
@@ -145,5 +151,6 @@ EXEC EmployeesAbove 1150;</code></pre></div><details class="sqlite-ver"><summary
 <script src="../assets/js/walk/dbs13.js"></script>
 <script src="../assets/js/walk/sqlrun.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

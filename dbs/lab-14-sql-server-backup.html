@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,13 +50,13 @@
     <span class="eyebrow"><a href="./">Database Systems</a> · Interactive lab · Protecting data · Lab 14</span>
     <h1>SQL Server Backup</h1>
     <p class="summary">Take full, differential, log and copy-only backups, with retention and encryption options.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (4)</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (4)</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Task 1: Full backup</a></li>
 <li><a href="#task-2">Task 2: Differential backup</a></li>
 <li><a href="#task-3">Task 3: Transaction log backup</a></li>
@@ -68,6 +69,11 @@
   <div class="chips" style="margin-top:1rem"><span>BACKUP</span><span>DIFFERENTIAL</span><span>LOG</span><span>COPY_ONLY</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task is an example or exercise from the lab manual. Try it in SQL Server Management Studio first, then open <b>Show the solution</b> for the T-SQL, the result, a step-by-step view of how the database evaluates it, and a playground that runs it in your browser. Solutions were checked by translating them to SQLite and running them on the sample tables shown on each page.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Plan a day of full, differential and log backups, break one, and see how much data you could still save.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Backup timeline, Which backup option?, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"sqladmin":"867d2bc7","sqlviz":"7cce1027"},"tabs":[{"kind":"backup-tl","pack":"sqladmin","label":"Backup timeline","cfg":{"from":8,"to":20,"events":[["full",8],["log",10],["log",12],["diff",13],["log",14],["log",16]],"model":"FULL","now":17.5},"intro":"Add backups as the day goes on, click a backup to damage it, and switch the recovery model to SIMPLE to see what it stops."},{"kind":"classify","pack":"sqlviz","label":"Which backup option?","cfg":{"q":"Which option or backup type fits each need?","cats":["DIFFERENTIAL","LOG","COPY_ONLY","INIT","NOINIT"],"items":[{"t":"Save only what changed since the last full backup.","c":0,"why":"A differential holds changes since the last full backup."},{"t":"Keep every change so you can restore to 10:29.","c":1,"why":"Log backups make point-in-time restore possible."},{"t":"Give a developer a copy without disturbing the nightly chain.","c":2,"why":"COPY_ONLY does not reset the differential base or break the log chain."},{"t":"Overwrite the old backups in the same file.","c":3,"why":"INIT overwrites the backup sets in the file."},{"t":"Add this backup after the ones already in the file.","c":4,"why":"NOINIT, the default, appends."},{"t":"Free up the log file in the FULL recovery model.","c":1,"why":"Backing up the log lets SQL Server reuse that log space."}]}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What does a differential backup contain?","o":["Only the log","The whole database","Changes since the last differential","Changes since the last full backup"],"a":3,"why":"Differentials are cumulative from the last full backup."},{"q":"Which recovery model does not allow BACKUP LOG?","o":["FULL","BULK_LOGGED","SIMPLE","All allow it"],"a":2,"why":"SIMPLE reuses the log by itself, so there is nothing to back up."},{"q":"Why use WITH COPY_ONLY?","o":["It does not change the base for later differential backups","It encrypts the file","It deletes old backups","It is faster"],"a":0,"why":"A copy-only backup sits outside the normal sequence."},{"q":"A backup file holds three backup sets. What does WITH INIT do?","o":["Checks them","Encrypts them","Appends a fourth","Overwrites them"],"a":3,"why":"INIT overwrites; NOINIT appends."},{"q":"What must you also back up to restore an encrypted backup on another server?","o":["The log file","The certificate and its private key","The SSMS settings","Nothing"],"a":1,"why":"Without the certificate the encrypted backup cannot be read."},{"q":"A full backup at 8:00, logs at 10:00 and 12:00, crash at 12:30 with the log file lost. What is lost?","o":["The work after 12:00","Everything after 8:00","Only 10:00 to 12:00","Nothing"],"a":0,"why":"Without a tail-log backup, the restore can only reach the last log backup."},{"q":"Fix: <code>BACKUP DATABASE Shop TO DISK = 'C:\\b\\s.dif' DIFFERENTIAL;<\/code> fails. What is wrong?","o":["Shop needs quotes","The file must end in .bak","DIFFERENTIAL must follow WITH","Use BACKUP LOG"],"a":2,"why":"Options go after WITH: ... WITH DIFFERENTIAL."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Full backup","d":"Copies the whole database and enough log to make it consistent. Every restore starts from one.","flow":["Whole DB",".bak file"],"lvl":"Basic"},{"t":"Differential","d":"Copies the pages changed since the last full backup. Each one replaces the one before it in a restore.","flow":["Full","Changes","Diff"],"lvl":"Core"},{"t":"Log backup","d":"Copies the transaction log since the last log backup. A chain of them allows point-in-time restore.","flow":["Log","Log","Log chain"],"lvl":"Core"},{"t":"Recovery models","d":"FULL keeps the log for log backups. SIMPLE truncates it by itself, so no log backups and no point in time.","flow":["FULL","BULK_LOGGED","SIMPLE"],"lvl":"Core"},{"t":"Options","d":"INIT overwrites, NOINIT appends, RETAINDAYS protects, COPY_ONLY stays out of the chain, ENCRYPTION needs a certificate.","flow":["INIT","COPY_ONLY","ENCRYPTION"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Task 1: Full backup</h2>
   <div class="stmt"><p>Back up the whole database to a file.</p></div>
@@ -124,5 +130,6 @@ WITH ENCRYPTION (ALGORITHM = AES_256, SERVER CERTIFICATE = MyServerCert);</code>
 <script src="../assets/js/walk/dbs14.js"></script>
 <script src="../assets/js/walk/sqlrun.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

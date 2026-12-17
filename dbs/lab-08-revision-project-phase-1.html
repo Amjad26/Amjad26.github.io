@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Database Systems Labs</a> · Querying and changing data · Lab 08</span>
     <h1>Revision of DDL, DML and DCL, and Project Phase 1</h1>
     <p class="summary">A revision lab: create, alter and rename tables, insert, update, delete and query a Profile_info table, grant and revoke permissions on a Customer table, and hand in the Phase 1 project proposal.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (12)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (12)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Create and drop the database student</a></li>
 <li><a href="#task-2">Create the std table, then make Registration_num NOT NULL and the primary key</a></li>
@@ -81,6 +82,11 @@
   <div class="chips" style="margin-top:1rem"><span>DDL</span><span>DML</span><span>DCL</span><span>Phase 1</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every query on this page was checked by translating it to SQLite and running it on the sample tables; the result tables are the real output of that run. Statements that only SQL Server has (databases and files, logins and permissions, sp_rename, connection code) are shown with a description of what you should see, not a made-up log.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Revise DDL, DML and DCL on the Profile_info table, then check who may do what after a set of grants.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Profile_info, DCL check, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"sql":"14860ac4","sqladmin":"867d2bc7","sqlfn":"1aa157b3"},"tabs":[{"kind":"sql-play","pack":"sql","label":"Profile_info","cfg":{"db":"dbs_profile","watch":["Profile_info"],"start":"SELECT FirstName, LastName, City FROM Profile_info;","tries":[{"t":"Lahore only","sql":"SELECT * FROM Profile_info WHERE City = 'Lahore';"},{"t":"Each city once","sql":"SELECT DISTINCT City FROM Profile_info;"},{"t":"Update Kim Ralls","sql":"UPDATE Profile_info\nSET City = 'Lahore', StateProvinceCode = 'WAA', id = 21, PostalCode = '60700'\nWHERE id = 10 AND FirstName = 'Kim' AND LastName = 'Ralls';\nSELECT * FROM Profile_info WHERE id = 21;"},{"t":"Delete Redmond","sql":"DELETE FROM Profile_info WHERE City = 'Redmond';"},{"t":"Rename and add","sql":"CREATE TABLE testTable (test_id INT, Name VARCHAR(225));\nEXEC sp_rename 'testTable', 'testTable2';\nALTER TABLE testTable2 ADD dob DATE;\nSELECT * FROM testTable2;"}],"tasks":[{"t":"Count the records whose city is Seattle.","ref":"SELECT COUNT(*) FROM Profile_info WHERE City = 'Seattle';"},{"t":"Show first and last names of people in WA, sorted by last name.","ref":"SELECT FirstName, LastName FROM Profile_info WHERE StateProvinceCode = 'WA' ORDER BY LastName;","order":true},{"t":"Change the postal code of everyone in Bothell to 98012.","ref":"UPDATE Profile_info SET PostalCode = '98012' WHERE City = 'Bothell';","check":"SELECT id, PostalCode FROM Profile_info ORDER BY id"}]}},{"kind":"priv-check","pack":"sqladmin","label":"DCL check","cfg":{"objects":["Customer"],"start":"CREATE USER user1 WITHOUT LOGIN;\nCREATE USER user2 WITHOUT LOGIN;\nCREATE USER manager1 WITHOUT LOGIN;\nGRANT SELECT ON Customer TO user1;\nGRANT SELECT, INSERT, UPDATE ON Customer TO manager1 WITH GRANT OPTION;\nGRANT DELETE ON Customer TO user2;\nREVOKE DELETE ON Customer FROM user2;","tries":[{"t":"Manager passes it on","sql":"EXECUTE AS USER = 'manager1';\nGRANT SELECT ON Customer TO user2;\nREVERT;"},{"t":"user1 tries to grant","sql":"EXECUTE AS USER = 'user1';\nGRANT SELECT ON Customer TO user2;\nREVERT;"},{"t":"Cascade","sql":"REVOKE SELECT ON Customer FROM manager1 CASCADE;"}]},"intro":"Run the script, then ask whether a user can do an action on Customer."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Which statement makes an existing column NOT NULL in SQL Server?","o":["ALTER TABLE std ALTER COLUMN Registration_num VARCHAR(20) NOT NULL","UPDATE std SET Registration_num NOT NULL","ALTER TABLE std MODIFY NOT NULL","CREATE NOT NULL ON std"],"a":0,"why":"ALTER COLUMN restates the type with NOT NULL; existing NULLs must be fixed first."},{"q":"Why does SQL Server refuse <code>DROP DATABASE student<\/code> sometimes?","o":["The name is reserved","Someone is still using it","It has no tables","DROP needs WHERE"],"a":1,"why":"A database that is in use cannot be dropped; switch with USE master first."},{"q":"How many rows does <code>SELECT DISTINCT City FROM Profile_info<\/code> give on the lab data?","o":["10","6","5","4"],"a":2,"why":"The cities are Redmond, Bothell, Seattle, Lahore and Renton."},{"q":"Which family is GRANT?","o":["DDL","DML","DCL","TCL"],"a":2,"why":"GRANT and REVOKE control permissions."},{"q":"What does WITH GRANT OPTION allow?","o":["The user can drop the table","The user can pass the same permission to others","The permission never expires","The user becomes an admin"],"a":1,"why":"It lets the grantee grant that permission onward."},{"q":"<code>DELETE FROM Profile_info WHERE City = 'Redmond';<\/code> removes how many rows?","o":["1","2","3","0"],"a":1,"why":"Ken Sanchez and Roberto Tamburello live in Redmond."},{"q":"Which changes structure, not data?","o":["UPDATE","ALTER","INSERT","DELETE"],"a":1,"why":"ALTER is DDL; the others are DML."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"DDL review","d":"CREATE makes objects, ALTER changes them, DROP removes them, TRUNCATE empties a table.","flow":["CREATE","ALTER","DROP"],"lvl":"Basic"},{"t":"DML review","d":"INSERT, UPDATE and DELETE change rows. SELECT reads them.","flow":["INSERT","UPDATE","DELETE"],"lvl":"Basic"},{"t":"NOT NULL then key","d":"To make a column the primary key, first fill in any NULLs, make it NOT NULL, then add the PRIMARY KEY constraint.","flow":["Fix NULLs","NOT NULL","ADD PRIMARY KEY"],"lvl":"Core"},{"t":"DCL review","d":"GRANT gives a permission, REVOKE takes it back. WITH GRANT OPTION lets the user pass it on, and CASCADE takes it back from everyone they passed it to.","flow":["GRANT","Pass on","REVOKE CASCADE"],"lvl":"Deeper"},{"t":"Project phase 1","d":"Phase 1 is the proposal: the problem, the users, the data to store and a first list of tables.","flow":["Problem","Data","Tables"],"lvl":"Basic"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Measuring how well the revision went</h3><p>The manual measures this lab by: every command running without a syntax error, being able to explain what each command type does, giving correct examples of your own, and the data and structure being correct after each command (check with SELECT and <code>EXEC sp_help 'table'</code>).</p></div>
@@ -254,5 +260,6 @@ user2      INSERT           GRANT</pre><p class="sol-note">Users and permissions
 <script src="../assets/js/fx.js"></script>
 <script src="../assets/js/walk/trace.js"></script>
 <script src="../assets/js/walk/sqlrun.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

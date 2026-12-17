@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Database Systems Labs</a> · Querying and changing data · Lab 09</span>
     <h1>Arithmetic, Relational and Logical Operators in SQL</h1>
     <p class="summary">Calculate with + - * / and %, compare with =, &lt;&gt;, &gt;, &lt;, &gt;= and &lt;=, and combine conditions with AND, OR and NOT, all on one small employees table.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (9)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (9)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Create the employees table</a></li>
 <li><a href="#task-2">Assignment 1a: salary increased by 10%</a></li>
@@ -78,6 +79,11 @@
   <div class="chips" style="margin-top:1rem"><span>+ - * / %</span><span>= &lt;&gt; &gt; &lt;</span><span>AND OR NOT</span><span>integer division</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every query on this page was checked by translating it to SQLite and running it on the sample tables; the result tables are the real output of that run. Statements that only SQL Server has (databases and files, logins and permissions, sp_rename, connection code) are shown with a description of what you should see, not a made-up log.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Use arithmetic in SELECT and combine relational and logical operators in WHERE, then test each condition row by row.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Condition tester, SQL playground, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"sql":"14860ac4","sqlfn":"1aa157b3","sqlviz":"7cce1027"},"tabs":[{"kind":"where-test","pack":"sqlviz","label":"Condition tester","cfg":{"table":{"name":"employees","cols":["emp_id","emp_name","dept_id","salary","experience"],"rows":[[1,"Ali",10,40000,3],[2,"Sara",20,55000,5],[3,"Ahmed",10,30000,2],[4,"Hina",30,70000,6],[5,"Usman",20,45000,4]]},"conds":[{"col":"salary","op":">","val":"40000"},{"col":"salary","op":"<","val":"60000"}],"join":"AND"},"intro":"Each row shows true or false for each part and for the whole condition. Switch AND to OR and see which rows join."},{"kind":"sql-play","pack":"sql","label":"SQL playground","cfg":{"db":"dbs_ops","start":"SELECT emp_name, salary, salary * 1.10 AS increased_salary\nFROM employees;","tries":[{"t":"Yearly salary","sql":"SELECT emp_name, salary * 12 AS yearly_salary FROM employees;"},{"t":"Remainder","sql":"SELECT emp_name, salary, salary % 10000 AS remainder FROM employees;"},{"t":"Dept 10 or 20","sql":"SELECT * FROM employees WHERE dept_id = 10 OR dept_id = 20;"},{"t":"Not dept 30","sql":"SELECT * FROM employees WHERE NOT dept_id = 30;"},{"t":"Precedence trap","sql":"SELECT * FROM employees WHERE dept_id = 10 OR dept_id = 20 AND salary > 50000;"}],"tasks":[{"t":"Show employees with 4 or more years of experience.","ref":"SELECT * FROM employees WHERE experience >= 4;"},{"t":"Show each name with salary minus 5000 as after_tax.","ref":"SELECT emp_name, salary - 5000 AS after_tax FROM employees;"},{"t":"Find employees in department 10 or 20 who earn more than 40000.","ref":"SELECT * FROM employees WHERE (dept_id = 10 OR dept_id = 20) AND salary > 40000;"},{"t":"Show the monthly salary (salary divided by 12) of each employee, rounded to 2 places.","ref":"SELECT emp_name, ROUND(salary / 12.0, 2) FROM employees;"}]}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What does <code>salary % 10000<\/code> give for 45000?","o":["5000","4","0","4.5"],"a":0,"why":"% is the remainder: 45000 = 4 x 10000 + 5000."},{"q":"Which operator means 'not equal' in standard SQL?","o":["NOT=","!==","&lt;&gt;","=!"],"a":2,"why":"&lt;&gt; is the standard form; SQL Server also accepts !=."},{"q":"<code>WHERE dept_id = 10 OR dept_id = 20 AND salary > 50000<\/code> is read as?","o":["(dept 10 OR dept 20) AND salary > 50000","dept 10 OR (dept 20 AND salary > 50000)","An error","Only dept 20"],"a":1,"why":"AND binds tighter than OR, so use brackets to say what you mean."},{"q":"Which rows pass <code>salary > 40000 AND salary &lt; 60000<\/code>?","o":["Hina only","All five","Ali and Ahmed","Sara and Usman"],"a":3,"why":"Sara 55000 and Usman 45000 are inside the range; Ali's 40000 is not greater than 40000."},{"q":"In SQL Server, what is <code>SELECT 45000 / 12<\/code>?","o":["3750.5","An error","3750","3750.00"],"a":2,"why":"Both numbers are integers, so the result is an integer; 45000 / 12 is exactly 3750."},{"q":"What does <code>NOT dept_id = 30<\/code> return on the lab table?","o":["Everyone except Hina","No rows","Everyone","Only Hina"],"a":0,"why":"Hina is the only employee in department 30."},{"q":"Fix: you want a 10% raise shown, but <code>salary * 10%<\/code> fails. What works?","o":["salary + 10%","salary * '10%'","salary ^ 1.1","salary * 1.10"],"a":3,"why":"SQL has no percent sign for numbers; multiply by 1.10."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Arithmetic","d":"+, -, *, / and % (remainder) can be used on columns in SELECT. The table itself does not change.","flow":["Column","Operator","New value"],"lvl":"Basic"},{"t":"Comparison","d":"=, &lt;&gt;, &gt;, &lt;, &gt;= and &lt;= compare a column with a value and give true or false.","flow":["Value","Compare","True or false"],"lvl":"Basic"},{"t":"AND, OR, NOT","d":"AND needs both parts true, OR needs at least one, NOT flips the result.","flow":["AND","OR","NOT"],"lvl":"Basic"},{"t":"Precedence","d":"NOT is done first, then AND, then OR. Brackets make the order clear and are always a good idea.","flow":["NOT","AND","OR"],"lvl":"Core"},{"t":"Integer division","d":"In SQL Server, an integer divided by an integer gives an integer. Write 12.0 to keep the fraction.","flow":["7 / 2 = 3","7 / 2.0 = 3.5"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Arithmetic operators</h3><div class="tablewrap we-extra"><table><thead><tr><th>Operator</th><th>Meaning</th><th>Example</th><th>Result</th></tr></thead><tbody><tr><td>+</td><td>Addition</td><td><code>40000 + 1000</code></td><td>41000</td></tr><tr><td>-</td><td>Subtraction</td><td><code>40000 - 500</code></td><td>39500</td></tr><tr><td>*</td><td>Multiplication</td><td><code>40000 * 0.1</code></td><td>4000.0</td></tr><tr><td>/</td><td>Division</td><td><code>45000 / 2</code></td><td>22500</td></tr><tr><td>%</td><td>Modulus (remainder)</td><td><code>10 % 3</code></td><td>1</td></tr></tbody></table></div><p class="sol-note">Watch out for <b>integer division</b>: when both numbers are integers, SQL Server (and SQLite) throw away the fraction, so <code>7 / 2</code> is 3, not 3.5. Write <code>7 / 2.0</code> or <code>CAST(salary AS DECIMAL(10,2)) / 7</code> to keep the decimals.</p></div>
@@ -181,5 +187,6 @@ WHERE NOT Country = &#x27;UK&#x27;;</code></pre></div><p class="sol-note">Result
 <script src="../assets/js/fx.js"></script>
 <script src="../assets/js/walk/trace.js"></script>
 <script src="../assets/js/walk/sqlrun.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>
