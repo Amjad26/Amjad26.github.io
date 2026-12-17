@@ -21,7 +21,7 @@ Contactless sensing · Biomedical AI · IoT and embedded systems · Cybersecurit
 
 ## Featured: Interactive Lab Manuals
 
-<a href="https://amjad26.github.io/"><img src="readme-assets/labs-card.svg" alt="Interactive Lab Manuals: 18 subjects and 305 labs at amjad26.github.io" width="100%"></a>
+<a href="https://amjad26.github.io/"><img src="readme-assets/labs-card.svg" alt="Interactive Lab Manuals: 19 subjects and 320 labs at amjad26.github.io" width="100%"></a>
 
 <div align="center">
 
@@ -29,9 +29,9 @@ Contactless sensing · Biomedical AI · IoT and embedded systems · Cybersecurit
 
 </div>
 
-Free lab manuals I built as interactive pages for my students, from programming fundamentals, data structures and databases to networks, operating systems, assembly, web, mobile and AI. Step through ciphers, trees and packets one move at a time, edit code and see the result, and check every task against a tested solution. The source of every page is in this repository.
+Free lab manuals I built as interactive pages for my students, from programming fundamentals, data structures and databases to networks, data communication, operating systems, assembly, web, mobile and AI. Step through ciphers, trees and packets one move at a time, edit code and see the result, and check every task against a tested solution. Every lab also has a Try it yourself section with interactive tools, a quiz and concept cards. The source of every page is in this repository.
 
-<img src="readme-assets/stats.svg" alt="24 journal articles, 7 in Q1 journals, co-authors in 13 countries, 305 interactive labs built" width="100%">
+<img src="readme-assets/stats.svg" alt="24 journal articles, 7 in Q1 journals, co-authors in 13 countries, 320 interactive labs built" width="100%">
 
 ## About
 
@@ -43,7 +43,7 @@ researcher = {
     "teaches": "Computer Science",
     "studies": "PhD Computer Science, KFUEIT (2023 to present)",
     "senses":  ["UWB radar", "cameras", "pressure sensors", "microphones"],
-    "builds":  "305 interactive labs across 18 subjects",
+    "builds":  "320 interactive labs across 19 subjects",
 }
 ```
 
@@ -213,6 +213,12 @@ Sixteen Red Hat Enterprise Linux 6 labs, each with an animated walkthrough, the 
 - Lab 13: Frame Relay
 - Lab 14: Access Control Lists (ACLs)
 - Lab 15: Static and Dynamic NAT (PAT)
+
+### Data Communication Labs
+
+Data Communication & Computer Networks (dccn/, COSC-3203): 15 Cisco labs, from subnetting and VLSM and a first router configuration through VLANs, static routes, RIP, EIGRP and OSPF, DHCP, frame relay, NAT and access lists, to Wireshark, IPv6 addresses and ping and traceroute. Each lab's network is drawn and editable in the page: type the IOS commands from the manual, watch pings and routing updates play step by step, and check every task against its solution.
+
+Live: https://amjad26.github.io/dccn/
 
 ### Web Engineering Labs
 

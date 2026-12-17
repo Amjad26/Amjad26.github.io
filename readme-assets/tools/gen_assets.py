@@ -279,7 +279,7 @@ def divider():
 
 
 # ---------------------------------------------------------------- featured labs card
-SUBJ = ["SEC", "OOP", "PF", "DSA", "DBS", "DBA", "OS", "ASM", "SNA", "CN", "WEB", "AI", "ADB", "MAD", "HCI", "DLD", "ICT", "PHY"]
+SUBJ = ["SEC", "OOP", "PF", "DSA", "DBS", "DBA", "OS", "ASM", "SNA", "CN", "WEB", "AI", "ADB", "MAD", "HCI", "DLD", "ICT", "PHY", "DCN"]
 
 
 def labs_card():
@@ -287,20 +287,20 @@ def labs_card():
     b = [panel(W, H, 16),
          t(40, 54, "FEATURED · FREE", 13, AMBER, 700, extra='letter-spacing="2"'),
          t(40, 98, "Interactive Lab Manuals", 36, TEXT, 700),
-         t(40, 132, "18 subjects · 305 labs, free for every student.", 16, MUTED),
-         t(40, 156, "Walkthroughs, live code editors and simulators in the browser.", 16, MUTED),
+         t(40, 132, "19 subjects · 320 labs, free for every student.", 16, MUTED),
+         t(40, 156, "Live editors, simulators, quizzes and concept cards on every lab.", 16, MUTED),
          f'<rect x="40" y="178" width="196" height="30" rx="15" fill="none" stroke="{TEAL_D}"/>',
          t(138, 198, "amjad26.github.io", 14, TEAL, 600, "middle", MONO)]
-    gx, gy, cw, ch, gap = 600, 34, 52, 44, 8
+    gx, gy, cw, ch, gap = 590, 34, 40, 44, 6
     for i, s in enumerate(SUBJ):
-        c, r = i % 6, i // 6
+        c, r = i % 7, i // 7
         x, y = gx + c * (cw + gap), gy + r * (ch + gap)
         delay = (c + r * 2) * 0.25
         b.append(f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="8" fill="{BG2}" stroke="{LINE}">'
                  f'<animate attributeName="stroke" values="{LINE};{AMBER};{LINE}" dur="4s" begin="{delay:.2f}s" repeatCount="indefinite"/></rect>')
         b.append(t(x + cw / 2, y + 27, s, 12, TEXT, 700, "middle", MONO))
-    b.append(t(gx + 3 * (cw + gap) - gap / 2, 205, "one tile per subject", 12, MUTED, 400, "middle"))
-    return svg(W, H, "".join(b), "Interactive Lab Manuals: 18 subjects and 305 labs at amjad26.github.io")
+    b.append(t(gx + 3.5 * (cw + gap) - gap / 2, 205, "one tile per subject", 12, MUTED, 400, "middle"))
+    return svg(W, H, "".join(b), "Interactive Lab Manuals: 19 subjects and 320 labs at amjad26.github.io")
 
 
 def lab_card(name, title, sub, art, label):
@@ -379,14 +379,14 @@ def art_ai():
 # ---------------------------------------------------------------- stats strip
 def stats():
     W, H = 960, 112
-    items = [("24", "journal articles"), ("7", "in Q1 journals"), ("13", "countries of co-authors"), ("305", "interactive labs built")]
+    items = [("24", "journal articles"), ("7", "in Q1 journals"), ("13", "countries of co-authors"), ("320", "interactive labs built")]
     b = []
     for i, (n, l) in enumerate(items):
         x = i * 242
         col = AMBER if i % 2 == 0 else TEAL
         b.append(f'<rect x="{x+.5}" y=".5" width="233" height="{H-1}" rx="14" fill="{BG}" stroke="{LINE}"/>'
                  + t(x + 117, 58, n, 40, col, 800, "middle") + t(x + 117, 86, l, 14, MUTED, 500, "middle"))
-    return svg(W, H, "".join(b), "24 journal articles, 7 in Q1 journals, co-authors in 13 countries, 305 interactive labs built")
+    return svg(W, H, "".join(b), "24 journal articles, 7 in Q1 journals, co-authors in 13 countries, 320 interactive labs built")
 
 
 # ---------------------------------------------------------------- research icons (48x48)
