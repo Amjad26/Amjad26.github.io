@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Object Oriented Programming Labs</a> · Exceptions, files and the STL · Lab 14</span>
     <h1>STL Containers, Algorithms and Object Serialization</h1>
     <p class="summary">Use the Standard Template Library&#x27;s vector, list, set and map with iterators and algorithms, then save objects to a binary file and rebuild them later with serialize and deserialize functions.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Exploring STL containers</a></li>
 <li><a href="#task-2">STL algorithms and iterators</a></li>
@@ -76,6 +77,11 @@
   <div class="chips" style="margin-top:1rem"><span>STL containers</span><span>Iterators</span><span>Algorithms</span><span>Serialization</span><span>Deserialization</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every C++ program on this page was compiled with g++ (C++17) and run on this site; the output shown is the real output, with the sample input shown where it was typed. Compiler errors shown on purpose are real g++ messages.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (STL playground, Serialize, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"oop3":"506d7df2"},"tabs":[{"kind":"stl","pack":"oop3","label":"STL playground","intro":"Pick a container and press its operations. See the contents change, what each call returns, and its cost in big O.","cfg":{"containers":["vector","list","set","map","stack","queue","priority_queue"],"start":[40,10,30]}},{"kind":"serial","pack":"oop3","label":"Serialize","intro":"Turn a Student object into a text line or raw bytes and read it back. Change a field to see the output change.","cfg":{"fields":[["id","int",4127],["name","string","Rimsha Kanwal"],["marks","double",88.5]],"cls":"Student"}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"You need unique roll numbers, always kept sorted. Which container fits best?","o":["vector","set","queue","stack"],"a":1,"why":"A set keeps one copy of each value, in sorted order."},{"q":"A map m has no key 999. What does <code>cout &lt;&lt; m[999];<\/code> do?","o":["Throws out_of_range","Prints nothing and changes nothing","Inserts 999 with a default value, then prints it","Does not compile"],"a":2,"why":"operator[] adds a missing key. Use find() or at() to only look."},{"q":"For a vector v of size 3, what does <code>v.at(5)<\/code> do?","o":["Throws std::out_of_range","Returns 0","Returns the last element","Undefined behaviour with no check"],"a":0,"why":"at() checks the index; <code>v[5]<\/code> would not."},{"q":"What is the usual cost of <code>sort(v.begin(), v.end())<\/code>?","o":["O(1)","O(n)","O(n squared) always","O(n log n)"],"a":3,"why":"std::sort is O(n log n)."},{"q":"What does <code>find<\/code> return when the value is not there?","o":["-1","The end() iterator","nullptr","The first element"],"a":1,"why":"Compare the result with end() before using it."},{"q":"What does <code>s.pop()<\/code> return for a std::stack?","o":["The top element","true or false","Nothing; it is void","The new size"],"a":2,"why":"Read with top() first, then pop()."},{"q":"A Student with an int id, the name \"Rimsha Kanwal\" written as an 8-byte length then the characters, and a double: how many bytes?","o":["25","33","29","40"],"a":1,"why":"4 + 8 + 13 + 8 = 33."},{"q":"What does <code>end()<\/code> point to?","o":["One past the last element","The last element","The first element","nullptr"],"a":0,"why":"Ranges are half open: begin is included, end is not."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Containers","d":"Sequence containers keep your order (vector, list). Associative ones keep keys sorted (set, map).","flow":["vector, list","set, map","adapters"],"lvl":"Basic"},{"t":"Adapters","d":"stack, queue and priority_queue wrap another container and allow only some operations.","flow":["stack: LIFO","queue: FIFO","pq: largest"],"lvl":"Basic"},{"t":"Iterators","d":"An iterator points into a container. begin() is the first element; end() is one past the last.","flow":["begin()","++it","*it","!= end()"],"lvl":"Core"},{"t":"Algorithms","d":"Functions in &lt;algorithm&gt; such as sort, find and count work on any range of iterators.","flow":["range","sort / find","result"],"lvl":"Core"},{"t":"Serialization","d":"Writing an object's fields so it can be stored or sent, then read back into an equal object.","flow":["object","bytes or text","file","object again"],"lvl":"Core"},{"t":"Strings need care","d":"A string has a variable length, so save its length first (or use a delimiter) and read it back the same way.","flow":["length","characters","read same way"],"lvl":"Deeper","more":"<p>A delimiter like a comma breaks if the text itself contains a comma; a length prefix does not.<\/p>"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Containers</h3><p><code>vector</code> is a dynamic array: elements sit side by side, <code>v[i]</code> is instant, and adding at the end is cheap. <code>list</code> is a doubly linked list: no indexing, but inserting or removing anywhere is cheap once you are there. <code>set</code> keeps unique values in sorted order. <code>map</code> stores key-value pairs sorted by key and finds a key quickly. All of them are templates, so you name the element type: <code>vector&lt;int&gt;</code>, <code>map&lt;int, string&gt;</code>.</p></div>
@@ -790,5 +796,6 @@ Library saved to library.dat</pre><p class="sol-note">The <code>map&lt;int, size
 <script src="../assets/js/fx.js"></script>
 <script src="../assets/js/walk/trace.js"></script>
 <script src="../assets/js/walk/oopsol.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

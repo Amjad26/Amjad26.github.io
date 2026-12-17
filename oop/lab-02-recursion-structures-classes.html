@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 <body class="labs">
 <a class="skip" href="#main">Skip to content</a>
@@ -49,13 +50,13 @@
     <span class="eyebrow"><a href="./">Object oriented programming</a> · Interactive lab · Foundations · Lab 02</span>
     <h1>Recursion, Structures and Classes</h1>
     <p class="summary">Solve problems with functions that call themselves, group data in structures, and write your first class.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (6)</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (6)</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Task 1</a></li>
 <li><a href="#task-2">Task 2</a></li>
 <li><a href="#task-3">Task 3</a></li>
@@ -70,6 +71,11 @@
   <div class="chips" style="margin-top:1rem"><span>recursion</span><span>call stack</span><span>struct</span><span>class</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task shows the exercise from the lab sheet. Try it yourself first, then open <b>Show the solution</b> for a tested C++ program and its output. Every solution was compiled with g++ (C++17) and run with the sample input shown.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Recursion stack, Struct layout, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"oop":"d8829b09"},"tabs":[{"kind":"callstack","pack":"oop","label":"Recursion stack","intro":"Choose a recursive function, set n and step through. Each call gets its own frame until the base case is reached.","cfg":{"presets":["countdown","fact","fib","countchar","nobase"]}},{"kind":"layout","pack":"oop","label":"Struct layout","intro":"Edit the members and see how many bytes the structure takes, where padding goes and whether a better order exists.","cfg":{"kw":"struct","presets":[{"name":"Result (Task 4)","body":"int rollNo\nfloat marks[5]"},{"name":"Student (Task 5)","body":"string name\nint SapID\nfloat marks\nvoid DisplayInfo()"},{"name":"Student (Task 6)","body":"string name\nint SapID\nfloat marks\nfloat totalMarks\nvoid DisplayInfo()\nvoid CalculatePercentage()"},{"name":"Badly ordered","body":"char grade\ndouble cgpa\nchar section\nint roll"}]}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What must every recursive function have so that it stops?","o":["A loop","A base case","A global variable","Two parameters"],"a":1,"why":"The base case returns without calling again; without it the calls never end."},{"q":"With <code>if (n &lt;= 1) return 1; return n * factorial(n - 1);<\/code>, how many calls does <code>factorial(4)<\/code> make in total?","o":["3","5","4","24"],"a":2,"why":"factorial(4), (3), (2) and (1): four calls, and (1) is the base case."},{"q":"What does <code>printDown(3)<\/code> print, if it prints n and then calls <code>printDown(n - 1)<\/code> until n is 0?","o":["<code>3 2 1 <\/code>","<code>1 2 3 <\/code>","<code>3 2 1 0 <\/code>","<code>3 <\/code>"],"a":0,"why":"It prints before the recursive call, so the numbers come out on the way down."},{"q":"With fib(0) = 0 and fib(1) = 1, what is fib(5)?","o":["8","3","4","5"],"a":3,"why":"The series is 0, 1, 1, 2, 3, 5, so fib(5) = 5."},{"q":"What happens if a recursive function has no base case?","o":["It returns 0","The compiler adds one","The stack fills up and the program crashes","It loops forever without using memory"],"a":2,"why":"Every call pushes a frame, so the stack overflows."},{"q":"What is the default access of members in a <code>struct<\/code>?","o":["private","public","protected","There is no default"],"a":1,"why":"struct members are public by default; class members are private by default."},{"q":"On a typical system, what is <code>sizeof<\/code> a struct holding <code>int rollNo; float marks[5];<\/code>?","o":["24","20","28","6"],"a":0,"why":"4 bytes for the int and 5 x 4 for the floats, with no padding needed."},{"q":"How do you read the roll number of a structure variable <code>r<\/code>?","o":["<code>r-&gt;rollNo<\/code>","<code>r::rollNo<\/code>","<code>rollNo.r<\/code>","<code>r.rollNo<\/code>"],"a":3,"why":"The dot operator reaches a member of a structure variable."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Base case and recursive case","d":"A recursive function solves a small case directly and hands a smaller version of the problem to another call of itself.","flow":["f(n)","base case?","no: call f(n-1)","yes: return"],"lvl":"Basic"},{"t":"The stack grows and shrinks","d":"Each call waits for the call it made. The deepest call returns first, then the others finish in reverse order.","flow":["f(3) waits","f(2) waits","f(1) returns","f(2) finishes","f(3) finishes"],"lvl":"Core"},{"t":"Repeated work in fib","d":"fib(n) calls fib(n-1) and fib(n-2), so the same values are worked out many times. The number of calls grows very fast.","flow":["fib(4)","fib(3) + fib(2)","fib(2) twice","many calls"],"lvl":"Deeper","more":"<p>fib(5) makes 15 calls. A loop or a table of saved answers avoids the repeats.<\/p>"},{"t":"A structure groups data","d":"struct Result { int rollNo; float marks[5]; }; keeps related values together under one name.","flow":["Declare struct","Make a variable","Fill r.rollNo","Use r.marks[i]"],"lvl":"Basic"},{"t":"Padding","d":"Members sit at addresses that are multiples of their size, so the compiler may add unused bytes between them.","flow":["char (1)","3 bytes padding","int (4)","size 8"],"lvl":"Core","more":"<p>Putting larger members first often reduces the padding.<\/p>"},{"t":"Pass or fail","d":"Task 6 works out percentage = marks / totalMarks x 100 and prints Pass when it is at least 60.","flow":["420 of 600","70 percent","70 &gt;= 60","Pass"],"lvl":"Basic"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Task 1</h2>
   <div class="stmt"><p>Write a recursive function in C++ that prints numbers from n down to 1 in descending order. The function should take a single integer n as input and recursively print the numbers. If n is less than or equal to 0, the function should terminate without printing anything.</p></div>
@@ -337,5 +343,6 @@ Enter another student&#x27;s record? (y/n): n</pre><div class="sol-anim" data-tr
 <script src="../assets/js/walk/oop02.js"></script>
 <script src="../assets/js/walk/oopsol.js"></script>
 
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,13 +54,13 @@
     <span class="eyebrow"><a href="./">Object Oriented Programming Labs</a> · Exceptions, files and the STL · Lab 13</span>
     <h1>File Handling: Text Files, Binary Files and Random Access</h1>
     <p class="summary">Keep data after the program ends: write, read and append text files with ofstream and ifstream, store objects in binary files, and jump to any record with seekg and seekp.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (10)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (10)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Writing data to a file</a></li>
 <li><a href="#task-2">Reading data from a file</a></li>
@@ -81,6 +82,11 @@
   <div class="chips" style="margin-top:1rem"><span>ofstream / ifstream</span><span>ios::app</span><span>Binary I/O</span><span>seekg / seekp</span><span>CRUD with files</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every C++ program on this page was compiled with g++ (C++17) and run on this site; the output shown is the real output, with the sample input shown where it was typed. Compiler errors shown on purpose are real g++ messages.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (File streams, Binary records, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"oop3":"506d7df2"},"tabs":[{"kind":"filesim","pack":"oop3","label":"File streams","intro":"Choose a stream and its ios flags, open the file, then write, read and seek. The view shows the file bytes, the current position and the stream state.","cfg":{"files":{"students.txt":"Ali 101\nSara 102\n","marks.txt":"78 91 65\n"},"type":"ofstream","flags":["app"],"file":"students.txt","text":"Hamza 103"}},{"kind":"seekview","pack":"oop3","label":"Binary records","intro":"Each Product record has the same size, so record n starts at byte n times the size. Jump to a record with seekg and change its price in place with seekp.","cfg":{"fields":"int productID\nchar productName[24]\ndouble price","records":[[11,"USB keyboard",2400],[12,"Optical mouse",950],[13,"27 inch monitor",48500]],"name":"Product"}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Which flag adds new text to the end without erasing what is in the file?","o":["<code>ios::trunc<\/code>","<code>ios::in<\/code>","<code>ios::app<\/code>","<code>ios::binary<\/code>"],"a":2,"why":"ios::app makes every write go to the end."},{"q":"You open an existing file with a plain <code>ofstream f(\"a.txt\");<\/code>. What happens to its old contents?","o":["They are kept and new text goes at the end","They are erased","They are kept and new text goes at the start","Opening fails"],"a":1,"why":"ios::out alone truncates the file to zero length."},{"q":"An ifstream opens a file that does not exist. Then:","o":["The file is created","The program crashes","It reads empty lines","The stream fails; <code>f.is_open()<\/code> is false"],"a":3,"why":"Always check is_open() or the stream state after opening."},{"q":"Which reads a whole line, spaces included, into a string?","o":["<code>getline(f, line)<\/code>","<code>f &gt;&gt; line<\/code>","<code>f.get(line)<\/code>","<code>f.read(line)<\/code>"],"a":0,"why":"<code>&gt;&gt;<\/code> stops at whitespace; getline stops at the newline."},{"q":"Records are 40 bytes each. Where does record 2 (counting from 0) start?","o":["Byte 40","Byte 42","Byte 120","Byte 80"],"a":3,"why":"2 times 40 is 80."},{"q":"Why should a record written with <code>write()<\/code> not contain a std::string member?","o":["Strings cannot be in classes","The string object holds a pointer to heap text, not the text itself","Strings are always 40 bytes","write() refuses strings"],"a":1,"why":"Use a fixed char array, or write the length and the characters yourself."},{"q":"After reading to the end, <code>seekg(0)<\/code> does nothing. What is missing?","o":["<code>f.clear()<\/code> first, to reset eofbit and failbit","<code>f.close()<\/code>","<code>f.flush()<\/code>","<code>ios::ate<\/code>"],"a":0,"why":"A stream in a failed state ignores further operations until clear() is called."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Three stream classes","d":"ofstream writes, ifstream reads, fstream can do both. They work like cout and cin.","flow":["open","&lt;&lt; or &gt;&gt;","close"],"lvl":"Basic"},{"t":"Open modes","d":"out erases by default, app adds to the end, in reads, ate starts at the end, binary turns off text translation.","flow":["ios::out","ios::app","ios::in"],"lvl":"Core"},{"t":"Check before use","d":"Opening can fail. Test is_open() or the stream itself before reading or writing.","flow":["open file","if (!f)","report error"],"lvl":"Basic"},{"t":"Get and put positions","d":"tellg and tellp give the byte position; seekg and seekp move it, from the start, end or current place.","flow":["tellg()","seekg(n)","read here"],"lvl":"Core"},{"t":"Fixed-size records","d":"With write and read on a struct of fixed size, record n is at n times sizeof(record).","flow":["n","n * sizeof","seekg","read"],"lvl":"Deeper","more":"<p>The bytes include padding and follow the machine's int and double format, so such files are not portable between systems.<\/p>"},{"t":"Stream state","d":"eof, fail and bad flags record problems. Once set, the stream stops working until clear().","flow":["read past end","eof + fail","clear()","works again"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Opening files and modes</h3><p>A stream is connected to a file when it is created or with <code>open()</code>. The mode says how: <code>ios::in</code> to read, <code>ios::out</code> to write (an existing file is emptied), <code>ios::app</code> to add at the end, <code>ios::binary</code> for raw bytes, <code>ios::trunc</code> to empty the file and <code>ios::ate</code> to start at the end. Modes combine with <code>|</code>. Always test the stream, as in <code>if (!in)</code>, because opening can fail. The file is closed by <code>close()</code> or automatically when the stream object is destroyed.</p><div class="codeblock" data-name="modes.cpp"><pre><code class="language-cpp">ofstream out(&quot;log.txt&quot;, ios::app);                   // add to the end
@@ -1200,5 +1206,6 @@ Choice: 0</pre><p class="sol-note">Bytes of library.dat (hex) after the run:</p>
 <script src="../assets/js/walk/trace.js"></script>
 <script src="../assets/js/walk/oop13.js"></script>
 <script src="../assets/js/walk/oopsol.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

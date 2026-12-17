@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Object Oriented Programming Labs</a> · Building classes · Lab 04</span>
     <h1>Const and Static Members, Functions Inside and Outside a Class</h1>
     <p class="summary">Define member functions inside and outside a class, promise not to change an object with const, share data between all objects with static, and pass objects to functions.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (7)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (7)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Defining member functions inside and outside a class</a></li>
 <li><a href="#task-2">Constant member function</a></li>
@@ -77,6 +78,11 @@
   <div class="chips" style="margin-top:1rem"><span>Const member function</span><span>Static data member</span><span>Static member function</span><span>Objects as parameters</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every C++ program on this page was compiled with g++ (C++17) and run on this site; the output shown is the real output, with the sample input shown where it was typed. Compiler errors shown on purpose are real g++ messages.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Static counter, Const checker, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"oop":"d8829b09"},"tabs":[{"kind":"staticcount","pack":"oop","label":"Static counter","intro":"Create and destroy TimePortal objects. Then untick static to see what goes wrong when every object keeps its own counter.","cfg":{"cls":"TimePortal","field":"destination","counter":"portalCount","fn":"showTotalPortals","values":["1947","2050","Jurassic era","Mars","Ice age"]}},{"kind":"constcheck","pack":"oop","label":"Const checker","intro":"Choose the object, the kind of member function and one statement inside it. The checker says whether g++ accepts it and why. The full table shows every case at once.","cfg":{}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"How many copies of a static data member exist when there are five objects?","o":["Five","One, shared by all objects","Six","None until a static function runs"],"a":1,"why":"A static member belongs to the class, not to any object."},{"q":"Where is <code>int TimePortal::portalCount = 0;<\/code> written?","o":["Once, outside the class","Inside every constructor","Inside main() before each object","Inside the class body"],"a":0,"why":"The class only declares the static member; it is defined once outside."},{"q":"What can a static member function NOT use directly?","o":["Static data members","Other static functions","Its parameters","Non-static data members, because it has no this"],"a":3,"why":"It is called without an object, so there is no object whose data it could read."},{"q":"Which functions can be called on <code>const VirtualPet p(\"Tom\");<\/code>?","o":["Only const member functions (and static ones)","Any member function","Only the constructor","Only functions that return void"],"a":0,"why":"A non-const function might change the object, so the compiler refuses."},{"q":"What happens with <code>void show() const { level = 5; }<\/code>?","o":["level becomes 5","A warning only","Compile error: assignment of member in read-only object","It runs but level stays the same"],"a":2,"why":"Inside a const function the object is read-only."},{"q":"How must <code>const string universityName;<\/code> be given its value?","o":["Inside the constructor body","In the constructor's initializer list","With a setter function","It cannot have a value"],"a":1,"why":"A const member can only be initialised, never assigned later."},{"q":"TimePortal's constructor does <code>portalCount++<\/code>. Three objects are created. What does <code>showTotalPortals()<\/code> print?","o":["1","0","2","3"],"a":3,"why":"All three constructors add one to the same shared variable."},{"q":"Which parameter type passes an object without copying it and without allowing changes?","o":["<code>const AlchemyPotion &amp;p<\/code>","<code>AlchemyPotion p<\/code>","<code>AlchemyPotion &amp;p<\/code>","<code>AlchemyPotion *p<\/code>"],"a":0,"why":"A const reference avoids the copy and makes the object read-only inside the function."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Static data member","d":"One variable shared by every object of the class, alive even before any object exists.","flow":["Class declares it","Defined outside","All objects share"],"lvl":"Basic"},{"t":"Static member function","d":"Called with the class name, needs no object, and can only use static members directly.","flow":["TimePortal::","showTotalPortals()","reads the count"],"lvl":"Core"},{"t":"Counting live objects","d":"Add one in the constructor and subtract one in the destructor, and the static count shows how many objects are alive.","flow":["new object: +1","object dies: -1","count = alive"],"lvl":"Core"},{"t":"const member function","d":"<code>void show() const<\/code> promises not to change the object, and the compiler holds it to that.","flow":["const after ()","this is const","writes refused"],"lvl":"Basic"},{"t":"const object","d":"A const object can only call const member functions, because the others might change it.","flow":["const Pet p","p.show() ok","p.feed() error"],"lvl":"Core","more":"<p>Mark every function that only reads as const, or const objects and const references cannot use it.<\/p>"},{"t":"mutable","d":"A mutable member may change even inside a const function. It suits counters and caches that are not part of the object's real value.","flow":["const function","mutable count","count++ allowed"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Inside or outside the class</h3><p>A member function written inside the class body is automatically inline, which suits one-line getters. A longer function is usually only declared in the class and defined outside: <code>double Spaceship::calculateTravelTime(double d) { ... }</code>. Both kinds are members, can use private data and are called the same way, <code>object.function()</code>.</p></div>
@@ -597,5 +603,6 @@ n04_h2b.cpp:9:25: error: no match for ‘operator=’ (operand types are ‘cons
 <script src="../assets/js/fx.js"></script>
 <script src="../assets/js/walk/trace.js"></script>
 <script src="../assets/js/walk/oopsol.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

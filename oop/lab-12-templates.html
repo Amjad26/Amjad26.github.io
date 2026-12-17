@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,13 +54,13 @@
     <span class="eyebrow"><a href="./">Object Oriented Programming Labs</a> · Polymorphism and generic code · Lab 12</span>
     <h1>Template Classes and Template Functions</h1>
     <p class="summary">Write one function or class that works for int, float, char, string and your own types: function templates, overloaded templates and class templates.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (12)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (12)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Simple function template</a></li>
 <li><a href="#task-2">Function template for the maximum value</a></li>
@@ -83,6 +84,11 @@
   <div class="chips" style="margin-top:1rem"><span>Function templates</span><span>Class templates</span><span>Type deduction</span><span>Generic programming</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every C++ program on this page was compiled with g++ (C++17) and run on this site; the output shown is the real output, with the sample input shown where it was typed. Compiler errors shown on purpose are real g++ messages.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Function templates, Class templates, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"oop3":"506d7df2"},"tabs":[{"kind":"template","pack":"oop3","label":"Function templates","intro":"Type a call to one of the lab templates. The tool deduces T, shows the function the compiler writes, and the output. Try mixed types to see the deduction error.","cfg":{"call":"findMax(3, 7)","examples":["displayValue(42)","displayValue('A')","findMax(3.5, 2.25)","findMax(3, 7.5)","findMax<double>(3, 7.5)","findMax('a', 'Z')","add(1, 2, 3)","square(\"hi\")"]}},{"kind":"template","pack":"oop3","label":"Class templates","intro":"Pick Storage or Pair and a type for T. Each new type makes the compiler generate another class.","cfg":{"mode":"class","classes":["Storage","Pair"]}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"<code>findMax(3, 7.5)<\/code> where both parameters are T. What happens?","o":["T becomes double","Compile error: conflicting types for T","T becomes int and 7.5 is cut to 7","It returns 7.5 as a string"],"a":1,"why":"T is deduced as int from 3 and double from 7.5, and they conflict."},{"q":"Which call fixes that problem?","o":["<code>findMax&lt;double&gt;(3, 7.5)<\/code>","<code>findMax(int, double)<\/code>","<code>findMax[double](3, 7.5)<\/code>","<code>template findMax(3, 7.5)<\/code>"],"a":0,"why":"Giving T explicitly turns off deduction, and 3 is converted to double."},{"q":"A program uses <code>Pair&lt;int&gt;<\/code> and <code>Pair&lt;string&gt;<\/code>. How many Pair classes does the compiler generate?","o":["One, shared","None, it works at run time","Two","Three"],"a":2,"why":"Each different T gives a separate class."},{"q":"Why are templates normally written fully in header files?","o":["To make them private","Headers run faster","The linker needs it","The compiler needs the full body to generate code for each type"],"a":3,"why":"Code is generated where the template is used, so the definition must be visible there."},{"q":"How is a member of <code>template &lt;typename T&gt; class Box<\/code> defined outside the class?","o":["<code>void Box::show() {}<\/code>","<code>template &lt;typename T&gt; void Box&lt;T&gt;::show() {}<\/code>","<code>void Box&lt;T&gt;::show() {}<\/code>","<code>template void Box::show() {}<\/code>"],"a":1,"why":"Repeat the template line and qualify with Box&lt;T&gt;."},{"q":"<code>findMax('a', 'Z')<\/code> uses <code>a &gt; b<\/code>. What does it return?","o":["'a'","'Z'","Compile error","Both"],"a":0,"why":"'a' is 97 and 'Z' is 90 in ASCII, so 'a' is larger."},{"q":"When are template instances created?","o":["When the program starts","Every time the function is called","At compile time","When the class is deleted"],"a":2,"why":"Templates are a compile-time feature, so there is no run-time cost to choose the type."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Function template","d":"One definition with a type parameter T. The compiler writes a real function for each type you use.","flow":["template &lt;T&gt;","call with int","max(int,int) made"],"lvl":"Basic"},{"t":"Type deduction","d":"The compiler reads T from the arguments. Every argument for a T must give the same type.","flow":["findMax(3, 7)","T = int","(3, 7.5) error"],"lvl":"Core"},{"t":"Explicit type","d":"Write the type in angle brackets to choose T yourself. Arguments are converted to it.","flow":["findMax&lt;double&gt;","(3, 7.5)","returns 7.5"],"lvl":"Core"},{"t":"Class template","d":"A class with a type parameter. You always name the type when you make an object, such as Stack&lt;int&gt;.","flow":["Stack&lt;T&gt;","Stack&lt;int&gt; s","Stack&lt;string&gt; t"],"lvl":"Basic"},{"t":"Instantiation","d":"Each type used makes a separate copy of the code. This happens at compile time.","flow":["Pair&lt;int&gt;","Pair&lt;double&gt;","two classes"],"lvl":"Deeper","more":"<p>If an operation does not work for a type, such as <code>*<\/code> on strings, the error appears only when that type is used.<\/p>"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Function templates</h3><p><code>template &lt;typename T&gt;</code> before a function makes <code>T</code> a type parameter (<code>class</code> means the same as <code>typename</code> here). At each call the compiler deduces <code>T</code> from the arguments and generates a real function. The type can also be given in angle brackets, as in <code>findMax&lt;double&gt;(3, 4.5)</code>. The code must make sense for the type used: <code>findMax</code> needs <code>operator&gt;</code>.</p></div>
@@ -800,5 +806,6 @@ The program is still running.</pre><p class="sol-note">Dividing a float by 0 doe
 <script src="../assets/js/walk/trace.js"></script>
 <script src="../assets/js/walk/oop11.js"></script>
 <script src="../assets/js/walk/oopsol.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

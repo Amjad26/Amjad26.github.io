@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,13 +54,13 @@
     <span class="eyebrow"><a href="./">Object Oriented Programming Labs</a> · Polymorphism and generic code · Lab 09</span>
     <h1>Static Polymorphism: Unary and Binary Operator Overloading</h1>
     <p class="summary">Teach C++ operators to work on your own classes: ++ and unary minus, + and ==, plus function overloading as the other kind of compile-time polymorphism.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (11)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (11)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Unary operator overloading (prefix ++)</a></li>
 <li><a href="#task-2">Unary operator overloading (negation -)</a></li>
@@ -82,6 +83,11 @@
   <div class="chips" style="margin-top:1rem"><span>Static polymorphism</span><span>Unary operators</span><span>Binary operators</span><span>Prefix vs postfix</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every C++ program on this page was compiled with g++ (C++17) and run on this site; the output shown is the real output, with the sample input shown where it was typed. Compiler errors shown on purpose are real g++ messages.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Operator playground, Expression to calls, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"oop2":"b831d01e"},"tabs":[{"kind":"opover","pack":"oop2","label":"Operator playground","intro":"Pick a class from the lab, an operator and the operands. See the function the compiler calls, its code as a member or a friend, and the result.","cfg":{"classes":["Fraction","Money","Counter","Temperature","Point","Distance","Complex"],"values":{"Fraction":["3/4","5/6"],"Money":["5 75","2 50"],"Counter":["5","0"],"Temperature":["23.5","0"],"Point":["3 4","4 3"],"Distance":["2 750","1 500"],"Complex":["3, 4","1, -2"]}}},{"kind":"opexpr","pack":"oop2","label":"Expression to calls","intro":"Type an expression using Integer objects. The tool applies precedence and shows each operator function call in the order it happens.","cfg":{"cls":"Integer","expr":"result = b + c - e","examples":["result = b + c - e","c = a + b * c","++a == b","cout << a << b","2 + a","x = a++ + ++b","a[2] = b[0]","a ? b : c"]}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"With a member <code>operator+<\/code>, what does <code>a + b<\/code> become?","o":["<code>operator+(a, b)<\/code>","<code>a.operator+(b)<\/code>","<code>b.operator+(a)<\/code>","<code>a.operator(+b)<\/code>"],"a":1,"why":"The left operand is the object the function runs on; the right one is the parameter."},{"q":"How does C++ tell postfix <code>c++<\/code> from prefix <code>++c<\/code>?","o":["Postfix has a dummy int parameter","Postfix returns void","Prefix is a friend","By the return type"],"a":0,"why":"<code>Counter operator++(int)<\/code> is postfix; the int is only a marker."},{"q":"Which operator cannot be overloaded?","o":["<code>[]<\/code>","<code>==<\/code>","<code>?:<\/code>","<code>+<\/code>"],"a":2,"why":"::, ., .*, ?:, sizeof and typeid cannot be overloaded."},{"q":"Counter c has count 5. After <code>Counter d = c++;<\/code>, what are d's and c's counts?","o":["6 and 6","5 and 5","6 and 5","5 and 6"],"a":3,"why":"Postfix returns the old copy, then the object itself has been increased."},{"q":"Why is <code>operator&lt;&lt;<\/code> for printing usually a friend rather than a member?","o":["Friends run faster","The left operand is cout, an ostream, not your class","Members cannot return references","The compiler requires all operators to be friends"],"a":1,"why":"A member operator needs your object on the left; in <code>cout &lt;&lt; obj<\/code> it is on the right."},{"q":"How many parameters does a binary operator have when written as a member function?","o":["One","Two","None","Three"],"a":0,"why":"The left operand is *this, so only the right one is a parameter."},{"q":"Money adds cents and carries 100 cents into a dollar. What is $5.75 + $2.50?","o":["$7.125","$7.25","$8.25","$8.125"],"a":2,"why":"575 + 250 = 825 cents, which is 8 dollars and 25 cents."},{"q":"Can overloading <code>+<\/code> and <code>*<\/code> change which one <code>a + b * c<\/code> does first?","o":["Yes, the one defined first wins","Yes, if both are friends","Only for user-defined classes","No, precedence never changes"],"a":3,"why":"Overloading changes what an operator does, not its precedence or associativity."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"An operator is a function","d":"<code>a + b<\/code> with objects is turned into a call to a function named operator+.","flow":["a + b","a.operator+(b)","returns a result"],"lvl":"Basic"},{"t":"Member or friend","d":"A member gets the left operand as *this. A friend (non-member) gets both operands as parameters.","flow":["member: 1 param","friend: 2 params","same result"],"lvl":"Core","more":"<p>Use a non-member when the left operand is not your class, such as <code>cout &lt;&lt; obj<\/code> or <code>2 + frac<\/code>.<\/p>"},{"t":"Unary operators","d":"<code>-t<\/code> calls <code>t.operator-()<\/code> and returns a new object; t itself is unchanged.","flow":["t = 23.5","-t","new: -23.5","t still 23.5"],"lvl":"Basic"},{"t":"Prefix and postfix ++","d":"Prefix increments and returns the object itself. Postfix saves a copy, increments, then returns the copy.","flow":["++c: new value","c++: old copy","both change c"],"lvl":"Core"},{"t":"Static polymorphism","d":"Function and operator overloading are resolved by the compiler from the types, before the program runs.","flow":["types known","compiler picks","no run-time cost"],"lvl":"Core"},{"t":"Rules and limits","d":"No new operators, no change of precedence or number of operands, at least one operand must be your type.","flow":["keep meaning","keep precedence","not ?: or ::"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>An operator is a function</h3><p>For a member operator, <code>a + b</code> is translated to <code>a.operator+(b)</code>: the left operand is the object the function runs on (<code>*this</code>) and the right operand is the parameter. So a <b>binary</b> member operator takes one parameter and a <b>unary</b> member operator takes none. The same operator can also be written as a non-member (often a friend) function taking both operands, which is needed when the left operand is not your class, as in <code>cout &lt;&lt; obj</code>.</p><div class="codeblock" data-name="forms.cpp"><pre><code class="language-cpp">class Money {
@@ -609,5 +615,6 @@ b == 3 km 499.5 m ? no</pre><p class="sol-note"><code>km</code> is an <code>int<
 <script src="../assets/js/walk/trace.js"></script>
 <script src="../assets/js/walk/oop09.js"></script>
 <script src="../assets/js/walk/oopsol.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>
