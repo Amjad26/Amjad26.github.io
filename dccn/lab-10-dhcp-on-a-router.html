@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -52,14 +53,14 @@
     <span class="eyebrow"><a href="./">Data Communication and Computer Networks</a> · Interactive lab · Inter-VLAN, OSPF and DHCP · Lab 10</span>
     <h1>DHCP on a Router</h1>
     <p class="summary">Add static and default routes between a campus router and an ISP, then make the campus router a DHCP server with addresses kept back for the router and servers.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#network" class="on">Network</a><a href="#overview">Overview</a><a href="#task-1">Tasks (5)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#network" class="on">Network</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (5)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="network" aria-label="Network editor"><div class="wrap"><div class="cn-net-head"><h2>Edit the network and watch it work</h2><p>Drag devices, draw cables, open any device to configure it (IP settings, a Cisco-style command line, or forms), and press <b>Ping</b> or a <b>Try this</b> button to watch every packet move. <b>Start</b> loads the lab's starting point and <b>Finished</b> the configured network. Your changes are saved in this browser.</p></div><div data-netlab="10" data-netcourse="dccn"><noscript><p>The network editor needs JavaScript.</p></noscript></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
 <li><a href="#network">The network</a></li>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Steps 1 and 2: Configure and save the routers</a></li>
 <li><a href="#task-2">Steps 3 and 4: Static and default routes</a></li>
 <li><a href="#task-3">Steps 5 and 6: Create the DHCP pool and exclude addresses</a></li>
@@ -74,6 +75,11 @@
   <div class="chips" style="margin-top:1rem"><span>DORA</span><span>ip dhcp pool</span><span>excluded-address</span><span>default-router</span><span>dns-server</span><span>show ip dhcp binding</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task follows the lab manual, which uses Cisco routers and switches (Packet Tracer works as well). Try it on the equipment or in the network above first, then open <b>Show the solution</b>. Transcripts marked “from the simulator” were made by running the same commands in this page's network, so they show the prompts and replies you should see; a real router's wording and timings can differ slightly.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Configure a router as the DHCP server for the campus LAN and check it before you test with a PC.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Pool and DORA, Pool config check, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"dccn-svc":"3b047269","net":"1c1d3df1"},"tabs":[{"kind":"dhcp","pack":"net","label":"Pool and DORA","intro":"This is the campus pool from the lab. Watch DORA and see which address the first client gets.","cfg":{"presets":[{"name":"Campus pool (the lab)","mode":"router","net":"172.16.12.0","mask":"255.255.255.0","gw":"172.16.12.1","dns":"172.16.1.2","ex":["172.16.12.1","172.16.12.10"]}]}},{"kind":"ioscheck","pack":"dccn-svc","label":"Pool config check","intro":"This start of the Campus router's config has gaps. Complete the pool, the exclusions and the default route until everything is green.","cfg":{"need":{"host":"Campus","ifs":[{"n":"Fa0/0","ip":"172.16.12.1","m":"255.255.255.0"}],"pool":{"name":"campus","net":"172.16.12.0","m":"255.255.255.0","gw":"172.16.12.1","dns":"172.16.1.2","domain":"foo.com","ex":["172.16.12.1","172.16.12.10"]},"routes":["0.0.0.0 0.0.0.0 172.16.1.5"],"save":true},"presets":[["Start of the config",["enable","configure terminal","hostname Campus","interface fa0/0"," ip address 172.16.12.1 255.255.255.0"," no shutdown"," exit","ip dhcp pool Campus"," network 172.16.12.0 255.255.255.0"," default-router 172.16.12.1"," exit"]],["Empty",[""]]]}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What are the four DHCP messages, in order?","o":["Discover, Offer, Request, Acknowledge","Request, Offer, Discover, Acknowledge","Discover, Request, Offer, Acknowledge","Offer, Discover, Acknowledge, Request"],"a":0,"why":"The client discovers, the server offers, the client requests and the server acknowledges."},{"q":"With 172.16.12.1 to 172.16.12.10 excluded, which address does the first client get?","o":["172.16.12.1","172.16.12.2","172.16.12.11","172.16.12.254"],"a":2,"why":"The pool hands out the lowest free address that is not excluded."},{"q":"Which pool command gives clients their default gateway?","o":["<code>dns-server<\/code>","<code>default-router<\/code>","<code>ip default-gateway<\/code>","<code>network<\/code>"],"a":1,"why":"Inside the pool, the gateway is set with <code>default-router<\/code>."},{"q":"In which mode do you type <code>ip dhcp excluded-address<\/code>?","o":["Global configuration mode","DHCP pool mode","Interface mode","Privileged EXEC"],"a":0,"why":"Exclusions are global commands, typed outside the pool."},{"q":"Why does the ISP router need <code>ip route 172.16.12.0 255.255.255.0 172.16.1.6<\/code>?","o":["To hand out DHCP addresses","So replies can come back to the campus LAN","To exclude addresses","To turn on DNS"],"a":1,"why":"Without it the ISP router has no route back to the campus network."},{"q":"Which command lists the addresses the router has handed out?","o":["<code>show ip dhcp pool<\/code>","<code>show ip route<\/code>","<code>show ip dhcp binding<\/code>","<code>show dhcp lease<\/code>"],"a":2,"why":"The binding table shows each client's address, MAC and lease."},{"q":"A PC gets 169.254.x.x instead of a pool address. What does that mean?","o":["DHCP worked","The pool is full or unreachable, so Windows picked its own APIPA address","The PC has a static address","The router excluded it"],"a":1,"why":"169.254.0.0/16 is the address Windows gives itself when no DHCP offer arrives."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"DORA","d":"A client gets its address in four messages.","flow":["Discover","Offer","Request","Acknowledge"],"lvl":"Basic"},{"t":"DHCP pool","d":"The pool says which network to hand out and what extra settings clients get.","flow":["ip dhcp pool","network","default-router","dns-server"],"lvl":"Core"},{"t":"Excluded addresses","d":"Keep fixed addresses such as the router and servers out of the pool.","flow":["excluded-address",".1 to .10","clients start at .11"],"lvl":"Core"},{"t":"Routing still matters","d":"The DHCP server only gives out settings. Traffic still needs routes in both directions.","flow":["Campus default route","ISP route back","ping works"],"lvl":"Deeper"},{"t":"Checking DHCP","d":"Read the bindings on the router and ipconfig on the PC.","flow":["show ip dhcp binding","ipconfig /all","ipconfig /renew"],"lvl":"Basic"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Steps 1 and 2: Configure and save the routers</h2>
   <div class="stmt"><p>Give Campus and ISP their names, console, vty and enable passwords, and interface addresses, then save with <code>copy running-config startup-config</code>.</p></div>
@@ -220,5 +226,6 @@ IP address       Client-ID/              Lease expiration        Type
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/netlab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

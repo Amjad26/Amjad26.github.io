@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -52,14 +53,14 @@
     <span class="eyebrow"><a href="./">Data Communication and Computer Networks</a> · Interactive lab · Inter-VLAN, OSPF and DHCP · Lab 07</span>
     <h1>Inter-VLAN Routing and VTP</h1>
     <p class="summary">Make S1 the VTP server so S2 and S3 learn the VLANs, then let R1 route between VLANs 10, 20 and 30 over one trunk with 802.1Q subinterfaces.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#network" class="on">Network</a><a href="#overview">Overview</a><a href="#task-1">Tasks (7)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#network" class="on">Network</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (7)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="network" aria-label="Network editor"><div class="wrap"><div class="cn-net-head"><h2>Edit the network and watch it work</h2><p>Drag devices, draw cables, open any device to configure it (IP settings, a Cisco-style command line, or forms), and press <b>Ping</b> or a <b>Try this</b> button to watch every packet move. <b>Start</b> loads the lab's starting point and <b>Finished</b> the configured network. Your changes are saved in this browser.</p></div><div data-netlab="7" data-netcourse="dccn"><noscript><p>The network editor needs JavaScript.</p></noscript></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
 <li><a href="#network">The network</a></li>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Task 1: Basic switch settings</a></li>
 <li><a href="#task-2">Task 3, Steps 1 to 3: VTP and trunks</a></li>
 <li><a href="#task-3">Task 3, Steps 4 to 6: VLANs on the server and management addresses</a></li>
@@ -76,6 +77,11 @@
   <div class="chips" style="margin-top:1rem"><span>VTP server and client</span><span>VTP domain</span><span>revision number</span><span>subinterface</span><span>encapsulation dot1Q</span><span>default gateway per VLAN</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task follows the lab manual, which uses Cisco routers and switches (Packet Tracer works as well). Try it on the equipment or in the network above first, then open <b>Show the solution</b>. Transcripts marked “from the simulator” were made by running the same commands in this page's network, so they show the prompts and replies you should see; a real router's wording and timings can differ slightly.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Spread VLANs with VTP, see how the revision number can wipe them, and build the router's subinterfaces.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (VTP domain, Subinterfaces, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"dccn":"78580f7d","net":"1c1d3df1"},"tabs":[{"kind":"vtp","pack":"dccn","label":"VTP domain","intro":"Create the lab VLANs on the server S1 and watch the clients copy them. Then plug in an old switch with a higher revision.","cfg":{"domain":"Lab6","password":"cisco","vlans":[[10,"faculty-staff"],[20,"students"],[30,"guest"],[99,"management"]]}},{"kind":"subif","pack":"net","label":"Subinterfaces","intro":"Build the router-on-a-stick configuration for R1 Fa0/0: one subinterface per VLAN, each the gateway of its subnet.","cfg":{"intf":"fa0/0","swport":"fa0/5","vlans":[[10,"172.17.10.1","255.255.255.0"],[20,"172.17.20.1","255.255.255.0"],[30,"172.17.30.1","255.255.255.0"],[99,"172.17.99.1","255.255.255.0"]]}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Which VTP mode cannot create or delete VLANs?","o":["Server","Client","Transparent","Off"],"a":1,"why":"A client only copies the VLAN list it hears from the domain."},{"q":"What does a switch in transparent mode do with VTP adverts?","o":["Applies them","Drops them","Passes them on without applying them","Answers with its own list"],"a":2,"why":"In VTP version 2 a transparent switch forwards adverts but keeps its own VLANs."},{"q":"Two switches have the same domain and password. Which one's VLAN list wins?","o":["The one with the higher revision number","The server","The one with the lower MAC address","The one that booted first"],"a":0,"why":"A higher revision overwrites, even from a client."},{"q":"How do you reset a switch's revision number to 0 before adding it to a network?","o":["Reload it","Delete VLAN 1","Change its domain name (or set transparent mode)","Run <code>no vtp password<\/code>"],"a":2,"why":"Changing the domain name or moving to transparent mode resets the revision."},{"q":"What does <code>encapsulation dot1Q 20<\/code> on subinterface Fa0/0.20 do?","o":["Makes it the native VLAN","Ties it to frames tagged VLAN 20","Creates VLAN 20 on the switch","Sets the speed"],"a":1,"why":"The subinterface accepts and sends frames with tag 20."},{"q":"The switch port to the router is an access port. What happens to inter-VLAN traffic?","o":["It works for all VLANs","It works only for VLAN 1","Only one VLAN reaches the router, so routing between VLANs fails","The router turns it into a trunk"],"a":2,"why":"Router on a stick needs a trunk to carry every VLAN."},{"q":"What default gateway should PC 172.17.20.22 use?","o":["172.17.20.1","172.17.10.1","172.17.99.1","172.17.50.1"],"a":0,"why":"The gateway is the subinterface address in the PC's own VLAN."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"VTP modes","d":"Server creates VLANs, client copies them, transparent keeps its own and passes adverts on.","flow":["server: edit","client: copy","transparent: own"],"lvl":"Basic"},{"t":"Revision number","d":"Every change on a server adds 1. Switches take the list with the highest revision in their domain.","flow":["change on S1","revision + 1","clients sync"],"lvl":"Core"},{"t":"The VTP wipe","d":"An old switch with a higher revision can replace every VLAN in the domain, even with an emptier list.","flow":["old switch rev 20","domain at rev 8","VLANs replaced"],"lvl":"Deeper","more":"<p>Always reset the revision of a used switch before you connect it.<\/p>"},{"t":"Router on a stick","d":"One router port, one trunk, one subinterface per VLAN. Each subinterface is that VLAN's gateway.","flow":["trunk to router","Fa0/0.10, .20, .30","routes between"],"lvl":"Core"},{"t":"Subinterface","d":"A logical interface on a physical port. It needs dot1Q encapsulation with a VLAN number, then an address.","flow":["interface fa0/0.10","encapsulation dot1Q 10","ip address"],"lvl":"Basic"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Task 1: Basic switch settings</h2>
   <div class="stmt"><p>On S1, S2 and S3 set the hostname, turn off DNS lookup, set the enable secret class, console and vty passwords cisco, and the default gateway 172.17.99.1. Save the configuration.</p></div>
@@ -461,5 +467,6 @@ Success rate is 80 percent (4/5), round-trip min/avg/max = 0/0/1 ms
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/netlab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

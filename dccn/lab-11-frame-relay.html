@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -52,14 +53,14 @@
     <span class="eyebrow"><a href="./">Data Communication and Computer Networks</a> · Interactive lab · WAN, NAT and ACLs · Lab 11</span>
     <h1>Frame Relay</h1>
     <p class="summary">Join two routers through a frame relay switch with static maps that carry broadcasts so EIGRP works, troubleshoot it, and add a point-to-point subinterface on a second PVC.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#network" class="on">Network</a><a href="#overview">Overview</a><a href="#task-1">Tasks (7)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#network" class="on">Network</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (7)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="network" aria-label="Network editor"><div class="wrap"><div class="cn-net-head"><h2>Edit the network and watch it work</h2><p>Drag devices, draw cables, open any device to configure it (IP settings, a Cisco-style command line, or forms), and press <b>Ping</b> or a <b>Try this</b> button to watch every packet move. <b>Start</b> loads the lab's starting point and <b>Finished</b> the configured network. Your changes are saved in this browser.</p></div><div data-netlab="11" data-netcourse="dccn"><noscript><p>The network editor needs JavaScript.</p></noscript></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
 <li><a href="#network">The network</a></li>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Tasks 1 and 2: Prepare the network</a></li>
 <li><a href="#task-2">Task 3: Frame relay terms</a></li>
 <li><a href="#task-3">Task 3, Step 1: Make a router into a frame relay switch</a></li>
@@ -76,6 +77,11 @@
   <div class="chips" style="margin-top:1rem"><span>PVC</span><span>DLCI</span><span>LMI</span><span>frame-relay map</span><span>broadcast keyword</span><span>point-to-point subinterface</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task follows the lab manual, which uses Cisco routers and switches (Packet Tracer works as well). Try it on the equipment or in the network above first, then open <b>Show the solution</b>. Transcripts marked “from the simulator” were made by running the same commands in this page's network, so they show the prompts and replies you should see; a real router's wording and timings can differ slightly.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Break and fix the Frame Relay link between R1 and R2: maps, inverse ARP, LMI and encapsulation.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Map and LMI faults, Second PVC, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"dccn-svc":"3b047269","net":"1c1d3df1"},"tabs":[{"kind":"frmap","pack":"dccn-svc","label":"Map and LMI faults","intro":"Change one setting at a time and read what the PVC status, the map, ping and EIGRP do.","cfg":{"a":{"n":"R1","ifc":"S0/0/1","ip":"10.1.1.1","dlci":102},"b":{"n":"R2","ifc":"S0/0/1","ip":"10.1.1.2","dlci":201},"sw":"cisco","map":"bc"}},{"kind":"framerelay","pack":"net","label":"Second PVC","intro":"The lab's second PVC uses point-to-point subinterfaces S0/0/1.112 and S0/0/1.212. Change the DLCIs in the cloud and test the ping.","cfg":{"spokes":[["R1","192.168.10.0/24","Serial0",112,"10.1.1.5/30","10.1.1.6"]],"hub":{"n":"R2","lan":"209.165.200.224/27","port":"Serial1","subs":[[212,"10.1.1.6/30"]],"routes":[["192.168.10.0/24","10.1.1.5"]],"ifc":"Serial0/0/1"},"map":[["Serial0",112,"Serial1",212]]}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What does a DLCI identify?","o":["A router","A virtual circuit on the local link","An IP subnet","The Frame Relay switch"],"a":1,"why":"A DLCI only has meaning on its own line, so each end of a PVC can use a different number."},{"q":"Inverse ARP is off and there is no static map. What does a ping to 10.1.1.2 report?","o":["Success","Request timed out","Encapsulation failed","TTL expired"],"a":2,"why":"The router has no way to turn 10.1.1.2 into a DLCI."},{"q":"A static map has no <code>broadcast<\/code> keyword. What still fails?","o":["Unicast ping","LMI","The PVC status","EIGRP hellos, which are multicast"],"a":3,"why":"Without broadcast the router will not copy multicast and broadcast traffic onto the PVC."},{"q":"R2 is set to LMI type ANSI but the switch uses Cisco. What does R2 show?","o":["Serial is up, line protocol is down","Serial is administratively down","Everything is up but slow","The PVC is ACTIVE"],"a":0,"why":"The keepalives fail, so the line protocol goes down."},{"q":"Which DLCI does Cisco LMI use for its status messages?","o":["0","16","1023","1007"],"a":2,"why":"Cisco LMI uses DLCI 1023. ANSI and Q.933A use DLCI 0."},{"q":"The switch has no frame-relay route for DLCI 102. What status does R1 show for PVC 102?","o":["ACTIVE","DELETED","INACTIVE","STATIC"],"a":1,"why":"DELETED means the router has the PVC configured but the switch does not report it."},{"q":"Why can point-to-point subinterfaces skip the <code>frame-relay map<\/code> command?","o":["They use <code>frame-relay interface-dlci<\/code>, and only one router sits at the other end","They do not use IP","They use broadcast by default for everything","They only work with RIP"],"a":0,"why":"With one DLCI per subinterface, anything sent out of it goes to that one neighbour."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"PVC and DLCI","d":"A PVC is a permanent virtual circuit through the provider. Each end names it with its own local DLCI.","flow":["R1 DLCI 102","switch swaps","R2 DLCI 201"],"lvl":"Basic"},{"t":"Maps","d":"A map ties a next-hop IP to a DLCI. It is learned by inverse ARP or typed by hand.","flow":["IP 10.1.1.2","map","DLCI 102"],"lvl":"Core"},{"t":"The broadcast keyword","d":"Routing protocols send multicast hellos. A static map needs <code>broadcast<\/code> to carry them.","flow":["map ip ... broadcast","hellos cross","neighbours form"],"lvl":"Core"},{"t":"LMI","d":"Local Management Interface keeps the router and the switch in touch and reports PVC status. Both ends of the access link must use the same type.","flow":["cisco: DLCI 1023","ansi, q933a: DLCI 0","must match switch"],"lvl":"Deeper"},{"t":"PVC status","d":"ACTIVE works. INACTIVE means the far end is down. DELETED means the switch does not know the DLCI.","flow":["ACTIVE","INACTIVE","DELETED"],"lvl":"Core"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Tasks 1 and 2: Prepare the network</h2>
   <div class="stmt"><p>Cable the network (the frame relay switch has two DCE links), clear old configurations, and give R1, R2 and S1 the basic settings and addresses. Leave the serial interfaces shut down for now.</p><p>Turn on EIGRP AS 1 with <code>no auto-summary</code> on R1 (10.0.0.0 and 192.168.10.0) and R2 (10.0.0.0 and 209.165.200.0).</p></div>
@@ -383,5 +389,6 @@ Serial0/0/1.112 (up): point-to-point dlci, dlci 112(0x70,0x700), broadcast, stat
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/netlab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

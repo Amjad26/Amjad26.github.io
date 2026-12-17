@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -52,14 +53,14 @@
     <span class="eyebrow"><a href="./">Data Communication and Computer Networks</a> · Interactive lab · Looking at the network · Lab 14</span>
     <h1>Wireshark: the TCP Three-Way Handshake</h1>
     <p class="summary">Capture a web session in Wireshark, find the DNS query and the TCP three-way handshake, and read the ports, flags and sequence numbers of each packet.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#tool" class="on">Walkthrough</a><a href="#overview">Overview</a><a href="#task-1">Tasks (5)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#tool" class="on">Walkthrough</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (5)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap dccn-tool" id="tool" aria-label="Step through the capture"><div class="wrap"><div class="cn-net-head"><h2>Step through the capture</h2><p>Each step is one frame from the capture in this lab, with the fields Wireshark shows. Choose HTTP, HTTPS or a closed port.</p></div><div id="walk"><noscript><p>This needs JavaScript.</p></noscript></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
 <li><a href="#tool">Step through the capture</a></li>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Part 1, Step 1: Find the PC&#x27;s addresses</a></li>
 <li><a href="#task-2">Part 1, Step 2: Start Wireshark on the right interface</a></li>
 <li><a href="#task-3">Part 2, Steps 1 and 2: Capture and find the web session</a></li>
@@ -74,6 +75,11 @@
   <div class="chips" style="margin-top:1rem"><span>capture interface</span><span>display filter</span><span>DNS query</span><span>SYN, SYN-ACK, ACK</span><span>ports 49152+ and 80/443</span><span>relative sequence numbers</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task follows the lab manual and is done on your own PC. Try it yourself first, then open <b>Show the solution</b>. Sample output is from a typical Windows PC; your addresses will be different.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Work out TCP sequence numbers yourself, then practise Wireshark display filters on a small capture.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Seq and Ack numbers, Capture and filter, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"dccn-svc":"3b047269"},"tabs":[{"kind":"tcpflow","pack":"dccn-svc","label":"Seq and Ack numbers","intro":"Set the starting numbers and data sizes. Each row shows a segment with its flags, numbers and the TCP state of both ends. Press Test me to try a row yourself.","cfg":{"client":"192.168.1.130:49223","server":"142.250.181.68:443","cisn":1000,"sisn":5000,"req":300,"resp":2000}},{"kind":"tcpcap","pack":"dccn-svc","label":"Capture and filter","intro":"Type a display filter, or pick a task and write a filter that shows exactly the right frames. Click a frame to see its layers.","cfg":{"pc":"192.168.1.130","gw":"192.168.1.1","web":"142.250.181.68","port":49223,"mac":"c8:0a:a9:2b:11:6a","tasks":[["Only the DNS query and answer","dns"],["Every frame to or from the web server","ip.addr == 142.250.181.68"],["Only the first SYN of each connection","tcp.flags.syn == 1 && tcp.flags.ack == 0"],["Only retransmissions","tcp.analysis.retransmission"],["The refused telnet attempt","tcp.port == 23"],["Segments that carry data","tcp.len > 0"],["Everything except ARP and DNS","!arp && !dns"]]}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Which flags does the second segment of the handshake carry?","o":["SYN","ACK","SYN and ACK","FIN and ACK"],"a":2,"why":"The server answers the SYN with its own SYN and acknowledges the client's."},{"q":"The client's ISN is 1000. What is the Ack number in the server's SYN-ACK?","o":["1000","1001","0","5001"],"a":1,"why":"A SYN uses up one sequence number, so the server expects 1001 next."},{"q":"The client sends 300 bytes starting at Seq 1001. What does the server acknowledge?","o":["1300","1302","301","1301"],"a":3,"why":"Ack is the next byte expected: 1001 + 300."},{"q":"Why does Wireshark show Seq=0 for the first SYN?","o":["The real ISN is always 0","It shows numbers relative to the ISN by default","The SYN carries no number","The capture is broken"],"a":1,"why":"Relative numbers make captures easier to read. The real ISN is random."},{"q":"Which display filter shows only the first SYN of each connection?","o":["<code>tcp.flags.syn == 1<\/code>","<code>tcp.flags.ack == 0<\/code>","<code>tcp.flags.syn == 1 &amp;&amp; tcp.flags.ack == 0<\/code>","<code>tcp.port == syn<\/code>"],"a":2,"why":"The SYN-ACK also has SYN set, so you must exclude ACK."},{"q":"A client sends a SYN to port 23 and gets RST, ACK back. What does it mean?","o":["Nothing listens on that port, so the connection is refused","The connection is open","The packet was lost","The firewall replied with data"],"a":0,"why":"A reset in answer to a SYN means the port is closed."},{"q":"Which filter shows traffic to or from 142.250.181.68 only?","o":["<code>ip.src == 142.250.181.68<\/code>","<code>ip.addr == 142.250.181.68<\/code>","<code>tcp.port == 142.250.181.68<\/code>","<code>host 142.250.181.68<\/code>"],"a":1,"why":"ip.addr matches either the source or the destination. <code>host<\/code> is capture filter syntax, not a display filter."},{"q":"In which state does the side that closes first wait after the last ACK?","o":["TIME-WAIT","CLOSE-WAIT","LAST-ACK","SYN-SENT"],"a":0,"why":"TIME-WAIT makes sure late segments of the old connection die out."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Three-way handshake","d":"TCP opens a connection in three segments before any data flows.","flow":["SYN","SYN, ACK","ACK"],"lvl":"Basic"},{"t":"Sequence numbers","d":"Seq is the number of the first byte in a segment. SYN and FIN each use one number too.","flow":["ISN at start","+ bytes sent","+1 for SYN or FIN"],"lvl":"Core"},{"t":"Acknowledgement","d":"Ack is the next byte the receiver expects. It confirms everything before it.","flow":["got up to 1300","Ack = 1301"],"lvl":"Core"},{"t":"Closing","d":"Each side closes its own direction with a FIN that the other side acknowledges. RST aborts at once.","flow":["FIN, ACK","ACK","FIN, ACK","ACK"],"lvl":"Core"},{"t":"Display filters","d":"Filters pick frames by field: ip.addr, tcp.port, tcp.flags.syn. Join them with &amp;&amp;, || and !.","flow":["field","== value","&& or ||"],"lvl":"Basic","more":"<p>Display filters are not capture filters. <code>host 10.0.0.1<\/code> is capture syntax; <code>ip.addr == 10.0.0.1<\/code> is display syntax.<\/p>"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Part 1, Step 1: Find the PC's addresses</h2>
   <div class="stmt"><p>Open a command prompt, run <code>ipconfig /all</code>, and write down the IP address and MAC (physical) address of the adapter that connects to your LAN. These are the source addresses to look for in the capture.</p></div>
@@ -134,5 +140,6 @@
 <script src="../assets/js/walk/oskit.js"></script>
 <script src="../assets/js/walk/snakit.js"></script>
 <script src="../assets/js/walk/dccn14.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

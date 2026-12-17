@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -52,14 +53,14 @@
     <span class="eyebrow"><a href="./">Data Communication and Computer Networks</a> · Interactive lab · Looking at the network · Lab 15</span>
     <h1>Identifying IPv6 Addresses</h1>
     <p class="summary">Tell IPv6 address types apart by their first hextet, check a PC&#x27;s IPv6 settings, and compress and expand addresses with the abbreviation rules.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#tool" class="on">Tool</a><a href="#overview">Overview</a><a href="#task-1">Tasks (6)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#tool" class="on">Tool</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (6)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap dccn-tool" id="tool" aria-label="IPv6 address tool"><div class="wrap"><div class="cn-net-head"><h2>IPv6 address tool</h2><p>Type any IPv6 address, full or short, and step through the rules: the full form, leading zeros removed, the run of zeros replaced with ::, and the type.</p></div><div id="ipv6"><noscript><p>This needs JavaScript.</p></noscript></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
 <li><a href="#tool">IPv6 address tool</a></li>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Part 1, Step 1: Review the IPv6 address types</a></li>
 <li><a href="#task-2">Part 1, Step 2: Match each address to its type</a></li>
 <li><a href="#task-3">Part 2: Check the PC&#x27;s IPv6 settings</a></li>
@@ -75,6 +76,11 @@
   <div class="chips" style="margin-top:1rem"><span>128 bits</span><span>hextet</span><span>global unicast 2000::/3</span><span>link-local FE80::/10</span><span>unique-local FC00::/7</span><span>multicast FF00::/8</span><span>:: once</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task follows the lab manual and is done on your own PC. Try it yourself first, then open <b>Show the solution</b>. Sample output is from a typical Windows PC; your addresses will be different.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Build an interface ID from a MAC address and take any IPv6 address apart.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (EUI-64 builder, Prefix splitter, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"dccn-svc":"3b047269"},"tabs":[{"kind":"eui64","pack":"dccn-svc","label":"EUI-64 builder","intro":"Type a MAC address and a /64 prefix. Follow the steps: split the MAC, insert FFFE and flip one bit.","cfg":{"mac":"02-37-10-41-FB-48","prefix":"FE80::/64"}},{"kind":"v6prefix","pack":"dccn-svc","label":"Prefix splitter","intro":"Type an IPv6 address with a prefix length. The tool shows the full and short forms, the type, the network prefix and the interface ID.","cfg":{"addr":"2001:DB8:1:ACAD::FE55:6789:B210/64"}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What type of address is FE80::3201:CC01:65B1?","o":["Global unicast","Multicast","Unique local","Link-local"],"a":3,"why":"FE80::/10 is the link-local range."},{"q":"What type of address is FC00:22:A:2::CD4:23E4:76FA?","o":["Unique local","Link-local","Global unicast","Loopback"],"a":0,"why":"FC00::/7 is the unique local range, the IPv6 version of private addresses."},{"q":"What is the shortest form of 2001:0DB8:0000:0000:0001:0000:0000:0001?","o":["2001:DB8::1::1","2001:DB8::1:0:0:1","2001:DB8:0:0:1::1","2001:DB8::1:1"],"a":1,"why":":: may appear only once, and it replaces the first of two equal runs of zeros."},{"q":"What does FF02::2 stand for?","o":["All nodes","The loopback","All routers on the link","A unique local address"],"a":2,"why":"FF02::1 is all nodes and FF02::2 is all routers, both link-local scope multicast."},{"q":"In EUI-64, what is inserted in the middle of the MAC address?","o":["FFFE","FFFF","0000","FE80"],"a":0,"why":"The 48-bit MAC is split in half and FFFE goes in between to make 64 bits."},{"q":"A MAC starts with 02. What do the first two hex digits of its EUI-64 interface ID become?","o":["02","03","00","FE"],"a":2,"why":"Flipping bit 7 of 0000 0010 gives 0000 0000."},{"q":"Which part of 2001:DB8:1:ACAD::FE55:6789:B210/64 is the subnet ID, assuming a /48 site prefix?","o":["2001","ACAD","FE55","DB8"],"a":1,"why":"Bits 49 to 64 (the fourth group) are the subnet ID."},{"q":"What is ::1?","o":["The unspecified address","All nodes","A link-local address","The loopback address"],"a":3,"why":"::1 is loopback; :: on its own is unspecified."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Writing IPv6 short","d":"Drop leading zeros in each group, then replace one run of all-zero groups with ::.","flow":["0DB8 to DB8","0000:0000 to ::","only one ::"],"lvl":"Basic"},{"t":"Address types","d":"The first bits tell the type of a unicast or multicast address.","flow":["2000::/3 global","FE80::/10 link-local","FC00::/7 unique local","FF00::/8 multicast"],"lvl":"Core"},{"t":"Prefix and interface ID","d":"A typical global address is a /48 site prefix, a 16-bit subnet ID and a 64-bit interface ID.","flow":["48 bits site","16 bits subnet","64 bits host"],"lvl":"Core"},{"t":"EUI-64","d":"An interface ID can be built from the MAC address: split it, insert FFFE, flip bit 7.","flow":["split MAC","insert FFFE","flip bit 7"],"lvl":"Deeper","more":"<p>02-37-10-41-FB-48 becomes 0037:10FF:FE41:FB48, so its link-local address is FE80::37:10FF:FE41:FB48.<\/p>"},{"t":"No broadcast","d":"IPv6 has no broadcast. Multicast groups such as FF02::1 (all nodes) take its place.","flow":["FF02::1 all nodes","FF02::2 all routers"],"lvl":"Basic"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Part 1, Step 1: Review the IPv6 address types</h2>
   <div class="stmt"><p>An IPv6 address is 128 bits, written as eight hextets of four hexadecimal digits separated by colons. Study how the first hextet shows the address type.</p></div>
@@ -135,5 +141,6 @@
 <script src="../assets/js/fx.js"></script>
 <script src="../assets/js/walk/oskit.js"></script>
 <script src="../assets/js/walk/dccn15.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -52,7 +53,7 @@
     <span class="eyebrow"><a href="./">Data Communication and Computer Networks</a> · Interactive lab · Addressing, IOS and VLANs · Lab 01</span>
     <h1>Subnetting and VLSM</h1>
     <p class="summary">Split 192.168.0.0/24 into /27 subnets and put them on a router, then plan a VLSM scheme for three sites from 172.16.128.0/17.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#network" class="on">Network</a><a href="#overview">Overview</a><a href="#task-1">Tasks (6)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#network" class="on">Network</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (6)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="network" aria-label="Network editor"><div class="wrap"><div class="cn-net-head"><h2>Edit the network and watch it work</h2><p>Drag devices, draw cables, open any device to configure it (IP settings, a Cisco-style command line, or forms), and press <b>Ping</b> or a <b>Try this</b> button to watch every packet move. <b>Start</b> loads the lab's starting point and <b>Finished</b> the configured network. Your changes are saved in this browser.</p></div><div data-netlab="1" data-netcourse="dccn"><noscript><p>The network editor needs JavaScript.</p></noscript></div></div></section>
@@ -61,7 +62,7 @@
   <nav class="toc" aria-label="On this page"><ol>
 <li><a href="#network">The network</a></li>
 <li><a href="#tool">Subnet calculator</a></li>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Part 1: Find the network, broadcast address and number of hosts</a></li>
 <li><a href="#task-2">Part 2: Subnet a network with a new mask</a></li>
 <li><a href="#task-3">Design a subnetting scheme for 192.168.0.0/24</a></li>
@@ -77,6 +78,11 @@
   <div class="chips" style="margin-top:1rem"><span>network and broadcast address</span><span>borrowing bits</span><span>/27 = 255.255.255.224</span><span>VLSM</span><span>largest first</span><span>/30 links</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task follows the lab manual, which uses Cisco routers and switches (Packet Tracer works as well). Try it on the equipment or in the network above first, then open <b>Show the solution</b>. Transcripts marked “from the simulator” were made by running the same commands in this page's network, so they show the prompts and replies you should see; a real router's wording and timings can differ slightly.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Practise the subnet sums from the lab until they feel easy, then plan the VLSM design.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Subnet drill, VLSM planner, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"dccn":"78580f7d","net":"1c1d3df1"},"tabs":[{"kind":"subdrill","pack":"dccn","label":"Subnet drill","intro":"Pick a problem from the lab (or a random one), work out every box on paper, then press Check.","cfg":{"problems":[["192.168.100.25/28"],["172.30.10.130/30"],["10.1.113.75/19"],["198.133.219.250/24"],["128.107.14.191/22"],["172.16.104.99/27"],["192.168.200.139",24,27],["10.101.99.228",8,17],["172.22.32.12",16,19],["192.168.1.245",24,30],["128.107.0.55",16,24],["192.135.250.180",24,29]]}},{"kind":"subnet","pack":"net","label":"VLSM planner","intro":"This is the lab's VLSM design: six LANs and three serial links carved out of 172.16.128.0/17, biggest first. Change the host counts to try your own.","cfg":{"net":"172.16.128.0/17","mode":"vlsm","hosts":"16000, 8000, 4000, 2000, 1000, 500, 2, 2, 2"}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What is the network address of 192.168.100.25/28?","o":["192.168.100.0","192.168.100.16","192.168.100.24","192.168.100.32"],"a":1,"why":"A /28 has blocks of 16 in the last octet, and 25 falls in the block 16 to 31."},{"q":"How many usable hosts does a /27 subnet give?","o":["32","62","30","14"],"a":2,"why":"There are 5 host bits, so 2<sup>5<\/sup> − 2 = 30 usable addresses."},{"q":"What is the broadcast address of 172.30.10.130/30?","o":["172.30.10.131","172.30.10.132","172.30.10.127","172.30.10.135"],"a":0,"why":"A /30 block holds 4 addresses: 128, 129, 130 and 131, and the last one is the broadcast."},{"q":"A /24 network is split with a /27 mask. How many subnets does that make?","o":["6","3","16","8"],"a":3,"why":"Three bits are borrowed (27 − 24), and 2<sup>3<\/sup> = 8."},{"q":"What is the first usable host in 10.1.113.75/19?","o":["10.1.112.1","10.1.64.1","10.1.96.1","10.1.113.1"],"a":2,"why":"A /19 has blocks of 32 in the third octet, so 113 sits in 96 to 127 and the first host is 10.1.96.1."},{"q":"Which prefix fits a serial link that needs exactly 2 addresses without waste?","o":["/30","/28","/29","/24"],"a":0,"why":"A /30 has 4 addresses: the network, two hosts and the broadcast."},{"q":"Why does VLSM assign the biggest subnet first?","o":["Big subnets need a faster router","Each block then starts on a boundary that fits its size, with no gaps","Small subnets cannot use VLSM","The order does not matter"],"a":1,"why":"Placing large blocks first keeps every later, smaller block aligned to its own size."},{"q":"A student says 128.107.14.191/22 is a broadcast address. Is that right?","o":["Yes, it ends in .191","Yes, every odd address is a broadcast","No, the broadcast of its /22 is 128.107.15.255","No, the broadcast is 128.107.14.255"],"a":2,"why":"A /22 has blocks of 4 in the third octet, so the block is 12 to 15 and ends at 128.107.15.255."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Block size","d":"In the octet where the mask stops being 255, subtract the mask value from 256. Subnets start at multiples of that number.","flow":["mask octet 224","256 − 224 = 32","0, 32, 64, 96 ..."],"lvl":"Basic"},{"t":"Network and broadcast","d":"The network address has all host bits 0. The broadcast has all host bits 1. Hosts are everything in between.","flow":["host bits all 0","hosts in between","host bits all 1"],"lvl":"Basic"},{"t":"Counting hosts","d":"With h host bits there are 2<sup>h<\/sup> addresses, minus two for the network and the broadcast.","flow":["host bits h","2^h addresses","minus 2"],"lvl":"Core"},{"t":"Borrowing bits","d":"Each bit you move from the host part to the network part doubles the number of subnets and halves the hosts in each.","flow":["/24","borrow 3 bits","8 subnets of 30"],"lvl":"Core"},{"t":"VLSM","d":"Different subnets get different masks. Sort the needs from biggest to smallest and give each the smallest block that fits.","flow":["sort by size","smallest block","next free address"],"lvl":"Deeper","more":"<p>In the lab, 16000 hosts need a /18 (16382 hosts) and each serial link gets a /30.<\/p>"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Part 1: Find the network, broadcast address and number of hosts</h2>
   <div class="stmt"><p>For each address and prefix, find the network address, the broadcast address, the number of host bits and the number of usable hosts.</p><p>Use the method from the manual: AND the address with the mask (only the octet where the mask is neither 255 nor 0 needs working out), then hosts = 2<sup>host bits</sup> &minus; 2.</p></div>
@@ -255,5 +261,6 @@ Success rate is 100 percent (5/5), round-trip min/avg/max = 2/2/3 ms
 <script src="../assets/js/fx.js"></script>
 <script src="../assets/js/walk/oskit.js"></script>
 <script src="../assets/js/walk/dccn01.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

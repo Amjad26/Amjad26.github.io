@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -52,14 +53,14 @@
     <span class="eyebrow"><a href="./">Data Communication and Computer Networks</a> · Interactive lab · WAN, NAT and ACLs · Lab 12</span>
     <h1>Static and Dynamic NAT</h1>
     <p class="summary">Publish an inside server with static NAT, give the other inside hosts public addresses from a pool with dynamic NAT, and read the translation table and statistics.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#network" class="on">Network</a><a href="#overview">Overview</a><a href="#task-1">Tasks (8)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#network" class="on">Network</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (8)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="network" aria-label="Network editor"><div class="wrap"><div class="cn-net-head"><h2>Edit the network and watch it work</h2><p>Drag devices, draw cables, open any device to configure it (IP settings, a Cisco-style command line, or forms), and press <b>Ping</b> or a <b>Try this</b> button to watch every packet move. <b>Start</b> loads the lab's starting point and <b>Finished</b> the configured network. Your changes are saved in this browser.</p></div><div data-netlab="12" data-netcourse="dccn"><noscript><p>The network editor needs JavaScript.</p></noscript></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
 <li><a href="#network">The network</a></li>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Part 1: Build the network and check it</a></li>
 <li><a href="#task-2">Part 2, Steps 1 to 3a: Static NAT</a></li>
 <li><a href="#task-3">Part 2, Steps 3b and 3c: Traffic from the inside</a></li>
@@ -77,6 +78,11 @@
   <div class="chips" style="margin-top:1rem"><span>inside local</span><span>inside global</span><span>static NAT</span><span>NAT pool</span><span>ip nat inside source list</span><span>show ip nat statistics</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task follows the lab manual, which uses Cisco routers and switches (Packet Tracer works as well). Try it on the equipment or in the network above first, then open <b>Show the solution</b>. Transcripts marked “from the simulator” were made by running the same commands in this page's network, so they show the prompts and replies you should see; a real router's wording and timings can differ slightly.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Translate PC-A with static NAT and PC-B from a pool, and learn the four address names.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (NAT table, Address names, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"dccn-svc":"3b047269","net":"1c1d3df1"},"tabs":[{"kind":"nat","pack":"net","label":"NAT table","intro":"Send traffic from the inside hosts and watch the translation table fill. Switch between static, dynamic and PAT.","cfg":{"hosts":[["PC-A","192.168.1.20"],["PC-B","192.168.1.21"]],"acl":["192.168.1.0/24"],"statics":[["192.168.1.20","209.165.200.225","PC-A"]],"server":["ISP Lo0","192.31.7.1"],"outside":["ISP","209.165.201.17"],"pool":["209.165.200.242","209.165.200.254"],"mode":"dyn"}},{"kind":"natterms","pack":"dccn-svc","label":"Address names","intro":"A packet is shown at one point of its trip. Name its source and destination addresses, then check.","cfg":{"hosts":[["PC-A","192.168.1.20","209.165.200.225","static"],["PC-B","192.168.1.21","209.165.200.242","dynamic"]],"server":["ISP Lo0","192.31.7.1"],"router":"Gateway"}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What is PC-A's address 192.168.1.20 called in NAT terms?","o":["Inside global","Outside local","Inside local","Outside global"],"a":2,"why":"It is an inside host's address as seen on the inside."},{"q":"What is 209.165.200.225, PC-A's public address, called?","o":["Inside global","Inside local","Outside local","Outside global"],"a":0,"why":"It is the inside host's address as the outside sees it."},{"q":"How many addresses does the pool 209.165.200.242 to 209.165.200.254 hold?","o":["12","13","14","254"],"a":1,"why":"254 − 242 + 1 = 13."},{"q":"What does <code>access-list 1 permit 192.168.1.0 0.0.0.255<\/code> do in dynamic NAT?","o":["Blocks the LAN","Selects which inside addresses may be translated","Defines the pool","Marks the outside interface"],"a":1,"why":"The ACL picks the traffic; the pool gives the addresses."},{"q":"Which interface gets <code>ip nat outside<\/code> on the Gateway router?","o":["G0/1, toward the LAN","Loopback0","No interface needs it","S0/0/1, toward the ISP"],"a":3,"why":"The interface facing the Internet is the outside one."},{"q":"A static entry shows in <code>show ip nat translations<\/code> before any traffic. Why?","o":["Static mappings are permanent","Someone already pinged","NAT is broken","The pool is full"],"a":0,"why":"A static mapping exists from the moment it is configured."},{"q":"All 13 pool addresses are in use and a 14th host sends traffic. What happens with dynamic NAT (no overload)?","o":["It shares an address","It uses the router's own address","Its packets are not translated and are dropped","The oldest entry is deleted at once"],"a":2,"why":"Without <code>overload<\/code>, each host needs its own free pool address."},{"q":"With NAT only on the inside, how do outside local and outside global compare?","o":["Outside local is private","They are the same address","Outside global is always 0.0.0.0","They differ by one"],"a":1,"why":"Nothing translates the outside host, so it looks the same from both sides."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Why NAT","d":"Private addresses cannot travel on the Internet. NAT swaps them for public ones at the edge router.","flow":["private source","edge router","public source"],"lvl":"Basic"},{"t":"Four address names","d":"Inside or outside says whose address it is. Local or global says which side of the router sees it.","flow":["inside local","inside global","outside local","outside global"],"lvl":"Core"},{"t":"Static NAT","d":"One private address always maps to one public address. Used for servers that must be reached from outside.","flow":["192.168.1.20","always","209.165.200.225"],"lvl":"Core"},{"t":"Dynamic NAT","d":"Inside hosts take free addresses from a pool, one host per address, and give them back when idle.","flow":["ACL picks hosts","pool gives address","entry times out"],"lvl":"Core"},{"t":"PAT","d":"With <code>overload<\/code>, many hosts share one public address, told apart by port numbers.","flow":["many inside hosts","one public address","different ports"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Part 1: Build the network and check it</h2>
   <div class="stmt"><p>Cable the network, set the PC addresses, and give both routers the basic settings: no DNS lookup, the addresses below, clock rate 128000 on the DCE end, the names, cisco for console and vty, class as the enable secret and logging synchronous.</p><p>On ISP create the local user webuser (secret webpass), turn on the HTTP server and make it use the local user list. Add a static route on ISP to the public block 209.165.200.224/27 and a default route on Gateway to ISP. Ping each gateway from the PCs and check both routing tables.</p></div>
@@ -397,5 +403,6 @@ icmp 209.165.200.243:4     192.168.1.21:4        192.31.7.1:4          192.31.7.
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/netlab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

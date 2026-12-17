@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -52,14 +53,14 @@
     <span class="eyebrow"><a href="./">Data Communication and Computer Networks</a> · Interactive lab · Addressing, IOS and VLANs · Lab 03</span>
     <h1>VLANs and Trunking</h1>
     <p class="summary">Create VLANs on two switches, put the PCs in them, move switch management to VLAN 99, and join the switches with an 802.1Q trunk.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#network" class="on">Network</a><a href="#overview">Overview</a><a href="#task-1">Tasks (5)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#network" class="on">Network</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (5)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="network" aria-label="Network editor"><div class="wrap"><div class="cn-net-head"><h2>Edit the network and watch it work</h2><p>Drag devices, draw cables, open any device to configure it (IP settings, a Cisco-style command line, or forms), and press <b>Ping</b> or a <b>Try this</b> button to watch every packet move. <b>Start</b> loads the lab's starting point and <b>Finished</b> the configured network. Your changes are saved in this browser.</p></div><div data-netlab="3" data-netcourse="dccn"><noscript><p>The network editor needs JavaScript.</p></noscript></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
 <li><a href="#network">The network</a></li>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Part 1: Build the network and test it before any VLANs</a></li>
 <li><a href="#task-2">Part 2: Create VLANs and assign switch ports</a></li>
 <li><a href="#task-3">Part 3: Maintain port assignments and the VLAN database</a></li>
@@ -74,6 +75,11 @@
   <div class="chips" style="margin-top:1rem"><span>access port</span><span>802.1Q trunk</span><span>native VLAN</span><span>management VLAN 99</span><span>DTP</span><span>show vlan brief</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task follows the lab manual, which uses Cisco routers and switches (Packet Tracer works as well). Try it on the equipment or in the network above first, then open <b>Show the solution</b>. Transcripts marked “from the simulator” were made by running the same commands in this page's network, so they show the prompts and replies you should see; a real router's wording and timings can differ slightly.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">See which pings cross between the two switches, and why the trunk mode matters.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (VLAN ping test, DTP trunk modes, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"dccn":"78580f7d","net":"1c1d3df1"},"tabs":[{"kind":"vlan","pack":"net","label":"VLAN ping test","intro":"PC-A and PC-B are in VLAN 10 on different switches, PC-C is in VLAN 20. Change the port VLANs and the link, then ping.","cfg":{"vlans":[1,10,20,99],"pcs":[["PC-A",0,"Fa0/6","192.168.10.3/24",10],["PC-B",1,"Fa0/11","192.168.10.4/24",10],["PC-C",1,"Fa0/18","192.168.20.3/24",20]]}},{"kind":"dtp","pack":"dccn","label":"DTP trunk modes","intro":"Set the mode of Fa0/1 on each switch and see whether the link becomes a trunk, then try the prediction game below.","cfg":{"names":["S1","S2"],"port":"Fa0/1","native":99,"a":"desirable","b":"auto"}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Both ends of a link are set to <code>dynamic auto<\/code>. What does the link become?","o":["A trunk","An access link","A mismatch","Shut down"],"a":1,"why":"Auto only answers DTP requests, so two auto ends never ask each other to trunk."},{"q":"One end is <code>dynamic desirable<\/code> and the other is <code>dynamic auto<\/code>. Result?","o":["Access link","Mismatch","Err-disabled","Trunk"],"a":3,"why":"Desirable asks to trunk and auto agrees."},{"q":"PC-A (VLAN 10) and PC-C (VLAN 20) cannot ping each other even over a working trunk. Why?","o":["The trunk is too slow","They are in different VLANs and need a router","VLAN 20 is not allowed on access ports","PCs cannot ping across switches"],"a":1,"why":"Each VLAN is its own subnet, so traffic between them must be routed."},{"q":"Where does a switch keep its VLAN list?","o":["In vlan.dat in flash","In the running config only","In NVRAM with the startup config","In the MAC address table"],"a":0,"why":"VLANs live in flash:vlan.dat, so erasing the startup config alone does not remove them."},{"q":"What does a native VLAN mismatch cause?","o":["The trunk shuts down","All VLANs stop working","Untagged frames land in the wrong VLAN on the other switch","Nothing at all"],"a":2,"why":"Untagged traffic sent in one native VLAN is received in the other switch's native VLAN, and CDP warns about it."},{"q":"Which command makes a port a trunk without sending DTP frames?","o":["<code>switchport mode dynamic auto<\/code>","<code>switchport mode access<\/code>","<code>switchport trunk native vlan 99<\/code>","<code>switchport nonegotiate<\/code> with mode trunk"],"a":3,"why":"Nonegotiate turns DTP off, so the other end must be set to trunk by hand."},{"q":"Which command shows a port's administrative and operational mode?","o":["<code>show vlan brief<\/code>","<code>show interfaces fa0/1 switchport<\/code>","<code>show ip interface brief<\/code>","<code>show mac address-table<\/code>"],"a":1,"why":"The switchport output lists both modes and whether trunking is negotiated."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"VLAN","d":"A VLAN splits one switch into separate broadcast domains. Each VLAN is its own IP subnet.","flow":["vlan 10","name Student","port in VLAN 10"],"lvl":"Basic"},{"t":"Access port","d":"An access port carries one VLAN, untagged. PCs plug into access ports.","flow":["switchport mode access","access vlan 10"],"lvl":"Basic"},{"t":"Trunk","d":"A trunk carries many VLANs between switches. Each frame gets an 802.1Q tag with its VLAN number.","flow":["frame for VLAN 20","add tag 20","other switch reads it"],"lvl":"Core"},{"t":"DTP","d":"Dynamic Trunking Protocol lets two ports agree to trunk. Desirable asks, auto only answers.","flow":["desirable + auto","desirable + desirable","auto + auto = access"],"lvl":"Core"},{"t":"Native VLAN","d":"Frames in the native VLAN cross a trunk without a tag. Both ends must use the same native VLAN.","flow":["native vlan 99","no tag on trunk","same on both ends"],"lvl":"Deeper","more":"<p>Using an unused VLAN such as 99 as native, instead of VLAN 1, is a common safety step.<\/p>"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Part 1: Build the network and test it before any VLANs</h2>
   <div class="stmt"><p>Cable S1 Fa0/1 to S2 Fa0/1, PC-A to S1 Fa0/6, PC-B to S2 Fa0/11 and PC-C to S2 Fa0/18. Give the switches their basic settings (no DNS lookup, names, enable secret class, console and vty password cisco with login, logging synchronous, a banner, VLAN 1 addresses 192.168.1.11 and .12, unused ports shut down) and save.</p><p>Set the PC addresses, then answer: can PC-A ping PC-B, PC-C and S1? Can PC-B ping PC-C and S2? Can PC-C ping S2? Can S1 ping S2? Explain any failures.</p></div>
@@ -463,5 +469,6 @@ Delete flash:/vlan.dat? [confirm]
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/netlab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>
