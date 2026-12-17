@@ -21,7 +21,7 @@ Contactless sensing · Biomedical AI · IoT and embedded systems · Cybersecurit
 
 ## Featured: Interactive Lab Manuals
 
-<a href="https://amjad26.github.io/"><img src="readme-assets/labs-card.svg" alt="Interactive Lab Manuals: 24 subjects and 395 labs at amjad26.github.io" width="100%"></a>
+<a href="https://amjad26.github.io/"><img src="readme-assets/labs-card.svg" alt="Interactive Lab Manuals: 24 subjects and 399 labs at amjad26.github.io" width="100%"></a>
 
 <div align="center">
 
@@ -31,7 +31,7 @@ Contactless sensing · Biomedical AI · IoT and embedded systems · Cybersecurit
 
 Free lab manuals I built as interactive pages for my students, from programming fundamentals, data structures and databases to networks, data communication, operating systems, assembly, web, mobile and AI. Step through ciphers, trees and packets one move at a time, edit code and see the result, and check every task against a tested solution. Every lab also has a Try it yourself section with interactive tools, a quiz and concept cards. All pages are licensed under CC BY-NC-ND 4.0 (see License below).
 
-<img src="readme-assets/stats.svg" alt="24 journal articles, 7 in Q1 journals, co-authors in 13 countries, 395 interactive labs built" width="100%">
+<img src="readme-assets/stats.svg" alt="24 journal articles, 7 in Q1 journals, co-authors in 13 countries, 399 interactive labs built" width="100%">
 
 ## About
 
@@ -43,7 +43,7 @@ researcher = {
     "teaches": "Computer Science",
     "studies": "PhD Computer Science, KFUEIT (2023 to present)",
     "senses":  ["UWB radar", "cameras", "pressure sensors", "microphones"],
-    "builds":  "395 interactive labs across 24 subjects",
+    "builds":  "399 interactive labs across 24 subjects",
 }
 ```
 
@@ -269,7 +269,7 @@ Live: https://amjad26.github.io/iot/
 
 ### Compiler Construction Labs
 
-Compiler Construction (cc/): 12 labs. They turn an NFA into a DFA, write a scanner for C in LEX, build LL(1), SLR, canonical LR and LALR parsing tables, compute FIRST and FOLLOW sets, write a recursive descent parser and a yacc calculator, unify terms, generate three address and register code, and optimise it. Every program was compiled and run for its output, and each lab has step by step tools for automata, scanners, parse tables and optimisation.
+Compiler Construction (cc/): 16 labs. They turn an NFA into a DFA, write a scanner for C in LEX and look inside a flex scanner, build LL(1), LR(0), SLR, canonical LR and LALR parsing tables, compute FIRST and FOLLOW sets, write a recursive descent parser, a yacc calculator and an ANTLR calculator, unify terms, generate three address code as quadruples, triples and indirect triples, generate register code, and optimise it. Every program was compiled and run for its output, and each lab has step by step tools for automata, scanners, parse tables and code.
 
 Live: https://amjad26.github.io/cc/
 

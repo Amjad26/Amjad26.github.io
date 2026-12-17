@@ -407,6 +407,10 @@
   <url><loc>https://amjad26.github.io/cc/lab-10-lex-programs.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
   <url><loc>https://amjad26.github.io/cc/lab-11-recursive-descent-parser.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
   <url><loc>https://amjad26.github.io/cc/lab-12-first-and-follow.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cc/lab-13-lr0-parser.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cc/lab-14-parser-with-antlr.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cc/lab-15-three-address-code.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/cc/lab-16-how-lex-works.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
   <url><loc>https://amjad26.github.io/cg/</loc><lastmod>2026-12-17</lastmod><priority>0.9</priority></url>
   <url><loc>https://amjad26.github.io/cg/lab-01-line-drawing-dda-bresenham.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
   <url><loc>https://amjad26.github.io/cg/lab-02-circle-and-ellipse-drawing.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>

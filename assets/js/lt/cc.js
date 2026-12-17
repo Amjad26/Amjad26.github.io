@@ -543,6 +543,10 @@
     code.push({ op: "=", a: last, b: "", r: target });
     return code;
   }
+  function triples(code) {
+    function ref(x) { return /^t\d+$/.test(x) ? "(" + (+x.slice(1) - 1) + ")" : x; }
+    return code.map(function (q) { return q.op === "=" ? ["=", q.r, ref(q.a)] : q.b === "" ? ["minus", ref(q.a), ""] : [q.op, ref(q.a), ref(q.b)]; });
+  }
   function asm(code) {
     var reg = {}, used = [], out = [], OPN = { "+": "ADD", "-": "SUB", "*": "MUL", "/": "DIV", "^": "POW" };
     function isT(x) { return /^t\d+$/.test(x); }
@@ -632,6 +636,17 @@
           out.append(pl2.el, v2, e2, LT.note("Postfix: <code>" + LT.esc(P.out.join(" ")) + "</code>"));
           return;
         }
+        if (mode === "forms") {
+          var tg = "x";
+          if (toks.length > 2 && toks[0].t === "id" && toks[1].t === "=") { tg = toks[0].v; toks = toks.slice(2); }
+          var Q = tac(tg, parseExpr(toks, PREC.proper)), Tr = triples(Q);
+          out.append(lbl("Three address code"), h("div.cc-term", Q.map(function (q) { return q.op === "=" ? q.r + " = " + q.a : q.b === "" ? q.r + " = minus " + q.a : q.r + " = " + q.a + " " + q.op + " " + q.b; }).join("\n")),
+            LT.table(["#", "op", "arg1", "arg2", "result"], Q.map(function (q, k) { return [String(k), q.op === "=" ? "=" : q.b === "" ? "minus" : q.op, q.a, q.b, q.r]; }), { caption: "Quadruples" }),
+            LT.table(["#", "op", "arg1", "arg2"], Tr.map(function (t, k) { return ["(" + k + ")", t[0], t[1], t[2]]; }), { caption: "Triples: a result is named by the number of its triple" }),
+            LT.table(["Statement", "points to"], Tr.map(function (t, k) { return [String(100 + k), "(" + k + ")"]; }), { caption: "Indirect triples" }),
+            LT.stats([["Instructions", String(Q.length)], ["Quadruple fields", String(Q.length * 4)], ["Triple fields", String(Tr.length * 3)]]));
+          return;
+        }
         if (mode === "tac") {
           var target = "x";
           if (toks.length > 2 && toks[0].t === "id" && toks[1].t === "=") { target = toks[0].v; toks = toks.slice(2); }
@@ -647,7 +662,7 @@
         out.append(LT.stats([["Value", String(val)], ["Grouping", brk(t)]]), lbl("Operations in the order the parser reduces them"), h("div.cc-term", steps.map(function (x, k) { return (k + 1) + ". " + x; }).join("\n") || "no operators"));
       } catch (e) { err.textContent = String(e); }
     }
-    el.append(LT.field(mode === "rdp" ? "String (i for an identifier, ending with $)" : mode === "tac" ? "Assignment, like x = a + b * c" : "Expression", inp), LT.row.apply(null, controls), err, out);
+    el.append(LT.field(mode === "rdp" ? "String (i for an identifier, ending with $)" : (mode === "tac" || mode === "forms") ? "Assignment, like x = a + b * c" : "Expression", inp), LT.row.apply(null, controls), err, out);
     run();
   });
 
@@ -752,5 +767,5 @@
     run();
   });
 
-  LT.cc = { parseGrammar: parseGrammar, firstFollow: firstFollow, ll1Table: ll1Table, ll1Parse: ll1Parse, lrBuild: lrBuild, lrParse: lrParse, parseNFA: parseNFA, subset: subset, parseRules: parseRules, scan: scan, parseTerm: parseTerm, unify: unify, tstr: tstr, setStr: setStr, lexExpr: lexExpr, parseExpr: parseExpr, PREC: PREC, evalTree: evalTree, brk: brk, tac: tac, asm: asm, toPostfix: toPostfix, rdp: rdp, parseTAC: parseTAC, optimise: optimise, sstr: sstr };
+  LT.cc = { parseGrammar: parseGrammar, firstFollow: firstFollow, ll1Table: ll1Table, ll1Parse: ll1Parse, lrBuild: lrBuild, lrParse: lrParse, parseNFA: parseNFA, subset: subset, parseRules: parseRules, scan: scan, parseTerm: parseTerm, unify: unify, tstr: tstr, setStr: setStr, lexExpr: lexExpr, parseExpr: parseExpr, PREC: PREC, evalTree: evalTree, brk: brk, tac: tac, triples: triples, asm: asm, toPostfix: toPostfix, rdp: rdp, parseTAC: parseTAC, optimise: optimise, sstr: sstr };
 })();
