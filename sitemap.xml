@@ -129,6 +129,22 @@
   <url><loc>https://amjad26.github.io/cn/lab-13-frame-relay.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
   <url><loc>https://amjad26.github.io/cn/lab-14-access-control-lists.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
   <url><loc>https://amjad26.github.io/cn/lab-15-static-and-dynamic-nat.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/dccn/</loc><lastmod>2026-12-17</lastmod><priority>0.9</priority></url>
+  <url><loc>https://amjad26.github.io/dccn/lab-01-subnetting-and-vlsm.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/dccn/lab-02-basic-cisco-ios-configuration.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/dccn/lab-03-vlans-and-trunking.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/dccn/lab-04-static-and-default-routes.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/dccn/lab-05-rip-version-1-and-2.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/dccn/lab-06-eigrp.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/dccn/lab-07-inter-vlan-routing-and-vtp.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/dccn/lab-08-ospf-and-tuning-ospf.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/dccn/lab-10-dhcp-on-a-router.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/dccn/lab-11-frame-relay.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/dccn/lab-12-static-and-dynamic-nat.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/dccn/lab-13-acls-with-logging.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/dccn/lab-14-wireshark-tcp-three-way-handshake.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/dccn/lab-15-identifying-ipv6-addresses.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/dccn/lab-16-ping-and-traceroute.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
   <url><loc>https://amjad26.github.io/we/</loc><lastmod>2026-12-16</lastmod><priority>0.9</priority></url>
   <url><loc>https://amjad26.github.io/we/lab-01-html-fundamentals-and-semantic-pages.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
   <url><loc>https://amjad26.github.io/we/lab-02-css-selectors-box-model-display-positioning.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
