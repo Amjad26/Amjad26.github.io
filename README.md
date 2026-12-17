@@ -29,7 +29,7 @@ Contactless sensing · Biomedical AI · IoT and embedded systems · Cybersecurit
 
 </div>
 
-Free lab manuals I built as interactive pages for my students, from programming fundamentals, data structures and databases to networks, data communication, operating systems, assembly, web, mobile and AI. Step through ciphers, trees and packets one move at a time, edit code and see the result, and check every task against a tested solution. Every lab also has a Try it yourself section with interactive tools, a quiz and concept cards. The source of every page is in this repository.
+Free lab manuals I built as interactive pages for my students, from programming fundamentals, data structures and databases to networks, data communication, operating systems, assembly, web, mobile and AI. Step through ciphers, trees and packets one move at a time, edit code and see the result, and check every task against a tested solution. Every lab also has a Try it yourself section with interactive tools, a quiz and concept cards. All pages are licensed under CC BY-NC-ND 4.0 (see License below).
 
 <img src="readme-assets/stats.svg" alt="24 journal articles, 7 in Q1 journals, co-authors in 13 countries, 395 interactive labs built" width="100%">
 
@@ -342,6 +342,12 @@ Live: https://amjad26.github.io/pf/
 The site is plain HTML, CSS and JavaScript with no build step. Python code blocks run in the browser with [Pyodide](https://pyodide.org). Fonts (Atkinson Hyperlegible, Space Grotesk, JetBrains Mono) and Prism are included in `assets/`.
 
 </details>
+
+## License
+
+<a href="https://creativecommons.org/licenses/by-nc-nd/4.0/"><img src="readme-assets/cc-by-nc-nd.svg" alt="CC BY-NC-ND 4.0" height="31"></a>
+
+© 2026 Muhammad Amjad Raza. All lab pages, text, pictures, simulators and code on [amjad26.github.io](https://amjad26.github.io/) and in this repository are licensed under the [Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License](https://creativecommons.org/licenses/by-nc-nd/4.0/). You may share them with credit, for non-commercial purposes only, and without changes. Downloading, copying or republishing the pages, or using them in paid courses, is not allowed. The full licence text is in [LICENSE](LICENSE). Third-party libraries and fonts in `assets/vendor` and `assets/fonts` keep their own licences.
 
 <div align="center">
 

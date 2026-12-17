@@ -1,0 +1,19 @@
+/* amjad26.github.io: © Muhammad Amjad Raza. Licensed under CC BY-NC-ND 4.0. */
+html { -webkit-user-select: none; -moz-user-select: none; user-select: none; -webkit-touch-callout: none; }
+input, textarea, select, [contenteditable], [contenteditable] *, [data-allow-copy], [data-allow-copy] * {
+  -webkit-user-select: text; -moz-user-select: text; user-select: text; -webkit-touch-callout: default;
+}
+img, svg, canvas, video, picture { -webkit-user-drag: none; }
+.cc-note { display: inline-flex; align-items: center; gap: .7rem; flex-wrap: wrap; max-width: 40rem; line-height: 1.45; }
+.cc-note .cc-badge { flex: none; line-height: 0; }
+.cc-note .cc-badge img { width: 88px; height: 31px; display: block; }
+.hfoot .cc-note, .nf-cc.cc-note { justify-content: center; margin: 12px auto 0; }
+@media print {
+  html, body { background: #fff !important; }
+  body > * { display: none !important; }
+  body::before {
+    content: "Printing is turned off for this site. \A\A © Muhammad Amjad Raza. Licensed under CC BY-NC-ND 4.0. \A Read the labs online at amjad26.github.io";
+    white-space: pre-wrap; display: block; padding: 4cm 2cm; color: #000;
+    font: 15pt/1.5 system-ui, sans-serif; text-align: center;
+  }
+}
