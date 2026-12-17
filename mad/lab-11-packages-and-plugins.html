@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Mobile Application Development Labs</a> · Native platforms and packages · Lab 11</span>
     <h1>Packages and Plugins in Flutter</h1>
     <p class="summary">Dart packages versus Flutter plugins, judging packages on pub.dev, adding them in pubspec.yaml, pub get, upgrade and outdated, caret version ranges, and using http and cached_network_image.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Find a local notifications package</a></li>
 <li><a href="#task-2">Add http and intl and run pub get</a></li>
@@ -75,6 +76,11 @@
   <div class="chips" style="margin-top:1rem"><span>pub.dev</span><span>pubspec.yaml</span><span>Semantic versioning</span><span>Plugins</span></div>
   <p class="sol-note" style="margin-top:1.25rem">The Flutter and Dart code on these pages is written for Flutter 3.x and Dart 3 and was checked by reading, not run here, so app results are described under "What you should see"; plain Dart programs have a DartPad button. The SQL in Lab 13, the Java in Lab 8, the Python in Lab 11 and the keytool commands in Lab 16 were run, and their outputs are real.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Caret ranges, pub outdated, Package or plugin?, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"mad":"74e56bef","mad-dev":"f32a9e66"},"tabs":[{"kind":"semver","pack":"mad-dev","label":"Caret ranges","cfg":{"mode":"pub","range":"^1.2.0","versions":"1.1.9, 1.2.0, 1.2.7, 1.9.4, 2.0.0, 2.0.0-dev.1, 0.19.0, 0.19.5, 0.20.0, 6.1.1, 6.1.2, 6.5.0, 7.0.0"},"intro":"Task 5: type a constraint and see which published versions pub may pick. Switch to npm to compare the rules."},{"kind":"outdated","pack":"mad-dev","label":"pub outdated","cfg":{"packages":[{"name":"http","c":"^0.13.6","cur":"0.13.6","pub":["0.13.5","0.13.6","1.0.0","1.1.2","1.2.2"],"cap":""},{"name":"intl","c":"^0.18.1","cur":"0.18.1","pub":["0.18.1","0.19.0","0.20.2"],"cap":"<0.20.0"},{"name":"cached_network_image","c":"^3.3.0","cur":"3.3.0","pub":["3.3.0","3.3.1","3.4.1"],"cap":""},{"name":"provider","c":"^6.1.2","cur":"6.1.2","pub":["6.1.1","6.1.2"],"cap":""}]},"intro":"Task 6: read the four version columns, then try both upgrade commands."},{"kind":"sorter","pack":"mad","label":"Package or plugin?","cfg":{"buckets":["Dart package","Flutter plugin"],"items":[{"t":"<code>http<\/code>","b":0,"why":"Pure Dart networking."},{"t":"<code>intl<\/code>","b":0,"why":"Formatting rules in Dart."},{"t":"<code>camera<\/code>","b":1,"why":"It calls the native camera APIs."},{"t":"<code>shared_preferences<\/code>","b":1,"why":"It stores data with SharedPreferences on Android and NSUserDefaults on iOS."},{"t":"<code>provider<\/code>","b":0,"why":"State management in Dart only."},{"t":"<code>flutter_local_notifications<\/code>","b":1,"why":"Notifications are shown by the operating system."},{"t":"<code>url_launcher<\/code>","b":1,"why":"It asks Android or iOS to open a link in the browser or another app."}]},"intro":"Task 3: a Dart package is pure Dart; a Flutter plugin also contains native Android or iOS code."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What does <code>^1.2.0<\/code> allow?","o":["Only 1.2.0",">=1.2.0 <2.0.0",">=1.2.0 <1.3.0","Any version"],"a":1,"why":"The caret allows minor and patch updates."},{"q":"What does <code>^0.19.0<\/code> allow in pub?","o":[">=0.19.0 <1.0.0",">=0.19.0 <2.0.0","Only 0.19.0",">=0.19.0 <0.20.0"],"a":3,"why":"Below 1.0.0 the minor number is the breaking one."},{"q":"Which command downloads the packages listed in pubspec.yaml?","o":["flutter doctor","flutter build","flutter pub get","dart run"],"a":2,"why":"It resolves versions and writes pubspec.lock."},{"q":"What does pubspec.lock record?","o":["The exact versions that were resolved","The constraints you typed","Your API keys","The build number"],"a":0,"why":"It makes every machine use the same versions."},{"q":"In <code>flutter pub outdated<\/code>, Upgradable is lower than Resolvable. Why?","o":["Another package blocks it","Network error","The package is deleted","Your own constraint blocks it"],"a":3,"why":"Changing your constraint would allow the higher version."},{"q":"Which command rewrites constraints to allow new major versions?","o":["flutter pub get","flutter pub upgrade --major-versions","flutter pub upgrade","flutter clean"],"a":1,"why":"Then read each changelog for breaking changes."},{"q":"What makes a package a Flutter plugin?","o":["It contains native platform code","It has more stars","It uses Provider","It is made by Google"],"a":0,"why":"Plugins talk to Android or iOS through platform channels."},{"q":"Which pub.dev signal says a package is kept up to date?","o":["Its name","Its file size","Pub points, likes and recent versions","Its icon"],"a":2,"why":"Also check the publisher, platforms and null safety."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Packages","d":"Reusable code from pub.dev, added under dependencies in pubspec.yaml.","flow":["pub.dev","pubspec.yaml","pub get"],"lvl":"Basic"},{"t":"Plugins","d":"Packages with native Android and iOS code behind a Dart API.","flow":["Dart API","channel","native code"],"lvl":"Basic"},{"t":"Semantic versions","d":"MAJOR.MINOR.PATCH: breaking changes, new features, bug fixes.","flow":["MAJOR","MINOR","PATCH"],"lvl":"Core"},{"t":"The caret","d":"^X.Y.Z allows up to the next breaking version: the next major, or the next minor below 1.0.0.","flow":["^1.2.0","<2.0.0","^0.19.0","<0.20.0"],"lvl":"Core"},{"t":"Lock file","d":"pubspec.lock pins exact versions so builds repeat; commit it for apps.","flow":["resolve","lock","same build"],"lvl":"Deeper"},{"t":"Reading outdated","d":"Current is what you have, Upgradable what your rules allow, Resolvable what others allow, Latest what exists.","flow":["Current","Upgradable","Resolvable","Latest"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Dart packages and Flutter plugins</h3><p>A <b>Dart package</b> is pure Dart, so it works on every platform: <code>http</code>, <code>intl</code>, <code>provider</code>, <code>path</code>. A <b>plugin package</b> also contains native code (Java/Kotlin for Android, Swift/Objective-C for iOS, and so on) and talks to it through platform channels, to reach things like the camera, GPS or files: <code>camera</code>, <code>geolocator</code>, <code>url_launcher</code>, <code>sqflite</code>. A plugin only works on the platforms it has native code for; pub.dev lists them.</p></div>
@@ -289,5 +295,6 @@ for c, v in tests:
 <script src="../assets/vendor/prism-dart.js"></script>
 <script src="../assets/vendor/prism-yaml.js"></script>
 <script src="../assets/js/site.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

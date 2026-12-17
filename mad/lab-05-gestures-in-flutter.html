@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Mobile Application Development Labs</a> · Building the interface · Lab 05</span>
     <h1>Gestures in Flutter</h1>
     <p class="summary">How Flutter turns raw touches into gestures, the gesture arena, and GestureDetector for tap, double tap, long press, drag, flick and pinch zoom, plus InteractiveViewer.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Change colour on tap, reset on double tap</a></li>
 <li><a href="#task-2">A draggable player card</a></li>
@@ -75,6 +76,11 @@
   <div class="chips" style="margin-top:1rem"><span>GestureDetector</span><span>Gesture arena</span><span>Velocity</span><span>InteractiveViewer</span></div>
   <p class="sol-note" style="margin-top:1.25rem">The Flutter and Dart code on these pages is written for Flutter 3.x and Dart 3 and was checked by reading, not run here, so app results are described under "What you should see"; plain Dart programs have a DartPad button. The SQL in Lab 13, the Java in Lab 8, the Python in Lab 11 and the keytool commands in Lab 16 were run, and their outputs are real.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Tap, double, long, Flick detector, Card in a list, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"mad":"74e56bef"},"tabs":[{"kind":"gestures","pack":"mad","label":"Tap, double, long","cfg":{"rec":{"tap":true,"double":true,"long":true},"sims":["tap","double","long","wobble","slowR"]},"intro":"Use the pad with a mouse or finger, or press a simulated gesture. The log shows how the arena decides and which callback runs."},{"kind":"gestures","pack":"mad","label":"Flick detector","cfg":{"rec":{"tap":false,"double":false,"long":false,"hdrag":true},"sims":["flickL","slowR","tap"],"padText":"Swipe left or right here"},"intro":"Task 3: only <code>onHorizontalDragEnd<\/code> is set. A release faster than 300 px/s counts as a flick."},{"kind":"gestures","pack":"mad","label":"Card in a list","cfg":{"rec":{"tap":true,"double":false,"long":false,"vdrag":true},"sims":["tap","wobble","scroll"],"padText":"A card inside a scrolling list"},"intro":"A tappable card inside a vertical list: the tap and the list's vertical drag compete for the same finger."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Which widget adds tap and drag callbacks to any child?","o":["GestureDetector","InkWell only","Listener only","Container"],"a":0,"why":"GestureDetector is an invisible widget that recognizes gestures."},{"q":"With both onTap and onDoubleTap set, why does a single tap feel slower?","o":["Taps are always delayed by 1 second","Double tap is checked on the GPU","Flutter waits about 300 ms to see if a second tap comes","It does not"],"a":2,"why":"The double tap recognizer holds the arena until its timeout."},{"q":"A finger touches a tappable card in a list and moves 30px up. Who wins?","o":["The tap","The vertical drag (the list scrolls)","Both","Neither"],"a":1,"why":"Moving past the touch slop rejects the tap and the drag claims the win."},{"q":"What is <code>primaryVelocity<\/code> in DragEndDetails?","o":["The distance moved","The time held","The number of fingers","The speed along the drag axis at release, in px/s"],"a":3,"why":"Positive means to the right (or down for vertical drags)."},{"q":"Roughly how far must a finger move before a drag can win?","o":["1 px","100 px","About 18 px (the touch slop)","Half the screen"],"a":2,"why":"kTouchSlop is 18 logical pixels."},{"q":"How long must a finger stay still for onLongPress?","o":["500 ms","300 ms","100 ms","2 seconds"],"a":0,"why":"kLongPressTimeout is 500 ms."},{"q":"Which widget gives pinch to zoom and pan with almost no code?","o":["Transform","AnimatedContainer","Hero","InteractiveViewer"],"a":3,"why":"InteractiveViewer handles scale and pan gestures for its child."},{"q":"Only the horizontal drag recognizer is in the arena. When does it win?","o":["After 18 px","Straight away, because it has no rivals","Never","After a long press"],"a":1,"why":"An arena with one member resolves to it at once."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Pointer events","d":"The engine reports raw down, move and up events with positions and times.","flow":["down","move","up"],"lvl":"Basic"},{"t":"Recognizers","d":"Recognizers turn raw events into taps, drags or scales and call your callbacks.","flow":["events","recognizer","onTap()"],"lvl":"Basic"},{"t":"The gesture arena","d":"When several recognizers want one finger, they compete; one wins, the others are rejected.","flow":["enter arena","claim or give up","one winner"],"lvl":"Core"},{"t":"Touch slop","d":"Moving more than about 18 px rejects taps and lets drags claim the finger.","flow":["move < 18","tap","move > 18","drag"],"lvl":"Core"},{"t":"Flick","d":"Read primaryVelocity in onHorizontalDragEnd; compare it with a threshold for a flick and its sign for direction.","flow":["drag end","velocity","> 300?","left or right"],"lvl":"Deeper"},{"t":"Double tap delay","d":"With onDoubleTap set, onTap fires only after the double tap timeout passes.","flow":["tap up","wait 300 ms","onTap"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Pointer events and the gesture arena</h3><p>The engine delivers raw <b>pointer events</b>: down, move, up. <b>Gesture recognizers</b> watch these events and try to turn them into a tap, a drag or a scale. When several recognizers want the same finger (a tappable card inside a scrolling list), they enter the <b>gesture arena</b>. Each one can claim victory or give up; as soon as one wins, the others are rejected. A tap wins if the finger lifts without moving far; a drag wins once the finger moves beyond a small distance called the touch slop.</p><figure class="gen-fig"><svg viewBox="0 0 560 210" role="img" aria-label="Pointer events go into the gesture arena where a tap recognizer and a drag recognizer compete; the drag wins after the finger moves past the slop distance" font-family="var(--sans, sans-serif)">
@@ -536,5 +542,6 @@ class TicketPage extends StatelessWidget {
 <script src="../assets/vendor/prism-yaml.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/genlab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

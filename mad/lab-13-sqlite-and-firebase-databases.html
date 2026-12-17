@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Mobile Application Development Labs</a> · Data, languages, testing and release · Lab 13</span>
     <h1>Implementation of Database in Flutter (SQLite and Firebase)</h1>
     <p class="summary">Local storage with SQLite through the sqflite plugin (open a database, create a table, insert, query, update, delete, filter with WHERE, upgrade the schema) and Firebase Firestore as a cloud alternative.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Set up sqflite and create the players table</a></li>
 <li><a href="#task-2">insertPlayer, getPlayers, updateGoals and deletePlayer</a></li>
@@ -75,6 +76,11 @@
   <div class="chips" style="margin-top:1rem"><span>sqflite</span><span>CRUD</span><span>where and whereArgs</span><span>Firestore</span></div>
   <p class="sol-note" style="margin-top:1.25rem">The Flutter and Dart code on these pages is written for Flutter 3.x and Dart 3 and was checked by reading, not run here, so app results are described under "What you should see"; plain Dart programs have a DartPad button. The SQL in Lab 13, the Java in Lab 8, the Python in Lab 11 and the keytool commands in Lab 16 were run, and their outputs are real.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (sqflite players, Firestore, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"mad-dev":"f32a9e66","web-node":"510e6daf"},"tabs":[{"kind":"sqlite","pack":"mad-dev","label":"sqflite players","cfg":{},"intro":"Tasks 1, 2 and 4 on a real SQLite engine: each button shows the Dart call, the SQL sqflite sends and what debugPrint prints."},{"kind":"firestore","pack":"web-node","label":"Firestore","cfg":{"lang":"dart","db":{"predictions":{"p1Qx7":{"userId":"u123","winningTeam":"Argentina","goals":3},"p8Lm2":{"userId":"u456","winningTeam":"France","goals":2},"pT4r9":{"userId":"u789","winningTeam":"Argentina","goals":1}}},"data":"{\"userId\": \"u321\", \"winningTeam\": \"Brazil\", \"goals\": 2}"},"intro":"Add, read and query documents the way the Dart Firestore API does. Try the predictions collection from the lab."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Where does SQLite keep its data?","o":["In the cloud","In a file on the device","In RAM only","In pubspec.yaml"],"a":1,"why":"It works offline and belongs to one device."},{"q":"When does <code>onCreate<\/code> run?","o":["Every time the app starts","After every insert","When the version goes down","Only when the database file does not exist yet"],"a":3,"why":"Existing users get changes through onUpgrade."},{"q":"Why use <code>where: 'id = ?', whereArgs: [id]<\/code>?","o":["It is shorter","It sorts the rows","Values are passed safely, never pasted into the SQL","It is required by Firestore"],"a":2,"why":"Pasting input into SQL allows SQL injection."},{"q":"What does <code>db.update(...)<\/code> return?","o":["The number of rows changed","The new row","true or false","Nothing"],"a":0,"why":"Likewise db.delete returns the rows removed."},{"q":"You add an <code>assists<\/code> column to onCreate but keep <code>version: 1<\/code>. What happens on existing phones?","o":["The column appears","onUpgrade runs","The data is deleted","Queries using assists fail with no such column"],"a":3,"why":"Raise the version and add the column in onUpgrade."},{"q":"Which must be awaited before any Firestore call?","o":["runApp()","Firebase.initializeApp()","openDatabase()","jsonDecode()"],"a":1,"why":"Call it in main() after WidgetsFlutterBinding.ensureInitialized()."},{"q":"What does <code>collection('predictions').snapshots()<\/code> give you?","o":["A stream that sends updates whenever the data changes","One read","A SQL table","A file"],"a":0,"why":"Listen to it, or use a StreamBuilder."},{"q":"Which suits data shared live between many users?","o":["SQLite","SharedPreferences","Cloud Firestore","A text file"],"a":2,"why":"Firestore syncs through the cloud."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"SQLite on the phone","d":"A relational database in one file; sqflite gives async helpers for it.","flow":["openDatabase","onCreate","worldcup.db"],"lvl":"Basic"},{"t":"CRUD helpers","d":"insert, query, update and delete build the SQL from maps and return Futures.","flow":["insert","query","update","delete"],"lvl":"Core"},{"t":"Placeholders","d":"Write ? in where and give the values in whereArgs, in order.","flow":["where: 'team = ?'","whereArgs"],"lvl":"Core"},{"t":"Schema versions","d":"Raise version and change existing tables in onUpgrade without losing data.","flow":["version 1","version 2","onUpgrade","ALTER TABLE"],"lvl":"Deeper"},{"t":"Firestore","d":"Collections of documents in the cloud, with live updates through snapshots().","flow":["collection","add()","snapshots()"],"lvl":"Basic"},{"t":"Which to choose","d":"SQLite: private, offline, relational. Firestore: shared, synced, needs a network for others to see changes.","flow":["SQLite","Firestore"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>SQLite versus Firebase Firestore</h3><p><b>SQLite</b> is a relational database stored as one file on the device: tables, rows, SQL, works offline, private to the app. <b>Firestore</b> is a NoSQL document database hosted by Google: collections of JSON-like documents, synced in real time between users and devices, but it needs a network connection for sync, a Firebase project and setup files (<code>google-services.json</code> on Android).</p></div>
@@ -478,5 +484,6 @@ SELECT * FROM players;</code></pre></div><p class="sol-note">Result:</p><div cla
 <script src="../assets/js/fx.js"></script>
 <script src="../assets/js/walk/trace.js"></script>
 <script src="../assets/js/walk/sqlrun.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

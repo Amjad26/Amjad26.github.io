@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Mobile Application Development Labs</a> · Data, languages, testing and release · Lab 12</span>
     <h1>REST API: Accessing and Implementing Product Service APIs</h1>
     <p class="summary">REST and HTTP methods, GET and POST requests with the http package, turning JSON into Dart model classes with fromJson, and showing the data with FutureBuilder, a loading spinner and friendly errors.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">List products from fakestoreapi.com</a></li>
 <li><a href="#task-2">A Team model with fromJson</a></li>
@@ -75,6 +76,11 @@
   <div class="chips" style="margin-top:1rem"><span>REST and CRUD</span><span>http package</span><span>fromJson</span><span>FutureBuilder</span></div>
   <p class="sol-note" style="margin-top:1.25rem">The Flutter and Dart code on these pages is written for Flutter 3.x and Dart 3 and was checked by reading, not run here, so app results are described under "What you should see"; plain Dart programs have a DartPad button. The SQL in Lab 13, the Java in Lab 8, the Python in Lab 11 and the keytool commands in Lab 16 were run, and their outputs are real.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (JSON to Dart model, FutureBuilder, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"mad-dev":"f32a9e66"},"tabs":[{"kind":"json-dart","pack":"mad-dev","label":"JSON to Dart model","cfg":{"json":"[\n  {\n    \"id\": 1,\n    \"title\": \"Fjallraven Backpack\",\n    \"price\": 109.95,\n    \"category\": \"men's clothing\",\n    \"image\": \"https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_.jpg\",\n    \"rating\": { \"rate\": 3.9, \"count\": 120 }\n  },\n  {\n    \"id\": 2,\n    \"title\": \"Mens Casual T-Shirt\",\n    \"price\": 22.3,\n    \"category\": \"men's clothing\",\n    \"image\": \"https://fakestoreapi.com/img/71-3HjGNDUL._AC_SY879._SX._UX._SY._UY_.jpg\",\n    \"rating\": { \"rate\": 4.1, \"count\": 259 }\n  }\n]","cls":"Product","test":"{\"id\": 7, \"title\": \"Wireless Mouse\", \"price\": 15, \"category\": \"electronics\", \"image\": \"https://example.com/m.png\", \"rating\": {\"rate\": 4, \"count\": 31}}"},"intro":"Paste a JSON response and get a model class with fromJson and toJson. Then feed it another response to see the errors Dart would throw."},{"kind":"future-builder","pack":"mad-dev","label":"FutureBuilder","cfg":{},"intro":"Tasks 3 and 4: open the screen with different server answers. Then move the Future into build() and press the setState button."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Which HTTP method reads data without changing it?","o":["POST","GET","PUT","DELETE"],"a":1,"why":"GET only reads."},{"q":"What does <code>jsonDecode(response.body)<\/code> return for a JSON array?","o":["A String","A Map","A Product","A <code>List&lt;dynamic&gt;<\/code>"],"a":3,"why":"Each item is then a Map passed to fromJson."},{"q":"Why read a price as <code>(json['price'] as num).toDouble()<\/code>?","o":["It is faster","Doubles cannot be cast","A price like 110 arrives as an int, and <code>as double<\/code> would fail","It rounds the price"],"a":2,"why":"num accepts both int and double."},{"q":"Where should the Future given to FutureBuilder be created?","o":["In initState(), stored in a field","Inside build()","In main()","In the builder"],"a":0,"why":"A Future made in build() starts a new request on every rebuild."},{"q":"Which snapshot state shows while the request is running?","o":["ConnectionState.none","ConnectionState.active","ConnectionState.done","ConnectionState.waiting"],"a":3,"why":"Show a progress indicator then."},{"q":"A 404 response arrives. What does <code>http.get<\/code> do?","o":["Throws automatically","Completes normally; you must check statusCode","Retries","Returns null"],"a":1,"why":"Only network failures throw; check the status yourself."},{"q":"Which header tells the server a POST body is JSON?","o":["Content-Type: application/json","Accept: text/html","Authorization","Host"],"a":0,"why":"Send it with jsonEncode(body)."},{"q":"Which status usually means a POST created something?","o":["200","404","201","500"],"a":2,"why":"201 Created."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"REST","d":"Resources have URLs; the method says what to do with them.","flow":["GET","POST","PUT","DELETE"],"lvl":"Basic"},{"t":"Model class","d":"Gives JSON fields names and types; fromJson builds an object from one map.","flow":["JSON map","fromJson","Product"],"lvl":"Core"},{"t":"Fetching","d":"await http.get, check statusCode, jsonDecode, map to models.","flow":["get","status 200?","decode","models"],"lvl":"Core"},{"t":"FutureBuilder","d":"Rebuilds as the Future moves from waiting to done with data or an error.","flow":["waiting","done: data","done: error"],"lvl":"Core"},{"t":"Friendly errors","d":"Catch failures and show a plain message with a retry, not a stack trace.","flow":["try","catch","message","retry"],"lvl":"Basic"},{"t":"Create once","d":"Keep the Future in a field set in initState so rebuilds do not refetch.","flow":["initState","_future","builder"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>What a REST API is</h3><p>REST is a style of web API where each <b>resource</b> (a product, a team) has a URL and you act on it with HTTP methods. The answer usually comes as JSON with a status code.</p><div class="tablewrap we-extra"><table><thead><tr><th>HTTP method</th><th>CRUD operation</th><th>Example</th></tr></thead><tbody><tr><td>GET</td><td>Read</td><td><code>GET /products</code>, <code>GET /products/3</code></td></tr><tr><td>POST</td><td>Create</td><td><code>POST /carts</code> with a JSON body</td></tr><tr><td>PUT / PATCH</td><td>Update (whole / part)</td><td><code>PUT /products/3</code></td></tr><tr><td>DELETE</td><td>Delete</td><td><code>DELETE /products/3</code></td></tr></tbody></table></div></div>
@@ -568,5 +574,6 @@ void main() async {
 <script src="../assets/vendor/prism-yaml.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/genlab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

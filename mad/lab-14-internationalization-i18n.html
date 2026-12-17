@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Mobile Application Development Labs</a> · Data, languages, testing and release · Lab 14</span>
     <h1>Internationalization (i18n) in Flutter</h1>
     <p class="summary">Making an app speak several languages: flutter_localizations and intl, ARB files and generated AppLocalizations, switching language at run time, and formatting dates and money for each locale.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Set up localisation with English and Urdu ARB files</a></li>
 <li><a href="#task-2">A language switcher between English and Urdu</a></li>
@@ -75,6 +76,11 @@
   <div class="chips" style="margin-top:1rem"><span>i18n and l10n</span><span>ARB files</span><span>AppLocalizations</span><span>DateFormat and NumberFormat</span></div>
   <p class="sol-note" style="margin-top:1.25rem">The Flutter and Dart code on these pages is written for Flutter 3.x and Dart 3 and was checked by reading, not run here, so app results are described under "What you should see"; plain Dart programs have a DartPad button. The SQL in Lab 13, the Java in Lab 8, the Python in Lab 11 and the keytool commands in Lab 16 were run, and their outputs are real.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (ARB messages, Dates and prices, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"mad-dev":"f32a9e66"},"tabs":[{"kind":"icu","pack":"mad-dev","label":"ARB messages","cfg":{"arb":{"en":{"appTitle":"World Cup 2026","welcome":"Welcome, {name}!","goals":"{count, plural, =0{No goals yet} =1{1 goal} other{{count} goals}}","fanOf":"{side, select, home{You support the home team} away{You support the away team} other{You are a neutral fan}}","fixtures":"Fixtures"},"ur":{"appTitle":"ورلڈ کپ 2026","welcome":"خوش آمدید، {name}!","goals":"{count, plural, =0{ابھی کوئی گول نہیں} =1{1 گول} other{{count} گول}}","fanOf":"{side, select, home{آپ میزبان ٹیم کے حامی ہیں} away{آپ مہمان ٹیم کے حامی ہیں} other{آپ غیر جانبدار ہیں}}"},"ar":{"appTitle":"كأس العالم 2026","welcome":"مرحبًا، {name}!","goals":"{count, plural, zero{لا أهداف بعد} one{هدف واحد} two{هدفان} few{{count} أهداف} many{{count} هدفًا} other{{count} هدف}}","fanOf":"{side, select, home{أنت تشجع الفريق المضيف} away{أنت تشجع الفريق الضيف} other{أنت مشجع محايد}}","fixtures":"المباريات"}},"key":"goals"},"intro":"Pick a key and change the placeholder values. See which plural or select branch each language uses. The Urdu file is missing one key on purpose."},{"kind":"locale-format","pack":"mad-dev","label":"Dates and prices","cfg":{"locales":["en-US","ur-PK","ar-EG"],"date":"2026-06-15T18:00","amount":1500,"currency":"USD"},"intro":"Tasks 3 and 4: one date and one price, formatted for three locales."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What is the difference between i18n and l10n?","o":["They are the same","l10n is for iOS only","i18n prepares the app for many languages; l10n produces one language version","i18n is translation"],"a":2,"why":"Engineering first, then each translation."},{"q":"Where do the translated texts live?","o":["In ARB files under lib/l10n","In the widgets","In AndroidManifest.xml","In pubspec.lock"],"a":0,"why":"flutter gen-l10n turns them into AppLocalizations."},{"q":"How do you read a translated text in a widget?","o":["<code>Text('Fixtures')<\/code>","<code>context.locale.fixtures<\/code>","<code>Intl.text('fixtures')<\/code>","<code>AppLocalizations.of(context)!.fixtures<\/code>"],"a":3,"why":"The generated class has one getter per key."},{"q":"In <code>{count, plural, =0{No goals} =1{1 goal} other{{count} goals}}<\/code>, what shows for 0?","o":["0 goals","No goals","1 goal","An error"],"a":1,"why":"An exact =0 match wins over the plural categories."},{"q":"Arabic has which plural categories?","o":["zero, one, two, few, many, other","one and other only","one, few, other","none"],"a":0,"why":"For example 3 to 10 are few and 11 to 99 many."},{"q":"Which branch must every plural or select have?","o":["zero","one","other","default"],"a":2,"why":"gen-l10n refuses a message without other."},{"q":"What happens to the layout when the locale is Urdu or Arabic?","o":["Nothing","It flips to right to left","It becomes vertical","Fonts are removed"],"a":1,"why":"Directionality follows the locale."},{"q":"Which formats <code>1500<\/code> as a price with a currency sign?","o":["DateFormat","jsonEncode","String.format","NumberFormat.currency"],"a":3,"why":"It uses the locale's separators and symbol position."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"i18n and l10n","d":"i18n makes the app ready for any language; l10n adds one language.","flow":["i18n: prepare","l10n: translate"],"lvl":"Basic"},{"t":"ARB files","d":"JSON files with one key per text; the template describes each key and placeholder.","flow":["app_en.arb","app_ur.arb","gen-l10n"],"lvl":"Basic"},{"t":"Placeholders","d":"{name} inside a message is filled in by a method parameter.","flow":["welcome(name)","Welcome, Ali!"],"lvl":"Core"},{"t":"Plural and select","d":"plural picks a branch by number and language rules; select picks by a word.","flow":["count","rules","branch"],"lvl":"Core"},{"t":"MaterialApp setup","d":"localizationsDelegates load texts; supportedLocales lists the languages; locale can force one.","flow":["delegates","supportedLocales","locale"],"lvl":"Deeper"},{"t":"Formatting","d":"DateFormat and NumberFormat apply each locale's month names, order and separators.","flow":["DateTime","DateFormat","locale text"],"lvl":"Core"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Why internationalisation matters</h3><p><b>Internationalisation (i18n)</b> is the engineering work that makes an app <i>able</i> to support many languages: no hard-coded texts, layouts that grow with longer words and flip for right-to-left scripts, dates and numbers formatted through a library. <b>Localisation (l10n)</b> is producing one language version: translating the texts into Urdu, choosing the Urdu date format. (The numbers count the letters between the first and last: i-18 letters-n.)</p></div>
@@ -352,5 +358,6 @@ DropdownMenuItem(value: Locale(&#x27;ar&#x27;), child: Text(&#x27;العربية
 <script src="../assets/vendor/prism-yaml.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/genlab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

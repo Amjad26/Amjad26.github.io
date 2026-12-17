@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Mobile Application Development Labs</a> · Building the interface · Lab 06</span>
     <h1>State Management in Flutter</h1>
     <p class="summary">What state is, the difference between ephemeral (local) state and app (shared) state, setState() for local state and ChangeNotifier with Provider for state shared across screens.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Ephemeral and app state in an e-commerce app</a></li>
 <li><a href="#task-2">A Like button for a match card</a></li>
@@ -75,6 +76,11 @@
   <div class="chips" style="margin-top:1rem"><span>Ephemeral state</span><span>App state</span><span>ChangeNotifier</span><span>Provider</span></div>
   <p class="sol-note" style="margin-top:1.25rem">The Flutter and Dart code on these pages is written for Flutter 3.x and Dart 3 and was checked by reading, not run here, so app results are described under "What you should see"; plain Dart programs have a DartPad button. The SQL in Lab 13, the Java in Lab 8, the Python in Lab 11 and the keytool commands in Lab 16 were run, and their outputs are real.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Ephemeral or app?, Who rebuilds?, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"mad":"74e56bef"},"tabs":[{"kind":"sorter","pack":"mad","label":"Ephemeral or app?","cfg":{"buckets":["Ephemeral (one widget)","App state (shared)"],"items":[{"t":"The selected photo in a product's image carousel","b":0,"why":"Only the carousel needs it."},{"t":"The shopping cart and its quantities","b":1,"why":"The product page, badge and checkout all use it."},{"t":"Whether the Description section is expanded","b":0,"why":"Nothing else cares."},{"t":"The logged-in user and their token","b":1,"why":"Almost every screen needs to know who is signed in."},{"t":"Text typed in the search box before submitting","b":0,"why":"It belongs to the search field until it is submitted."},{"t":"The favourite teams shown on several screens (Task 3)","b":1,"why":"Shared across screens, so Provider holds it."},{"t":"The current tab of a BottomNavigationBar","b":0,"why":"Usually only the scaffold that owns the bar needs it."},{"t":"The app theme and language","b":1,"why":"Every screen reads them."}]},"intro":"Task 1: ask whether any other screen would miss this data if the widget disappeared."},{"kind":"rebuild","pack":"mad","label":"Who rebuilds?","cfg":{"strat":"screen"},"intro":"Compare four places for the state. Count how many widgets run build() for one like and one add to cart."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Which is ephemeral state?","o":["The current page of a PageView","The logged-in user","The shopping cart","The app's language"],"a":0,"why":"Only that one widget needs it."},{"q":"What is prop drilling?","o":["Using too many props","Drilling into a widget's properties with DevTools","Passing data through widgets that do not use it to reach a deep one","Using Provider"],"a":2,"why":"The middle widgets only pass the value on."},{"q":"What must a ChangeNotifier call after changing its data?","o":["setState()","notifyListeners()","build()","dispose()"],"a":1,"why":"That tells listening widgets to rebuild."},{"q":"Where should <code>ChangeNotifierProvider<\/code> be placed?","o":["Inside the widget that changes the data","In main.dart only for tests","In pubspec.yaml","Above every widget that needs the model"],"a":3,"why":"Provider is found by looking up the tree."},{"q":"In an onPressed callback, which call should change the model?","o":["<code>context.watch&lt;Cart&gt;()<\/code>","<code>setState<\/code>","<code>context.read&lt;Cart&gt;()<\/code>","<code>Provider.of&lt;Cart&gt;(context, listen: true)<\/code>"],"a":2,"why":"read gets the model without listening; watch is for build()."},{"q":"A widget calls <code>context.watch&lt;Cart&gt;()<\/code>. When does it rebuild?","o":["Whenever Cart calls notifyListeners()","Never","Only on hot reload","Every frame"],"a":0,"why":"watch subscribes the widget to the model."},{"q":"Why put <code>watch<\/code> as low in the tree as possible?","o":["It is required","Provider cannot be read higher","It saves memory","Fewer widgets rebuild on each change"],"a":3,"why":"Only the widgets that show the data need to listen."},{"q":"A count shown in an AppBar badge must change when items are removed on another screen. What fits best?","o":["setState in the AppBar","A ChangeNotifier with Provider","A global variable","A const widget"],"a":1,"why":"Shared app state belongs in a model that both screens can reach."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"What state is","d":"Any data that can change while the app runs and affects what the user sees.","flow":["data changes","rebuild","new UI"],"lvl":"Basic"},{"t":"Ephemeral state","d":"Belongs to one widget, so setState() in its State is enough.","flow":["StatefulWidget","setState()"],"lvl":"Basic"},{"t":"App state","d":"Needed by many widgets or screens, so it lives above them in a shared model.","flow":["model","screen A","screen B"],"lvl":"Core"},{"t":"Provider flow","d":"Create the model above the tree, change it with read(), show it with watch().","flow":["ChangeNotifier","Provider","watch / read"],"lvl":"Core"},{"t":"notifyListeners","d":"After changing data the model calls notifyListeners(); every watching widget rebuilds.","flow":["change","notify","watchers rebuild"],"lvl":"Core"},{"t":"Rebuild scope","d":"Listen as low as possible: a badge that watches the cart rebuilds alone.","flow":["watch high: many","watch low: one"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>What state is</h3><p>State is any data that can change over time and changes what the screen shows: whether a checkbox is ticked, which tab is selected, what is in a cart, who is logged in. In Flutter the UI is a function of state: you change the data, tell Flutter, and it rebuilds the widgets that depend on it.</p></div>
@@ -538,5 +544,6 @@ class CartList extends StatelessWidget {
 <script src="../assets/vendor/prism-yaml.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/genlab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

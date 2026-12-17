@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Mobile Application Development Labs</a> · Building the interface · Lab 07</span>
     <h1>Animation in Flutter</h1>
     <p class="summary">Implicit animations (AnimatedContainer) and explicit ones driven by an AnimationController, Tween and CurvedAnimation, with fade, scale and pulse effects and the main easing curves.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">AnimatedContainer: size and colour on a button tap</a></li>
 <li><a href="#task-2">Fade in a World Cup trophy on load</a></li>
@@ -75,6 +76,11 @@
   <div class="chips" style="margin-top:1rem"><span>Implicit animation</span><span>AnimationController</span><span>Tween</span><span>Curves</span></div>
   <p class="sol-note" style="margin-top:1.25rem">The Flutter and Dart code on these pages is written for Flutter 3.x and Dart 3 and was checked by reading, not run here, so app results are described under "What you should see"; plain Dart programs have a DartPad button. The SQL in Lab 13, the Java in Lab 8, the Python in Lab 11 and the keytool commands in Lab 16 were run, and their outputs are real.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Curves compared, AnimationController, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"mad":"74e56bef"},"tabs":[{"kind":"curves","pack":"mad","label":"Curves compared","cfg":{"curves":["linear","bounceOut","elasticIn"],"begin":100,"end":200},"intro":"Task 4: linear, bounceOut and elasticIn on the same box. Drag the time or press Play, and see the Tween value at each moment."},{"kind":"controller","pack":"mad","label":"AnimationController","cfg":{"ms":500,"begin":1.0,"end":1.4,"curve":"easeInOut"},"intro":"Task 3's pulsing countdown: drive the controller by hand, watch value, status and the Tween, then close the screen with and without dispose()."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Which widget animates size and colour changes on its own when its values change?","o":["Container","AnimatedContainer","AnimationController","Tween"],"a":1,"why":"Implicit animations animate between old and new values."},{"q":"What range does an AnimationController produce by default?","o":["0 to 100","Any range","-1 to 1","0.0 to 1.0"],"a":3,"why":"lowerBound 0.0 and upperBound 1.0."},{"q":"What does a <code>Tween&lt;double&gt;(begin: 1.0, end: 1.4)<\/code> do?","o":["Sets the duration","Repeats the animation","Maps 0..1 to 1.0..1.4","Adds a curve"],"a":2,"why":"A Tween turns the controller's progress into the values you need."},{"q":"What does <code>controller.repeat(reverse: true)<\/code> do?","o":["Goes 0 to 1 then 1 to 0, forever","Plays once","Jumps back to 0 each time","Stops at 1"],"a":0,"why":"It runs forward and backward without end."},{"q":"Why does an AnimationController need <code>vsync: this<\/code>?","o":["To pick a colour","To set the duration","To enable hot reload","To get a Ticker that ticks once per frame"],"a":3,"why":"SingleTickerProviderStateMixin supplies the Ticker."},{"q":"What happens if a running controller is never disposed?","o":["Nothing","It keeps ticking and leaks memory; debug mode reports an active Ticker","The app restarts","The curve resets"],"a":1,"why":"Always call _controller.dispose() before super.dispose()."},{"q":"Which curve goes slightly below the start before snapping to the end?","o":["elasticIn","easeOut","linear","bounceOut"],"a":0,"why":"elasticIn dips to about -0.27."},{"q":"What is the status of a controller that has finished <code>forward()<\/code>?","o":["dismissed","forward","completed","reverse"],"a":2,"why":"completed means it reached the upper bound."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Implicit animations","d":"AnimatedContainer, AnimatedOpacity and friends animate from the old value to the new one by themselves.","flow":["new value","duration","animates"],"lvl":"Basic"},{"t":"Explicit animations","d":"You own an AnimationController and decide when to play, reverse or repeat.","flow":["controller","forward()","repeat()"],"lvl":"Core"},{"t":"Controller, curve, tween","d":"The controller gives 0 to 1, the curve reshapes it, the tween maps it to real values.","flow":["0..1","curve","tween","widget"],"lvl":"Core"},{"t":"Curves","d":"linear is constant speed; easeIn starts slow; bounceOut bounces at the end; elasticIn wobbles before snapping.","flow":["linear","ease","bounce","elastic"],"lvl":"Basic"},{"t":"Status","d":"dismissed at 0, forward while rising, completed at 1, reverse while falling.","flow":["dismissed","forward","completed","reverse"],"lvl":"Core"},{"t":"Dispose","d":"What you create in initState that holds resources must be released in dispose().","flow":["initState","use","dispose()"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Implicit versus explicit animations</h3><p><b>Implicit</b> widgets such as <code>AnimatedContainer</code>, <code>AnimatedOpacity</code>, <code>AnimatedAlign</code> and <code>AnimatedPadding</code> animate automatically whenever one of their properties changes; you just give a <code>duration</code> and optionally a <code>curve</code>. <b>Explicit</b> animations use an <code>AnimationController</code> that you start, stop, reverse and repeat yourself, for looping, chained or exactly timed motion.</p><div class="codeblock" data-name="lib/main.dart" data-dartpad="flutter"><pre><code class="language-dart">import &#x27;package:flutter/material.dart&#x27;;
@@ -428,5 +434,6 @@ class _CurvesPageState extends State&lt;CurvesPage&gt; {
 <script src="../assets/vendor/prism-dart.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/genlab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

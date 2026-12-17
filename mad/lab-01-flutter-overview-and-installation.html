@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Mobile Application Development Labs</a> · Getting started with Flutter and Dart · Lab 01</span>
     <h1>Flutter Overview and Installation</h1>
     <p class="summary">What Flutter is, how to install the Flutter SDK and Android Studio, how to check the setup with flutter doctor, and your first Hello World app with hot reload.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Install Flutter and record the flutter doctor output</a></li>
 <li><a href="#task-2">Create and run my_first_app</a></li>
@@ -75,6 +76,11 @@
   <div class="chips" style="margin-top:1rem"><span>Flutter SDK</span><span>flutter doctor</span><span>Hot reload</span><span>main.dart</span></div>
   <p class="sol-note" style="margin-top:1.25rem">The Flutter and Dart code on these pages is written for Flutter 3.x and Dart 3 and was checked by reading, not run here, so app results are described under "What you should see"; plain Dart programs have a DartPad button. The SQL in Lab 13, the Java in Lab 8, the Python in Lab 11 and the keytool commands in Lab 16 were run, and their outputs are real.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Reload vs restart, Which file?, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"mad":"74e56bef"},"tabs":[{"kind":"hot-reload","pack":"mad","label":"Reload vs restart","cfg":{},"intro":"Run the counter app, tap + a few times, tick some code edits, then try r, R and a full restart. Watch what the counter keeps."},{"kind":"sorter","pack":"mad","label":"Which file?","cfg":{"buckets":["lib/","pubspec.yaml","android/","ios/","test/","build/"],"items":[{"t":"Change the text on the home screen","b":0,"why":"All your Dart code lives under lib/, starting with lib/main.dart."},{"t":"Add the http package","b":1,"why":"Dependencies are listed in pubspec.yaml, then flutter pub get downloads them."},{"t":"Add the INTERNET permission for a release build","b":2,"why":"It goes in android/app/src/main/AndroidManifest.xml."},{"t":"Add the camera usage text shown on iPhone","b":3,"why":"It goes in ios/Runner/Info.plist."},{"t":"Write widget_test.dart for the counter","b":4,"why":"flutter test runs the files in test/."},{"t":"Generated files you should never edit or commit","b":5,"why":"build/ is made again on every build."},{"t":"Register an image so the app can load it","b":1,"why":"Assets are listed under flutter: assets: in pubspec.yaml."},{"t":"Change the app's version number 1.0.0+1","b":1,"why":"The version line in pubspec.yaml feeds both Android and iOS."}]},"intro":"A new project has many files and folders. Pick where each change belongs."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Which command checks that Flutter, Android Studio and devices are set up correctly?","o":["<code>flutter create<\/code>","<code>flutter pub get<\/code>","<code>flutter doctor<\/code>","<code>flutter clean<\/code>"],"a":2,"why":"flutter doctor lists each part of the toolchain with a tick or a problem."},{"q":"What does hot reload keep?","o":["The app's state, such as a counter value","Nothing, the app starts again","Only the native code","Only main()"],"a":0,"why":"Hot reload swaps code and runs build() again; State objects survive."},{"q":"You change <code>int _count = 0;<\/code> to <code>int _count = 10;<\/code> and press r. What does the counter show?","o":["10","0","An error","The old value it had"],"a":3,"why":"Field initialisers already ran; hot reload keeps the existing State."},{"q":"Which change needs a full restart (stop and run again)?","o":["A new Text widget","A plugin added to pubspec.yaml","A new colour","A change inside build()"],"a":1,"why":"Plugins add native code, which hot reload and hot restart cannot load."},{"q":"Which language are Flutter apps written in?","o":["Dart","Swift","Kotlin","JavaScript"],"a":0,"why":"Flutter apps are Dart code compiled to native machine code."},{"q":"Where does a Flutter app start running?","o":["<code>build()<\/code> of MyApp","<code>initState()<\/code>","<code>main()<\/code>, which calls <code>runApp()<\/code>","AndroidManifest.xml"],"a":2,"why":"main() is the entry point and runApp() inflates the root widget."},{"q":"What does Flutter use to draw its widgets?","o":["The platform's native buttons","Its own rendering engine","A web view","HTML and CSS"],"a":1,"why":"The engine paints every pixel itself, so the UI looks the same on each platform."},{"q":"Which key in the terminal running <code>flutter run<\/code> does a hot restart?","o":["r","h","q","R"],"a":3,"why":"Lowercase r reloads, uppercase R restarts, q quits."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"One codebase","d":"One Dart codebase builds apps for Android, iOS, web and desktop. The engine draws every widget itself.","flow":["Dart code","Flutter engine","Android / iOS"],"lvl":"Basic"},{"t":"The toolchain","d":"Flutter SDK (with Dart), an editor, Android Studio for the Android SDK and emulator, and Xcode on a Mac for iOS.","flow":["SDK","editor","emulator","flutter doctor"],"lvl":"Basic"},{"t":"Hot reload","d":"Saves the file, sends the changed code into the running app and calls build() again. State is kept.","flow":["save","inject code","build()","state kept"],"lvl":"Core"},{"t":"Hot restart","d":"Loads the new code and runs main() again from the start. All state is lost.","flow":["press R","main()","state reset"],"lvl":"Core"},{"t":"Project layout","d":"lib/ holds your Dart code, pubspec.yaml the settings and packages, android/ and ios/ are thin native shells.","flow":["lib/","pubspec.yaml","android/ ios/"],"lvl":"Basic"},{"t":"When to stop and run","d":"Native code, plugins and assets in pubspec.yaml are only picked up by a full rebuild.","flow":["edit native","stop","flutter run"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>What Flutter is</h3><p>Flutter is Google's open source UI toolkit. You write one Dart code base and build apps for Android, iOS, web, Windows, macOS and Linux. Flutter draws every pixel itself with its own rendering engine (Impeller or Skia) and compiles your Dart code ahead of time to native ARM or x86 machine code for release builds. That is why it is fast: there is no JavaScript bridge between your code and the screen.</p></div>
@@ -247,5 +253,6 @@ class MyApp extends StatelessWidget {
 <script src="../assets/vendor/prism-dart.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/genlab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

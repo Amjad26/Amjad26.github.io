@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Mobile Application Development Labs</a> · Data, languages, testing and release · Lab 15</span>
     <h1>Testing in Flutter: unit, widget and integration tests</h1>
     <p class="summary">The Flutter testing pyramid: unit tests for plain Dart logic, widget tests with WidgetTester, pump and finders, and integration tests that drive the whole app on a device.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Unit tests for calculatePoints</a></li>
 <li><a href="#task-2">A widget test for FavoriteButton</a></li>
@@ -75,6 +76,11 @@
   <div class="chips" style="margin-top:1rem"><span>Testing pyramid</span><span>Unit tests</span><span>Widget tests</span><span>Integration tests</span></div>
   <p class="sol-note" style="margin-top:1.25rem">The Flutter and Dart code on these pages is written for Flutter 3.x and Dart 3 and was checked by reading, not run here, so app results are described under "What you should see"; plain Dart programs have a DartPad button. The SQL in Lab 13, the Java in Lab 8, the Python in Lab 11 and the keytool commands in Lab 16 were run, and their outputs are real.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Unit tests, Which kind of test?, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"mad":"74e56bef","mad-dev":"f32a9e66"},"tabs":[{"kind":"expect-runner","pack":"mad-dev","label":"Unit tests","cfg":{"tests":"expect(calculatePoints(0, 0), 0);\nexpect(calculatePoints(3, 0), 9);\nexpect(() => calculatePoints(-1, 0), throwsArgumentError);"},"intro":"Task 1: write expect lines, run them, then run them against buggy versions. Good tests catch every bug."},{"kind":"sorter","pack":"mad","label":"Which kind of test?","cfg":{"buckets":["Unit","Widget","Integration"],"items":[{"t":"calculatePoints(2, 1) returns 7","b":0,"why":"One function, no UI: a unit test."},{"t":"Tapping FavoriteButton changes the icon to a filled heart","b":1,"why":"One widget, pumped with tester.pumpWidget and tapped with tester.tap."},{"t":"Log in, open Standings and see the team name on a real device","b":2,"why":"A whole flow across screens on a device or emulator."},{"t":"Team.fromJson reads the name and flag URL","b":0,"why":"Plain Dart logic."},{"t":"Typing a name into a TextField shows Hello, Ali","b":1,"why":"tester.enterText then pump, inside one widget tree."},{"t":"The app starts and the home screen loads data from the real API","b":2,"why":"It needs the full app and a network."},{"t":"A CartModel's total is right after adding two items","b":0,"why":"A ChangeNotifier is plain Dart, so test it without widgets."}]},"intro":"Task 5: pick unit, widget or integration for each check."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Which test kind is fastest and most numerous?","o":["Integration","Widget","Manual","Unit"],"a":3,"why":"The pyramid has many unit tests at the bottom."},{"q":"What does <code>expect(calculatePoints(2, 1), 7)<\/code> check?","o":["That the function exists","That the result equals 7","That it throws","That it runs fast"],"a":1,"why":"expect compares the actual value with the matcher."},{"q":"Which matcher checks that a call throws an ArgumentError?","o":["throwsArgumentError","isNull","equals","findsOneWidget"],"a":0,"why":"Pass a closure: () => calculatePoints(-1, 0)."},{"q":"In a widget test, what must you call after <code>tester.tap(...)<\/code>?","o":["runApp()","setState()","tester.pump()","nothing"],"a":2,"why":"pump() builds the next frame so the change appears."},{"q":"Why wrap a tested IconButton in MaterialApp and Scaffold?","o":["For speed","It needs a Material ancestor to draw its ink","To change the colour","Tests require a title"],"a":1,"why":"Otherwise the test fails with No Material widget found."},{"q":"Which finder expects exactly one match?","o":["findsNothing","findsAny","findsWidgets","findsOneWidget"],"a":3,"why":"find.text('Hello') with findsOneWidget."},{"q":"What does <code>00:01 +5: All tests passed!<\/code> tell you?","o":["5 tests failed","It ran for 5 seconds","5 tests passed","5 files ran"],"a":2,"why":"+ counts passes, - counts failures."},{"q":"Where do integration tests live?","o":["integration_test/","test/","lib/","android/"],"a":0,"why":"They run on a device with flutter test integration_test/..."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Test pyramid","d":"Many fast unit tests, some widget tests, a few slow integration tests.","flow":["unit","widget","integration"],"lvl":"Basic"},{"t":"Unit test","d":"Calls a function or class directly and checks the result with expect.","flow":["arrange","act","expect"],"lvl":"Basic"},{"t":"Widget test","d":"Pumps one widget in a test environment, taps or types, pumps again, then finds widgets.","flow":["pumpWidget","tap","pump","find"],"lvl":"Core"},{"t":"Integration test","d":"Runs the whole app on a device, following a user's path.","flow":["launch app","login","navigate","check"],"lvl":"Core"},{"t":"Good tests","d":"Cover normal cases, edges like zero, and errors like negatives.","flow":["normal","edge","error"],"lvl":"Core"},{"t":"Catching bugs","d":"If a bug can be added without any test failing, a test is missing.","flow":["change code","tests fail?","add test"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>The testing pyramid</h3><p><b>Unit tests</b> check one function or class in isolation: they need no screen and run in milliseconds, so you write many. <b>Widget tests</b> build one widget (or a screen) in a fake environment, tap and type on it, and check what it shows; still fast, no device. <b>Integration tests</b> launch the real app on a device or emulator and walk through a whole flow, including navigation; they give the most confidence but are slow, so you write few.</p><figure class="gen-fig"><svg viewBox="0 0 520 260" xmlns="http://www.w3.org/2000/svg" font-family="inherit" font-size="13">
@@ -390,5 +396,6 @@ void main() {
 <script src="../assets/vendor/prism-yaml.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/genlab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>
