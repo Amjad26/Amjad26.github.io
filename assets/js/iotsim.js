@@ -5615,14 +5615,14 @@ var IoTSim = {
       var a = e.target.closest && e.target.closest("[data-iotsim-task]"); if (!a) return;
       e.preventDefault(); IoTSim.open(a.getAttribute("data-iotsim-task"));
     });
-    var m = /[#&]sim=([\w-]+)/.exec(location.hash); if (m) IoTSim.open(m[1]);
+    var m = /[#&]sim=([\w-]+)/.exec(location.hash); if (m) setTimeout(function () { IoTSim.open(m[1], true); }, 250);
   },
-  open: function (taskId) {
+  open: function (taskId, instant) {
     var ui = IoTSim.ui; if (!ui) return;
     var i = ui.lab.tasks.map(function (t) { return t.id; }).indexOf(taskId);
     if (i >= 0 && i !== ui.taskIdx) ui.selectTask(i);
     var sec = document.getElementById("simulator") || ui.root;
-    sec.scrollIntoView({ behavior: "smooth", block: "start" });
+    sec.scrollIntoView({ behavior: instant ? "auto" : "smooth", block: "start" });
     setTimeout(function () { ui.layoutWires(); }, 400);
   }
 };

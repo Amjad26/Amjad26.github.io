@@ -13,8 +13,8 @@
 /* ---------- toolbar ---------- */
 .isim-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; padding: .55rem .6rem; border-bottom: 1px solid var(--line); background: var(--ink-3); }
 .isim-bar-l, .isim-bar-r { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
-.isim-sel { background: var(--ink); border: 1px solid var(--line); border-radius: var(--r-sm); padding: .35rem .5rem; max-width: 100%; min-width: 0; }
-.isim-bar-l .isim-sel { max-width: min(26rem, 100%); }
+.isim-sel { width: auto; background: var(--ink); border: 1px solid var(--line); border-radius: var(--r-sm); padding: .35rem .5rem; max-width: 100%; min-width: 0; }
+.isim-bar-l .isim-sel { max-width: min(22rem, 100%); }
 .isim-sel.sm { padding: .3rem .4rem; font-size: .85rem; }
 .isim-btn { appearance: none; background: var(--ink); border: 1px solid var(--line); border-radius: var(--r-sm); padding: .35rem .7rem; cursor: pointer; white-space: nowrap; line-height: 1.25; }
 .isim-btn:hover { border-color: var(--paper-dim); }
@@ -52,7 +52,7 @@
 
 /* board card */
 .isim-board { border: 2px solid color-mix(in srgb, var(--teal) 60%, var(--line)); border-radius: 12px; background: color-mix(in srgb, var(--teal) 14%, var(--ink)); padding: .6rem .45rem .7rem; display: grid; grid-template-columns: 1fr 1fr; gap: .3rem .2rem; box-shadow: 0 4px 18px rgba(0,0,0,.18); }
-.isim-pi .isim-board { border-color: color-mix(in srgb, var(--rose) 55%, var(--line)); background: color-mix(in srgb, #2f8f4a 18%, var(--ink)); }
+.isim-pi .isim-board { grid-template-columns: minmax(0, 1fr);  border-color: color-mix(in srgb, var(--rose) 55%, var(--line)); background: color-mix(in srgb, #2f8f4a 18%, var(--ink)); }
 .isim-board-name { grid-column: 1 / -1; text-align: center; font-weight: 700; font-size: .9rem; }
 .isim-chip { grid-column: 1 / -1; justify-self: center; font-family: var(--mono); font-size: .68rem; background: #1b1d20; color: #c8c8c8; padding: .3rem .6rem; border-radius: 3px; margin-bottom: .3rem; letter-spacing: .04em; }
 .isim-pins { display: flex; flex-direction: column; gap: .25rem; min-width: 0; }
