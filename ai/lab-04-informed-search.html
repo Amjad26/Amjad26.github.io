@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css?v=4702ba26">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -54,12 +55,12 @@
     <span class="eyebrow"><a href="./">Artificial Intelligence Labs</a> · Search and games · Lab 04</span>
     <h1>Informed Search: Greedy Best-First and A*</h1>
     <p class="summary">Use a heuristic to guide the search: greedy best-first search and A* on the Romania map, compared with BFS and UCS, with a check that the heuristic is admissible.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Greedy best-first search: the worked example</a></li>
 <li><a href="#task-2">Exercise: greedy best-first search to Bucharest</a></li>
@@ -79,6 +80,11 @@
 
 
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Compare informed and uninformed search on the same grid, then test whether a heuristic for the Romania map is admissible and consistent.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Greedy against A*, Heuristic checker, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"ai":"13c9730e"},"tabs":[{"kind":"ai-grid","pack":"ai","label":"Greedy against A*","intro":"The U shaped wall traps greedy search, which only looks at the distance to the goal. A* adds the cost so far and still finds the shortest path.","cfg":{"rows":10,"cols":14,"algs":["ucs","greedy","astar"],"alg":"astar","preset":"u"}},{"kind":"ai-heur","pack":"ai","label":"Heuristic checker","intro":"The straight-line distances to Bucharest from the lab. Edit any value to see when the heuristic stops being admissible or consistent, and how A* changes.","cfg":{"start":"Arad"}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What does A* use to order its frontier?","o":["h(n) only","f(n) = g(n) + h(n)","g(n) only","The depth of n"],"a":1,"why":"A* adds the cost so far to the estimated cost to the goal."},{"q":"A heuristic is admissible when it","o":["is the same for every node","is always zero","is larger than the true cost","never overestimates the true cost to the goal"],"a":3,"why":"Admissibility means h(n) is never more than the real remaining cost."},{"q":"Greedy best-first search from Arad reaches Bucharest through Fagaras with cost 450. A* finds 418. Why?","o":["Greedy ignores the cost already travelled","Greedy uses a worse heuristic","A* searches more randomly","Greedy is uninformed"],"a":0,"why":"Greedy only looks at h, so it follows Fagaras, which looks close, without counting the long road."},{"q":"What is h(n) for the goal node in a sensible heuristic?","o":["1","The largest value","0","The path cost"],"a":2,"why":"No cost remains at the goal, so an admissible heuristic must give 0 there."},{"q":"With h(n) = 0 for every node, A* behaves like","o":["greedy search","depth-first search","uniform cost search","breadth-first search always"],"a":2,"why":"f(n) becomes g(n), which is exactly the ordering of uniform cost search."},{"q":"A heuristic is consistent when for every edge n to m with cost c","o":["h(n) &lt;= c + h(m)","h(n) &gt;= c + h(m)","h(n) = h(m)","h(n) &lt;= c"],"a":0,"why":"This triangle inequality means f never decreases along a path."},{"q":"Why is straight-line distance admissible for road travel?","o":["Roads are always straight","It is never zero","It is the same as road distance","No road can be shorter than the straight line"],"a":3,"why":"The straight line is the shortest possible distance, so it can never overestimate a road route."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Heuristic","d":"A heuristic h(n) estimates the cost from node n to the nearest goal, using knowledge about the problem.","flow":["state n","estimate","h(n)"],"lvl":"Basic"},{"t":"Greedy best-first","d":"Expands the node with the smallest h. Fast when the guess is good, but neither complete nor optimal.","flow":["smallest h","rush to goal"],"lvl":"Core"},{"t":"A* search","d":"Expands the node with the smallest f = g + h. Optimal when h is admissible (tree search) or consistent (graph search).","flow":["g: cost so far","+ h: estimate","= f"],"lvl":"Core"},{"t":"Admissible","d":"h(n) never overestimates the true remaining cost h*(n).","flow":["0 &lt;= h(n)","h(n) &lt;= h*(n)"],"lvl":"Core"},{"t":"Consistent","d":"For each edge, h(n) is at most the edge cost plus h of the next node. Every consistent heuristic is admissible.","flow":["h(n)","&lt;= c(n, m)","+ h(m)"],"lvl":"Deeper","more":"Consistency guarantees that when A* first expands a node, it has already found the cheapest path to it."},{"t":"Dominance","d":"If h2(n) &gt;= h1(n) for every node and both are admissible, A* with h2 expands no more nodes than with h1.","flow":["better estimate","fewer expansions"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Heuristic functions</h3><p>A heuristic h(n) estimates the cost from node n to the goal. It is <b>admissible</b> if it never overestimates: h(n) &lt;= h*(n), where h*(n) is the <b>true</b> optimal cost. It is <b>consistent</b> if for every edge h(n) &lt;= c(n, n') + h(n'). Consistent implies admissible. For the Romania map h is the straight-line distance to Bucharest.</p><div class="tablewrap we-extra"><table><thead><tr><th>City</th><th>SLD</th><th>City</th><th>SLD</th><th>City</th><th>SLD</th><th>City</th><th>SLD</th></tr></thead><tbody><tr><td>Arad</td><td>366</td><td>Eforie</td><td>161</td><td>Lugoj</td><td>244</td><td>Rimnicu Vilcea</td><td>193</td></tr><tr><td>Bucharest</td><td>0</td><td>Fagaras</td><td>176</td><td>Mehadia</td><td>241</td><td>Sibiu</td><td>253</td></tr><tr><td>Craiova</td><td>160</td><td>Giurgiu</td><td>77</td><td>Neamt</td><td>234</td><td>Timisoara</td><td>329</td></tr><tr><td>Drobeta</td><td>242</td><td>Hirsova</td><td>151</td><td>Oradea</td><td>380</td><td>Urziceni</td><td>80</td></tr><tr><td></td><td></td><td>Iasi</td><td>226</td><td>Pitesti</td><td>100</td><td>Vaslui</td><td>199</td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td>Zerind</td><td>374</td></tr></tbody></table></div></div>
@@ -589,5 +595,6 @@ Bucharest          0    1    1</pre></details>
 <script src="../assets/js/walk/trace.js"></script>
 <script src="../assets/js/walk/oopsol.js"></script>
 <script src="../assets/js/dllab.js?v=7ed79c0b"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

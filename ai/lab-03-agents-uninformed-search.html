@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css?v=4702ba26">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -54,12 +55,12 @@
     <span class="eyebrow"><a href="./">Artificial Intelligence Labs</a> · Search and games · Lab 03</span>
     <h1>Agents and Uninformed Search</h1>
     <p class="summary">Build a simple reflex agent, solve the water jug problem, and search the Romania road map with BFS, DFS, depth-limited search, iterative deepening and uniform cost search.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (10)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (10)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Simple reflex agent for the vacuum-cleaner world</a></li>
 <li><a href="#task-2">Water jug problem: the rules, applied by hand</a></li>
@@ -83,6 +84,11 @@
 
 
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Watch uninformed search explore a grid in different orders, then solve the water jug puzzle as a search over states.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Grid search race, Water jug solver, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"ai":"13c9730e"},"tabs":[{"kind":"ai-grid","pack":"ai","label":"Grid search race","intro":"Draw walls or mud (cost 5) and compare breadth-first, depth-first and uniform cost search. Watch the explored cells and the path cost.","cfg":{"rows":10,"cols":14,"algs":["bfs","dfs","ucs"],"alg":"bfs","preset":"wall"}},{"kind":"ai-jug","pack":"ai","label":"Water jug solver","intro":"The lab's puzzle: a 4 gallon jug X and a 3 gallon jug Y, goal 2 gallons in X. Breadth-first search finds the shortest list of moves.","cfg":{"a":4,"b":3,"t":2,"w":"x"}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Which data structure does breadth-first search use for its frontier?","o":["A stack","A FIFO queue","A priority queue on h","A set only"],"a":1,"why":"BFS expands the oldest node first, which is a first-in first-out queue."},{"q":"On a grid where every move costs 1, which algorithms always find a shortest path?","o":["DFS only","None of them","DFS and BFS","BFS and uniform cost"],"a":3,"why":"With equal costs, BFS and UCS both expand nodes in order of path length."},{"q":"After you add mud cells that cost 5, which search still finds the cheapest path?","o":["Uniform cost","Depth-first","Breadth-first","All three"],"a":0,"why":"UCS orders the frontier by path cost g, so it accounts for the mud; BFS only counts moves."},{"q":"Why can depth-first search fail on an infinite or very deep tree?","o":["It uses too much memory","It needs a heuristic","It may follow one branch forever","It only works on graphs"],"a":2,"why":"DFS keeps going down the first branch and may never come back to the branch with the goal."},{"q":"In the water jug problem, what is a state?","o":["One pour","The goal amount","The pair (amount in X, amount in Y)","The jug sizes"],"a":2,"why":"The pair of amounts fully describes the situation, so it is the state."},{"q":"Which search combines the small memory of DFS with the completeness of BFS?","o":["Iterative deepening search","Depth-limited search","Uniform cost search","Greedy search"],"a":0,"why":"IDS runs depth-limited DFS with limits 0, 1, 2 and so on, so it finds the shallowest goal using little memory."},{"q":"A rational agent chooses actions that are expected to","o":["copy what a human does","use the least memory","explore every state","maximise its performance measure"],"a":3,"why":"Rationality is judged against the performance measure, given what the agent has perceived."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Agent","d":"An agent perceives its environment through sensors and acts on it through actuators.","flow":["percept","agent function","action"],"lvl":"Basic"},{"t":"Search problem","d":"A problem is defined by an initial state, actions, a transition model, a goal test and a path cost.","flow":["initial state","actions","goal test"],"lvl":"Basic"},{"t":"Breadth-first search","d":"Expands the shallowest node first using a FIFO queue. Complete, and optimal when all steps cost the same.","flow":["queue","level by level","shallowest goal"],"lvl":"Core"},{"t":"Depth-first search","d":"Expands the deepest node first using a stack. Little memory, but not optimal and may get lost.","flow":["stack","deep first","backtrack"],"lvl":"Core"},{"t":"Uniform cost search","d":"Expands the node with the lowest path cost g. Optimal for any positive step costs.","flow":["priority on g","cheapest first"],"lvl":"Core"},{"t":"Iterative deepening","d":"Runs depth-limited DFS with limit 0, 1, 2 and so on until the goal appears.","flow":["limit 0","limit 1","limit 2","goal"],"lvl":"Deeper","more":"Repeating the shallow levels costs little because most nodes of a tree are in its deepest level."}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Agents</h3><p>An agent maps percepts to actions. A <b>simple reflex agent</b> uses only the current percept ("if dirty then suck"). A <b>model-based reflex agent</b> keeps an internal state for what it cannot see. A <b>goal-based agent</b> plans actions that reach a goal, a <b>utility-based agent</b> prefers better outcomes, and a <b>learning agent</b> improves from experience.</p></div>
@@ -776,5 +782,6 @@ Crossings: 11</pre></details>
 <script src="../assets/js/walk/trace.js"></script>
 <script src="../assets/js/walk/oopsol.js"></script>
 <script src="../assets/js/dllab.js?v=7ed79c0b"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

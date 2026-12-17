@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css?v=4702ba26">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -54,12 +55,12 @@
     <span class="eyebrow"><a href="./">Artificial Intelligence Labs</a> · Deep learning, language and vision · Lab 11</span>
     <h1>Artificial Neural Networks and Recurrent Neural Networks</h1>
     <p class="summary">Build a feed-forward network for customer churn and a recurrent network for movie review sentiment with Keras, and write the same networks&#x27; core in NumPy: forward pass, backpropagation, Adam and the RNN step.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (7)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (7)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Part A: prepare the churn data for a neural network</a></li>
 <li><a href="#task-2">Part A: build and train the ANN with Keras</a></li>
@@ -79,6 +80,11 @@
   <p class="sol-note" style="margin-top:1.25rem">Python that uses only the standard library, NumPy or Pandas was run on this site and its real output is shown. Code that needs scikit-learn, Matplotlib, SciPy, NetworkX, OpenCV or NLTK has a Run button and runs in your browser. Code that needs TensorFlow, PyTorch, Transformers, Ollama or a GPU is given in full with a clearly labelled description of what you should see, never a made-up run.</p>
 
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Train a single neuron on logic gates to see why XOR needs a hidden layer, then follow an RNN's hidden state and its gradient through time.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Perceptron trainer, RNN unrolled, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"ai2":"34ca9802"},"tabs":[{"kind":"ai-neuron","pack":"ai2","label":"Perceptron trainer","intro":"Train one neuron with the perceptron rule on AND, OR, NAND or XOR. The line on the plot is where the neuron switches; for XOR no straight line can separate the classes.","cfg":{"gate":"AND","w1":0,"w2":0,"b":0}},{"kind":"ai-rnn","pack":"ai2","label":"RNN unrolled","intro":"A one-number RNN, h = tanh(wh h + wx x + b). Watch how an input at step 1 fades, and how the gradient back to step 1 shrinks when wh is small (vanishing) or grows when it is large.","cfg":{"xs":[1,0,0,0,0,0,0,0,0,0],"wh":0.5,"wx":1}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"A single perceptron cannot learn XOR because","o":["XOR has four rows","the classes cannot be separated by one straight line","the learning rate is too small","it uses a step function"],"a":1,"why":"XOR's positive points are on opposite corners, so one line cannot split them."},{"q":"The perceptron rule changes a weight by","o":["a random amount","lr x input only","error only","lr x error x input"],"a":3,"why":"Only inputs that were on (1) and an output that was wrong cause a change."},{"q":"relu(z) is","o":["max(0, z)","1 / (1 + e^-z)","tanh(z)","z²"],"a":0,"why":"It passes positive values and turns negatives into 0."},{"q":"A Dense layer with 12 inputs and 6 units has how many parameters?","o":["72","18","78","84"],"a":2,"why":"12 x 6 weights plus 6 biases make 78."},{"q":"What makes an RNN different from a plain feed-forward network?","o":["It has no weights","It only works on images","It keeps a hidden state that is passed from step to step","It cannot be trained"],"a":2,"why":"The same weights are used at every step and the hidden state carries memory."},{"q":"Vanishing gradients in an RNN mean that","o":["early steps barely affect learning because the gradient shrinks at every step","the loss becomes zero","the network forgets the weights","training is faster"],"a":0,"why":"The gradient is a product of many factors smaller than 1, so it fades toward the early steps."},{"q":"Which layer is designed to fight vanishing gradients in long sequences?","o":["Dense","Dropout","Flatten","LSTM"],"a":3,"why":"LSTM gates let information and gradients pass through many steps with little change."},{"q":"For a binary output such as churn yes or no, the output layer usually has","o":["ten relu units","one sigmoid unit","one linear unit","softmax over 100 classes"],"a":1,"why":"A sigmoid gives one probability between 0 and 1."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Neuron","d":"Computes a weighted sum of its inputs plus a bias, then applies an activation function.","flow":["w·x + b","activation","output"],"lvl":"Basic"},{"t":"Linear separability","d":"One neuron draws one straight boundary. AND and OR can be split by a line; XOR cannot.","flow":["AND: one line","XOR: needs two"],"lvl":"Core"},{"t":"Hidden layers","d":"Layers between input and output combine simple boundaries into complex ones, so a network can learn XOR.","flow":["input","hidden","output"],"lvl":"Core"},{"t":"Backpropagation","d":"The error at the output is passed backwards with the chain rule to find each weight's gradient.","flow":["forward pass","loss","backward pass"],"lvl":"Core"},{"t":"RNN hidden state","d":"h_t = tanh(Wh h_(t-1) + Wx x_t + b). The same weights are reused at every time step.","flow":["h0","h1","h2","..."],"lvl":"Core"},{"t":"Vanishing gradient","d":"The gradient back through time multiplies one factor per step; factors below 1 make it fade to almost nothing.","flow":["step 10","x 0.4 each","step 1: tiny"],"lvl":"Deeper","more":"LSTM and GRU cells add gates and a direct path for the cell state to keep gradients alive."}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Layers, activations and training</h3><p>The <b>input layer</b> has one value per feature, <b>hidden layers</b> apply weights and a non-linear activation, and the <b>output layer</b> gives the prediction. <b>relu</b>(z) = max(0, z) is cheap and keeps gradients alive in hidden layers; <b>sigmoid</b> squashes a number into (0, 1) for a probability. Training repeats: forward pass, <b>loss</b> (binary cross-entropy for two classes), backpropagation of the gradient, and an <b>optimizer</b> step (adam). One <b>epoch</b> is a full pass over the training data; the <b>batch size</b> is how many samples are used per weight update.</p></div>
@@ -530,5 +536,6 @@ New customer: P(leaves) = 0.060 -&gt; stays</pre></details>
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/dllab.js?v=7ed79c0b"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

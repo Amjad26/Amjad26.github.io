@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css?v=4702ba26">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -54,12 +55,12 @@
     <span class="eyebrow"><a href="./">Artificial Intelligence Labs</a> · Machine learning · Lab 09</span>
     <h1>Classification: Decision Tree and K-Nearest Neighbours</h1>
     <p class="summary">Two classifiers: a decision tree with entropy on the social network ads data, and KNN on student records. Run the scikit-learn versions in the browser and build both from scratch with NumPy.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (8)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (8)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Train a decision tree on the social network ads data</a></li>
 <li><a href="#task-2">Visualise the decision regions</a></li>
@@ -80,6 +81,11 @@
   <p class="sol-note" style="margin-top:1.25rem">Python that uses only the standard library, NumPy or Pandas was run on this site and its real output is shown. Code that needs scikit-learn, Matplotlib, SciPy, NetworkX, OpenCV or NLTK has a Run button and runs in your browser. Code that needs TensorFlow, PyTorch, Transformers, Ollama or a GPU is given in full with a clearly labelled description of what you should see, never a made-up run.</p>
 
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Compute entropy and information gain for every possible split and grow a small tree, then classify students with K nearest neighbours and see why scaling matters.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Split finder, K nearest neighbours, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"ai2":"34ca9802"},"tabs":[{"kind":"ai-split","pack":"ai2","label":"Split finder","intro":"Paste any small CSV whose last column is the class. The table ranks every feature by information gain (or Gini decrease); numeric columns try every threshold.","cfg":{"presets":[{"name":"Play tennis (14 days)","csv":"Outlook,Temp,Humidity,Wind,Play\nSunny,Hot,High,Weak,No\nSunny,Hot,High,Strong,No\nOvercast,Hot,High,Weak,Yes\nRain,Mild,High,Weak,Yes\nRain,Cool,Normal,Weak,Yes\nRain,Cool,Normal,Strong,No\nOvercast,Cool,Normal,Strong,Yes\nSunny,Mild,High,Weak,No\nSunny,Cool,Normal,Weak,Yes\nRain,Mild,Normal,Weak,Yes\nSunny,Mild,Normal,Strong,Yes\nOvercast,Mild,High,Strong,Yes\nOvercast,Hot,Normal,Weak,Yes\nRain,Mild,High,Strong,No"},{"name":"Students (15 rows)","csv":"Hours,Attendance,Result\n2,60,Fail\n3,65,Fail\n4,70,Fail\n6,80,Pass\n7,85,Pass\n8,90,Pass\n2.5,62,Fail\n3.5,68,Fail\n5.5,78,Pass\n7.5,88,Pass\n1.5,55,Fail\n4.5,73,Fail\n6.5,82,Pass\n8.5,92,Pass\n5,76,Pass"}]}},{"kind":"ai-knn","pack":"ai2","label":"K nearest neighbours","intro":"The lab's 15 students. Drag the new student, change k, and switch scaling on and off: without it, attendance (range about 40) swamps hours (range about 7).","cfg":{"pts":[[2,60,0],[3,65,0],[4,70,0],[6,80,1],[7,85,1],[8,90,1],[2.5,62,0],[3.5,68,0],[5.5,78,1],[7.5,88,1],[1.5,55,0],[4.5,73,0],[6.5,82,1],[8.5,92,1],[5,76,1]],"q":[6.5,82],"dom":[0,10,50,100],"xl":"study hours","yl":"attendance %","names":["Fail","Pass"]}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"A set has 9 positive and 5 negative examples. Its entropy is about","o":["0.50","0.94","1.00","0.64"],"a":1,"why":"-(9/14) log2(9/14) - (5/14) log2(5/14) is about 0.940 bits."},{"q":"Entropy is 0 when","o":["the classes are split 50/50","the tree is deep","there are many features","all examples have the same class"],"a":3,"why":"With only one class there is no uncertainty left."},{"q":"Information gain of a split is","o":["parent entropy minus the weighted entropy of the branches","the entropy of the largest branch","the number of branches","the Gini index of the parent"],"a":0,"why":"Gain measures how much the split reduces the uncertainty about the class."},{"q":"In the play tennis data, which feature gives the largest information gain at the root?","o":["Temp","Wind","Outlook","Humidity"],"a":2,"why":"Outlook gains about 0.247 bits, more than Humidity (0.152), Wind (0.048) and Temp (0.029)."},{"q":"Why must features be scaled before K nearest neighbours?","o":["KNN needs integers","Scaling changes the labels","A feature with a large range dominates the distance","It makes k smaller"],"a":2,"why":"Distance adds the differences of all features, so the widest one decides almost alone."},{"q":"Why is an odd k often chosen for two classes?","o":["It avoids ties in the vote","It is faster","Even k is not allowed","It reduces scaling"],"a":0,"why":"With two classes an odd number of neighbours always has a majority."},{"q":"A very deep decision tree that fits the training data perfectly is likely to","o":["generalise well","need no pruning","have zero entropy on test data","overfit and do worse on new data"],"a":3,"why":"It learns noise in the training set; limiting depth or pruning helps."},{"q":"KNN is called a lazy learner because","o":["it is slow to train","it does no work until a prediction is asked for","it uses few features","it ignores distance"],"a":1,"why":"Training only stores the data; the distances are computed at prediction time."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Decision tree","d":"Each internal node tests one feature, each branch is an outcome and each leaf gives a class.","flow":["test feature","follow branch","leaf: class"],"lvl":"Basic"},{"t":"Entropy","d":"H = -sum of p log2 p over the classes. 0 for a pure set, 1 bit for a 50/50 split of two classes.","flow":["class shares","-p log2 p","add up"],"lvl":"Core"},{"t":"Information gain","d":"Parent entropy minus the weighted average entropy of the children. The tree picks the largest.","flow":["H(parent)","- weighted H(kids)","= gain"],"lvl":"Core"},{"t":"Gini index","d":"1 minus the sum of squared class shares. Another impurity measure, cheaper than entropy, usually giving similar trees.","flow":["shares p","1 - sum p²"],"lvl":"Deeper"},{"t":"K nearest neighbours","d":"Find the k training points closest to the new point and take a majority vote.","flow":["distances","k closest","vote"],"lvl":"Core"},{"t":"Feature scaling","d":"Standardise each feature to mean 0 and standard deviation 1 so all features count equally in distances.","flow":["x - mean","/ std","comparable"],"lvl":"Core"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Decision trees</h3><p>Each internal node tests one feature (for example Age &lt;= 42.5), each branch is an outcome of the test, and each leaf gives a class. To choose a test the tree measures impurity with <b>entropy</b> H = -&Sigma; p<sub>i</sub> log<sub>2</sub> p<sub>i</sub> (or the Gini index) and picks the split with the largest <b>information gain</b>, the drop in entropy. Trees are "white box" models: their rules can be read. Grown without limits they overfit.</p></div>
@@ -563,5 +569,6 @@ for d in [1, 2, 3, 4, 6, 8, 12]:
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/dllab.js?v=7ed79c0b"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

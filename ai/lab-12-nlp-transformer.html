@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css?v=4702ba26">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -54,12 +55,12 @@
     <span class="eyebrow"><a href="./">Artificial Intelligence Labs</a> · Deep learning, language and vision · Lab 12</span>
     <h1>Natural Language Processing: Text Representation, Language Modelling and the Transformer</h1>
     <p class="summary">From raw text to the Transformer: clean text, turn it into Bag-of-Words and TF-IDF vectors, build and smooth a bigram language model, write attention from scratch, and train a small Transformer classifier.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (9)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (9)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Part A: clean a sentence step by step</a></li>
 <li><a href="#task-2">Part A: stop words, stemming and a preprocessing function</a></li>
@@ -81,6 +82,11 @@
   <p class="sol-note" style="margin-top:1.25rem">Python that uses only the standard library, NumPy or Pandas was run on this site and its real output is shown. Code that needs scikit-learn, Matplotlib, SciPy, NetworkX, OpenCV or NLTK has a Run button and runs in your browser. Code that needs TensorFlow, PyTorch, Transformers, Ollama or a GPU is given in full with a clearly labelled description of what you should see, never a made-up run.</p>
 
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Clean and vectorise text, build the lab's bigram model with its perplexities, and adjust queries and keys to see self-attention change.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Text pipeline, Bigram model, Attention weights, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"ai2":"34ca9802"},"tabs":[{"kind":"ai-textprep","pack":"ai2","label":"Text pipeline","intro":"Switch each cleaning step on and off and watch the tokens, the TF-IDF table and the cosine similarities change. Notice what stop word removal does to \"not good\".","cfg":{"docs":["The 3 new Transformer models were RELEASED in 2017!!!","This movie was AMAZING!!! I watched it 3 times.","The actors were acting well, but the story wasn't interesting.","The food was not good."]}},{"kind":"ai-bigram","pack":"ai2","label":"Bigram model","intro":"The lab's five sentences. Read the counts and probabilities, generate text, and compute the perplexity of a sentence with and without Laplace smoothing.","cfg":{"corpus":["i love natural language processing","i love deep learning","deep learning models learn language","language models predict the next word","transformers are deep learning models"],"test":"i love deep learning"}},{"kind":"ai-attn","pack":"ai2","label":"Attention weights","intro":"Each row of Q asks a question and each row of K answers it. Edit the numbers and watch the softmax weights; turn on the causal mask to stop words looking ahead.","cfg":{}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Why is the word \"not\" a problem for stop word removal in sentiment analysis?","o":["It is too long","Removing it turns \"not good\" into \"good\"","It is a number","Stemmers change it"],"a":1,"why":"The default English stop word list contains \"not\", so the meaning flips."},{"q":"The Porter stemmer turns \"released\" into","o":["release","released","relea","releas"],"a":3,"why":"Stems are produced by rules and need not be real words; related forms share one stem."},{"q":"TF-IDF gives a high weight to a word that","o":["is frequent in this document and rare in the others","appears in every document","is a stop word","is the longest"],"a":0,"why":"Inverse document frequency lowers the weight of words that are everywhere."},{"q":"In the bigram model, P(love | i) from the lab's corpus is","o":["0.5","0.2","1.0","0.4"],"a":2,"why":"Both sentences that contain \"i\" continue with \"love\", so the count ratio is 2/2."},{"q":"The test sentence \"cats love language\" has perplexity infinity without smoothing because","o":["it is too short","\"love\" is a stop word","it contains a bigram with zero count","perplexity is always infinite"],"a":2,"why":"One zero probability makes the whole product zero, and perplexity becomes infinite."},{"q":"Laplace smoothing","o":["adds 1 to every bigram count","removes rare words","doubles the vocabulary","divides by the sentence length"],"a":0,"why":"Adding 1 everywhere means no bigram has probability zero."},{"q":"In scaled dot-product attention the scores are divided by","o":["the number of words","2","the sum of V","the square root of d_k"],"a":3,"why":"Dividing by the square root of the key size keeps the softmax from becoming too sharp."},{"q":"Each row of the attention weight matrix","o":["sums to 0","sums to 1","has one 1 and the rest 0","has the size of V"],"a":1,"why":"Softmax turns each row of scores into weights that add up to 1."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Preprocessing","d":"Lowercase, remove punctuation and numbers, split into tokens, drop stop words, and stem.","flow":["clean","tokenise","stop words","stem"],"lvl":"Basic"},{"t":"TF-IDF","d":"Term frequency times inverse document frequency: high for words typical of one document.","flow":["tf in doc","x ln(N / df)","weight"],"lvl":"Core"},{"t":"Cosine similarity","d":"The cosine of the angle between two vectors: 1 for the same direction, 0 for no shared words.","flow":["dot product","/ lengths","0 to 1"],"lvl":"Core"},{"t":"Bigram model","d":"P(w_i | w_(i-1)) = count(w_(i-1), w_i) / count(w_(i-1)). Each word depends only on the one before.","flow":["count pairs","divide","probability"],"lvl":"Core"},{"t":"Perplexity","d":"How surprised the model is by a sentence; lower is better. It is the inverse probability per word.","flow":["log probs","average","exp(-avg)"],"lvl":"Deeper"},{"t":"Self-attention","d":"Each word scores every word with Q·K, turns the scores into weights with softmax, and mixes the V vectors.","flow":["Q · K^T","/ sqrt(d_k)","softmax","x V"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Preprocessing</h3><p>Typical steps: lowercase, remove URLs, numbers and punctuation, collapse spaces, tokenise (split into words), remove stop words, and stem ("acting" to "act") or lemmatise ("better" to "good"). More cleaning is not always better: removing "not" turns "not good" into "good". Transformer models need only light preprocessing.</p></div>
@@ -592,5 +598,6 @@ Output shape: (4, 8)</pre></details>
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/dllab.js?v=7ed79c0b"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

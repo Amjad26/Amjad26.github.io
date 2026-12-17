@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css?v=4702ba26">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -54,12 +55,12 @@
     <span class="eyebrow"><a href="./">Artificial Intelligence Labs</a> · Deep learning, language and vision · Lab 14</span>
     <h1>Vision-Language Models, Multimodal AI and Agentic AI with Tool Use</h1>
     <p class="summary">Classify images with text labels using CLIP, caption them with BLIP, and build agents that choose tools and call functions, from a rule-based agent to one that validates JSON calls and chains tools.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Part A: zero-shot image classification with CLIP (steps 1 to 8)</a></li>
 <li><a href="#task-2">Part A: how CLIP turns similarity into a prediction</a></li>
@@ -77,6 +78,11 @@
   <div class="chips" style="margin-top:1rem"><span>Multimodal</span><span>CLIP</span><span>Shared embedding</span><span>Tool registry</span><span>Function calling</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Python that uses only the standard library, NumPy or Pandas was run on this site and its real output is shown. Code that needs scikit-learn, Matplotlib, SciPy, NetworkX, OpenCV or NLTK has a Run button and runs in your browser. Code that needs TensorFlow, PyTorch, Transformers, Ollama or a GPU is given in full with a clearly labelled description of what you should see, never a made-up run.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Follow an agent as it plans, calls tools and checks each call, then score an image against text labels the way CLIP does.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Tool-using agent, CLIP matching, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"ai2":"34ca9802"},"tabs":[{"kind":"ai-agent","pack":"ai2","label":"Tool-using agent","intro":"The lab's four tools: add_numbers, multiply_numbers, get_course_room and convert_temperature. Type a request and step through the plan, the JSON tool calls and the results. Then write your own call and see whether it is valid.","cfg":{"req":"Add 3 and 4, then multiply the result by 5"}},{"kind":"ai-clip","pack":"ai2","label":"CLIP matching","intro":"Toy 4-number embeddings in the style of the lab (animal, furry, vehicle, outdoors). The score is cosine similarity times 100, turned into probabilities with softmax.","cfg":{"dims":["animal","furry","vehicle","outdoors"],"images":{"cat photo":[0.9,0.8,0.05,0.3],"car photo":[0.05,0.0,0.95,0.6],"dog in a park":[0.9,0.7,0.0,0.8]},"labels":[["a photo of a cat",[0.9,0.9,0,0.2]],["a photo of a dog",[0.9,0.7,0,0.6]],["a photo of a car",[0,0,1,0.5]],["a photo of a building",[0,0,0.6,0.9]]]}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What makes an AI system agentic rather than a plain chatbot?","o":["It uses a bigger model","It can plan and take actions with tools toward a goal","It answers faster","It has a voice"],"a":1,"why":"An agent decides which tool to call, calls it, reads the result and continues."},{"q":"Why does the agent check the tool call before running it?","o":["To save tokens","To make it slower","Python requires it","The model may name a tool that does not exist or pass wrong arguments"],"a":3,"why":"Validating the name and argument types stops a bad call from crashing or doing harm."},{"q":"For \"Add 3 and 4, then multiply the result by 5\", the final answer is","o":["35","12","60","23"],"a":0,"why":"add_numbers gives 7, then multiply_numbers(7, 5) gives 35."},{"q":"convert_temperature(37, to Fahrenheit) returns about","o":["37.0","99.5","98.6","68.6"],"a":2,"why":"37 x 9/5 + 32 = 98.6."},{"q":"CLIP is trained to","o":["generate images from text","detect boxes","put matching images and captions close together in one embedding space","translate languages"],"a":2,"why":"Contrastive training pulls matching pairs together and pushes others apart."},{"q":"Zero-shot classification with CLIP works by","o":["comparing the image embedding with the embedding of a text prompt for each class","training a new classifier","counting pixels","asking the user"],"a":0,"why":"The class whose caption is most similar to the image wins, with no extra training."},{"q":"Why is cosine similarity multiplied by a scale such as 100 before softmax?","o":["To make it an integer","It has no effect","To normalise the vectors","To spread the small differences so softmax gives clear probabilities"],"a":3,"why":"Cosine values are close together; scaling sharpens the softmax."},{"q":"A multimodal model is one that","o":["has many layers","works with more than one kind of data, such as text and images","runs on many GPUs","speaks many languages"],"a":1,"why":"Modalities are kinds of input such as text, images and audio."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Agent loop","d":"The model reads the goal, chooses a tool, the program runs it, and the result goes back to the model until it can answer.","flow":["think","call tool","observe","answer"],"lvl":"Core"},{"t":"Function calling","d":"The model writes a structured request, such as JSON with a tool name and arguments, instead of free text.","flow":["name","arguments","result"],"lvl":"Core"},{"t":"Validation","d":"Check that the tool exists and the arguments have the right names and types before running anything.","flow":["parse JSON","check schema","run or refuse"],"lvl":"Core"},{"t":"Embedding space","d":"Images and texts are turned into vectors so that related items point in similar directions.","flow":["image","vector","compare"],"lvl":"Basic"},{"t":"Contrastive learning","d":"Training pulls matching image and caption pairs together and pushes mismatched pairs apart.","flow":["pair matches","pull together","push others"],"lvl":"Deeper"},{"t":"Zero-shot labels","d":"Write a caption for each class, embed it, and pick the caption closest to the image.","flow":["captions","cosine x 100","softmax"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Vision-language models</h3><p>A <b>modality</b> is a kind of data: text, image, audio, video. A <b>vision-language model</b> such as CLIP has an image encoder and a text encoder trained so that matching images and captions get similar vectors in a <b>shared embedding space</b>. To classify an image, compare its vector with the vectors of candidate labels ("a photo of a cat") and apply softmax to the similarities: this is <b>zero-shot</b> classification, because no classifier is trained for those labels.</p></div>
@@ -494,5 +500,6 @@ for text in [&#x27;{&quot;name&quot;: &quot;convert_temperature&quot;, &quot;arg
 <script src="../assets/js/walk/trace.js"></script>
 <script src="../assets/js/walk/oopsol.js"></script>
 <script src="../assets/js/dllab.js?v=7ed79c0b"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css?v=4702ba26">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -54,12 +55,12 @@
     <span class="eyebrow"><a href="./">Artificial Intelligence Labs</a> · Machine learning · Lab 08</span>
     <h1>Linear Regression and Logistic Regression</h1>
     <p class="summary">Predict a number with linear regression and a class with logistic regression: scikit-learn versions to run in the browser, and NumPy versions written from scratch (least squares, gradient descent, sigmoid) with real output.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Linear regression with scikit-learn</a></li>
 <li><a href="#task-2">Linear regression by hand with NumPy</a></li>
@@ -80,6 +81,11 @@
 
 
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Fit a line by gradient descent on points you can move, then train a logistic model on the lab's 20 students and read its confusion matrix.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Line fitting, Logistic classifier, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"ai":"13c9730e"},"tabs":[{"kind":"ai-linreg","pack":"ai","label":"Line fitting","intro":"The lab's salary data in thousands. Train step by step, compare with the exact least squares line, then click to add an outlier and see how far the line moves.","cfg":{"pts":[[1,35.0],[2,40.0],[3,50.0],[4,60.0],[5,65.0],[6,70.0],[7,85.0],[8,90.0],[9,95.0],[10,100.0]],"dom":[0,12,0,120],"xl":"years of experience","yl":"salary (thousands)","lr":0.01,"lrMax":0.06}},{"kind":"ai-logreg","pack":"ai","label":"Logistic classifier","intro":"The lab's 20 student records (1 = pass). Train the sigmoid, move the threshold and watch the confusion matrix, precision and recall change.","cfg":{"pts":[[0.5,0],[1,0],[1.5,0],[2,0],[2,0],[2.5,0],[3,0],[3,1],[3.5,0],[4,0],[4,1],[4.5,1],[5,0],[5,1],[5.5,1],[6,1],[6.5,1],[7,1],[7.5,1],[8,1]],"xr":[0,9],"xl":"study hours"}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"In <code>y = m x + c<\/code>, what does m mean for the salary data?","o":["The starting salary","The extra salary for each extra year","The mean salary","The error"],"a":1,"why":"The slope is the change in y for a one-unit increase in x."},{"q":"The least squares line always passes through","o":["the origin","the first data point","the largest y","the point (mean of x, mean of y)"],"a":3,"why":"Because c = mean(y) - m mean(x), the line goes through the mean point."},{"q":"Raising the learning rate from 0.01 to 0.05 on the salary data makes gradient descent","o":["overshoot and diverge","converge faster to the same line","stop at once","give a curved line"],"a":0,"why":"With x values up to 10 the steps are too big, and the error grows without limit."},{"q":"What does R² = 0.99 tell you?","o":["The model is 99% accurate on new data","99 points fit","The line explains 99% of the variance in y","The slope is 0.99"],"a":2,"why":"R² compares the error of the line with the error of always predicting the mean."},{"q":"The sigmoid of z = 0 is","o":["0","1","0.5","It cannot be computed"],"a":2,"why":"1 / (1 + e^0) = 1 / 2."},{"q":"Precision is","o":["TP / (TP + FP)","TP / (TP + FN)","(TP + TN) / total","TN / (TN + FP)"],"a":0,"why":"Precision asks: of all predicted passes, how many really passed?"},{"q":"Lowering the decision threshold from 0.5 to 0.3 usually","o":["raises both","raises precision and lowers recall","changes nothing","raises recall and lowers precision"],"a":3,"why":"More students are predicted to pass, so fewer real passes are missed but more fails slip in."},{"q":"Why is logistic regression used for pass or fail instead of linear regression?","o":["It is faster","Its output is a probability between 0 and 1","It needs no data","It always reaches 100% accuracy"],"a":1,"why":"A straight line can go below 0 and above 1; the sigmoid keeps outputs in range."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Supervised learning","d":"The model learns from examples with known answers, then predicts answers for new inputs.","flow":["inputs x","labels y","learn f(x)"],"lvl":"Basic"},{"t":"Least squares","d":"Choose m and c so that the sum of squared vertical errors is as small as possible.","flow":["error = y - ŷ","square","minimise sum"],"lvl":"Core"},{"t":"Gradient descent","d":"Repeatedly move each parameter a small step against the slope of the loss.","flow":["compute gradient","step = lr x grad","repeat"],"lvl":"Core","more":"Too small a learning rate is slow; too large overshoots and diverges."},{"t":"Sigmoid","d":"Squeezes any number into the range 0 to 1, so the output can be read as a probability.","flow":["z = w x + b","1 / (1 + e^-z)","probability"],"lvl":"Core"},{"t":"Confusion matrix","d":"Counts true and false positives and negatives. Accuracy, precision, recall and F1 come from it.","flow":["TP  FP","FN  TN"],"lvl":"Core"},{"t":"Train and test split","d":"Keep some rows out of training to measure how the model does on data it has not seen.","flow":["shuffle","80% train","20% test"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Linear regression</h3><p>Simple linear regression assumes Y = mX + c, where m is the slope (how much Y changes when X goes up by 1) and c the intercept. It chooses m and c to minimise the mean squared error</p><p>MSE = (1/n) &Sigma; (y<sub>i</sub> - ŷ<sub>i</sub>)²</p><p>Multiple linear regression uses several inputs: ŷ = b0 + b1 x1 + ... + bn xn. R² = 1 - (sum of squared errors) / (sum of squared differences from the mean) tells how much of the variation the model explains: 1 is perfect, 0 is no better than always predicting the mean.</p></div>
@@ -414,5 +420,6 @@ Predicted price for 95 m^2, 3 rooms, 10 years: 214.8</pre></details>
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/dllab.js?v=7ed79c0b"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css?v=4702ba26">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -54,12 +55,12 @@
     <span class="eyebrow"><a href="./">Artificial Intelligence Labs</a> · Search and games · Lab 06</span>
     <h1>Minimax and Alpha-Beta Pruning in Game Tree Search</h1>
     <p class="summary">Adversarial search for two-player games: minimax, alpha-beta pruning with a step-by-step replay, a Tic-Tac-Toe player you can play against, and the effect of move ordering.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Alpha-beta pruning on a small game tree</a></li>
 <li><a href="#task-2">Plain minimax against alpha-beta</a></li>
@@ -77,6 +78,11 @@
   <div class="chips" style="margin-top:1rem"><span>MAX and MIN</span><span>Alpha</span><span>Beta</span><span>Cut-off</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Python that uses only the standard library, NumPy or Pandas was run on this site and its real output is shown. Code that needs scikit-learn, Matplotlib, SciPy, NetworkX, OpenCV or NLTK has a Run button and runs in your browser. Code that needs TensorFlow, PyTorch, Transformers, Ollama or a GPU is given in full with a clearly labelled description of what you should see, never a made-up run.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Edit the leaf values of a game tree to see exactly which branches alpha-beta skips, then play tic-tac-toe against a perfect minimax opponent.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Pruning explorer, Tic-tac-toe vs minimax, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"ai":"13c9730e"},"tabs":[{"kind":"ai-minimax","pack":"ai","label":"Pruning explorer","intro":"The lab's tree: depth 3, MAX at the root, leaves 3, 5, 6, 9, 1, 2, 0, -1. Step through it, then reorder the leaves and count how many are skipped.","cfg":{"b":2,"d":3,"leaves":[3,5,6,9,1,2,0,-1]}},{"kind":"ai-ttt","pack":"ai","label":"Tic-tac-toe vs minimax","intro":"The computer searches the whole game tree. Turn on the scores to see the minimax value of every free square: win, draw or loss with perfect play.","cfg":{}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What is the minimax value at the root of the lab's tree (leaves 3, 5, 6, 9, 1, 2, 0, -1)?","o":["9","5","3","0"],"a":1,"why":"The MAX nodes give 5, 9, 2 and 0; the MIN nodes give 5 and 0; the root MAX picks 5."},{"q":"Alpha is","o":["the depth limit","the best value MIN can already guarantee","the value of the current leaf","the best value MAX can already guarantee"],"a":3,"why":"Alpha rises at MAX nodes; beta falls at MIN nodes."},{"q":"Pruning happens at a node when","o":["alpha &gt;= beta","alpha &lt; beta","beta = 0","the node is a leaf"],"a":0,"why":"Once alpha reaches beta, the other player would never allow this position, so its remaining children cannot matter."},{"q":"In the lab's tree, which leaves does alpha-beta never look at?","o":["Only 9","3 and 5","9, 0 and -1","None"],"a":2,"why":"After 6 the leaf 9 is skipped, and after the right MIN node sees 2 the whole MAX node with 0 and -1 is skipped."},{"q":"Does alpha-beta pruning ever change the move that minimax chooses?","o":["Yes, it is an approximation","Only at odd depths","No, it returns the same value and move","Only when leaves are negative"],"a":2,"why":"It only skips branches that cannot affect the result."},{"q":"With the best move ordering, alpha-beta examines about how many nodes for depth d and branching b?","o":["b^(d/2)","b^d","d^b","b x d"],"a":0,"why":"Perfect ordering roughly halves the effective depth, so it can search twice as deep in the same time."},{"q":"With perfect play from both sides, tic-tac-toe ends in","o":["a win for X","a win for O","a different result each time","a draw"],"a":3,"why":"The minimax value of the empty board is 0, which means a draw."},{"q":"Why do real game programs use an evaluation function?","o":["To pick moves at random","Because the full tree is too large to search to the end","To make the game fair","Because minimax needs it"],"a":1,"why":"Search stops at a depth limit and the evaluation function estimates who is ahead there."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Game tree","d":"Nodes are positions and edges are moves; levels alternate between MAX and MIN. Leaves hold the final scores.","flow":["MAX moves","MIN replies","leaf score"],"lvl":"Basic"},{"t":"Minimax","d":"MAX takes the largest child value and MIN the smallest, assuming both play perfectly.","flow":["leaves","MIN picks low","MAX picks high"],"lvl":"Core"},{"t":"Alpha and beta","d":"Alpha is MAX's best guaranteed value so far; beta is MIN's. Start with minus and plus infinity.","flow":["alpha = -inf","beta = +inf","update going up"],"lvl":"Core"},{"t":"Cut-off","d":"When alpha &gt;= beta, the rest of the node's children are skipped, because the other player will avoid this branch.","flow":["alpha &gt;= beta","skip the rest"],"lvl":"Core"},{"t":"Move ordering","d":"Trying the best moves first produces more cut-offs; with perfect ordering about b^(d/2) nodes are visited.","flow":["good move first","more pruning"],"lvl":"Deeper"},{"t":"Depth limit","d":"Large games cut the search at a fixed depth and score positions with an evaluation function.","flow":["search to depth d","evaluate","back up values"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Minimax</h3><p>A game tree has MAX levels and MIN levels taking turns. Leaves (end positions) get a utility value. The value of a MAX node is the largest value of its children, the value of a MIN node the smallest. The value at the root tells MAX which move to play, assuming MIN also plays perfectly.</p></div>
@@ -590,5 +596,6 @@ Empty board with move ordering: value 0, nodes 7932</pre></details>
 <script src="../assets/js/walk/trace.js"></script>
 <script src="../assets/js/walk/oopsol.js"></script>
 <script src="../assets/js/dllab.js?v=7ed79c0b"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

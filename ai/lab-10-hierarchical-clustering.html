@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css?v=4702ba26">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -54,12 +55,12 @@
     <span class="eyebrow"><a href="./">Artificial Intelligence Labs</a> · Machine learning · Lab 10</span>
     <h1>Hierarchical Clustering</h1>
     <p class="summary">Unsupervised learning: segment 200 mall customers by income and spending with a dendrogram and agglomerative clustering, then write Ward clustering and k-means yourself in NumPy.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Load the customer data</a></li>
 <li><a href="#task-2">Find the number of clusters with a dendrogram</a></li>
@@ -79,6 +80,11 @@
 
 
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Merge points step by step with four linkage rules and read the dendrogram, then compare with k-means and its elbow plot.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Linkage explorer, K-means and the elbow, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"ai2":"34ca9802"},"tabs":[{"kind":"ai-hclust","pack":"ai2","label":"Linkage explorer","intro":"The lab's eight points. Step through the merges, switch between single, complete, average and Ward linkage, and cut the dendrogram at different heights. Click to add points.","cfg":{"pts":[[1,1],[1.5,1],[5,5],[5,5.5],[6,5],[9,1],[9,1.5],[3,2]],"dom":[0,10,0,7],"link":"ward"}},{"kind":"ai-kmeans","pack":"ai2","label":"K-means and the elbow","intro":"Customer-like data with five groups, in the style of the lab's mall data. Run k-means step by step, try different k and starting points, and read the elbow plot.","cfg":{"dom":[0,150,0,100],"blobs":[[25,20],[25,80],[55,50],[88,18],[88,82]],"k":5,"xl":"annual income (k$)","yl":"spending score"}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Agglomerative clustering starts with","o":["one cluster holding every point","every point in its own cluster","k random centres","a decision tree"],"a":1,"why":"It is bottom-up: each step merges the two closest clusters."},{"q":"Single linkage measures the distance between two clusters as","o":["the increase in variance","the distance between their farthest points","the distance between their centroids","the distance between their closest points"],"a":3,"why":"Single linkage uses the minimum pairwise distance, which can create long chains."},{"q":"Which linkage merges the pair that increases the total within-cluster variance the least?","o":["Ward","Complete","Average","Single"],"a":0,"why":"Ward's method is based on the sum of squared distances to cluster centres."},{"q":"In a dendrogram, the height of a merge shows","o":["the number of points","the order of the data","the distance between the merged clusters","the cluster label"],"a":2,"why":"A long vertical gap before a merge means the clusters were far apart."},{"q":"How do you choose the number of clusters from a dendrogram?","o":["Count the leaves","Always use 2","Cut across the longest vertical gap","Use the first merge"],"a":2,"why":"Cutting where the gap is largest separates groups that are clearly far apart."},{"q":"In k-means, the elbow method plots","o":["within-cluster sum of squares against k","accuracy against k","the dendrogram height","the number of iterations"],"a":0,"why":"The bend where adding clusters stops helping much suggests a good k."},{"q":"Why can k-means give different results on different runs?","o":["It is random by design at every step","It uses labels","It changes the data","It depends on the starting centres"],"a":3,"why":"Different initial centres can lead to different local minima; k-means++ and several restarts help."},{"q":"Which method needs k to be chosen before it runs?","o":["Agglomerative clustering","K-means","Both equally","Neither"],"a":1,"why":"K-means needs k up front; a dendrogram can be cut at any level afterwards."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Unsupervised learning","d":"There are no labels; the algorithm finds structure, such as groups, in the inputs alone.","flow":["inputs only","find groups"],"lvl":"Basic"},{"t":"Agglomerative clustering","d":"Start with single points and repeatedly merge the two closest clusters until one remains.","flow":["n clusters","merge closest","1 cluster"],"lvl":"Core"},{"t":"Linkage","d":"Defines the distance between clusters: single (closest), complete (farthest), average, or Ward (variance).","flow":["single: min","complete: max","Ward: variance"],"lvl":"Core","more":"Lance and Williams showed that all four can be updated with one formula after each merge."},{"t":"Dendrogram","d":"A tree of merges where the height is the merge distance. Cutting it at a height gives clusters.","flow":["leaves","merges","cut"],"lvl":"Core"},{"t":"K-means","d":"Assign each point to its nearest centre, move each centre to the mean of its points, repeat until nothing changes.","flow":["assign","update means","repeat"],"lvl":"Core"},{"t":"Elbow method","d":"Plot the within-cluster sum of squares for k = 1, 2, 3 and so on and look for the bend.","flow":["try k","plot WCSS","find bend"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Agglomerative and divisive</h3><p><b>Agglomerative</b> (bottom-up) clustering starts with every point as its own cluster and repeatedly merges the two closest clusters until one remains. <b>Divisive</b> (top-down) clustering starts with one cluster and keeps splitting. Agglomerative is far more common and is what this lab uses.</p></div>
@@ -437,5 +443,6 @@ customers placed together by both methods: 198 of 200</pre></details>
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/dllab.js?v=7ed79c0b"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

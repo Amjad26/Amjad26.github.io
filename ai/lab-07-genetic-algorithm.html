@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css?v=4702ba26">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -54,12 +55,12 @@
     <span class="eyebrow"><a href="./">Artificial Intelligence Labs</a> · Search and games · Lab 07</span>
     <h1>Implementation of a Genetic Algorithm</h1>
     <p class="summary">Evolve solutions with selection, crossover and mutation: maximise x squared with bit strings, add elitism, study the mutation and crossover rates, compare selection methods and use real-valued chromosomes.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">A genetic algorithm that maximises x squared</a></li>
 <li><a href="#task-2">Plot the fitness over the generations</a></li>
@@ -77,6 +78,11 @@
   <div class="chips" style="margin-top:1rem"><span>Population</span><span>Fitness</span><span>Crossover</span><span>Mutation</span><span>Elitism</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Python that uses only the standard library, NumPy or Pandas was run on this site and its real output is shown. Code that needs scikit-learn, Matplotlib, SciPy, NetworkX, OpenCV or NLTK has a Run button and runs in your browser. Code that needs TensorFlow, PyTorch, Transformers, Ollama or a GPU is given in full with a clearly labelled description of what you should see, never a made-up run.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Run a genetic algorithm step by step on three problems, then spin roulette and tournament selection to see how often each chromosome is picked.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Genetic algorithm run, Selection wheel, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"ai":"13c9730e"},"tabs":[{"kind":"ai-ga","pack":"ai","label":"Genetic algorithm run","intro":"The lab's problem is to maximise x² with 5-bit chromosomes. Change the population, crossover and mutation rates and elitism, and watch the best and average fitness per generation.","cfg":{"prob":"x2"}},{"kind":"ai-select","pack":"ai","label":"Selection wheel","intro":"Four chromosomes with fitness 169, 576, 64 and 361 (x = 13, 24, 8, 19). Spin the roulette wheel many times or run tournaments and compare the counts with the probabilities.","cfg":{"fit":[169,576,64,361]}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"In the lab, a chromosome 10110 stands for which x?","o":["13","22","26","11"],"a":1,"why":"10110 in binary is 16 + 4 + 2 = 22."},{"q":"With fitness values 169, 576, 64 and 361, what is the roulette probability of the 576 chromosome?","o":["0.25","about 0.31","0.576","about 0.49"],"a":3,"why":"576 / (169 + 576 + 64 + 361) = 576 / 1170, which is about 0.49."},{"q":"Single-point crossover of 11000 and 00111 after position 2 gives","o":["11111 and 00000","11000 and 00111","11011 and 00100","10101 and 01010"],"a":0,"why":"Child 1 takes 11 + 111 = 11111 and child 2 takes 00 + 000 = 00000."},{"q":"What is mutation for?","o":["To copy the best chromosome","To pick parents","To keep diversity and reach bit values that crossover cannot","To stop the algorithm"],"a":2,"why":"If every chromosome has 0 in one position, only mutation can bring a 1 back."},{"q":"What does elitism do?","o":["Removes the best chromosome","Doubles the mutation rate","Copies the best chromosomes unchanged into the next generation","Uses only the elite for crossover"],"a":2,"why":"The best fitness can then never fall from one generation to the next."},{"q":"A mutation rate of 0.5 per bit usually","o":["turns the search into almost random guessing","speeds up convergence","has no effect","guarantees the optimum"],"a":0,"why":"Half the bits change every generation, so good building blocks are destroyed as fast as they are found."},{"q":"In tournament selection with k = 2, the weakest of four chromosomes","o":["is chosen 25% of the time","is chosen half the time","always wins","can never win a tournament against another chromosome"],"a":3,"why":"It wins only when it meets itself, which happens with probability 1/16 when both picks are made with replacement."},{"q":"What is the largest fitness possible in the x² problem with 5 bits?","o":["31","961","32","1024"],"a":1,"why":"The largest 5-bit number is 31, and 31² = 961."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Chromosome","d":"One candidate solution written as a string of genes, here 5 bits that encode x from 0 to 31.","flow":["10110","x = 22","f = 484"],"lvl":"Basic"},{"t":"Fitness","d":"A score for how good a chromosome is. The algorithm prefers fitter chromosomes as parents.","flow":["decode","compute f(x)","score"],"lvl":"Basic"},{"t":"Roulette selection","d":"Each chromosome gets a slice of the wheel in proportion to its fitness.","flow":["fitness / total","spin","parent"],"lvl":"Core"},{"t":"Tournament selection","d":"Pick k chromosomes at random and keep the fittest. Larger k means stronger pressure toward the best.","flow":["pick k","best wins"],"lvl":"Core"},{"t":"Crossover and mutation","d":"Crossover mixes two parents at a cut point; mutation flips bits with a small probability.","flow":["11|000","00|111","11111, 00000"],"lvl":"Core"},{"t":"Exploration and exploitation","d":"Selection and elitism exploit good solutions; mutation and crossover explore new ones. Too much of either fails.","flow":["explore","balance","exploit"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Key terms</h3><p><b>Population</b>: the set of candidate solutions. <b>Chromosome</b>: one candidate, for example the bit string 10110. <b>Gene</b>: one part of a chromosome, here one bit. <b>Fitness function</b>: a score for how good a chromosome is. <b>Selection</b>: picking parents, fitter ones more often. <b>Crossover</b>: combining two parents into children. <b>Mutation</b>: random small changes that keep diversity. <b>Termination</b>: stop after a number of generations or when the fitness is good enough.</p></div>
@@ -544,5 +550,6 @@ Optimum by trying all 256 choices: [&#x27;stove&#x27;, &#x27;food&#x27;, &#x27;c
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/dllab.js?v=7ed79c0b"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

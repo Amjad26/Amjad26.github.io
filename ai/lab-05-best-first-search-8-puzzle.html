@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css?v=4702ba26">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -54,12 +55,12 @@
     <span class="eyebrow"><a href="./">Artificial Intelligence Labs</a> · Search and games · Lab 05</span>
     <h1>Best-First Search and the 8-Puzzle Problem</h1>
     <p class="summary">Best-first search with a priority queue, A* on a small graph, and the 8-puzzle solved with BFS, DFS and A* using two heuristics, compared by nodes expanded.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (5)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (5)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Best-first search on a graph you type in</a></li>
 <li><a href="#task-2">Draw the graph and the visited nodes</a></li>
@@ -77,6 +78,11 @@
   <p class="sol-note" style="margin-top:1.25rem">Python that uses only the standard library, NumPy or Pandas was run on this site and its real output is shown. Code that needs scikit-learn, Matplotlib, SciPy, NetworkX, OpenCV or NLTK has a Run button and runs in your browser. Code that needs TensorFlow, PyTorch, Transformers, Ollama or a GPU is given in full with a clearly labelled description of what you should see, never a made-up run.</p>
 
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Solve the 8-puzzle by hand and with four searches, then trace best-first and A* on the lab's two graphs.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (8-puzzle solver, Frontier tracer, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"ai":"13c9730e"},"tabs":[{"kind":"ai-8puzzle","pack":"ai","label":"8-puzzle solver","intro":"Click a tile next to the blank to move it, or let a search solve the puzzle. Compare all four searches on the harder start to see how much a good heuristic saves.","cfg":{"start":"123406758"}},{"kind":"ai-graphsearch","pack":"ai","label":"Frontier tracer","intro":"Step through the frontier one expansion at a time. Task 1 uses the lab program's rule (priority = cost of the last edge), which gives the order 0 1 3 2 8 9. Task 3 shows A* finding A E D G with cost 10.","cfg":{"alg":"edge","presets":[{"name":"Task 1 graph","edges":"0 1 3\n0 2 6\n0 3 5\n1 4 9\n1 5 8\n2 6 12\n2 7 14\n3 8 7\n8 9 5\n8 10 6\n9 11 1\n9 12 10\n9 13 2","h":"","start":"0","goal":"9","alg":"edge"},{"name":"Task 3 A* graph","edges":"A B 2\nA E 3\nB C 1\nB G 9\nE D 6\nD G 1","h":"A=11 B=6 C=99 D=1 E=7 G=0","start":"A","goal":"G","alg":"astar"}]}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Which tile arrangement is the goal used in the lab?","o":["blank 1 2 / 3 4 5 / 6 7 8","1 2 3 / 4 5 6 / 7 8 blank","1 2 3 / 8 blank 4 / 7 6 5","8 7 6 / 5 4 3 / 2 1 blank"],"a":1,"why":"The lab's goal state is 123456780, with the blank in the bottom right corner."},{"q":"The Manhattan distance heuristic for the 8-puzzle adds up","o":["the number of tiles out of place","the largest distance of one tile","the moves made so far","each tile's row and column distance from its goal square"],"a":3,"why":"Each tile needs at least that many moves, so the sum is a lower bound on the moves left."},{"q":"Why is Manhattan distance usually better than counting misplaced tiles?","o":["It is admissible and never smaller, so A* expands fewer nodes","It is faster to compute","It can overestimate","It ignores the blank"],"a":0,"why":"A misplaced tile counts 1 but needs at least 1 move; Manhattan counts all the moves, so it dominates."},{"q":"The start 8 1 3 / 4 0 2 / 7 6 5 is solved in 14 moves. What does that tell you about A* with Manhattan distance?","o":["Greedy would find the same length","It may have missed a shorter one","It found a 14-move solution with no shorter one","BFS would need more moves"],"a":2,"why":"With an admissible heuristic A* returns an optimal solution, so 14 is the minimum."},{"q":"The lab defines effectiveness as","o":["time / nodes","nodes / depth","(optimal path length / nodes expanded) x 100","depth x branching factor"],"a":2,"why":"The closer to 100, the less work was wasted on nodes off the solution path."},{"q":"In the Task 1 program the priority of a node is the cost of the edge that reached it, not the total path cost. That makes it","o":["a best-first search that is not guaranteed optimal","A* search","uniform cost search","breadth-first search"],"a":0,"why":"Ordering by the last edge ignores the cost of the path so far, so the path found may not be the cheapest."},{"q":"Half of all 8-puzzle starts cannot reach the goal. How can you tell?","o":["The blank is in a corner","The Manhattan distance is over 20","Tile 8 is first","The number of inversions among tiles 1 to 8 is odd"],"a":3,"why":"A move never changes the parity of the inversion count, and the goal has 0 inversions."},{"q":"Greedy search with Manhattan distance solved the hard start in 36 moves while A* used 14. Why?","o":["Greedy uses a different heuristic","Greedy ignores g, the moves already made","Greedy is breadth-first","Greedy cannot reach the goal"],"a":1,"why":"Greedy ranks states only by h, so it accepts long detours that look close to the goal."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"State space","d":"Every arrangement of the tiles is a state; moving a tile into the blank is an action. The 8-puzzle has 9!/2 = 181,440 reachable states.","flow":["state","move the blank","new state"],"lvl":"Basic"},{"t":"Best-first search","d":"Keeps the frontier in a priority queue and always expands the node with the best score.","flow":["priority queue","pop best","push children"],"lvl":"Core"},{"t":"Misplaced tiles","d":"Counts tiles that are not on their goal square. Admissible, but a weak estimate.","flow":["tile wrong?","+1"],"lvl":"Core"},{"t":"Manhattan distance","d":"Adds each tile's vertical and horizontal distance to its goal square. Admissible and stronger than misplaced tiles.","flow":["row distance","+ column dist","sum all tiles"],"lvl":"Core"},{"t":"Solvability","d":"Count pairs of tiles in the wrong order (inversions). With an odd count the goal cannot be reached.","flow":["list tiles 1 to 8","count inversions","even: solvable"],"lvl":"Deeper"},{"t":"Effective branching","d":"Comparing nodes expanded for the same depth shows how much a heuristic cuts the search.","flow":["BFS: thousands","A* Manhattan: tens"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Best-first search</h3><p>Best-first search keeps the frontier in a <b>priority queue</b> (a min-heap) and always expands the node with the smallest evaluation f(n). If f(n) = h(n) it is greedy best-first search; if f(n) = g(n) + h(n) it is A*. Greedy best-first search ignores the path cost so far, so it can return a path that is not the cheapest.</p></div>
@@ -462,5 +468,6 @@ for _ in range(3):
 <script src="../assets/js/walk/trace.js"></script>
 <script src="../assets/js/walk/oopsol.js"></script>
 <script src="../assets/js/dllab.js?v=7ed79c0b"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>
