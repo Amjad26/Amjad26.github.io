@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -51,13 +52,13 @@
     <span class="eyebrow"><a href="./">Systems and Network Administration</a> · Interactive lab · Compiling programs · Lab 13</span>
     <h1>Programming in C++ with g++</h1>
     <p class="summary">Compile and run C++ programs with g++: the Fibonacci series, a palindrome check and a prime test with a function.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (3)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (3)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Task 1: Install g++ and print the Fibonacci series</a></li>
 <li><a href="#task-2">Task 2: Check whether a number is a palindrome</a></li>
 <li><a href="#task-3">Task 3: Check whether a number is prime</a></li>
@@ -70,6 +71,11 @@
   <div class="chips" style="margin-top:1rem"><span>g++</span><span>cin</span><span>cout</span><span>bool isPrime</span><span>i * i &lt;= n</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task is a practical from the lab manual, which uses Red Hat Enterprise Linux 6. Try it on your own server first, then open <b>Show the solution</b>: the Red Hat commands and configuration files, an explanation, and, where it could be done, the same setup run on a real Ubuntu 24.04 test server with exactly what the terminal printed (green prompts such as <code>root@server:~#</code>). Red Hat prompts look like <code>[root@server ~]#</code>.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (g++ pipeline, Trace the programs, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"sna":"7457ef83"},"tabs":[{"kind":"build","pack":"sna","label":"g++ pipeline","cfg":{"lang":"cpp","file":"prime.cpp","cmd":"g++ prime.cpp -o prime.out","run":"./prime.out","output":["Enter a number: 97","97 is a prime number"],"presets":["g++ prime.cpp -o prime.out","gcc prime.cpp -o prime.out","g++ prime.cpp","g++ -c prime.cpp","g++ -Wall prime.cpp -o prime.out"]},"intro":"The same pipeline for C++. Try compiling the C++ file with plain gcc to see why g++ exists."},{"kind":"ctrace","pack":"sna","label":"Trace the programs","cfg":{"lang":"cpp","prog":"prime","n":97},"intro":"The lab's C++ programs, step by step. The prime test is now a function, <code>bool isPrime(int n)<\/code>, that returns as soon as it finds a divisor."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Which Red Hat package provides g++?","o":["gcc","g++","gcc-c++","libstdc++-devel only"],"a":2,"why":"The command is g++, but the package is named gcc-c++."},{"q":"<code>gcc prime.cpp -o prime.out<\/code> stops at the link step: it cannot find std::cout. Why?","o":["gcc does not link the C++ standard library; use g++","The code is wrong","cout needs root","The file must end in .c"],"a":0,"why":"gcc compiles C++ fine but does not add libstdc++ when linking."},{"q":"Which line reads a number in the C++ programs?","o":["<code>scanf(\"%d\", &amp;n);<\/code>","<code>cout &lt;&lt; n;<\/code>","<code>read(n);<\/code>","<code>cin &gt;&gt; n;<\/code>"],"a":3,"why":"cin with &gt;&gt; reads from the keyboard; cout with &lt;&lt; writes."},{"q":"What does <code>using namespace std;<\/code> save you from writing?","o":["#include","The std:: before cout, cin and endl","The main function","return 0"],"a":1,"why":"Without it you write std::cout and std::endl."},{"q":"What does <code>isPrime(1)<\/code> return?","o":["true","false","1","It loops forever"],"a":1,"why":"The function returns false straight away when n is less than 2."},{"q":"Input 4510 to the palindrome program. What does it print?","o":["4510 is a palindrome","154 is not a palindrome","0154","4510 is not a palindrome"],"a":3,"why":"Reversed it is 154 (the zero vanishes), which is not 4510."},{"q":"Why move the prime test into a function that returns bool?","o":["main stays short and the function can return as soon as it finds a divisor","C++ requires it","It runs faster than any loop","To use cout"],"a":0,"why":"Returning early replaces the flag variable and the break."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"gcc and g++","d":"Both are the same compiler family. g++ treats files as C++ and links the C++ library.","flow":["g++","compile C++","link libstdc++"],"lvl":"Basic"},{"t":"Streams","d":"cout &lt;&lt; writes and cin &gt;&gt; reads, from &lt;iostream&gt;. endl ends the line.","flow":["cin &gt;&gt; n","cout &lt;&lt; x","endl"],"lvl":"Basic"},{"t":"bool functions","d":"<code>bool isPrime(int n)<\/code> returns true or false, and can return early from inside the loop.","flow":["n &lt; 2: false","divisor: false","else true"],"lvl":"Core"},{"t":"Same steps as C","d":"C++ goes through the same stages: preprocess, compile, assemble, link.","flow":["prime.cpp","prime.o","prime.out"],"lvl":"Core"},{"t":"Lost zeros","d":"Reversing 4510 gives 154: a leading zero in a number disappears, so 4510 is not a palindrome.","flow":["4510","0154","154"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Task 1: Install g++ and print the Fibonacci series</h2>
   <div class="stmt"><p>Check that g++ is installed, then write <code>fibo.cpp</code>, compile it with <code>g++</code> and run it.</p></div>
@@ -193,5 +199,6 @@ Enter a number: 100
 <script src="../assets/js/walk/oskit.js"></script>
 <script src="../assets/js/walk/snakit.js"></script>
 <script src="../assets/js/walk/sna13.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

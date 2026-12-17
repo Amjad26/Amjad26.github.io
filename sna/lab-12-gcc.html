@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -51,13 +52,13 @@
     <span class="eyebrow"><a href="./">Systems and Network Administration</a> · Interactive lab · Compiling programs · Lab 12</span>
     <h1>Programming in C with gcc</h1>
     <p class="summary">Compile and run C programs with gcc: Hello World, a palindrome check, the Fibonacci series and a prime test.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (4)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (4)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Task 1: Install gcc and compile Hello World</a></li>
 <li><a href="#task-2">Task 2: Check whether a number is a palindrome</a></li>
 <li><a href="#task-3">Task 3: Print the Fibonacci series</a></li>
@@ -71,6 +72,11 @@
   <div class="chips" style="margin-top:1rem"><span>gcc</span><span>-o</span><span>./a.out</span><span>scanf</span><span>n % 10</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task is a practical from the lab manual, which uses Red Hat Enterprise Linux 6. Try it on your own server first, then open <b>Show the solution</b>: the Red Hat commands and configuration files, an explanation, and, where it could be done, the same setup run on a real Ubuntu 24.04 test server with exactly what the terminal printed (green prompts such as <code>root@server:~#</code>). Red Hat prompts look like <code>[root@server ~]#</code>.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (gcc pipeline, Trace the programs, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"sna":"7457ef83"},"tabs":[{"kind":"build","pack":"sna","label":"gcc pipeline","cfg":{"lang":"c","file":"hello.c","cmd":"gcc hello.c -o hello.out","run":"./hello.out","output":["Hello World"],"presets":["gcc hello.c -o hello.out","gcc hello.c","gcc -E hello.c","gcc -S hello.c","gcc -c hello.c","gcc -Wall hello.c -o hello.out"]},"intro":"Type a gcc command and see which of the four stages run and what file comes out. Then run the program: remember the <code>./<\/code>."},{"kind":"ctrace","pack":"sna","label":"Trace the programs","cfg":{"lang":"c","prog":"palin","n":121},"intro":"Pick one of the lab's programs and an input. The table shows the variables after each loop step, and the box shows what the program prints."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What does <code>-o hello.out<\/code> do in <code>gcc hello.c -o hello.out<\/code>?","o":["Optimises the code","Shows warnings","Names the output file hello.out","Runs the program"],"a":2,"why":"Without -o, gcc names the program a.out."},{"q":"You compiled with <code>gcc hello.c<\/code>. How do you run the result?","o":["<code>./a.out<\/code>","<code>hello<\/code>","<code>run hello.c<\/code>","<code>gcc a.out<\/code>"],"a":0,"why":"The default output is a.out, and ./ runs a program from the current folder."},{"q":"Typing <code>hello.out<\/code> gives command not found, but the file exists. Why?","o":["It did not compile","It needs root","Linux cannot run .out files","The current folder is not on the search path; use ./hello.out"],"a":3,"why":"The shell only looks in the folders listed in PATH, which do not include the current one."},{"q":"Which option stops after making the object file hello.o?","o":["<code>-E<\/code>","<code>-c<\/code>","<code>-S<\/code>","<code>-o<\/code>"],"a":1,"why":"-E stops after preprocessing, -S after compiling to assembly, -c after assembling."},{"q":"In the palindrome program, what are digit and n after the first loop step for input 123?","o":["digit 1, n 23","digit 3, n 12","digit 3, n 23","digit 1, n 12"],"a":1,"why":"n % 10 is 3 (the last digit) and n / 10 is 12."},{"q":"For input 10, what does the Fibonacci program print?","o":["1 1 2 3 5 8 13 21 34 55","0 1 2 3 5 8 13 21 34 55","1 2 3 5 8 13 21 34 55 89","0 1 1 2 3 5 8 13 21 34"],"a":3,"why":"It starts with a = 0 and b = 1 and prints a each time."},{"q":"Why does the prime program loop only while <code>i * i &lt;= n<\/code>?","o":["If n has a factor, one factor is at most √n","To save memory","Because n must be odd","To avoid zero"],"a":0,"why":"Factors come in pairs, and the smaller one of each pair is at most the square root."},{"q":"Which C function reads a number from the keyboard in these programs?","o":["<code>printf<\/code>","<code>getline<\/code>","<code>scanf<\/code>","<code>cin<\/code>"],"a":2,"why":"<code>scanf(\"%d\", &amp;n)<\/code> reads an int into n."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Four stages","d":"gcc preprocesses (#include), compiles to assembly, assembles to machine code, then links with the C library.","flow":["preprocess","compile","assemble","link"],"lvl":"Core"},{"t":"Output names","d":"-o sets the program's name. Without it you get a.out.","flow":["-o name","or a.out"],"lvl":"Basic"},{"t":"Running a program","d":"Use ./name to run a program in the current folder, because . is not on the PATH.","flow":["hello.out?","not found","./hello.out"],"lvl":"Basic"},{"t":"Digit loop","d":"n % 10 gives the last digit and n / 10 drops it. Reversed numbers are built with reversed * 10 + digit.","flow":["n % 10","rev*10+d","n / 10"],"lvl":"Core"},{"t":"Square root limit","d":"To test if n is prime, try divisors up to √n only. 97 needs checks up to 9, not 96.","flow":["i = 2","i*i &lt;= n","n % i?"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Task 1: Install gcc and compile Hello World</h2>
   <div class="stmt"><p>Check that gcc is installed, write a C program that prints Hello World, compile it with <code>gcc</code> into <code>hello.out</code>, and run it.</p></div>
@@ -210,5 +216,6 @@ Enter a number: 91
 <script src="../assets/js/walk/oskit.js"></script>
 <script src="../assets/js/walk/snakit.js"></script>
 <script src="../assets/js/walk/sna12.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

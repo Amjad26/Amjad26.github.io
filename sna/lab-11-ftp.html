@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -51,13 +52,13 @@
     <span class="eyebrow"><a href="./">Systems and Network Administration</a> · Interactive lab · Internet services · Lab 11</span>
     <h1>Configuring an FTP Server</h1>
     <p class="summary">Install vsftpd, allow anonymous FTP, download and upload files, then turn anonymous access off and block a user.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (4)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (4)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Task 1: Install vsftpd and enable anonymous FTP</a></li>
 <li><a href="#task-2">Task 2: Log in anonymously, download and upload</a></li>
 <li><a href="#task-3">Task 3: Disable anonymous login</a></li>
@@ -71,6 +72,11 @@
   <div class="chips" style="margin-top:1rem"><span>vsftpd.conf</span><span>anonymous_enable</span><span>user_list</span><span>get</span><span>put</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task is a practical from the lab manual, which uses Red Hat Enterprise Linux 6. Try it on your own server first, then open <b>Show the solution</b>: the Red Hat commands and configuration files, an explanation, and, where it could be done, the same setup run on a real Ubuntu 24.04 test server with exactly what the terminal printed (green prompts such as <code>root@server:~#</code>). Red Hat prompts look like <code>[root@server ~]#</code>.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Active vs passive, vsftpd login test, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"sna":"7457ef83"},"tabs":[{"kind":"ftp","pack":"sna","label":"Active vs passive","cfg":{"server":"192.168.1.1","client":"192.168.1.2","p1":156,"p2":184},"intro":"FTP uses one connection for commands and another for data. See who opens the data link in each mode, and what a firewall does to it."},{"kind":"vsftpd","pack":"sna","label":"vsftpd login test","cfg":{"users":["shreyash","manish","root"],"user_list":"root\nbin\nmanish","ftpusers":"root\nbin","files":{"anonymous":["ftpfile"],"shreyash":["test.txt"]},"server":"192.168.1.1"},"intro":"Set the vsftpd.conf options and the user lists, then log in as someone and get or put a file. The replies are the codes vsftpd sends."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Which port carries FTP commands?","o":["20","22","21","69"],"a":2,"why":"Commands go over port 21; in active mode the server sends data from port 20."},{"q":"manish is in /etc/vsftpd/user_list and <code>userlist_deny=YES<\/code>. What happens when he logs in?","o":["530 Permission denied, before the password is asked","230 Login successful","331 then 530 Login incorrect","He gets read-only access"],"a":0,"why":"With userlist_deny=YES the list is a block list checked right after the user name."},{"q":"With <code>anonymous_enable=NO<\/code>, a user types the name anonymous. What does vsftpd reply?","o":["230 Login successful","421 Service not available","550 Permission denied","530 Login incorrect"],"a":3,"why":"anonymous is then just an ordinary user name, and there is no such account."},{"q":"Anonymous upload fails with 553 Could not create file, though both upload options are YES. What is the likely fix?","o":["Add the user to user_list","Make /var/ftp/pub owned by ftp and set the SELinux boolean and label","Turn off local_enable","Use port 20"],"a":1,"why":"vsftpd allowed it, so Linux permissions or SELinux are what refuse the write."},{"q":"In passive mode the server replies <code>227 Entering Passive Mode (192,168,1,1,156,184)<\/code>. Which port should the client connect to?","o":["156184","39960","340","40120"],"a":1,"why":"156 times 256 plus 184 is 39960."},{"q":"Which command downloads a file in the ftp client?","o":["<code>put<\/code>","<code>ls<\/code>","<code>bye<\/code>","<code>get<\/code>"],"a":3,"why":"get downloads and put uploads."},{"q":"Why does passive mode work better for clients behind a firewall?","o":["The client opens both connections, so nothing has to come in to it","It is encrypted","It uses port 80","It needs no login"],"a":0,"why":"In active mode the server connects back in to the client, which a firewall usually blocks."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Two connections","d":"FTP keeps a control connection on port 21 and opens a separate data connection for each listing or file.","flow":["control :21","data link"],"lvl":"Basic"},{"t":"Active mode","d":"The client sends PORT; the server connects from port 20 back to the client. Client firewalls often block this.","flow":["PORT h,p","server dials in"],"lvl":"Core"},{"t":"Passive mode","d":"The client sends PASV; the server names a port; the client connects to it. Port = p1 × 256 + p2.","flow":["PASV","227 (...,p1,p2)","client dials out"],"lvl":"Core"},{"t":"Who may log in","d":"anonymous_enable and local_enable choose the kinds of user. user_list and ftpusers block single names.","flow":["anonymous","local users","user_list"],"lvl":"Core"},{"t":"Reply codes","d":"220 ready, 331 send password, 230 logged in, 150 transfer starting, 226 done, 530 not allowed, 550 file problem.","flow":["220","331","230","226"],"lvl":"Basic"},{"t":"Uploads need three yeses","d":"vsftpd options must allow writing, Linux permissions must allow it, and on Red Hat SELinux must allow it.","flow":["vsftpd","Linux","SELinux"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Task 1: Install vsftpd and enable anonymous FTP</h2>
   <div class="stmt"><p>Install vsftpd and the ftp client, put a test file in <code>/var/ftp/pub</code>, and edit <code>/etc/vsftpd/vsftpd.conf</code> to allow anonymous and local logins and anonymous upload.</p></div>
@@ -270,5 +276,6 @@ hi... this file is created by shreyash.</pre></div><div class="sol-answer"><ul><
 <script src="../assets/js/walk/oskit.js"></script>
 <script src="../assets/js/walk/snakit.js"></script>
 <script src="../assets/js/walk/sna11.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

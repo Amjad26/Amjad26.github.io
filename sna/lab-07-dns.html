@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -51,13 +52,13 @@
     <span class="eyebrow"><a href="./">Systems and Network Administration</a> · Interactive lab · Sharing files and addresses · Lab 07</span>
     <h1>Configuring a DNS Server</h1>
     <p class="summary">Set up BIND as the DNS server for tyit.com: named.conf, a forward and a reverse zone, and tests with dig and nslookup.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (5)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (5)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Task 1: Set the server&#x27;s network files</a></li>
 <li><a href="#task-2">Task 2: Install bind and edit named.conf</a></li>
 <li><a href="#task-3">Task 3: Declare the zones</a></li>
@@ -72,6 +73,11 @@
   <div class="chips" style="margin-top:1rem"><span>named.conf</span><span>zone</span><span>A</span><span>PTR</span><span>dig</span><span>nslookup</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task is a practical from the lab manual, which uses Red Hat Enterprise Linux 6. Try it on your own server first, then open <b>Show the solution</b>: the Red Hat commands and configuration files, an explanation, and, where it could be done, the same setup run on a real Ubuntu 24.04 test server with exactly what the terminal printed (green prompts such as <code>root@server:~#</code>). Red Hat prompts look like <code>[root@server ~]#</code>.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Zone file and dig, How a lookup travels, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"net":"1c1d3df1","sna":"7457ef83"},"tabs":[{"kind":"zone","pack":"sna","label":"Zone file and dig","cfg":{"files":[{"name":"forward.zone","origin":"tyit.com","text":"$TTL 1D\n@       IN SOA  server.tyit.com. root.tyit.com. (\n                0       ; serial\n                1D      ; refresh\n                1H      ; retry\n                1W      ; expire\n                3H )    ; minimum\n        IN NS   server.tyit.com.\n        IN MX 10 server.tyit.com.\nserver  IN A    192.168.1.3\nwww     IN CNAME server"},{"name":"reverse.zone","origin":"1.168.192.in-addr.arpa","text":"$TTL 1D\n@       IN SOA  server.tyit.com. root.tyit.com. (\n                0 1D 1H 1W 3H )\n        IN NS   server.tyit.com.\n3       IN PTR  server.tyit.com."}],"q":"server.tyit.com","qt":"A"},"intro":"Edit the lab's zone files and query them like <code>dig<\/code>. Try removing a trailing dot to see why it matters."},{"kind":"dns","pack":"net","label":"How a lookup travels","cfg":{"records":[["server.tyit.com","A","192.168.1.3"]],"name":"server.tyit.com"},"intro":"Your BIND server answers for tyit.com. For other names, a resolver walks from the root servers down. Step through both."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Which record type maps a name to an IPv4 address?","o":["PTR","NS","A","MX"],"a":2,"why":"A records go name to address; PTR records go the other way."},{"q":"What is the reverse lookup name for 192.168.1.3?","o":["<code>3.1.168.192.in-addr.arpa.<\/code>","<code>192.168.1.3.in-addr.arpa.<\/code>","<code>1.168.192.3.arpa.<\/code>","<code>3.in-addr.arpa.<\/code>"],"a":0,"why":"The numbers are written backwards under in-addr.arpa."},{"q":"In zone tyit.com, the line <code>www IN CNAME server.tyit.com<\/code> has no trailing dot. What does BIND read?","o":["server.tyit.com.","www.tyit.com.","An error","server.tyit.com.tyit.com."],"a":3,"why":"A name without a final dot gets the zone name added to it."},{"q":"Why raise the SOA serial number after editing a zone?","o":["BIND refuses the file otherwise","Secondary servers copy the zone only when the serial goes up","It sets the TTL","It is the record count"],"a":1,"why":"Secondaries compare serials to know whether there is anything new."},{"q":"Which tool checks a zone file before you restart named?","o":["<code>testparm<\/code>","<code>named-checkzone<\/code>","<code>dig -x<\/code>","<code>nslookup<\/code>"],"a":1,"why":"<code>named-checkzone tyit.com /var/named/forward.zone<\/code> reports mistakes."},{"q":"dig answers with status NXDOMAIN. What does that mean?","o":["The server is down","The firewall blocked it","The answer is cached","The name does not exist in the zone"],"a":3,"why":"NXDOMAIN means no such name; a down server would time out instead."},{"q":"Which port does DNS use?","o":["53","21","25","80"],"a":0,"why":"DNS uses port 53, mostly UDP, and TCP for big answers and zone transfers."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Forward and reverse zones","d":"A forward zone maps names to addresses (A). A reverse zone maps addresses to names (PTR).","flow":["name to IP","IP to name"],"lvl":"Basic"},{"t":"The SOA record","d":"Start of authority: the main server, the admin mailbox (root.tyit.com. means root@tyit.com) and five timers.","flow":["primary NS","admin mail","serial, timers"],"lvl":"Core"},{"t":"The trailing dot","d":"A name ending in a dot is complete. Without the dot, BIND adds the zone name to it.","flow":["server","server.tyit.com."],"lvl":"Core","more":"This is the most common zone file mistake."},{"t":"Reverse names","d":"192.168.1.3 becomes 3.1.168.192.in-addr.arpa. The zone holds the network part; the record name holds the last number.","flow":["192.168.1.3","reverse it","in-addr.arpa"],"lvl":"Deeper"},{"t":"Testing","d":"<code>dig @192.168.1.3 server.tyit.com<\/code> for forward and <code>dig -x 192.168.1.3<\/code> for reverse.","flow":["dig name","dig -x IP"],"lvl":"Basic"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Task 1: Set the server's network files</h2>
   <div class="stmt"><p>Check the server's address and set its host name, the hosts file and the resolver so that it is <b>server.tyit.com</b> at 192.168.1.3 and asks itself for names.</p></div>
@@ -258,5 +264,6 @@ Address: 192.168.1.3
 <script src="../assets/js/walk/oskit.js"></script>
 <script src="../assets/js/walk/snakit.js"></script>
 <script src="../assets/js/walk/sna07.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

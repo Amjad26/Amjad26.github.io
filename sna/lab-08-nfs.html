@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -51,13 +52,13 @@
     <span class="eyebrow"><a href="./">Systems and Network Administration</a> · Interactive lab · Sharing files and addresses · Lab 08</span>
     <h1>Setting up an NFS File Server</h1>
     <p class="summary">Export a folder from the server with NFS, check the export list, and mount it on a client.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (3)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (3)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Task 1: Install NFS and make the folder to export</a></li>
 <li><a href="#task-2">Task 2: Export the folder</a></li>
 <li><a href="#task-3">Task 3: Mount the export on the client</a></li>
@@ -70,6 +71,11 @@
   <div class="chips" style="margin-top:1rem"><span>/etc/exports</span><span>exportfs -rav</span><span>showmount -e</span><span>mount -t nfs</span><span>rw,sync</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task is a practical from the lab manual, which uses Red Hat Enterprise Linux 6. Try it on your own server first, then open <b>Show the solution</b>: the Red Hat commands and configuration files, an explanation, and, where it could be done, the same setup run on a real Ubuntu 24.04 test server with exactly what the terminal printed (green prompts such as <code>root@server:~#</code>). Red Hat prompts look like <code>[root@server ~]#</code>.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (/etc/exports checker, Find the fault, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"sna":"7457ef83"},"tabs":[{"kind":"exports","pack":"sna","label":"/etc/exports checker","cfg":{"conf":"/nfsshare 192.168.1.0/24(rw,sync)","ip":"192.168.1.2","mode":"777","server":"192.168.1.3"},"intro":"Edit /etc/exports, pick a client and a user, and see whether a read or write works and why. Try adding a space before the brackets."},{"kind":"fixit","pack":"sna","label":"Find the fault","cfg":{"symptom":"On the client, <code>mount -t nfs 192.168.1.3:/nfsshare /nfsclient<\/code> fails. Find the broken step.","layers":[{"name":"Server is reachable","cmd":"ping -c2 192.168.1.3","good":"64 bytes from 192.168.1.3: icmp_seq=1 ttl=64 time=0.4 ms","bad":"Destination Host Unreachable","fix":"Check addresses and the cable or virtual network."},{"name":"rpcbind is running","cmd":"service rpcbind status","good":"rpcbind (pid 1720) is running...","bad":"rpcbind is stopped","fix":"<code>service rpcbind start<\/code>, then restart nfs."},{"name":"nfs is running","cmd":"service nfs status","good":"rpc.mountd (pid 2311) is running...\nnfsd (pid 2376 2375 ...) is running...","bad":"rpc.mountd is stopped\nnfsd is stopped","fix":"<code>service nfs start<\/code> and <code>chkconfig nfs on<\/code>."},{"name":"The folder is exported","cmd":"showmount -e 192.168.1.3","good":"Export list for 192.168.1.3:\n/nfsshare 192.168.1.0/24","bad":"Export list for 192.168.1.3:\n(empty)","fix":"Check /etc/exports, then run <code>exportfs -r<\/code>."},{"name":"Mount point exists","cmd":"ls -ld /nfsclient","good":"drwxr-xr-x. 2 root root 4096 Dec 14 10:15 /nfsclient","bad":"ls: cannot access /nfsclient: No such file or directory","fix":"<code>mkdir /nfsclient<\/code> on the client."}]},"intro":"One step is broken each time. Run the checks in order and name it."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What does <code>/nfsshare 192.168.1.0/24(rw,sync)<\/code> allow?","o":["Everyone to read","Only 192.168.1.0 to write","Hosts in 192.168.1.0/24 to read and write","Nothing until reboot"],"a":2,"why":"The client list comes with its options in brackets, here rw and sync."},{"q":"What is wrong with <code>/nfsshare 192.168.1.0/24 (rw)<\/code>?","o":["The space makes (rw) apply to everyone, and the subnet gets read-only","Nothing","rw is not an option","The path must end in /"],"a":0,"why":"Options must touch the host name; a space starts a new entry for all hosts."},{"q":"After editing /etc/exports, which command applies the change?","o":["<code>mount -a<\/code>","<code>showmount -e<\/code>","<code>service rpcbind stop<\/code>","<code>exportfs -r<\/code>"],"a":3,"why":"exportfs -r re-reads the file and updates the export list."},{"q":"By default, what happens to root on the client when it writes to the share?","o":["It stays root","It is mapped to nfsnobody (root_squash)","It is refused at once","It becomes the folder owner"],"a":1,"why":"root_squash is the default, so a client's root has no special power on the server."},{"q":"Which command mounts the share on the client?","o":["<code>nfs mount /nfsshare<\/code>","<code>mount -t nfs 192.168.1.3:/nfsshare /nfsclient<\/code>","<code>exportfs 192.168.1.3<\/code>","<code>smbclient //192.168.1.3/nfsshare<\/code>"],"a":1,"why":"Give the server, a colon, the exported path, then the local mount point."},{"q":"Which service must run before nfs on Red Hat 6?","o":["named","httpd","squid","rpcbind"],"a":3,"why":"NFS registers its ports with rpcbind, which tells clients where to connect."},{"q":"How do you make the mount come back after every reboot?","o":["Add a line to /etc/fstab","Add it to /etc/exports on the client","Run exportfs -a","Put it in grub.conf"],"a":0,"why":"/etc/fstab lists file systems to mount at boot, NFS ones included."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"What NFS does","d":"NFS lets a Linux client mount a folder from a server and use it like a local folder.","flow":["server folder","export","client mount"],"lvl":"Basic"},{"t":"/etc/exports","d":"Each line: a path, then clients, each with options in brackets and no space before them.","flow":["path","client(opts)"],"lvl":"Core"},{"t":"Common options","d":"rw or ro, sync (write to disk before replying), root_squash (the default) or no_root_squash.","flow":["rw / ro","sync","root_squash"],"lvl":"Core"},{"t":"Two permission checks","d":"The export must allow writing, and Linux permissions on the folder must let the mapped user write.","flow":["export rw","folder mode"],"lvl":"Deeper"},{"t":"Useful commands","d":"<code>exportfs -r<\/code> reloads, <code>showmount -e<\/code> lists exports, <code>mount -t nfs<\/code> mounts.","flow":["exportfs -r","showmount -e","mount"],"lvl":"Basic"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Task 1: Install NFS and make the folder to export</h2>
   <div class="stmt"><p>Check that the NFS packages are installed, check the server's address, and create a folder with a few files and full permission.</p></div>
@@ -140,5 +146,6 @@ Export list for 192.168.1.3:
 <script src="../assets/js/walk/oskit.js"></script>
 <script src="../assets/js/walk/snakit.js"></script>
 <script src="../assets/js/walk/sna08.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

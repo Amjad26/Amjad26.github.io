@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -51,13 +52,13 @@
     <span class="eyebrow"><a href="./">Systems and Network Administration</a> · Interactive lab · Installing and using Red Hat · Lab 01</span>
     <h1>Installation of Red Hat Linux</h1>
     <p class="summary">Create a virtual machine, install Red Hat Enterprise Linux 6 with your own partition layout, finish the first-boot setup, and shut down safely.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (4)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (4)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Task 1: Create the virtual machine</a></li>
 <li><a href="#task-2">Task 2: Install Red Hat Enterprise Linux 6</a></li>
 <li><a href="#task-3">Task 3: Finish the first-boot setup</a></li>
@@ -71,6 +72,11 @@
   <div class="chips" style="margin-top:1rem"><span>VirtualBox</span><span>partitions</span><span>/ and swap</span><span>/boot</span><span>shutdown -h now</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task is a practical from the lab manual, which uses Red Hat Enterprise Linux 6. Try it on your own machine first, then open <b>Show the solution</b> for the steps, the commands and an explanation.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Disk plan, Shutdown builder, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"sna":"7457ef83"},"tabs":[{"kind":"vmplan","pack":"sna","label":"Disk plan","cfg":{"disk":20,"ram":1024,"parts":[["/boot",500,"ext4"],["/",10000,"ext4"],["swap",4000,"swap"]]},"intro":"Plan the partitions for the lab's virtual machine (20 GB disk, 1 GB RAM). Change sizes or add a partition and the tool checks the plan."},{"kind":"shutdown","pack":"sna","label":"Shutdown builder","cfg":{},"intro":"Build a <code>shutdown<\/code> command and read what it does. The table below lists the Red Hat 6 runlevels."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Which partition is required for Red Hat to install at all?","o":["<code>/boot<\/code>","<code>/home<\/code>","<code>/<\/code> (root)","<code>swap<\/code>"],"a":2,"why":"Everything lives under the root file system, so the installer insists on /."},{"q":"What is swap space used for?","o":["Storing the kernel","Backups","Extra memory on disk when RAM is full","Users' home folders"],"a":2,"why":"The kernel moves memory pages it does not need right now to swap."},{"q":"Which command powers the machine off in 5 minutes and warns users?","o":["<code>shutdown -h +5<\/code>","<code>shutdown -r now<\/code>","<code>shutdown -c<\/code>","<code>init 6<\/code>"],"a":0,"why":"-h halts (powers off) and +5 means in five minutes."},{"q":"You typed <code>shutdown -r +10<\/code> by mistake. How do you stop it?","o":["<code>shutdown -h now<\/code>","<code>kill -9 1<\/code>","<code>reboot<\/code>","<code>shutdown -c<\/code>"],"a":3,"why":"<code>-c<\/code> cancels a shutdown that is waiting."},{"q":"Which runlevel is a normal text-mode server with networking?","o":["0","3","1","6"],"a":1,"why":"Runlevel 3 is full multi-user without the desktop; 5 adds the desktop."},{"q":"The VM has 1 GB of RAM. A common Red Hat 6 rule says swap should be about how much?","o":["512 MB","2 GB","1 GB","8 GB"],"a":1,"why":"For 2 GB of RAM or less the guide suggests twice the RAM."},{"q":"Why does the lab put <code>/boot<\/code> on its own small partition?","o":["It makes the disk faster","It saves space","Swap needs it","GRUB can always read the kernel there, even if / has problems"],"a":3,"why":"The boot loader only needs a small, simple partition with the kernel files."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Partitions","d":"A disk is split into parts, each with its own file system and mount point.","flow":["/dev/sda","sda1 /boot","sda2 /","sda3 swap"],"lvl":"Basic"},{"t":"Mount points","d":"Linux has one tree starting at /. Each partition is attached (mounted) at a folder in that tree.","flow":["/","/boot","/home"],"lvl":"Basic"},{"t":"Swap","d":"Disk space the kernel uses as overflow memory. It is much slower than RAM.","flow":["RAM full","page to swap","slower"],"lvl":"Core"},{"t":"shutdown","d":"<code>-h<\/code> halts, <code>-r<\/code> reboots, <code>now<\/code> or <code>+N<\/code> or <code>hh:mm<\/code> sets the time, <code>-c<\/code> cancels.","flow":["-h or -r","when","message"],"lvl":"Basic"},{"t":"Runlevels","d":"Red Hat 6 uses runlevels: 0 halt, 1 single user, 3 text, 5 graphical, 6 reboot.","flow":["0 halt","3 text","5 desktop","6 reboot"],"lvl":"Core"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Task 1: Create the virtual machine</h2>
   <div class="stmt"><p>Create a new virtual machine for Red Hat Enterprise Linux 6 in Oracle VM VirtualBox: 1 GB of memory and a 20 GB virtual hard disk, with the operating system installed later from the DVD image.</p></div>
@@ -122,5 +128,6 @@
 <script src="../assets/js/walk/oskit.js"></script>
 <script src="../assets/js/walk/snakit.js"></script>
 <script src="../assets/js/walk/sna01.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -51,13 +52,13 @@
     <span class="eyebrow"><a href="./">Systems and Network Administration</a> · Interactive lab · Installing and using Red Hat · Lab 03</span>
     <h1>Basic Commands</h1>
     <p class="summary">Set an IP address with ifconfig, change the host name, create files and folders, set permissions with chmod, and save a file in vi.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (5)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (5)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Task 1: Set and check an IP address with ifconfig</a></li>
 <li><a href="#task-2">Task 2: Show and change the host name</a></li>
 <li><a href="#task-3">Task 3: Create a directory and files with mkdir and cat</a></li>
@@ -72,6 +73,11 @@
   <div class="chips" style="margin-top:1rem"><span>ifconfig</span><span>hostname</span><span>mkdir</span><span>cat &gt;</span><span>chmod 755</span><span>vi</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task is a practical from the lab manual, which uses Red Hat Enterprise Linux 6. Try it on your own server first, then open <b>Show the solution</b>: the Red Hat commands and configuration files, an explanation, and, where it could be done, the same setup run on a real Ubuntu 24.04 test server with exactly what the terminal printed (green prompts such as <code>root@server:~#</code>). Red Hat prompts look like <code>[root@server ~]#</code>.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Practice shell, Permission builder, vi editor modes, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"sna":"7457ef83"},"tabs":[{"kind":"term","pack":"sna","label":"Practice shell","cfg":{"cwd":"/root","users":["smith"],"try":["pwd","ls -l","mkdir tyit","cd tyit","echo \"hello\" >> notes.txt","cat notes.txt","chmod 755 notes.txt","ls -l","hostname server.tyit.com","ifconfig eth0 192.168.1.3"],"tasks":[["Make the folder <code>/root/tyit<\/code>",{"file":"/root/tyit","dir":true}],["Put a line of text in <code>/root/tyit/notes.txt<\/code>",{"file":"/root/tyit/notes.txt","has":"\n"}],["Give notes.txt mode 755",{"mode":["/root/tyit/notes.txt","755"]}],["Set the host name to server.tyit.com",{"hist":"^hostname server\\.tyit\\.com"}],["Set eth0 to 192.168.1.3",{"hist":"^ifconfig eth0 192\\.168\\.1\\.3"}]]},"intro":"A safe practice shell. Try the lab's commands; type <code>help<\/code> to see what it knows. Up arrow brings back earlier commands."},{"kind":"chmod","pack":"sna","label":"Permission builder","cfg":{"mode":"644","file":"notes.txt","presets":["644","755","700","777","600"]},"intro":"Tick boxes, type an octal number or a symbolic change like <code>g+w<\/code>, and see the <code>ls -l<\/code> line and what each person may do."},{"kind":"vi","pack":"sna","label":"vi editor modes","cfg":{"text":"Hello from the lab\nThis is line two","file":"notes.txt"},"intro":"Practise vi's modes: <code>i<\/code> to type, Esc to stop typing, <code>:wq<\/code> to save and quit, <code>:q!<\/code> to quit without saving."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What does <code>chmod 755 file<\/code> give the owner, group and others?","o":["rwx, rw-, r--","rwx, r-x, r-x","rw-, r--, r--","rwx, rwx, rwx"],"a":1,"why":"7 is 4+2+1 (rwx) and 5 is 4+1 (r-x)."},{"q":"Which octal mode is <code>rw-r--r--<\/code>?","o":["755","644","600","664"],"a":1,"why":"rw- is 6, r-- is 4, r-- is 4."},{"q":"Which command adds a line to the end of a file without wiping it?","o":["<code>echo text &gt; file<\/code>","<code>cat file<\/code>","<code>touch file<\/code>","<code>echo text &gt;&gt; file<\/code>"],"a":3,"why":"&gt;&gt; appends; a single &gt; replaces the file's contents."},{"q":"In vi you typed text, pressed Esc, then <code>:q<\/code>. vi says E37: No write since last change. What do you type to save and quit?","o":["<code>:wq<\/code>","<code>:q<\/code> again","<code>Ctrl+C<\/code>","<code>i<\/code>"],"a":0,"why":"<code>:wq<\/code> writes the file and quits; <code>:q!<\/code> would quit and lose the changes."},{"q":"Which vi key starts insert mode at the cursor?","o":["<code>x<\/code>","<code>:<\/code>","<code>i<\/code>","<code>dd<\/code>"],"a":2,"why":"i inserts; x deletes a character and dd deletes a line."},{"q":"Which command changes the machine's name for now?","o":["<code>ifconfig<\/code>","<code>uname -n<\/code>","<code>hostname server.tyit.com<\/code>","<code>chmod<\/code>"],"a":2,"why":"To keep it after a reboot, also set HOSTNAME in /etc/sysconfig/network."},{"q":"Why is <code>chmod 777<\/code> a bad idea on a real server?","o":["Anyone on the system can change the file","It deletes the file","Only root can read it","It breaks ls"],"a":0,"why":"The last 7 gives write permission to every user."},{"q":"What does <code>mkdir -p a/b/c<\/code> do?","o":["Fails if a does not exist","Makes only c","Deletes a/b/c","Makes a, b and c as needed"],"a":3,"why":"-p creates any missing parent folders and does not complain if they exist."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Moving around","d":"<code>pwd<\/code> shows where you are, <code>cd<\/code> moves, <code>ls -l<\/code> lists with details.","flow":["pwd","cd","ls -l"],"lvl":"Basic"},{"t":"Permission bits","d":"Each file has read (4), write (2) and run (1) for the owner, the group and everyone else.","flow":["owner rwx","group r-x","others r-x"],"lvl":"Basic"},{"t":"Octal modes","d":"Add the numbers in each group: rwx is 7, r-x is 5, r-- is 4. Three digits cover owner, group and others.","flow":["r=4 w=2 x=1","add per group","755"],"lvl":"Core"},{"t":"Redirection","d":"&gt; sends output into a file and replaces it. &gt;&gt; adds to the end. | passes output to another command.","flow":["&gt; replace","&gt;&gt; append","| pipe"],"lvl":"Core"},{"t":"vi modes","d":"Normal mode keys are commands. i enters insert mode, Esc leaves it, : opens the command line.","flow":["normal","i: insert","Esc",":wq"],"lvl":"Basic"},{"t":"Network settings","d":"<code>ifconfig eth0 IP<\/code> changes the address until reboot. Lasting settings go in /etc/sysconfig/network-scripts/ifcfg-eth0.","flow":["ifconfig","ifcfg-eth0"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Task 1: Set and check an IP address with ifconfig</h2>
   <div class="stmt"><p>Give the network card the address 192.168.1.3 with netmask 255.255.255.0, and check it with <code>ifconfig</code>.</p></div>
@@ -166,5 +172,6 @@ drwxr-x--- 2 root root 4096 Dec 14 10:15 share</pre></div><div class="sol-answer
 <script src="../assets/js/walk/oskit.js"></script>
 <script src="../assets/js/walk/snakit.js"></script>
 <script src="../assets/js/walk/sna03.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

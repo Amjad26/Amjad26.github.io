@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -51,13 +52,13 @@
     <span class="eyebrow"><a href="./">Systems and Network Administration</a> · Interactive lab · Internet services · Lab 10</span>
     <h1>Configuring a Mail Server</h1>
     <p class="summary">Let sendmail accept mail from the network, add an MX record to DNS, and send a test mail.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (3)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (3)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Task 1: Check sendmail and let it accept mail from the network</a></li>
 <li><a href="#task-2">Task 2: Check DNS and add an MX record</a></li>
 <li><a href="#task-3">Task 3: Start sendmail and send a test mail</a></li>
@@ -70,6 +71,11 @@
   <div class="chips" style="margin-top:1rem"><span>sendmail.mc</span><span>dnl</span><span>MX</span><span>port 25</span><span>mail</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task is a practical from the lab manual, which uses Red Hat Enterprise Linux 6. Try it on your own server first, then open <b>Show the solution</b>: the Red Hat commands and configuration files, an explanation, and, where it could be done, the same setup run on a real Ubuntu 24.04 test server with exactly what the terminal printed (green prompts such as <code>root@server:~#</code>). Red Hat prompts look like <code>[root@server ~]#</code>.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Talk SMTP by hand, MX preference, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"sna":"7457ef83"},"tabs":[{"kind":"smtp","pack":"sna","label":"Talk SMTP by hand","cfg":{"domain":"tyit.com","host":"server.tyit.com","users":["test","root"]},"intro":"Connect to sendmail on port 25 and type the SMTP commands yourself, or press Next demo line. Connect from another PC to see why the DAEMON_OPTIONS line matters."},{"kind":"mx","pack":"sna","label":"MX preference","cfg":{"domain":"tyit.com","mx":[[10,"server.tyit.com."],[20,"backup.tyit.com."]]},"intro":"Senders try the lowest MX number first. Mark servers down and see where the mail goes."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Which port does SMTP use between mail servers?","o":["21","110","25","143"],"a":2,"why":"Port 25 is SMTP; 110 is POP3 and 143 is IMAP."},{"q":"After editing /etc/mail/sendmail.mc, what must you do before restarting sendmail?","o":["Run <code>m4 sendmail.mc &gt; sendmail.cf<\/code>","Nothing","Run <code>testparm<\/code>","Reboot"],"a":0,"why":"sendmail reads only sendmail.cf, which m4 builds from the .mc file."},{"q":"Out of the box, sendmail only accepts mail from the server itself. Why?","o":["The firewall","No MX record","No users exist","DAEMON_OPTIONS sets Addr=127.0.0.1"],"a":3,"why":"Putting <code>dnl #<\/code> in front of that line makes sendmail listen on every address."},{"q":"What does <code>dnl<\/code> mean in sendmail.mc?","o":["Do not load","Delete to new line: m4 throws away the rest of the line","DNS lookup","Default network listener"],"a":1,"why":"<code>dnl #<\/code> at the start turns a line into a comment."},{"q":"Which zone line sends mail for tyit.com to server.tyit.com?","o":["<code>IN MX 10 192.168.1.3<\/code>","<code>IN MX 10 server.tyit.com.<\/code>","<code>IN A 10 server.tyit.com.<\/code>","<code>IN PTR server.tyit.com.<\/code>"],"a":1,"why":"An MX record holds a preference and a host name, never an IP address."},{"q":"In an SMTP session, you type RCPT TO before MAIL FROM. What does sendmail say?","o":["250 OK","550 User unknown","221 closing","503 Need MAIL before RCPT"],"a":3,"why":"Commands must come in order: HELO, MAIL FROM, RCPT TO, DATA."},{"q":"How do you end the message text after DATA?","o":["A line with only a full stop","Type QUIT","Press Esc","An empty line"],"a":0,"why":"A lone . on a line tells the server the message is complete."},{"q":"Two MX records have preference 10 and 20. The 10 server is down. What happens?","o":["Mail is lost","The sender waits for the 10 server only","The sender tries the 20 server","Mail goes back to the sender at once"],"a":2,"why":"Lower numbers are tried first, then the next, and mail is queued only if all are down."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"MTA and MUA","d":"sendmail is the transfer agent that moves mail between servers. The <code>mail<\/code> command is a user agent.","flow":["mail (MUA)","sendmail (MTA)","mailbox"],"lvl":"Basic"},{"t":"sendmail.mc and m4","d":"You edit the readable sendmail.mc; m4 turns it into sendmail.cf, the file sendmail reads.","flow":["edit .mc","m4","sendmail.cf","restart"],"lvl":"Core"},{"t":"An SMTP conversation","d":"HELO, MAIL FROM, RCPT TO, DATA, the text, a lone dot, QUIT. Every reply has a three-digit code.","flow":["HELO","MAIL FROM","RCPT TO","DATA","."],"lvl":"Core"},{"t":"Reply codes","d":"2xx means OK, 3xx means go on, 4xx try later, 5xx a permanent error.","flow":["250 OK","354 go on","550 refused"],"lvl":"Deeper"},{"t":"MX records","d":"MX names the hosts that take mail for a domain, with a preference. Lower numbers are tried first.","flow":["domain","MX 10 host","A record"],"lvl":"Basic"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Task 1: Check sendmail and let it accept mail from the network</h2>
   <div class="stmt"><p>Check that sendmail is installed. In <code>/etc/mail/sendmail.mc</code>, comment out the DAEMON_OPTIONS line that limits it to one address, and rebuild <code>sendmail.cf</code> with m4.</p></div>
@@ -145,5 +151,6 @@ tyit.com.		86400	IN	MX	10 server.tyit.com.
 <script src="../assets/js/walk/oskit.js"></script>
 <script src="../assets/js/walk/snakit.js"></script>
 <script src="../assets/js/walk/sna10.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

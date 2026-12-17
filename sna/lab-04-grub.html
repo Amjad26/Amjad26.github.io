@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -51,13 +52,13 @@
     <span class="eyebrow"><a href="./">Systems and Network Administration</a> · Interactive lab · Installing and using Red Hat · Lab 04</span>
     <h1>Introduction to grub.conf</h1>
     <p class="summary">Read GRUB&#x27;s settings file, add a single-user Red Hat Recovery entry, and change the boot menu&#x27;s timeout.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><a href="#task-1">Tasks (2)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#walkthrough" class="on">Step by step</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (2)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="walkthrough" aria-label="Step-by-step walkthrough"><div class="wrap"><div id="walk"></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Task 1: Read grub.conf</a></li>
 <li><a href="#task-2">Task 2: Add a Red Hat Recovery entry</a></li>
 <li><a href="#exercises">Exercise questions</a></li>
@@ -69,6 +70,11 @@
   <div class="chips" style="margin-top:1rem"><span>grub.conf</span><span>default=0</span><span>timeout=10</span><span>title</span><span>single</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task is a practical from the lab manual, which uses Red Hat Enterprise Linux 6. Try it on your own machine first, then open <b>Show the solution</b> for the steps, the commands and an explanation.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (grub.conf checker, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"sna":"7457ef83"},"tabs":[{"kind":"grub","pack":"sna","label":"grub.conf checker","cfg":{"conf":"default=0\ntimeout=5\nsplashimage=(hd0,0)/grub/splash.xpm.gz\nhiddenmenu\ntitle Red Hat Enterprise Linux (2.6.32-71.el6.i686)\n        root (hd0,0)\n        kernel /vmlinuz-2.6.32-71.el6.i686 ro root=/dev/sda2 rhgb quiet\n        initrd /initramfs-2.6.32-71.el6.i686.img\ntitle Red Hat Recovery\n        root (hd0,0)\n        kernel /vmlinuz-2.6.32-71.el6.i686 ro root=/dev/sda2 single\n        initrd /initramfs-2.6.32-71.el6.i686.img","parts":["/boot","/","swap"]},"intro":"Edit grub.conf, see the boot menu GRUB would show, then boot an entry step by step from the BIOS to init. Try breaking a path or the <code>root<\/code> line to see GRUB's real error messages."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"With <code>default=1<\/code> and two title entries, which one boots when nobody presses a key?","o":["The second","The first","Neither","The one with single"],"a":0,"why":"GRUB counts entries from 0, so 1 is the second title."},{"q":"What does <code>root (hd0,0)<\/code> mean?","o":["Second disk, first partition","The / file system","The root user's folder","First disk, first partition"],"a":3,"why":"GRUB legacy counts disks and partitions from 0, so (hd0,0) is /dev/sda1."},{"q":"What does adding <code>single<\/code> to the kernel line do?","o":["Boots with one CPU","Boots into single-user mode, a root shell for repairs","Boots only one service","Turns off the menu"],"a":1,"why":"Runlevel 1 gives a root shell without networking, used for example to reset a lost root password."},{"q":"The kernel line says <code>kernel /boot/vmlinuz-2.6.32-71.el6.i686<\/code> and GRUB stops with Error 15. What is the fix?","o":["Change root to (hd1,0)","Write <code>/vmlinuz-2.6.32-71.el6.i686<\/code>","Add <code>quiet<\/code>","Set timeout=0"],"a":1,"why":"Paths are relative to the /boot partition named in root, so /boot must not be in the path."},{"q":"What does <code>hiddenmenu<\/code> do?","o":["Deletes the menu","Hides the kernel messages","Password-protects GRUB","Shows only a countdown; a key press brings up the menu"],"a":3,"why":"The menu is still there, just hidden until someone presses a key."},{"q":"What does <code>root=/dev/sda2<\/code> on the kernel line tell the kernel?","o":["Which partition to mount as /","Where GRUB lives","Where swap is","Where /boot is"],"a":0,"why":"GRUB's own root line points to /boot; the kernel's root= points to the / file system."},{"q":"What runs first when the machine is switched on?","o":["GRUB","The kernel","The BIOS","init"],"a":2,"why":"BIOS tests the hardware, then loads the boot code from the disk's MBR."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Boot order","d":"BIOS, then GRUB from the MBR, then the kernel and initramfs, then init and the services.","flow":["BIOS","GRUB","kernel","init"],"lvl":"Basic"},{"t":"grub.conf globals","d":"<code>default<\/code> picks the entry (from 0), <code>timeout<\/code> is the wait in seconds, <code>hiddenmenu<\/code> hides the list.","flow":["default=0","timeout=5"],"lvl":"Basic"},{"t":"A menu entry","d":"<code>title<\/code> names it, <code>root<\/code> says where /boot is, <code>kernel<\/code> and <code>initrd<\/code> name the files.","flow":["title","root","kernel","initrd"],"lvl":"Core"},{"t":"Two kinds of root","d":"GRUB's <code>root (hd0,0)<\/code> is where the boot files are. The kernel's <code>root=/dev/sda2<\/code> is the / file system.","flow":["(hd0,0) = /boot","sda2 = /"],"lvl":"Core"},{"t":"Counting","d":"GRUB counts disks and partitions from 0; Linux counts partitions from 1. (hd0,1) is /dev/sda2.","flow":["(hd0,0)","/dev/sda1"],"lvl":"Deeper"},{"t":"Single-user mode","d":"<code>single<\/code> on the kernel line starts runlevel 1: a root shell with no network, for repairs.","flow":["kernel ... single","root shell"],"lvl":"Core"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Task 1: Read grub.conf</h2>
   <div class="stmt"><p>Open <code>/boot/grub/grub.conf</code> and explain each line.</p></div>
@@ -144,5 +150,6 @@ title Red Hat Recovery
 <script src="../assets/js/walk/oskit.js"></script>
 <script src="../assets/js/walk/snakit.js"></script>
 <script src="../assets/js/walk/sna04.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>
