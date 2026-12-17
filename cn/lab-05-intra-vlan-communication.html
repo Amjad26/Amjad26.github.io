@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -52,14 +53,14 @@
     <span class="eyebrow"><a href="./">Computer Networks</a> · Interactive lab · Addresses and VLANs · Lab 05</span>
     <h1>Intra-VLAN Communication</h1>
     <p class="summary">Split six PCs on two switches into three VLANs (sales, marketing, finance) and join the switches with a trunk, so each department reaches only its own PCs.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#network" class="on">Network</a><a href="#overview">Overview</a><a href="#task-1">Tasks (2)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#network" class="on">Network</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (2)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="network" aria-label="Network editor"><div class="wrap"><div class="cn-net-head"><h2>Edit the network and watch it work</h2><p>Drag devices, draw cables, open any device to configure it (IP settings, a Cisco-style command line, or forms), and press <b>Ping</b> or a <b>Try this</b> button to watch every packet move. <b>Start</b> loads the lab's starting point and <b>Finished</b> the configured network. Your changes are saved in this browser.</p></div><div data-netlab="5"><noscript><p>The network editor needs JavaScript.</p></noscript></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
 <li><a href="#network">The network</a></li>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Task 1: Create the VLANs and assign the ports</a></li>
 <li><a href="#task-2">Task 2: Make the link between the switches a trunk and test</a></li>
 <li><a href="#exercises">Viva questions</a></li>
@@ -71,6 +72,11 @@
   <div class="chips" style="margin-top:1rem"><span>VLAN</span><span>broadcast domain</span><span>access port</span><span>trunk</span><span>802.1Q tag</span><span>show vlan brief</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task follows the lab manual, which uses Cisco Packet Tracer. Try it in Packet Tracer or in the network above first, then open <b>Show the solution</b>. The command transcripts were made by running the same commands in this page's simulator, so they show the prompts and replies you should see; Packet Tracer's own wording can differ slightly.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (VLAN ping test, 802.1Q tag, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"net":"1c1d3df1"},"tabs":[{"kind":"vlan","pack":"net","label":"VLAN ping test","cfg":{"vlans":[1,100,200,300]},"intro":"Six PCs on two switches in VLANs 100, 200 and 300. Ping between them, change a port's VLAN or turn the link between the switches into an access port, and see which pings work."},{"kind":"dot1q","pack":"net","label":"802.1Q tag","cfg":{"vlan":100},"intro":"See where the 4-byte VLAN tag goes inside an Ethernet frame on a trunk, and what each part of it means."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"PC1 (VLAN 100) and PC2 (VLAN 200) are on the same switch with addresses in 10.0.0.0/8. Can they ping each other?","o":["Yes, they share a switch","No, different VLANs need a router","Yes, they share a network","Only if the switch is a hub"],"a":1,"why":"Each VLAN is a separate broadcast domain, so frames never cross from one to the other inside the switch."},{"q":"Which command puts a switch port into VLAN 100?","o":["<code>vlan 100<\/code>","<code>switchport mode trunk<\/code>","<code>encapsulation dot1q 100<\/code>","<code>switchport access vlan 100<\/code>"],"a":3,"why":"In interface mode, <code>switchport access vlan 100<\/code> makes the port a member of VLAN 100."},{"q":"Why is Fa3/1 between the two switches set as a trunk?","o":["So it can carry frames of all VLANs","To make it faster","So it gets an IP address","To stop spanning tree"],"a":0,"why":"An access link carries one VLAN; a trunk tags frames so many VLANs share the link."},{"q":"PC1 on Switch0 and PC4 on Switch1 are both in VLAN 100, but ping fails. The link between the switches is an access port in VLAN 1. What is the fix?","o":["Put PC4 in VLAN 1","Give PC4 a gateway","Make the link a trunk with <code>switchport mode trunk<\/code>","Restart both PCs"],"a":2,"why":"An access port in VLAN 1 carries only VLAN 1, so VLAN 100 frames cannot cross."},{"q":"How big is the 802.1Q tag added to a frame on a trunk?","o":["2 bytes","12 bytes","4 bytes","20 bytes"],"a":2,"why":"The tag is 4 bytes: a 2-byte type value 0x8100 and 2 bytes of priority, a flag and the 12-bit VLAN ID."},{"q":"How many VLAN IDs can the 12-bit VLAN field hold?","o":["4096","256","1024","65536"],"a":0,"why":"2 to the power 12 is 4096 (0 and 4095 are reserved, so 1 to 4094 are usable)."},{"q":"Which VLAN are all switch ports in before you change anything?","o":["VLAN 0","VLAN 100","No VLAN","VLAN 1"],"a":3,"why":"VLAN 1 is the default VLAN on Cisco switches."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"A VLAN is a separate LAN","d":"Ports in different VLANs act like separate switches. Broadcasts and frames stay inside their own VLAN.","flow":["one switch","several VLANs","separate broadcasts"],"lvl":"Basic"},{"t":"Access and trunk ports","d":"An access port belongs to one VLAN and sends plain frames. A trunk carries many VLANs and tags each frame with its VLAN ID.","flow":["access: 1 VLAN","trunk: many VLANs"],"lvl":"Core"},{"t":"The 802.1Q tag","d":"On a trunk, a 4-byte tag is put after the source MAC. Its last 12 bits are the VLAN ID.","flow":["dest MAC","source MAC","tag 0x8100+VID","type, data"],"lvl":"Deeper","more":"The native VLAN (VLAN 1 by default) crosses the trunk untagged."},{"t":"Same VLAN across switches","d":"Two PCs in VLAN 100 on different switches can talk if the link between the switches carries VLAN 100, usually as a trunk.","flow":["PC1 VLAN 100","trunk","PC4 VLAN 100"],"lvl":"Core"},{"t":"Checking VLANs","d":"<code>show vlan brief<\/code> lists each VLAN and its access ports. Trunk ports do not appear there; use <code>show interfaces trunk<\/code>.","flow":["show vlan brief","show int trunk"],"lvl":"Basic"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Task 1: Create the VLANs and assign the ports</h2>
   <div class="stmt"><p>On both switches create VLAN 100 (sales), VLAN 200 (marketing) and VLAN 300 (finance).</p><p>Put the port of PC1 and PC4 in VLAN 100, PC2 and PC5 in VLAN 200, and PC3 and PC6 in VLAN 300.</p></div>
@@ -188,5 +194,6 @@ Ping statistics for 10.0.0.5:
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/netlab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

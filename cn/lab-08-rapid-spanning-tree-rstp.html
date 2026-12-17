@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -52,14 +53,14 @@
     <span class="eyebrow"><a href="./">Computer Networks</a> · Interactive lab · Loop-free switching · Lab 08</span>
     <h1>Rapid Spanning Tree Protocol (RSTP)</h1>
     <p class="summary">Break a link with classic STP and count the lost pings, then switch to Rapid PVST+ and see the alternate port take over almost at once.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#network" class="on">Network</a><a href="#overview">Overview</a><a href="#task-1">Tasks (4)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#network" class="on">Network</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (4)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="network" aria-label="Network editor"><div class="wrap"><div class="cn-net-head"><h2>Edit the network and watch it work</h2><p>Drag devices, draw cables, open any device to configure it (IP settings, a Cisco-style command line, or forms), and press <b>Ping</b> or a <b>Try this</b> button to watch every packet move. <b>Start</b> loads the lab's starting point and <b>Finished</b> the configured network. Your changes are saved in this browser.</p></div><div data-netlab="8"><noscript><p>The network editor needs JavaScript.</p></noscript></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
 <li><a href="#network">The network</a></li>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Task 1: Break a link with classic PVST+ and watch the pings</a></li>
 <li><a href="#task-2">Task 2: Configure RSTP</a></li>
 <li><a href="#task-3">Task 3: Ping again and compare</a></li>
@@ -73,6 +74,11 @@
   <div class="chips" style="margin-top:1rem"><span>802.1w</span><span>rapid-pvst</span><span>alternate port</span><span>backup port</span><span>discarding learning forwarding</span><span>fast convergence</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task follows the lab manual, which uses Cisco Packet Tracer. Try it in Packet Tracer or in the network above first, then open <b>Show the solution</b>. The command transcripts were made by running the same commands in this page's simulator, so they show the prompts and replies you should see; Packet Tracer's own wording can differ slightly.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (RSTP port roles, STP vs RSTP timing, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"net":"1c1d3df1"},"tabs":[{"kind":"stp","pack":"net","label":"RSTP port roles","cfg":{"mode":"rstp","presets":[{"name":"Lab triangle","br":[["SwitchA",32768,"0060.47C2.8B02",140,190],["SwitchB",32768,"000A.F3A4.3C11",460,190],["SwitchC",32768,"0001.4366.B9C1",300,50]],"links":[["SwitchA","Fa0/1","SwitchB","Fa0/1",19],["SwitchA","Fa0/2","SwitchC","Fa0/2",19],["SwitchB","Fa0/2","SwitchC","Fa0/1",19]]},{"name":"Triangle with a hub on SwitchA","br":[["SwitchA",32768,"0060.47C2.8B02",140,190],["SwitchB",32768,"000A.F3A4.3C11",460,190],["SwitchC",32768,"0001.4366.B9C1",300,50]],"links":[["SwitchA","Fa0/1","SwitchB","Fa0/1",19],["SwitchA","Fa0/2","SwitchC","Fa0/2",19],["SwitchB","Fa0/2","SwitchC","Fa0/1",19]],"hubs":[["Hub0",50,110,[["SwitchA","Fa0/4"],["SwitchA","Fa0/5"]]]]}]},"intro":"The same election, with RSTP names. Pick the hub preset to see a backup port: two ports of one switch on the same shared segment."},{"kind":"stpstates","pack":"net","label":"STP vs RSTP timing","cfg":{"fail":"dir"},"intro":"Compare how fast a port starts forwarding after a failure, with 802.1D and with RSTP."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Which command turns on RSTP on a Cisco switch?","o":["<code>spanning-tree rstp on<\/code>","<code>spanning-tree mode rapid-pvst<\/code>","<code>spanning-tree vlan 1 root primary<\/code>","<code>rstp enable<\/code>"],"a":1,"why":"Cisco runs RSTP per VLAN as rapid PVST+."},{"q":"Which RSTP port role is a ready spare for the root port?","o":["Designated","Backup","Edge","Alternate"],"a":3,"why":"An alternate port has another path to the root and takes over at once if the root port fails."},{"q":"In the lab, SwitchA's Fa0/4 and Fa0/5 both go to one hub. One forwards. What role does the other take?","o":["Backup","Alternate","Root","Disabled"],"a":0,"why":"Two ports of the same switch on one shared segment: the second is a backup for the designated port."},{"q":"How many port states does RSTP use?","o":["Five","Four","Three","Two"],"a":2,"why":"Discarding, learning and forwarding. 802.1D's blocking, listening and disabled all become discarding."},{"q":"Why does RSTP converge in about a second instead of 30 to 50?","o":["It uses faster cables","It turns off BPDUs","Switches agree by handshake instead of waiting for timers","It has no root bridge"],"a":2,"why":"The proposal and agreement handshake lets a port forward at once."},{"q":"A PC port should forward at once when plugged in. What is the RSTP name for such a port?","o":["Edge port","Backup port","Root port","Trunk port"],"a":0,"why":"Edge ports (PortFast on Cisco) skip the wait because no switch sits behind them."},{"q":"SwitchA's root port fails. Under RSTP, which port takes over?","o":["A designated port","A port on the root","None until timers end","SwitchA's alternate port"],"a":3,"why":"The alternate port already knows a path to the root, so it becomes the new root port."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Why RSTP","d":"802.1D can take up to 50 s to heal. RSTP (802.1w) does it in about a second, which users barely notice.","flow":["802.1D: 30-50 s","RSTP: ~1 s"],"lvl":"Basic"},{"t":"Port roles","d":"Root and designated forward. Alternate is a spare path to the root; backup is a spare on a shared segment.","flow":["root","designated","alternate","backup"],"lvl":"Core"},{"t":"Port states","d":"RSTP keeps three states: discarding, learning, forwarding.","flow":["discarding","learning","forwarding"],"lvl":"Core"},{"t":"Proposal and agreement","d":"A designated port proposes; the neighbour blocks its other ports and agrees. The link then forwards without waiting.","flow":["proposal","sync","agreement","forward"],"lvl":"Deeper"},{"t":"Backup port and hubs","d":"A backup port appears only when one switch has two ports on the same shared segment, like a hub.","flow":["switch","hub","two ports"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Task 1: Break a link with classic PVST+ and watch the pings</h2>
   <div class="stmt"><p>With the default PVST+, unplug SwitchC FastEthernet0/1 while PC1 pings Server0. Count the lost replies.</p></div>
@@ -263,5 +269,6 @@ Fa0/5            Back BLK 19        128.5    P2p
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/netlab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -52,14 +53,14 @@
     <span class="eyebrow"><a href="./">Computer Networks</a> · Interactive lab · WAN, security and NAT · Lab 13</span>
     <h1>Frame Relay</h1>
     <p class="summary">Connect four routers through a frame relay cloud with point-to-point subinterfaces and DLCIs, then route between their LANs.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#network" class="on">Network</a><a href="#overview">Overview</a><a href="#task-1">Tasks (2)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#network" class="on">Network</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (2)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="network" aria-label="Network editor"><div class="wrap"><div class="cn-net-head"><h2>Edit the network and watch it work</h2><p>Drag devices, draw cables, open any device to configure it (IP settings, a Cisco-style command line, or forms), and press <b>Ping</b> or a <b>Try this</b> button to watch every packet move. <b>Start</b> loads the lab's starting point and <b>Finished</b> the configured network. Your changes are saved in this browser.</p></div><div data-netlab="13"><noscript><p>The network editor needs JavaScript.</p></noscript></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
 <li><a href="#network">The network</a></li>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Task 1: Configure the three spoke routers</a></li>
 <li><a href="#task-2">Task 2: Configure the hub router R4 and the cloud</a></li>
 <li><a href="#exercises">Viva questions</a></li>
@@ -71,6 +72,11 @@
   <div class="chips" style="margin-top:1rem"><span>frame relay</span><span>PVC</span><span>DLCI</span><span>point-to-point subinterface</span><span>hub and spoke</span><span>default route</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task follows the lab manual, which uses Cisco Packet Tracer. Try it in Packet Tracer or in the network above first, then open <b>Show the solution</b>. The command transcripts were made by running the same commands in this page's simulator, so they show the prompts and replies you should see; Packet Tracer's own wording can differ slightly.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Frame Relay PVCs, Hub routing table, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"net":"1c1d3df1"},"tabs":[{"kind":"framerelay","pack":"net","label":"Frame Relay PVCs","cfg":{},"intro":"The lab's hub and spoke network. Follow a packet from one spoke's LAN to another, see the DLCI change in the cloud, and break a PVC or a route."},{"kind":"lpm","pack":"net","label":"Hub routing table","cfg":{"table":["S 10.0.0.0/8 [1/0] via 50.0.0.1","S 20.0.0.0/8 [1/0] via 60.0.0.1","S 30.0.0.0/8 [1/0] via 70.0.0.1","C 40.0.0.0/8 is directly connected, FastEthernet0/0","C 50.0.0.0/8 is directly connected, Serial0/2/0.104","C 60.0.0.0/8 is directly connected, Serial0/2/0.103","C 70.0.0.0/8 is directly connected, Serial0/2/0.102"],"dst":"20.0.0.5","tests":["10.0.0.5","20.0.0.5","30.0.0.5","60.0.0.1","8.8.8.8"]},"intro":"This is R4's table from the lab. Look up a spoke's LAN address and see which subinterface and next hop R4 uses."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What does a DLCI identify?","o":["A router's hostname","An IP subnet","One virtual circuit on a Frame Relay link, with local meaning","A VLAN"],"a":2,"why":"The DLCI names the PVC on that one link; the cloud swaps it as frames cross."},{"q":"R1 sends on DLCI 101. On which DLCI does the frame reach R4?","o":["101","102","104","103"],"a":2,"why":"The cloud maps Serial0 DLCI 101 to Serial3 DLCI 104."},{"q":"Which command sets Frame Relay on R1's serial port?","o":["<code>encapsulation frame-relay<\/code>","<code>encapsulation dot1Q 101<\/code>","<code>frame-relay map ip<\/code>","<code>clock rate 64000<\/code>"],"a":0,"why":"The serial port must use Frame Relay framing before any subinterface works."},{"q":"Why does each spoke use <code>ip route 0.0.0.0 0.0.0.0<\/code> to the hub?","o":["To block other spokes","Frame Relay needs it to start","It sets the DLCI","Every network it does not know is reached through the hub"],"a":3,"why":"A spoke has only one way out, so one default route covers all remote LANs."},{"q":"R2's LAN 20.0.0.0/8 cannot be reached from R1, but R4 can ping 60.0.0.1. Which R4 line is most likely missing?","o":["<code>frame-relay interface-dlci 101<\/code>","<code>ip route 20.0.0.0 255.0.0.0 60.0.0.1<\/code>","<code>encapsulation frame-relay<\/code>","<code>no shutdown<\/code> on fa0/0"],"a":1,"why":"The PVC works, so R4 just lacks a route to R2's LAN."},{"q":"Why are point-to-point subinterfaces used on the hub?","o":["They are faster","Each PVC becomes its own little link with its own subnet","They remove the need for DLCIs","They turn off routing"],"a":1,"why":"One subinterface per PVC behaves like a separate serial line, which keeps routing simple."},{"q":"Which command shows R4's DLCIs and whether each PVC is active?","o":["<code>show ip route<\/code>","<code>show vlan<\/code>","<code>show interfaces trunk<\/code>","<code>show frame-relay map<\/code>"],"a":3,"why":"It lists each subinterface, its DLCI and its status, for example active."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Frame Relay in short","d":"A provider's network (the cloud) joins sites with virtual circuits instead of separate leased lines.","flow":["site","cloud","PVC","site"],"lvl":"Basic"},{"t":"DLCI","d":"Each PVC has a number on each link. It only has meaning on that link, so the cloud changes it as frames cross.","flow":["R1 DLCI 101","cloud swaps","R4 DLCI 104"],"lvl":"Core"},{"t":"Hub and spoke","d":"All spokes connect to one hub. Spoke to spoke traffic goes through the hub, which needs a route to each spoke LAN.","flow":["spoke","hub","spoke"],"lvl":"Core"},{"t":"Point-to-point subinterface","d":"s0/2/0.104 point-to-point carries one PVC, with its own IP subnet and <code>frame-relay interface-dlci<\/code>.","flow":["one PVC","one subif","one subnet"],"lvl":"Deeper"},{"t":"Spokes and the default route","d":"A spoke has only one exit, so <code>ip route 0.0.0.0 0.0.0.0 hub<\/code> covers every remote network.","flow":["unknown dest","0.0.0.0/0","to the hub"],"lvl":"Basic"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Task 1: Configure the three spoke routers</h2>
   <div class="stmt"><p>Give each spoke's LAN port its address (R1 10.0.0.10, R2 20.0.0.10, R3 30.0.0.10). Set frame relay encapsulation on Serial0/2/0 and make one point-to-point subinterface, .101, with DLCI 101.</p><p>R1 uses 50.0.0.1, R2 60.0.0.1 and R3 70.0.0.1, each /8, and each spoke has a default route to its end of the hub.</p></div>
@@ -265,5 +271,6 @@ Trace complete.
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/netlab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

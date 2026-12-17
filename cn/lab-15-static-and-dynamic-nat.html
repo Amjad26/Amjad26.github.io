@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -52,14 +53,14 @@
     <span class="eyebrow"><a href="./">Computer Networks</a> · Interactive lab · WAN, security and NAT · Lab 15</span>
     <h1>Static and Dynamic NAT (PAT)</h1>
     <p class="summary">Let three private networks share one public address with PAT, publish an inside web server with static NAT, and read the translation table.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#network" class="on">Network</a><a href="#overview">Overview</a><a href="#task-1">Tasks (3)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#network" class="on">Network</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (3)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="network" aria-label="Network editor"><div class="wrap"><div class="cn-net-head"><h2>Edit the network and watch it work</h2><p>Drag devices, draw cables, open any device to configure it (IP settings, a Cisco-style command line, or forms), and press <b>Ping</b> or a <b>Try this</b> button to watch every packet move. <b>Start</b> loads the lab's starting point and <b>Finished</b> the configured network. Your changes are saved in this browser.</p></div><div data-netlab="15"><noscript><p>The network editor needs JavaScript.</p></noscript></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
 <li><a href="#network">The network</a></li>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Task 1: Dynamic NAT with PAT</a></li>
 <li><a href="#task-2">Task 2: Static NAT for local.pka</a></li>
 <li><a href="#task-3">Task 3: Verify NAT</a></li>
@@ -72,6 +73,11 @@
   <div class="chips" style="margin-top:1rem"><span>inside local</span><span>inside global</span><span>PAT overload</span><span>NAT pool</span><span>static NAT</span><span>show ip nat translations</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task follows the lab manual, which uses Cisco Packet Tracer. Try it in Packet Tracer or in the network above first, then open <b>Show the solution</b>. The command transcripts were made by running the same commands in this page's simulator, so they show the prompts and replies you should see; Packet Tracer's own wording can differ slightly.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (NAT translation table, Which hosts get NAT, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"net":"1c1d3df1"},"tabs":[{"kind":"nat","pack":"net","label":"NAT translation table","cfg":{},"intro":"Ping or browse from inside PCs to cisco.pka and watch R2 build its translation table. Switch between PAT (overload) and a pool without overload."},{"kind":"acl","pack":"net","label":"Which hosts get NAT","cfg":{"acl":["ip access-list standard R2NAT"," permit 192.168.10.0 0.0.0.255"," permit 192.168.20.0 0.0.0.255"," permit 192.168.30.0 0.0.0.255"],"tests":[["icmp","192.168.10.10","209.165.201.30","echo","PC1"],["icmp","192.168.30.10","209.165.201.30","echo","PC3"],["icmp","192.168.40.10","209.165.201.30","echo","A host in 192.168.40.0"]]},"intro":"The named list R2NAT decides which inside addresses NAT translates. A permit means translate it."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"In <code>show ip nat translations<\/code>, which address is the inside local address?","o":["The public address 209.165.202.129","The server 209.165.201.30","The router's loopback","The PC's private address, like 192.168.10.10"],"a":3,"why":"Inside local is the real address of the inside host."},{"q":"What does the keyword <code>overload<\/code> do?","o":["Allows more than one pool","Lets many inside hosts share one public address, told apart by port","Speeds up NAT","Turns off the ACL"],"a":1,"why":"This is PAT: the port (or ICMP id) keeps each conversation apart."},{"q":"Which interface on R2 gets <code>ip nat outside<\/code>?","o":["Fa0/0 to the LAN","S0/1/0 to the ISP","S0/0/0 to R1","All of them"],"a":1,"why":"Only the link to the internet is outside; the others face private networks."},{"q":"The pool R2POOL has one address and no overload. PC1 is talking to the server. What happens when PC3 tries?","o":["It shares the address","It uses its private address","It gets the static address","It fails: no free address in the pool"],"a":3,"why":"Without overload, each inside host needs its own pool address."},{"q":"Which command gives 192.168.20.254 the fixed public address 209.165.202.130?","o":["<code>ip nat inside source static 192.168.20.254 209.165.202.130<\/code>","<code>ip nat pool R2POOL 209.165.202.130<\/code>","<code>ip route 192.168.20.254 209.165.202.130<\/code>","<code>access-list 1 permit 209.165.202.130<\/code>"],"a":0,"why":"Static NAT maps one inside host to one public address in both directions."},{"q":"Why can outside hosts reach local.pka but not PC1 directly?","o":["PC1 is turned off","PC1 has no gateway","local.pka has a static mapping; PC1 only gets dynamic entries when it starts a connection","DNS blocks PC1"],"a":2,"why":"A dynamic entry exists only after an inside host sends first."},{"q":"After NAT is set up, nothing is translated. The pool and ACL are right. What was most likely forgotten?","o":["<code>clock rate<\/code>","<code>no auto-summary<\/code>","<code>ip nat inside<\/code> and <code>ip nat outside<\/code> on the interfaces","A DHCP pool"],"a":2,"why":"NAT only acts on packets going between an inside and an outside interface."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Why NAT","d":"Private addresses are not routed on the internet. NAT swaps them for a public address at the border router.","flow":["private src","border router","public src"],"lvl":"Basic"},{"t":"Four NAT addresses","d":"Inside local is the PC's real address, inside global its public stand-in. Outside local and global are the far host's, usually the same.","flow":["inside local","inside global","outside"],"lvl":"Core"},{"t":"Static NAT","d":"One inside host always gets one public address, so outside hosts can reach it, like the local.pka server.","flow":["192.168.20.254","209.165.202.130"],"lvl":"Core"},{"t":"PAT (overload)","d":"Many hosts share one public address. The router tells them apart by port number, or by ICMP id for pings.","flow":["PC1 :1131","same public IP","PC3 :1135"],"lvl":"Core"},{"t":"Setting it up","d":"Mark inside and outside interfaces, write an ACL of inside hosts, make a pool, then join them with <code>ip nat inside source list<\/code>.","flow":["nat in/out","ACL","pool","source list"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Task 1: Dynamic NAT with PAT</h2>
   <div class="stmt"><p>On R2, make a standard named ACL R2NAT that permits 192.168.10.0/24, 192.168.20.0/24 and 192.168.30.0/24.</p><p>Make a pool R2POOL with the single address 209.165.202.129, link it to the ACL with overload, and mark the inside and outside interfaces.</p></div>
@@ -192,5 +198,6 @@ Dynamic mappings:
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/netlab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -52,14 +53,14 @@
     <span class="eyebrow"><a href="./">Computer Networks</a> · Interactive lab · Commands, cables and topologies · Lab 01</span>
     <h1>IPv4 Classes and Network Troubleshooting Commands</h1>
     <p class="summary">Learn the five IPv4 address classes and use ipconfig, ping, tracert, arp and netstat to check and troubleshoot a connection.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#network" class="on">Network</a><a href="#overview">Overview</a><a href="#task-1">Tasks (4)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#network" class="on">Network</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (4)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="network" aria-label="Network editor"><div class="wrap"><div class="cn-net-head"><h2>Edit the network and watch it work</h2><p>Drag devices, draw cables, open any device to configure it (IP settings, a Cisco-style command line, or forms), and press <b>Ping</b> or a <b>Try this</b> button to watch every packet move. <b>Start</b> loads the lab's starting point and <b>Finished</b> the configured network. Your changes are saved in this browser.</p></div><div data-netlab="1"><noscript><p>The network editor needs JavaScript.</p></noscript></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
 <li><a href="#network">The network</a></li>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Task 1: Read your IP configuration with ipconfig</a></li>
 <li><a href="#task-2">Task 2: Ping yahoo.com and google.com</a></li>
 <li><a href="#task-3">Task 3: Follow the path with tracert</a></li>
@@ -73,6 +74,11 @@
   <div class="chips" style="margin-top:1rem"><span>IPv4 classes</span><span>subnet mask</span><span>default gateway</span><span>ping and TTL</span><span>tracert</span><span>ARP</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task follows the lab manual, which uses Cisco Packet Tracer. Try it in Packet Tracer or in the network above first, then open <b>Show the solution</b>. The command transcripts were made by running the same commands in this page's simulator, so they show the prompts and replies you should see; Packet Tracer's own wording can differ slightly.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (IPv4 calculator, Subnet planner, Ping and tracert, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"net":"1c1d3df1"},"tabs":[{"kind":"ipcalc","pack":"net","label":"IPv4 calculator","cfg":{"ip":"192.168.1.10","mask":"24","presets":[["PC0 in the lab","192.168.1.10/24"],["Class A","10.0.0.1/8"],["Class B","172.16.5.4/16"],["Loopback","127.0.0.1/8"],["APIPA","169.254.10.20/16"],["Multicast","224.0.0.9/4"]]},"intro":"Type an address and a mask (or a prefix like 24). The tool shows the class, the network and broadcast addresses and the host range, bit by bit."},{"kind":"subnet","pack":"net","label":"Subnet planner","cfg":{"net":"192.168.1.0/24","mode":"equal","n":4},"intro":"Split one network into equal parts, or give host counts and let the tool fit the biggest first (VLSM)."},{"kind":"tracert","pack":"net","label":"Ping and tracert","cfg":{"hops":[["Home router","192.168.1.1"],["ISP router","100.0.0.2"],["google.com","74.125.24.100"]],"src":"PC0"},"intro":"Step through how <code>tracert<\/code> finds each router: it sends packets with TTL 1, 2, 3 and so on, and each router that drops one sends back a message."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Which class does <code>172.16.5.4<\/code> belong to?","o":["Class A","Class C","Class D","Class B"],"a":3,"why":"The first number 172 is between 128 and 191, so it is class B."},{"q":"What is the default mask of a class C address?","o":["255.255.255.0","255.0.0.0","255.255.0.0","255.255.255.255"],"a":0,"why":"Class C uses the first three numbers for the network, so the mask is 255.255.255.0 (/24)."},{"q":"A Windows PC pings a server and the reply shows <code>TTL=126<\/code>. Windows starts at 128. How many routers did the reply cross?","o":["0","1","2","126"],"a":2,"why":"Each router lowers TTL by 1, and 128 minus 126 is 2."},{"q":"Which address is a private address that home and lab networks may use?","o":["8.8.8.8","74.125.24.100","192.168.1.10","224.0.0.9"],"a":2,"why":"192.168.0.0/16 is one of the private ranges, along with 10.0.0.0/8 and 172.16.0.0/12."},{"q":"A PC shows the address <code>169.254.10.20<\/code>. What does that usually mean?","o":["It asked DHCP and got no answer","It is the gateway","It reached the internet","It is a multicast group"],"a":0,"why":"Windows gives itself a 169.254.x.x (APIPA) address when no DHCP server replies."},{"q":"How many usable hosts are in a /26 network?","o":["64","30","126","62"],"a":3,"why":"A /26 leaves 6 host bits: 2 to the power 6 is 64, minus the network and broadcast addresses gives 62."},{"q":"Which command shows a Windows PC's MAC address as well as its IP settings?","o":["<code>ping<\/code>","<code>ipconfig /all<\/code>","<code>tracert<\/code>","<code>netstat<\/code>"],"a":1,"why":"<code>ipconfig /all<\/code> adds the physical (MAC) address, DHCP and DNS details to the plain <code>ipconfig<\/code> output."},{"q":"What is the broadcast address of <code>192.168.1.10/24<\/code>?","o":["192.168.1.0","192.168.1.255","192.168.1.1","192.168.1.254"],"a":1,"why":"With a /24 mask the last number is the host part, and all host bits set to 1 gives .255."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Network part and host part","d":"An IPv4 address is 32 bits. The mask marks which bits name the network; the rest name one host on it.","flow":["32-bit address","mask splits it","network | host"],"lvl":"Basic","more":"AND the address with the mask to get the network address."},{"t":"Address classes","d":"The first number tells the old class: A is 1 to 126, B is 128 to 191, C is 192 to 223, D (224 to 239) is multicast.","flow":["first octet","class","default mask"],"lvl":"Basic","more":"Classes are mostly history now. Modern networks use any prefix length (CIDR)."},{"t":"Network and broadcast","d":"In each network the first address (all host bits 0) names the network and the last (all host bits 1) reaches every host. Neither goes on a PC.","flow":["host bits all 0","host bits all 1","2^n minus 2 hosts"],"lvl":"Core"},{"t":"ping and TTL","d":"ping sends an ICMP echo request and waits for the echo reply. Each router lowers the TTL by one, so the reply TTL hints at the distance.","flow":["echo request","routers lower TTL","echo reply"],"lvl":"Core"},{"t":"How tracert works","d":"tracert sends packets with TTL 1, then 2, then 3. Each router that drops one sends back a time exceeded message, so you learn every hop.","flow":["TTL 1, 2, 3 ...","router drops it","time exceeded","next hop known"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Task 1: Read your IP configuration with ipconfig</h2>
   <div class="stmt"><p>Open the Command Prompt on PC0 and run <code>ipconfig</code>, then <code>ipconfig /all</code>. Note the IP address, the subnet mask and the default gateway. Which class is the address, and is it private or public?</p></div>
@@ -186,5 +192,6 @@ Active Connections
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/netlab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

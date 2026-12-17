@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -52,14 +53,14 @@
     <span class="eyebrow"><a href="./">Computer Networks</a> · Interactive lab · Routing · Lab 12</span>
     <h1>IOS Backup and Disaster Recovery</h1>
     <p class="summary">Copy a router&#x27;s IOS image to a TFTP server, delete it from flash on purpose, and bring the router back from ROMmon with tftpdnld.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#network" class="on">Network</a><a href="#overview">Overview</a><a href="#task-1">Tasks (2)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#network" class="on">Network</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (2)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="network" aria-label="Network editor"><div class="wrap"><div class="cn-net-head"><h2>Edit the network and watch it work</h2><p>Drag devices, draw cables, open any device to configure it (IP settings, a Cisco-style command line, or forms), and press <b>Ping</b> or a <b>Try this</b> button to watch every packet move. <b>Start</b> loads the lab's starting point and <b>Finished</b> the configured network. Your changes are saved in this browser.</p></div><div data-netlab="12"><noscript><p>The network editor needs JavaScript.</p></noscript></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
 <li><a href="#network">The network</a></li>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Task 1: Back up the IOS image to a TFTP server</a></li>
 <li><a href="#task-2">Task 2: Delete the IOS on purpose and restore it from ROMmon</a></li>
 <li><a href="#exercises">Viva questions</a></li>
@@ -71,6 +72,11 @@
   <div class="chips" style="margin-top:1rem"><span>IOS image</span><span>flash:</span><span>TFTP</span><span>copy flash: tftp:</span><span>ROMmon</span><span>tftpdnld</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task follows the lab manual, which uses Cisco Packet Tracer. Try it in Packet Tracer or in the network above first, then open <b>Show the solution</b>. The command transcripts were made by running the same commands in this page's simulator, so they show the prompts and replies you should see; Packet Tracer's own wording can differ slightly.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Router boot order, TFTP backup, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"net":"1c1d3df1"},"tabs":[{"kind":"boot","pack":"net","label":"Router boot order","cfg":{"ios":"yes","nvram":"yes","reg":"0x2102"},"intro":"Turn parts on and off: the IOS in flash, the saved config in NVRAM, the configuration register. See where the router ends up."},{"kind":"tftp","pack":"net","label":"TFTP backup","cfg":{"rommon":{"IP_ADDRESS":"10.0.0.10","IP_SUBNET_MASK":"255.0.0.0","DEFAULT_GATEWAY":"10.0.0.1","TFTP_SERVER":"10.0.0.1","TFTP_FILE":"nadeem"},"files":[["nadeem",5571584]]},"intro":"Copy the IOS to the TFTP server, delete it from flash, then bring it back from ROMmon with <code>tftpdnld<\/code>."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Where does a Cisco router keep its IOS image?","o":["NVRAM","Flash","RAM","ROM"],"a":1,"why":"The IOS file, like pt1000-i-mz.122-28.bin, lives in flash memory."},{"q":"Which command backs up the IOS to a TFTP server?","o":["<code>copy tftp: flash:<\/code>","<code>copy running-config startup-config<\/code>","<code>write erase<\/code>","<code>copy flash: tftp:<\/code>"],"a":3,"why":"The source comes first: from flash to TFTP."},{"q":"Flash is empty and the router boots into ROMmon. Which command downloads the IOS there?","o":["<code>tftpdnld<\/code>","<code>copy tftp flash<\/code>","<code>boot system<\/code>","<code>reload<\/code>"],"a":0,"why":"ROMmon has no full IOS, so it uses its own <code>tftpdnld<\/code> command after the variables are set."},{"q":"Which ROMmon variable holds the name of the file to download?","o":["<code>TFTP_SERVER<\/code>","<code>IP_ADDRESS<\/code>","<code>TFTP_FILE<\/code>","<code>DEFAULT_GATEWAY<\/code>"],"a":2,"why":"In the lab it is set to the backup name, nadeem."},{"q":"What does the configuration register value 0x2142 do?","o":["Boots normally","Boots into ROMmon","Boots IOS but ignores the startup config in NVRAM","Erases flash"],"a":2,"why":"It is used for password recovery: the saved config is skipped."},{"q":"Why must <code>copy flash: tftp:<\/code> be done before the IOS is deleted?","o":["There is nothing to restore from otherwise","TFTP needs a reboot","Flash is read-only","NVRAM would be cleared"],"a":0,"why":"A backup must exist before you can recover from it."},{"q":"The backup is 5571584 bytes. About how many megabytes is that?","o":["0.5 MB","55 MB","557 MB","5.3 MB"],"a":3,"why":"5571584 divided by 1048576 is about 5.3."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Router memory","d":"ROM holds the bootstrap and ROMmon, flash holds IOS, NVRAM holds the startup config, RAM holds the running config.","flow":["ROM","flash: IOS","NVRAM: startup","RAM: running"],"lvl":"Basic"},{"t":"Boot order","d":"POST, then the bootstrap finds IOS in flash and loads it, then IOS loads the startup config from NVRAM.","flow":["POST","load IOS","load config"],"lvl":"Core"},{"t":"No IOS found","d":"If flash has no IOS and no TFTP boot works, the router drops to ROMmon, a tiny recovery shell.","flow":["empty flash","rommon 1 &gt;"],"lvl":"Core"},{"t":"Backup and restore","d":"Copy the IOS to a TFTP server while things work. Later, set the ROMmon variables and run tftpdnld.","flow":["copy flash tftp","set variables","tftpdnld"],"lvl":"Core"},{"t":"Configuration register","d":"0x2102 boots normally. 0x2142 skips the saved config, which is how a forgotten password is reset.","flow":["0x2102 normal","0x2142 skip NVRAM"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Task 1: Back up the IOS image to a TFTP server</h2>
   <div class="stmt"><p>Connect Router0 (10.0.0.10) and a TFTP server (10.0.0.1) through a switch. Look at flash, check that the server answers, and copy the IOS image to it under the name <b>nadeem</b>.</p></div>
@@ -182,5 +188,6 @@ Press RETURN to get started!
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/netlab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -52,14 +53,14 @@
     <span class="eyebrow"><a href="./">Computer Networks</a> · Interactive lab · Commands, cables and topologies · Lab 03</span>
     <h1>LAN Topologies, Router CLI Modes and DNS</h1>
     <p class="summary">Build bus, star, ring and mesh topologies, move between the router&#x27;s CLI modes, and make a DNS record so a PC can open www.mypage.com.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#network" class="on">Network</a><a href="#overview">Overview</a><a href="#task-1">Tasks (3)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#network" class="on">Network</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (3)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="network" aria-label="Network editor"><div class="wrap"><div class="cn-net-head"><h2>Edit the network and watch it work</h2><p>Drag devices, draw cables, open any device to configure it (IP settings, a Cisco-style command line, or forms), and press <b>Ping</b> or a <b>Try this</b> button to watch every packet move. <b>Start</b> loads the lab's starting point and <b>Finished</b> the configured network. Your changes are saved in this browser.</p></div><div data-netlab="3"><noscript><p>The network editor needs JavaScript.</p></noscript></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
 <li><a href="#network">The network</a></li>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Task 1: Build bus, star, ring and mesh topologies</a></li>
 <li><a href="#task-2">Task 2: Move between the router&#x27;s CLI modes</a></li>
 <li><a href="#task-3">Task 3: DNS and a web page on the server</a></li>
@@ -72,6 +73,11 @@
   <div class="chips" style="margin-top:1rem"><span>bus</span><span>star</span><span>ring</span><span>mesh</span><span>Router&gt; Router# Router(config)#</span><span>DNS A record</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task follows the lab manual, which uses Cisco Packet Tracer. Try it in Packet Tracer or in the network above first, then open <b>Show the solution</b>. The command transcripts were made by running the same commands in this page's simulator, so they show the prompts and replies you should see; Packet Tracer's own wording can differ slightly.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Topology faults, Router CLI modes, DNS lookup, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"net":"1c1d3df1"},"tabs":[{"kind":"topo","pack":"net","label":"Topology faults","cfg":{"type":"star","n":5},"intro":"Pick a topology, then click a cable (or the central device) to break it. See which PCs can still reach each other."},{"kind":"iosmodes","pack":"net","label":"Router CLI modes","cfg":{"host":"Router0"},"intro":"Move between the IOS modes with real commands, then try the challenge: in which mode must each command be typed?"},{"kind":"dns","pack":"net","label":"DNS lookup","cfg":{"records":[["www.mypage.com","A","192.168.1.2"]],"local":true,"server":"192.168.1.2"},"intro":"Step through what happens when PC0 opens <code>www.mypage.com<\/code>: first the DNS question, then the web request."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"In which topology does one broken cable stop the whole network if the cable is the main line?","o":["Bus","Star","Full mesh","Tree with two roots"],"a":0,"why":"In a bus every device hangs off one shared cable, so a break in it splits the network."},{"q":"In a star topology, which failure takes every PC offline?","o":["One PC's cable","One PC's network card","A DNS record","The central switch"],"a":3,"why":"All traffic passes through the centre, so it is a single point of failure."},{"q":"How many cables does a full mesh of 5 devices need?","o":["5","10","8","20"],"a":1,"why":"Every pair is linked: 5 times 4 divided by 2 is 10."},{"q":"Which prompt shows privileged EXEC mode?","o":["<code>Router&gt;<\/code>","<code>Router#<\/code>","<code>Router(config)#<\/code>","<code>Router(config-if)#<\/code>"],"a":1,"why":"<code>enable<\/code> moves from &gt; (user EXEC) to # (privileged EXEC)."},{"q":"You typed <code>ip address 192.168.1.1 255.255.255.0<\/code> at <code>Router(config)#<\/code> and got an error. What is the fix?","o":["Type <code>enable<\/code> first","Add <code>no shutdown<\/code> first","Save with <code>write<\/code>","Enter the interface first, for example <code>interface fa0/0<\/code>"],"a":3,"why":"An address belongs to one interface, so it is set in interface configuration mode."},{"q":"What does a DNS A record hold?","o":["A name and its IPv4 address","A mail server name","An alias for another name","The server's MAC address"],"a":0,"why":"An A record maps a host name such as www.mypage.com to an IPv4 address."},{"q":"A PC can open <code>http://192.168.1.2<\/code> but not <code>http://www.mypage.com<\/code>. What should you check first?","o":["The cable","The router's clock rate","The DNS server setting and the A record","The switch's MAC table"],"a":2,"why":"The address works, so the network is fine; only the name to address lookup is failing."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Common topologies","d":"Bus shares one cable, star uses a central switch, ring passes data round a loop, and mesh links devices directly to each other.","flow":["bus","star","ring","mesh"],"lvl":"Basic"},{"t":"Single point of failure","d":"A part whose failure stops everything. In a star it is the centre; mesh avoids it by giving each device several paths.","flow":["one part fails","all traffic stops"],"lvl":"Core"},{"t":"IOS modes","d":"User EXEC (&gt;) is for looking, privileged EXEC (#) for testing and saving, and config modes for changing settings.","flow":["Router&gt;","enable","Router#","conf t","(config)#"],"lvl":"Basic","more":"<code>exit<\/code> goes back one level and <code>end<\/code> jumps back to privileged EXEC."},{"t":"Running and startup config","d":"Changes go into the running config in RAM at once. <code>copy running-config startup-config<\/code> saves them to NVRAM for the next boot.","flow":["running (RAM)","copy run start","startup (NVRAM)"],"lvl":"Core"},{"t":"What DNS does","d":"People use names and computers use addresses. A DNS server answers the question: what is the address of this name?","flow":["name typed","DNS query","A record answer","connect to IP"],"lvl":"Basic"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Task 1: Build bus, star, ring and mesh topologies</h2>
   <div class="stmt"><p>Build the four LAN topologies with PCs and switches, give every PC an address in one subnet and check each with ping.</p><p>Compare the topologies by cost, performance and fault tolerance.</p></div>
@@ -187,5 +193,6 @@ Approximate round trip times in milli-seconds:
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/netlab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -52,14 +53,14 @@
     <span class="eyebrow"><a href="./">Computer Networks</a> · Interactive lab · Routing · Lab 11</span>
     <h1>OSPF and EIGRP</h1>
     <p class="summary">Connect Router A and Router B with OSPF in area 1, then with EIGRP in autonomous system 1, and compare how each picks its routes.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#network" class="on">Network</a><a href="#overview">Overview</a><a href="#task-1">Tasks (3)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#network" class="on">Network</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (3)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="network" aria-label="Network editor"><div class="wrap"><div class="cn-net-head"><h2>Edit the network and watch it work</h2><p>Drag devices, draw cables, open any device to configure it (IP settings, a Cisco-style command line, or forms), and press <b>Ping</b> or a <b>Try this</b> button to watch every packet move. <b>Start</b> loads the lab's starting point and <b>Finished</b> the configured network. Your changes are saved in this browser.</p></div><div data-netlab="11"><noscript><p>The network editor needs JavaScript.</p></noscript></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
 <li><a href="#network">The network</a></li>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Experiment 1: OSPF</a></li>
 <li><a href="#task-2">Experiment 2: EIGRP</a></li>
 <li><a href="#task-3">Extra: OSPF chooses by cost</a></li>
@@ -72,6 +73,11 @@
   <div class="chips" style="margin-top:1rem"><span>OSPF</span><span>area</span><span>wildcard mask</span><span>cost</span><span>EIGRP</span><span>autonomous system</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task follows the lab manual, which uses Cisco Packet Tracer. Try it in Packet Tracer or in the network above first, then open <b>Show the solution</b>. The command transcripts were made by running the same commands in this page's simulator, so they show the prompts and replies you should see; Packet Tracer's own wording can differ slightly.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (OSPF shortest path, EIGRP metric, Wildcard masks, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"net":"1c1d3df1"},"tabs":[{"kind":"ospf","pack":"net","label":"OSPF shortest path","cfg":{"routers":[["R1",100,180],["R2",300,50],["R3",500,180]],"links":[["R1","R2","10.1.12.0/24",64],["R2","R3","10.1.23.0/24",64],["R1","R3","10.1.13.0/24",1]],"lans":[["R1","192.168.1.0/24",1],["R3","192.168.3.0/24",1]],"src":"R1"},"intro":"R1 runs Dijkstra's algorithm on the costs. Serial links cost 64, FastEthernet costs 1. Shut a link and watch the routes change."},{"kind":"eigrp","pack":"net","label":"EIGRP metric","cfg":{"paths":[["Serial path (the lab)",["Serial T1","FastEthernet"]],["All FastEthernet",["FastEthernet","FastEthernet","FastEthernet"]]]},"intro":"Build paths from link types and see how EIGRP turns bandwidth and delay into one number."},{"kind":"wildcard","pack":"net","label":"Wildcard masks","cfg":{"addr":"10.0.0.0","wild":"0.255.255.255","test":"10.20.30.40","mask":"255.0.0.0","ospf":true,"presets":[["RouterA LAN","10.0.0.0","0.255.255.255"],["Serial link","120.0.0.0","0.255.255.255"],["One /24","192.168.1.0","0.0.0.255"],["One interface","10.1.12.1","0.0.0.0"]]},"intro":"OSPF <code>network<\/code> commands use wildcard masks. A 0 bit must match and a 1 bit can be anything."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What is OSPF's administrative distance?","o":["90","100","120","110"],"a":3,"why":"OSPF routes show as [110/cost] in the routing table."},{"q":"RouterA shows <code>O 20.0.0.0/8 [110/65]<\/code>. Why is the cost 65?","o":["65 hops","Serial link 64 plus FastEthernet 1","Bandwidth 65 Mb/s","Delay 65 ms"],"a":1,"why":"OSPF adds the cost of each outgoing interface on the path."},{"q":"Which wildcard matches the whole network 10.0.0.0/8?","o":["255.0.0.0","0.255.255.255","0.0.0.0","255.255.255.255"],"a":1,"why":"A wildcard is the mask turned inside out: 255.0.0.0 becomes 0.255.255.255."},{"q":"In the three-router network, how does R1 reach 192.168.3.0 while all links are up?","o":["Through R2, cost 129","Through R2 and R3, cost 65","It cannot","Straight to R3 over FastEthernet, cost 2"],"a":3,"why":"The direct FastEthernet link costs 1, plus 1 for R3's LAN."},{"q":"The FastEthernet link between R1 and R3 goes down. What is the new cost from R1 to 192.168.3.0?","o":["129","2","65","128"],"a":0,"why":"The path is now R1 to R2 (64), R2 to R3 (64), then the LAN (1)."},{"q":"Which value is the default administrative distance of internal EIGRP routes?","o":["110","120","90","170"],"a":2,"why":"Internal EIGRP routes have distance 90, so they beat OSPF and RIP."},{"q":"Which two values does EIGRP use by default in its metric?","o":["Hop count and load","Cost and MTU","Slowest bandwidth and total delay","Reliability and hop count"],"a":2,"why":"With default K values, metric = 256 times (10^7 / slowest bandwidth in kb/s + total delay / 10)."},{"q":"Two routers will not become OSPF neighbours. Which setting must match on both ends of the link?","o":["The area number","The process ID","The router ID","The hostname"],"a":0,"why":"Process IDs are local, but both ends must be in the same area (and use the same hello and dead timers)."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Link state","d":"Each OSPF router floods a description of its links. All routers build the same map and work out paths themselves.","flow":["hello","flood LSAs","same map","Dijkstra"],"lvl":"Core"},{"t":"OSPF cost","d":"Cost = reference bandwidth (100 Mb/s) divided by the link bandwidth. Serial T1 is 64, FastEthernet is 1.","flow":["100 Mb/s","÷ bandwidth","cost"],"lvl":"Core"},{"t":"Dijkstra's algorithm","d":"Start at yourself with cost 0. Again and again, take the closest router not yet done and update its neighbours.","flow":["pick closest","mark done","update others","repeat"],"lvl":"Deeper"},{"t":"Wildcard masks","d":"In a wildcard, 0 means this bit must match and 1 means ignore it. For a normal subnet it is 255.255.255.255 minus the mask.","flow":["mask 255.0.0.0","wild 0.255.255.255"],"lvl":"Basic"},{"t":"EIGRP metric","d":"EIGRP looks at the slowest bandwidth on the path and the total delay. The serial path in the lab gives 2172416.","flow":["slowest bandwidth","total delay","× 256"],"lvl":"Deeper","more":"256 × (10^7 / 1544 + (20000 + 100) / 10) = 256 × (6476 + 2010) = 2172416."},{"t":"Distance compared","d":"Connected 0, static 1, EIGRP 90, OSPF 110, RIP 120. The lowest distance wins when several protocols know a route.","flow":["90 EIGRP","110 OSPF","120 RIP"],"lvl":"Basic"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Experiment 1: OSPF</h2>
   <div class="stmt"><p>Address the routers (RouterA Fa0/0 10.0.0.10/8, RouterB Fa0/0 20.0.0.10/8, serial link 120.20.0.0/8) and run OSPF process 1 with every network in area 1.</p></div>
@@ -317,5 +323,6 @@ O    192.168.3.0/24 [110/129] via 10.1.12.2, 00:00:18, Serial0/2/0
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/netlab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

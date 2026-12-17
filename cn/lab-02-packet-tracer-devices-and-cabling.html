@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -52,14 +53,14 @@
     <span class="eyebrow"><a href="./">Computer Networks</a> · Interactive lab · Commands, cables and topologies · Lab 02</span>
     <h1>Network Devices, Packet Tracer and Cabling</h1>
     <p class="summary">Meet the network devices and Cisco Packet Tracer, then build two small LANs: two PCs on a cross-over cable, and PCs on a switch with straight-through cables.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#network" class="on">Network</a><a href="#overview">Overview</a><a href="#task-1">Tasks (2)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#network" class="on">Network</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (2)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="network" aria-label="Network editor"><div class="wrap"><div class="cn-net-head"><h2>Edit the network and watch it work</h2><p>Drag devices, draw cables, open any device to configure it (IP settings, a Cisco-style command line, or forms), and press <b>Ping</b> or a <b>Try this</b> button to watch every packet move. <b>Start</b> loads the lab's starting point and <b>Finished</b> the configured network. Your changes are saved in this browser.</p></div><div data-netlab="2"><noscript><p>The network editor needs JavaScript.</p></noscript></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
 <li><a href="#network">The network</a></li>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Task 1: Two PCs on a cross-over cable</a></li>
 <li><a href="#task-2">Task 2: PCs on a switch with straight-through cables</a></li>
 <li><a href="#exercises">Viva questions</a></li>
@@ -71,6 +72,11 @@
   <div class="chips" style="margin-top:1rem"><span>LAN</span><span>switch vs hub vs router</span><span>straight-through</span><span>cross-over</span><span>link lights</span><span>same subnet</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task follows the lab manual, which uses Cisco Packet Tracer. Try it in Packet Tracer or in the network above first, then open <b>Show the solution</b>. The command transcripts were made by running the same commands in this page's simulator, so they show the prompts and replies you should see; Packet Tracer's own wording can differ slightly.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Pick the cable, Hub vs switch, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"net":"1c1d3df1"},"tabs":[{"kind":"cable","pack":"net","label":"Pick the cable","cfg":{"a":"PC","b":"PC","port":"Ethernet"},"intro":"Choose the two devices. The tool picks straight-through, crossover or console, and shows which wire goes to which pin."},{"kind":"macsw","pack":"net","label":"Hub vs switch","cfg":{"pcs":["PC0","PC1","PC2","PC3"],"mode":"switch"},"intro":"Send frames between PCs and watch a switch learn MAC addresses. Change it to a hub to see every frame copied to every port."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Two laptops (HP and Dell) are joined with one cable and no switch. Which cable is right for old network cards?","o":["Straight-through","Console (rollover)","Coaxial","Crossover"],"a":3,"why":"Two devices of the same kind send on the same pins, so the cable must cross the send and receive pairs."},{"q":"Which cable joins a PC to a switch?","o":["Straight-through","Crossover","Console","Serial DCE"],"a":0,"why":"A PC and a switch use opposite pins, so the pins can run straight across."},{"q":"A switch has never seen PC2. A frame for PC2 arrives. What does the switch do?","o":["Drops it","Sends it back to the sender","Sends it out every port except the one it came in on","Asks the router"],"a":2,"why":"An unknown destination is flooded; the switch learns PC2's port when PC2 replies."},{"q":"What does a switch read to fill its MAC address table?","o":["The destination MAC of each frame","The IP address of each packet","The source MAC of each frame","The TTL"],"a":2,"why":"It notes the source MAC and the port the frame arrived on."},{"q":"Which cable connects a laptop's serial or USB port to a router's console port?","o":["Console (rollover)","Crossover","Straight-through","Fibre"],"a":0,"why":"The console cable gives command-line access to a router before it has any IP address."},{"q":"Two PCs, 192.168.2.1 and 192.168.2.2, are on one switch, but ping fails. Both show the right IP. Which fix is most likely?","o":["Change the cable to console","Add a DNS server","Turn off the switch","Give both the same mask, 255.255.255.0"],"a":3,"why":"If the masks differ, the PCs may not agree that they are on the same network."},{"q":"Which statement about a hub is true?","o":["It learns MAC addresses","It repeats every signal out of all other ports","It routes between networks","It makes one collision domain per port"],"a":1,"why":"A hub is a simple repeater: all its ports share one collision domain."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Straight or crossover","d":"Unlike devices (PC to switch, switch to router) use straight-through. Like devices (PC to PC, switch to switch, PC to router) use crossover.","flow":["same kind?","yes: crossover","no: straight"],"lvl":"Basic","more":"Most modern ports have auto-MDIX and fix a wrong cable by themselves, but the lab uses the classic rule."},{"t":"T568A and T568B","d":"These are two colour orders for the 8 wires. Both ends the same gives straight-through; A on one end and B on the other gives crossover.","flow":["B to B","straight","A to B","crossover"],"lvl":"Core"},{"t":"How a switch learns","d":"For every frame the switch saves the source MAC and the port. It then sends frames for that MAC out of that one port only.","flow":["frame arrives","save source MAC","look up dest MAC","one port or flood"],"lvl":"Core"},{"t":"Hub vs switch","d":"A hub copies every frame to every port and all PCs share the bandwidth. A switch sends each frame only where it needs to go.","flow":["hub: everyone","switch: one port"],"lvl":"Basic"},{"t":"Console access","d":"A new router has no IP address, so you reach it through the console port with a rollover cable and a terminal program.","flow":["laptop","console cable","router CLI"],"lvl":"Basic"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Task 1: Two PCs on a cross-over cable</h2>
   <div class="stmt"><p>Place two generic PCs and name them HP and Dell. Join their FastEthernet0 ports with a copper cross-over cable.</p><p>Give both an IP address in the same subnet, then ping one from the other.</p></div>
@@ -139,5 +145,6 @@ Approximate round trip times in milli-seconds:
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/netlab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

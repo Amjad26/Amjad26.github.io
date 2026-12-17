@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -52,14 +53,14 @@
     <span class="eyebrow"><a href="./">Computer Networks</a> · Interactive lab · Addresses and VLANs · Lab 06</span>
     <h1>Inter-VLAN Routing (Router on a Stick)</h1>
     <p class="summary">Give each VLAN its own IP network, then let a router with one subinterface per VLAN route between them over a single trunk.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#network" class="on">Network</a><a href="#overview">Overview</a><a href="#task-1">Tasks (2)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#network" class="on">Network</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (2)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="network" aria-label="Network editor"><div class="wrap"><div class="cn-net-head"><h2>Edit the network and watch it work</h2><p>Drag devices, draw cables, open any device to configure it (IP settings, a Cisco-style command line, or forms), and press <b>Ping</b> or a <b>Try this</b> button to watch every packet move. <b>Start</b> loads the lab's starting point and <b>Finished</b> the configured network. Your changes are saved in this browser.</p></div><div data-netlab="6"><noscript><p>The network editor needs JavaScript.</p></noscript></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
 <li><a href="#network">The network</a></li>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Task 1: Create the VLANs with the vlan database method</a></li>
 <li><a href="#task-2">Task 2: Configure the router&#x27;s subinterfaces and test</a></li>
 <li><a href="#exercises">Viva questions</a></li>
@@ -71,6 +72,11 @@
   <div class="chips" style="margin-top:1rem"><span>inter-VLAN routing</span><span>subinterface</span><span>encapsulation dot1Q</span><span>default gateway</span><span>vlan database</span><span>trunk to router</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task follows the lab manual, which uses Cisco Packet Tracer. Try it in Packet Tracer or in the network above first, then open <b>Show the solution</b>. The command transcripts were made by running the same commands in this page's simulator, so they show the prompts and replies you should see; Packet Tracer's own wording can differ slightly.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Ping via the router, Subinterface builder, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"net":"1c1d3df1"},"tabs":[{"kind":"vlan","pack":"net","label":"Ping via the router","cfg":{"vlans":[1,100,200,300],"pcs":[["PC1",0,"Fa0/1","10.0.0.1/8",100],["PC2",0,"Fa1/1","20.0.0.1/8",200],["PC3",0,"Fa2/1","30.0.0.1/8",300],["PC4",1,"Fa0/1","10.0.0.2/8",100],["PC5",1,"Fa1/1","20.0.0.2/8",200],["PC6",1,"Fa2/1","30.0.0.2/8",300]],"router":[[100,"10.0.0.10/8"],[200,"20.0.0.10/8"],[300,"30.0.0.10/8"]]},"intro":"Now each VLAN is its own IP network and the router has one subinterface per VLAN. Ping across VLANs, turn a subinterface off and see what breaks."},{"kind":"subif","pack":"net","label":"Subinterface builder","cfg":{"intf":"fa4/0","swport":"fa4/1","vlans":[[100,"10.0.0.10","255.0.0.0"],[200,"20.0.0.10","255.0.0.0"],[300,"30.0.0.10","255.0.0.0"]]},"intro":"Build the router and switch commands for router on a stick, and check them for common mistakes."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What does router on a stick mean?","o":["A router with one port per VLAN","A router used as a switch","One router port, split into subinterfaces, carries all VLANs","A wireless router"],"a":2,"why":"One physical link is a trunk, and each subinterface handles one VLAN."},{"q":"Which command tells subinterface fa4/0.200 which VLAN it serves?","o":["<code>encapsulation dot1Q 200<\/code>","<code>switchport access vlan 200<\/code>","<code>vlan 200<\/code>","<code>ip address 200<\/code>"],"a":0,"why":"<code>encapsulation dot1Q 200<\/code> links the subinterface to frames tagged with VLAN 200."},{"q":"PC2 is 20.0.0.1/8. What should its default gateway be?","o":["10.0.0.10","30.0.0.10","20.0.0.1","20.0.0.10"],"a":3,"why":"The gateway is the router's address in the PC's own network, here fa4/0.200 at 20.0.0.10."},{"q":"Every ping between VLANs fails. Subinterfaces look right. Which switch setting is most likely wrong?","o":["The PCs use DHCP","The switch port to the router is an access port, not a trunk","Spanning tree is on","The hostname"],"a":1,"why":"Without a trunk the router only sees one VLAN, so it cannot route between them."},{"q":"Ping from PC1 to PC3 shows a reply with TTL one lower than a same-VLAN ping. Why?","o":["The switch lowered it","The packet passed through the router","The cable is long","DNS was used"],"a":1,"why":"Routers lower TTL by one; switches do not."},{"q":"The subinterfaces are set but nothing works. What is often forgotten on the physical port fa4/0?","o":["<code>ip address<\/code>","<code>clock rate<\/code>","<code>duplex half<\/code>","<code>no shutdown<\/code>"],"a":3,"why":"Router ports start shut down; the subinterfaces stay down until the main port is brought up."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Why VLANs need a router","d":"Each VLAN is its own network. Traffic between networks needs layer 3, which is a router or a layer 3 switch.","flow":["VLAN 100","router","VLAN 200"],"lvl":"Basic"},{"t":"Subinterfaces","d":"One physical port is split into logical ports like fa4/0.100. Each one has its own VLAN tag and IP address.","flow":["fa4/0",".100 .200 .300","one per VLAN"],"lvl":"Core"},{"t":"Path of a ping","d":"PC1 sends to its gateway; the frame goes up the trunk tagged 100, the router routes it, and sends it back down tagged 200.","flow":["PC1 tag 100","router routes","back tag 200","PC2"],"lvl":"Core"},{"t":"Gateway per VLAN","d":"Each PC's default gateway is the router's subinterface address in that PC's VLAN.","flow":["PC 20.0.0.1","gw 20.0.0.10"],"lvl":"Basic"},{"t":"Trunk on the switch side","d":"The switch port facing the router must be a trunk, or only one VLAN reaches the router.","flow":["switch fa4/1","mode trunk","all VLANs up"],"lvl":"Core"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Task 1: Create the VLANs with the vlan database method</h2>
   <div class="stmt"><p>Give the PCs addresses by VLAN: VLAN 100 uses 10.0.0.0/8, VLAN 200 20.0.0.0/8 and VLAN 300 30.0.0.0/8, each with gateway .10 (for example 10.0.0.10).</p><p>On both switches create the VLANs in <code>vlan database</code> mode, assign the ports and make the switch-to-switch and switch-to-router links trunks.</p></div>
@@ -217,5 +223,6 @@ Approximate round trip times in milli-seconds:
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/netlab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

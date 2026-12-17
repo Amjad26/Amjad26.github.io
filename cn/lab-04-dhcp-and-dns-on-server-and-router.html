@@ -24,6 +24,7 @@
 <link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/labs.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -52,14 +53,14 @@
     <span class="eyebrow"><a href="./">Computer Networks</a> · Interactive lab · Addresses and VLANs · Lab 04</span>
     <h1>DHCP and DNS on a Server and a Router</h1>
     <p class="summary">Hand out addresses automatically: first from a server&#x27;s DHCP service, then from a router&#x27;s DHCP pool with excluded addresses, with DNS on the server.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#network" class="on">Network</a><a href="#overview">Overview</a><a href="#task-1">Tasks (2)</a><a href="#exercises">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#network" class="on">Network</a><a href="#overview">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#task-1">Tasks (2)</a><a href="#exercises">Questions</a></nav>
   </div>
 </div>
 <section class="walk-wrap" id="network" aria-label="Network editor"><div class="wrap"><div class="cn-net-head"><h2>Edit the network and watch it work</h2><p>Drag devices, draw cables, open any device to configure it (IP settings, a Cisco-style command line, or forms), and press <b>Ping</b> or a <b>Try this</b> button to watch every packet move. <b>Start</b> loads the lab's starting point and <b>Finished</b> the configured network. Your changes are saved in this browser.</p></div><div data-netlab="4"><noscript><p>The network editor needs JavaScript.</p></noscript></div></div></section>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
 <li><a href="#network">The network</a></li>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#task-1">Task 1: DHCP from a server</a></li>
 <li><a href="#task-2">Task 2: DNS on a server and DHCP on a router</a></li>
 <li><a href="#exercises">Viva questions</a></li>
@@ -71,6 +72,11 @@
   <div class="chips" style="margin-top:1rem"><span>DORA</span><span>DHCP pool</span><span>excluded addresses</span><span>default-router</span><span>dns-server</span><span>show ip dhcp binding</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Each task follows the lab manual, which uses Cisco Packet Tracer. Try it in Packet Tracer or in the network above first, then open <b>Show the solution</b>. The command transcripts were made by running the same commands in this page's simulator, so they show the prompts and replies you should see; Packet Tracer's own wording can differ slightly.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (DHCP pool and DORA, DNS on the internet, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"net":"1c1d3df1"},"tabs":[{"kind":"dhcp","pack":"net","label":"DHCP pool and DORA","cfg":{"presets":[{"name":"Server DHCP service","mode":"server","start":"192.168.1.10","mask":"255.255.255.0","max":50,"gw":"192.168.1.1","dns":"192.168.1.2","srv":"192.168.1.2"},{"name":"Router pool deply","mode":"router","net":"192.168.1.0","mask":"255.255.255.0","gw":"192.168.1.1","dns":"192.168.1.2","ex":["192.168.1.1","192.168.1.5"]}]},"intro":"Set up the pool like the lab does, on the server or on the router, then let PCs boot and watch Discover, Offer, Request and Ack."},{"kind":"dns","pack":"net","label":"DNS on the internet","cfg":{"records":[["www.cisco.com","A","192.168.1.3"]],"name":"www.cisco.com"},"intro":"In the lab one server answers for www.cisco.com. On the real internet the question passes from the resolver to the root, the .com servers and the owner's server."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What are the four DHCP messages, in order?","o":["Request, Offer, Discover, Ack","Discover, Request, Offer, Ack","Offer, Discover, Ack, Request","Discover, Offer, Request, Ack"],"a":3,"why":"The client discovers, the server offers, the client requests that offer, and the server acknowledges."},{"q":"The router pool is 192.168.1.0/24 with <code>ip dhcp excluded-address 192.168.1.1 192.168.1.5<\/code>. Which address does the first PC get?","o":["192.168.1.6","192.168.1.1","192.168.1.5","192.168.1.10"],"a":0,"why":"Addresses .1 to .5 are kept out, so the first free one is .6, as the lab shows."},{"q":"Why does the router pool exclude 192.168.1.1 to 192.168.1.5?","o":["They are broadcast addresses","DHCP cannot hand out odd numbers","They are used by the router and servers","They are reserved for IPv6"],"a":2,"why":"Fixed devices already use them, so giving them to PCs would cause address conflicts."},{"q":"On the server's DHCP service the start address is 192.168.1.10 and maximum users is 50. What is the last address it can give?","o":["192.168.1.50","192.168.1.60","192.168.1.59","192.168.1.255"],"a":2,"why":"50 addresses starting at .10 run from .10 to .59."},{"q":"Which command lists the addresses a Cisco router has handed out?","o":["<code>show ip dhcp binding<\/code>","<code>show ip route<\/code>","<code>show vlan<\/code>","<code>show running-config interface<\/code>"],"a":0,"why":"The binding table pairs each leased address with the client's MAC address."},{"q":"A PC got an address by DHCP but cannot open www.cisco.com by name. The address works. Which pool setting is most likely missing?","o":["<code>network<\/code>","<code>default-router<\/code>","<code>excluded-address<\/code>","<code>dns-server<\/code>"],"a":3,"why":"Without a DNS server the PC cannot turn the name into an address."},{"q":"Why is the first DHCP Discover sent as a broadcast?","o":["It is faster","The client has no address yet and does not know the server","Routers require it","To reach the DNS server"],"a":1,"why":"The client starts with 0.0.0.0 and must reach any DHCP server on its network."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"DORA","d":"A client gets an address in four messages: Discover, Offer, Request, Ack.","flow":["Discover","Offer","Request","Ack"],"lvl":"Basic"},{"t":"What a lease carries","d":"Besides the address, DHCP gives the mask, the default gateway and the DNS server, all for a set time.","flow":["IP and mask","gateway","DNS server","lease time"],"lvl":"Core"},{"t":"Excluded addresses","d":"Routers, servers and printers keep fixed addresses. Exclude them so the pool never gives them away twice.","flow":["fixed devices","excluded-address","pool starts after"],"lvl":"Core"},{"t":"Server or router as DHCP","d":"Packet Tracer's server sets a start address and a count. A router uses <code>ip dhcp pool<\/code> with a network and exclusions. Both do DORA the same way.","flow":["server: start + max","router: network - ex"],"lvl":"Basic"},{"t":"Name lookup","d":"The PC asks its DNS server for the A record of a name, then connects to the address in the answer.","flow":["browser name","DNS query","A record","HTTP to IP"],"lvl":"Basic"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="task-1" class="task">
   <h2>Task 1: DHCP from a server</h2>
   <div class="stmt"><p>Turn on the DHCP service on Server0 so that the PCs get their address, mask, gateway 192.168.1.1 and DNS server 192.168.1.2 automatically. Set each PC to DHCP and check what it received.</p></div>
@@ -180,5 +186,6 @@ IP address       Client-ID/              Lease expiration        Type
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/netlab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>
