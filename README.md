@@ -21,7 +21,7 @@ Contactless sensing · Biomedical AI · IoT and embedded systems · Cybersecurit
 
 ## Featured: Interactive Lab Manuals
 
-<a href="https://amjad26.github.io/"><img src="readme-assets/labs-card.svg" alt="Interactive Lab Manuals: 19 subjects and 320 labs at amjad26.github.io" width="100%"></a>
+<a href="https://amjad26.github.io/"><img src="readme-assets/labs-card.svg" alt="Interactive Lab Manuals: 22 subjects and 371 labs at amjad26.github.io" width="100%"></a>
 
 <div align="center">
 
@@ -31,7 +31,7 @@ Contactless sensing · Biomedical AI · IoT and embedded systems · Cybersecurit
 
 Free lab manuals I built as interactive pages for my students, from programming fundamentals, data structures and databases to networks, data communication, operating systems, assembly, web, mobile and AI. Step through ciphers, trees and packets one move at a time, edit code and see the result, and check every task against a tested solution. Every lab also has a Try it yourself section with interactive tools, a quiz and concept cards. The source of every page is in this repository.
 
-<img src="readme-assets/stats.svg" alt="24 journal articles, 7 in Q1 journals, co-authors in 13 countries, 320 interactive labs built" width="100%">
+<img src="readme-assets/stats.svg" alt="24 journal articles, 7 in Q1 journals, co-authors in 13 countries, 371 interactive labs built" width="100%">
 
 ## About
 
@@ -43,7 +43,7 @@ researcher = {
     "teaches": "Computer Science",
     "studies": "PhD Computer Science, KFUEIT (2023 to present)",
     "senses":  ["UWB radar", "cameras", "pressure sensors", "microphones"],
-    "builds":  "320 interactive labs across 19 subjects",
+    "builds":  "371 interactive labs across 22 subjects",
 }
 ```
 
@@ -248,6 +248,24 @@ Live: https://amjad26.github.io/dccn/
 Artificial Intelligence (CSC-13213): 24 labs. The 16 manual labs cover Python, NumPy and Pandas, agents and uninformed search, heuristic search and the 8-puzzle, minimax with alpha-beta pruning, genetic algorithms, linear and logistic regression, decision trees and KNN, hierarchical clustering, ANN and RNN, NLP and Transformers, computer vision and prompting, vision-language models and tool calling, Ollama applications and RAG. Eight extra interactive labs (17 to 24) step through a neural network, a CNN, an RNN, LSTM and GRU cells, an n-gram language model, a Transformer block, and RAG with a multi-agent assistant, with every number shown and NumPy code that runs in the page. Each task has a tested solution; Python runs in the page through Pyodide.
 
 Live: https://amjad26.github.io/ai/
+
+### Machine Learning Labs
+
+Machine Learning (ml/): 11 labs. They start with NumPy, SciPy, pandas and Matplotlib, then clean and explore datasets and build a decision tree with ID3, a random forest, simple linear and logistic regression, KNN, an SVM and k-means. The Python runs in the page through Pyodide, and each lab has tools to try the idea step by step.
+
+Live: https://amjad26.github.io/ml/
+
+### Deep Learning Labs
+
+Deep Learning (dl/): 16 Keras labs, from a perceptron and backpropagation to dense networks on MNIST, CNNs with padding, batch normalization, dropout and data augmentation, LeNet-5, VGG16 and VGG19 transfer learning, RNN and bidirectional LSTM text models, a GAN and a denoising autoencoder. The outputs come from real runs, and the pages have tools for activations, layer shapes and parameter counts.
+
+Live: https://amjad26.github.io/dl/
+
+### Internet of Things Labs
+
+Internet of Things (iot/): 24 labs, 15 on Arduino and 9 on Raspberry Pi. They cover LEDs and buttons, RGB colours, analog sensors, temperature and humidity with an LCD, servo, DC and stepper motors, a relay, motion and distance sensors, a traffic light, a flow meter and Bluetooth home automation, with wiring, code and calculators to try.
+
+Live: https://amjad26.github.io/iot/
 
 ### Advanced Database Labs
 
