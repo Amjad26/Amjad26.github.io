@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Human Computer Interaction Labs</a> · Measuring usability · Lab 03</span>
     <h1>Designing for User Satisfaction: SEQ and SUS</h1>
     <p class="summary">Measure how users feel about an interface with the Single Ease Question and the System Usability Scale, score SUS correctly and use the results to find what to fix.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (3)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (3)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Score a SUS questionnaire</a></li>
 <li><a href="#task-2">Build a SEQ and SUS questionnaire page</a></li>
@@ -72,6 +73,11 @@
   <div class="chips" style="margin-top:1rem"><span>Satisfaction</span><span>SEQ</span><span>SUS</span><span>Benchmark 68</span></div>
   <p class="sol-note" style="margin-top:1.25rem">The interfaces on this page are live: edit them and press Run. Calculations were run with Python here and the printed outputs are from those runs; readings tables start with sample numbers that show the method, so replace them with what you measure. Android code cannot run here, so for it the page says what you should see.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Answer the ten SUS statements and see each step of the score, then score a whole group of participants and compare with the average of 68.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (SUS questionnaire, SUS for a group, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"hci":"2083c733"},"tabs":[{"kind":"hci-sus","pack":"hci","label":"SUS questionnaire","intro":"Starts with the lab's answers (score 85). Odd statements are positive and score answer minus 1; even ones are negative and score 5 minus answer. The sum times 2.5 gives 0 to 100.","cfg":{"mode":"form","answers":[4,2,5,1,4,2,5,2,4,1]}},{"kind":"hci-sus","pack":"hci","label":"SUS for a group","intro":"One line per participant. The tool scores each line, gives the mean and standard deviation, and shows what the common mistake (adding raw answers) would give.","cfg":{"mode":"table","rows":["4 2 5 1 4 2 5 2 4 1","3 3 4 2 3 3 4 2 3 2","5 1 5 1 5 1 4 1 5 2","2 4 3 4 2 4 3 3 2 4","4 2 4 2 4 1 4 2 3 2"]}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"How many statements does the System Usability Scale have?","o":["5","10","7","20"],"a":1,"why":"SUS has ten statements, alternating positive and negative."},{"q":"For statement 2 (negative), an answer of 2 contributes","o":["1","4","2","3"],"a":3,"why":"Even statements score 5 minus the answer: 5 - 2 = 3."},{"q":"The answers 4, 2, 5, 1, 4, 2, 5, 2, 4, 1 give a SUS score of","o":["85","75","30","68"],"a":0,"why":"The contributions add to 34, and 34 x 2.5 = 85."},{"q":"The average SUS score across many studies is about","o":["50","80","68","100"],"a":2,"why":"Scores above 68 are above average."},{"q":"Can a SUS score be read as a percentage?","o":["Yes, 70 means 70% satisfied","Yes, but only above 50","No, it is a 0 to 100 score whose meaning comes from comparison with other scores","Only for 10 users"],"a":2,"why":"A score of 50 is well below average, not half-satisfied; use percentiles or grades."},{"q":"A participant answers 3 to every statement. Their SUS score is","o":["50","30","75","0"],"a":0,"why":"Each statement contributes 2, so 20 x 2.5 = 50."},{"q":"Why does SUS alternate positive and negative statements?","o":["To make it longer","To test reading speed","Because scores must be negative","To stop participants from agreeing with everything without reading"],"a":3,"why":"Alternating wording catches careless answers and reduces acquiescence bias."},{"q":"Which questionnaire is a single question asked right after each task?","o":["SUS","SEQ (Single Ease Question)","QUIS","NASA-TLX"],"a":1,"why":"The SEQ asks how easy the task was on a 7 point scale."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Satisfaction","d":"How users feel about using the system: comfort and acceptability. Measured with questionnaires.","flow":["use system","questionnaire","score"],"lvl":"Basic"},{"t":"SUS scoring","d":"Odd items: answer - 1. Even items: 5 - answer. Add the ten and multiply by 2.5.","flow":["odd: a - 1","even: 5 - a","sum x 2.5"],"lvl":"Core"},{"t":"Reading a SUS score","d":"68 is average. Compare with grades or percentiles, not as a percentage.","flow":["score","vs 68","grade"],"lvl":"Core","more":"Sauro and Lewis's curved scale gives about A+ from 84.1, C from 65 and F below 51.7."},{"t":"Post-task questions","d":"SEQ or ASQ asked after each task show which task hurt; SUS after the session rates the whole system.","flow":["after task: SEQ","after test: SUS"],"lvl":"Deeper"},{"t":"Sample size","d":"SUS is reliable with small samples, but report the mean with its spread or interval.","flow":["mean","std","interval"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>What satisfaction means</h3><p>ISO 9241-11 defines satisfaction as the extent to which the user's physical, cognitive and emotional responses that result from using a system meet the user's needs and expectations. Two notes matter in practice. Satisfaction includes the whole experience of actual use, not only the look of the screen. And <b>expectations shape it</b>: a portal that is slow but no slower than users expected may score better than a fast app that promised more. Users who fail tasks or make many errors almost always report lower satisfaction, which is why effectiveness and efficiency come first.</p></div>
@@ -274,5 +280,6 @@ q1 would use frequently      2.11</pre><p><b>Reading the sample result.</b> Over
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/codelab.js"></script>
 <script src="../assets/js/labcalc.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

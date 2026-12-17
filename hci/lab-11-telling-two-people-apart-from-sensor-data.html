@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Human Computer Interaction Labs</a> · Devices, sensors and real users · Lab 11</span>
     <h1>Human Activity Recognition: Telling Two People Apart</h1>
     <p class="summary">Record accelerometer and gyroscope data while two people walk, store each recording in its own file, and compare the walking patterns to tell the people apart.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (3)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (3)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Record the two sensors to separate files for each person</a></li>
 <li><a href="#task-2">Compare the patterns of two people</a></li>
@@ -72,6 +73,11 @@
   <div class="chips" style="margin-top:1rem"><span>Accelerometer</span><span>Gyroscope</span><span>Gait features</span><span>Classification</span></div>
   <p class="sol-note" style="margin-top:1.25rem">The interfaces on this page are live: edit them and press Run. Calculations were run with Python here and the printed outputs are from those runs; readings tables start with sample numbers that show the method, so replace them with what you measure. Android code cannot run here, so for it the page says what you should see.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Simulate walking sessions for two people, choose the features, and see how well leave-one-out classification tells them apart as their walks become more alike.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Gait identification, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"hci":"2083c733"},"tabs":[{"kind":"hci-gait","pack":"hci","label":"Gait identification","intro":"Ali and Sara walk with the lab's styles. Change which features are used, standardise them or not, try three classifiers, and make the two walks more alike to find where recognition breaks down.","cfg":{"people":{"ali":{"cadence":1.95,"bounce":2.2,"sway":0.6,"tilt":1.5},"sara":{"cadence":1.65,"bounce":3.0,"sway":1.0,"tilt":-0.8}},"sessions":5}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Why is each walk summarised by features instead of being compared reading by reading?","o":["Raw data is secret","Two walks never line up step for step, and there are thousands of readings","Features are more accurate sensors","Phones cannot store raw data"],"a":1,"why":"A few numbers per walk, such as means, spreads and cadence, can be compared directly."},{"q":"Cadence is found as","o":["the mean of the x axis","the number of sessions","the largest reading","the strongest frequency of the vertical signal"],"a":3,"why":"A Fourier transform shows which frequency, in steps per second, dominates."},{"q":"Why standardise the features before measuring distances?","o":["So that features with large units do not dominate","To remove the labels","To make them integers","To add noise"],"a":0,"why":"Cadence (about 2) and az mean (about 9.8) would otherwise count very differently."},{"q":"In leave-one-out testing, each session is","o":["used for training only","deleted","classified by a model built from all the other sessions","averaged with its neighbours"],"a":2,"why":"It gives an honest estimate with very few samples."},{"q":"Nearest centroid assigns a walk to","o":["the person with most sessions","the first person","the person whose average feature vector is closest","a random person"],"a":2,"why":"Each person is represented by the mean of their sessions."},{"q":"ax_mean separates Ali and Sara well in the simulation. Why is that a warning sign?","o":["It describes how the phone sits in the pocket, not how the person walks","It is too small","It is always zero","It needs a gyroscope"],"a":0,"why":"If the phone is carried differently, this feature changes and recognition fails."},{"q":"Why does gait recognition need the user's consent?","o":["It uses battery","It needs the internet","It is slow","It identifies a person, which is sensitive personal data"],"a":3,"why":"Identity is the most privacy-sensitive step of the sensing taxonomy."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Features","d":"Summary numbers for a whole recording: mean and standard deviation of each axis, plus cadence.","flow":["raw readings","summaries","feature vector"],"lvl":"Core"},{"t":"Cadence","d":"Steps per second, read as the peak of the frequency spectrum of the vertical signal.","flow":["vertical signal","FFT","peak frequency"],"lvl":"Core"},{"t":"Standardising","d":"Subtract each feature's mean and divide by its standard deviation, so all features count equally.","flow":["x - mean","/ std","z-score"],"lvl":"Core"},{"t":"Nearest centroid","d":"Average each person's sessions into one point; a new walk goes to the closest average.","flow":["centroids","distance","closest"],"lvl":"Basic"},{"t":"Leave-one-out","d":"Hold out one session, train on the rest, test it, and repeat for every session.","flow":["hold one out","train on rest","repeat"],"lvl":"Deeper"},{"t":"Confounds","d":"A feature can separate people for the wrong reason, such as phone position, and fail in real use.","flow":["pocket","not person","re-test"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>From readings to features</h3><p>A two-minute walk at 50 readings per second gives 6,000 rows per sensor, far too many to compare directly, and no two walks line up step for step. So each recording is summarised by <b>features</b>, a few numbers that describe the walk as a whole. The manual suggests the simplest ones, the <b>averages of X, Y and Z</b> of each sensor. Useful additions are the <b>standard deviation</b> of each axis (how strongly the person moves) and the <b>cadence</b>, found as the strongest frequency of the vertical signal. Each walk becomes one point in a feature space; walks of the same person should land close together.</p></div>
@@ -305,5 +311,6 @@ Correct: 10 of 10</pre><div class="gen-explain"><p class="sol-label"><b>How it w
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/vendor/prism-java.js"></script>
 <script src="../assets/js/site.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

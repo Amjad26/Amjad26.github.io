@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Human Computer Interaction Labs</a> · Measuring usability · Lab 02</span>
     <h1>Designing an Interface for Efficiency</h1>
     <p class="summary">Time how long users take, work out time-based and overall relative efficiency, and make the admission form faster to fill.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (4)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (4)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Calculate time-based efficiency</a></li>
 <li><a href="#task-2">Calculate overall relative efficiency</a></li>
@@ -73,6 +74,11 @@
   <div class="chips" style="margin-top:1rem"><span>Task time</span><span>Time-based efficiency</span><span>Relative efficiency</span><span>Radio vs checkbox</span></div>
   <p class="sol-note" style="margin-top:1.25rem">The interfaces on this page are live: edit them and press Run. Calculations were run with Python here and the printed outputs are from those runs; readings tables start with sample numbers that show the method, so replace them with what you measure. Android code cannot run here, so for it the page says what you should see.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Compute time-based and overall relative efficiency from test data, then measure your own pointing speed with a Fitts's law test.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Efficiency metrics, Fitts's law test, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"hci":"2083c733"},"tabs":[{"kind":"hci-effic","pack":"hci","label":"Efficiency metrics","intro":"The lab's sample: three users finish in 1, 2 and 3 seconds and one fails after 6. Edit times and outcomes to see both efficiency measures change.","cfg":{"rows":[["User 1","Task 1",1,1],["User 2","Task 1",1,2],["User 3","Task 1",1,3],["User 4","Task 1",0,6]]}},{"kind":"hci-fitts","pack":"hci","label":"Fitts's law test","intro":"Click each target as fast as you can. The tool fits movement time against the index of difficulty ID = log2(D / W + 1) and reports your throughput.","cfg":{"trials":16}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Time-based efficiency is","o":["total time / users","the mean of (completed / time) over all attempts","completion rate x 100","time of the fastest user"],"a":1,"why":"Each attempt gives goals per second (0 if failed), and these are averaged."},{"q":"For times 1, 2 and 3 s (success) and 6 s (fail), time-based efficiency is about","o":["3 goals/s","0.75 goals/s","0.25 goals/s","0.46 goals/s"],"a":3,"why":"(1/1 + 1/2 + 1/3 + 0/6) / 4 = 1.833 / 4 = 0.458."},{"q":"Overall relative efficiency for the same data is","o":["50%","75%","100%","25%"],"a":0,"why":"Time spent on successful tasks is 6 s of a total 12 s, so 50%."},{"q":"According to Fitts's law, movement time grows when","o":["the target is bigger","the user is faster","the target is farther or smaller","the screen is brighter"],"a":2,"why":"ID = log2(D / W + 1) rises with distance D and falls with width W."},{"q":"Doubling the distance to a target, with the same width, adds roughly","o":["nothing","double the time","one bit of difficulty when D is much larger than W","half a second always"],"a":2,"why":"log2(2D/W) = log2(D/W) + 1."},{"q":"Which control is usually fastest for choosing one of three known options?","o":["Radio buttons","A dropdown","A text box","A slider"],"a":0,"why":"Radio buttons show every option at once: one click instead of open, scroll and click."},{"q":"Why are screen edges and corners easy targets for the mouse?","o":["They are bigger in pixels","Users look there first","They are brighter","The pointer stops at the edge, so the target is effectively infinitely deep"],"a":3,"why":"Overshooting is impossible, so the effective width is huge."},{"q":"Efficiency is about","o":["whether the goal is reached","the resources spent, such as time and effort, to reach a goal","how users feel","the number of features"],"a":1,"why":"ISO 9241-11 defines efficiency as resources used in relation to the results."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Efficiency","d":"Resources (time, effort, clicks) spent to reach a goal. Measured only once the goal can be reached.","flow":["goal reached","time used","ratio"],"lvl":"Basic"},{"t":"Time-based efficiency","d":"Average of n/t over all users and tasks, where n is 1 if completed and t the time. Units: goals per second.","flow":["n / t","each attempt","average"],"lvl":"Core"},{"t":"Overall relative efficiency","d":"Time spent on successful attempts divided by total time spent, as a percentage.","flow":["sum n x t","/ sum t","x 100%"],"lvl":"Core"},{"t":"Fitts's law","d":"MT = a + b x ID, with ID = log2(D / W + 1). Big, near targets are fast to hit.","flow":["distance D","width W","time MT"],"lvl":"Core"},{"t":"Throughput","d":"ID divided by movement time, in bits per second. Lets you compare pointing devices and users.","flow":["ID bits","/ MT seconds","bits/s"],"lvl":"Deeper"},{"t":"Choosing controls","d":"Radio buttons for few visible options, dropdowns for long lists, checkboxes for several answers.","flow":["few: radio","many: list","several: check"],"lvl":"Basic"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Efficiency and task time</h3><p>ISO 9241-11 defines efficiency as the <b>resources used in relation to the results achieved</b>. Resources can be time, human effort, cost or materials; in a usability test the usual resource is time. Task time is simply</p><p style="text-align:center"><b>Task time = End time − Start time</b></p><p>Agree before the test exactly when the clock starts (the participant finishes reading the scenario) and stops (the success screen appears, or the participant gives up). Fewer steps, fewer clicks and keystrokes, clear labels and shortcuts all reduce task time.</p></div>
@@ -422,5 +428,6 @@ f.addEventListener(&quot;submit&quot;, ev =&gt; {
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/codelab.js"></script>
 <script src="../assets/js/labcalc.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>
