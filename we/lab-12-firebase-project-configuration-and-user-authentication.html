@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="../assets/css/labs.css">
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -52,12 +53,12 @@
     <span class="eyebrow"><a href="./">Web Engineering</a> · Firebase · Lab 12</span>
     <h1>Firebase Project Configuration and User Authentication</h1>
     <p class="summary">Connect a React app to Firebase, then add sign-up, email/password and Google sign-in, sign-out, an AuthContext built on onAuthStateChanged, and protected routes.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Create a Firebase Project and Initialize Firebase in React</a></li>
 <li><a href="#task-2">Enable Email/Password and Google Sign-In Providers</a></li>
@@ -75,6 +76,11 @@
   <div class="chips" style="margin-top:1rem"><span>Backend-as-a-Service</span><span>firebaseConfig</span><span>Email/password</span><span>Google sign-in</span><span>onAuthStateChanged</span><span>Protected routes</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every task follows the lab manual. Read the task, try it yourself first, then use the code: it was checked and run, and where the manual had a mistake the page uses a working version. Outputs come from really running the code, not from the manual's screenshots.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Auth simulator, Config checker, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"web-node":"510e6daf"},"tabs":[{"kind":"auth-sim","pack":"web-node","label":"Auth simulator","cfg":{"users":[{"email":"ali@uol.edu.pk","pw":"secret123","name":"Ali Raza"}]},"intro":"Sign up, sign in with the right and wrong password, use Google, sign out and refresh. Every call, error code and onAuthStateChanged event is logged."},{"kind":"fb-config","pack":"web-node","label":"Config checker","cfg":{"config":"const firebaseConfig = {\n  apiKey: \"AIzaSyB3x9Lk2Q7mNpR4tUvWxYz0aBcDeFgHiJk\",\n  authDomain: \"we-lab12-demo.firebaseapp.com\",\n  projectId: \"we-lab12-demo\",\n  storageBucket: \"we-lab12-demo.firebasestorage.app\",\n  messagingSenderId: \"804512369087\",\n  appId: \"1:804512369087:web:4f2a9c7e1b3d5a6c\"\n};"},"intro":"Paste your own firebaseConfig object (or edit this one) and check each key."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What does <code>createUserWithEmailAndPassword<\/code> do after it succeeds?","o":["Only stores the account","Asks for a display name","Sends a verification email and waits","Creates the account and signs the user in"],"a":3,"why":"The new user is signed in at once."},{"q":"A sign-up with the password <code>12345<\/code> fails. Which code?","o":["auth/invalid-email","auth/weak-password","auth/missing-password","auth/invalid-credential"],"a":1,"why":"Firebase needs at least 6 characters."},{"q":"On a new project, a sign-in with a wrong password gives which code?","o":["auth/invalid-credential","auth/user-not-found","auth/wrong-password","auth/weak-password"],"a":0,"why":"Email enumeration protection merges wrong email and wrong password into one code."},{"q":"Is the apiKey in firebaseConfig a secret?","o":["Yes, never put it in client code","Yes, it is the admin password","No, it only identifies the project; rules protect the data","Only in production"],"a":2,"why":"It ends up in every visitor's browser anyway."},{"q":"Which function tells you when the user signs in, signs out or the page loads with a saved session?","o":["<code>getAuth<\/code>","<code>onAuthStateChanged<\/code>","<code>updateProfile<\/code>","<code>signInWithPopup<\/code>"],"a":1,"why":"It fires on every change and once after the page loads."},{"q":"A protected route redirects to login for a moment after every refresh, even for signed-in users. What is the fix?","o":["Remove the redirect","Use signInWithPopup on load","Store the password in state","Wait for the first onAuthStateChanged answer before deciding"],"a":3,"why":"Firebase needs a moment to restore the user; show a loading state until then."},{"q":"How do you save a display name after sign-up?","o":["Pass it as the third argument of createUser","<code>setDisplayName(name)<\/code>","<code>updateProfile(user, { displayName })<\/code>","Firestore only"],"a":2,"why":"updateProfile writes the name into the user's profile."},{"q":"Which value links a user to their data in the database?","o":["uid","displayName","email","apiKey"],"a":0,"why":"The uid is unique and never changes."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Backend as a service","d":"Firebase gives you ready-made cloud services: Authentication, Firestore, Storage and Hosting, so you do not run your own server.","flow":["your app","Firebase SDK","Google's servers"],"lvl":"Basic"},{"t":"Config object","d":"firebaseConfig tells the SDK which project to use. Pass it once to initializeApp, then get each service.","flow":["firebaseConfig","initializeApp","getAuth(app)"],"lvl":"Basic"},{"t":"Sign-up flow","d":"Create the account, which signs the user in, then save the display name with updateProfile.","flow":["createUser...","signed in","updateProfile","onAuthStateChanged"],"lvl":"Core"},{"t":"Error codes","d":"A failed call throws a FirebaseError. Map its code to a friendly message for the user.","flow":["try","await call","catch err","err.code → message"],"lvl":"Core"},{"t":"Tracking the user","d":"onAuthStateChanged fires after the page loads and on every sign-in or sign-out. An AuthProvider shares the user through context.","flow":["page loads","restore session","callback(user)","context"],"lvl":"Deeper"},{"t":"Protected routes","d":"Wait for the first auth answer, then show the page or redirect with Navigate. Rules still protect the data itself.","flow":["loading","user?","show page","or Navigate"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Firebase as a Backend-as-a-Service</h3><p>A normal web app needs its own server to store passwords safely, run a database and keep uploaded files. Firebase offers these as ready-made cloud services: <b>Authentication</b>, <b>Cloud Firestore</b> (database), <b>Cloud Storage</b> (files) and <b>Hosting</b>. Your React code calls them directly through the Firebase JavaScript SDK, and access to the data is controlled by <b>Security Rules</b> that run on Google's servers (Lab 13).</p></div>
@@ -833,5 +839,6 @@ export const db = getFirestore(app); // Cloud Firestore database
 <script src="../assets/vendor/prism-jsx.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/codelab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

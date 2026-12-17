@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="../assets/css/labs.css">
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -52,12 +53,12 @@
     <span class="eyebrow"><a href="./">Web Engineering</a> · React · Lab 10</span>
     <h1>Multi-Page React Applications with React Router</h1>
     <p class="summary">Turn a single React component into a multi-page app with React Router: links, active links, redirects, a 404 page, URL parameters, code navigation and nested layouts.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (5)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (5)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Three Pages with BrowserRouter, Routes and Link</a></li>
 <li><a href="#task-2">Pages with Their Own State (Routing + useState)</a></li>
@@ -74,6 +75,11 @@
   <div class="chips" style="margin-top:1rem"><span>Client-side routing</span><span>Link and NavLink</span><span>404 page</span><span>useParams</span><span>useNavigate</span><span>Nested routes</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every task follows the lab manual. Read the task, try it yourself first, then use the code: it was checked and run, and where the manual had a mistake the page uses a working version. Outputs come from really running the code, not from the manual's screenshots.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Route matcher, History stack, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"web-react":"6761028a"},"tabs":[{"kind":"route-match","pack":"web-react","label":"Route matcher","cfg":{"routes":"/ -> Navigate /dashboard\n/login -> Login\n/home -> Navigate /\n/projects -> Projects\n/help -> Help\n/students -> StudentList\n/students/:id -> StudentDetail\n/dashboard -> DashboardLayout\n  index -> Overview\n  courses -> Courses\n  profile -> Profile\n* -> NotFound","url":"/students/101","links":["/dashboard","/dashboard/courses","/dashboard/profile","/students"],"try":["/students/101","/students/abc","/dashboard","/dashboard/courses","/home","/abc","/projects/"]},"intro":"Type a URL or press a button. See which route wins, what useParams returns and which layout draws an Outlet."},{"kind":"history","pack":"web-react","label":"History stack","cfg":{"pages":["/","/projects","/help","/login","/dashboard"]},"intro":"Like something, then move with Link, navigate and a plain link. Watch the history stack and the React state."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What does <code>&lt;Link to=\"/help\"&gt;<\/code> do that <code>&lt;a href=\"/help\"&gt;<\/code> does not?","o":["Opens a new tab","Checks the user is logged in","Sends a POST request","Changes the URL without reloading the page"],"a":3,"why":"A plain link reloads the page and throws away React state."},{"q":"For the route <code>/students/:id<\/code> and URL <code>/students/102<\/code>, what is <code>useParams().id<\/code>?","o":["102 (a number)","\"102\" (a string)","\":id\"","null"],"a":1,"why":"URL parameters are always strings; use Number(id)."},{"q":"Which route catches every URL that nothing else matched?","o":["<code>path=\"*\"<\/code>","<code>path=\"/\"<\/code>","<code>path=\"404\"<\/code>","<code>index<\/code>"],"a":0,"why":"The * route is the 404 page."},{"q":"Why use <code>replace<\/code> in <code>&lt;Navigate to=\"/\" replace /&gt;<\/code>?","o":["It is faster","It reloads the page","The old URL leaves the history, so Back does not bounce into the redirect","It is required"],"a":2,"why":"replace overwrites the current history entry."},{"q":"A nested child page does not appear inside <code>DashboardLayout<\/code>. What is missing?","o":["A second BrowserRouter","<code>&lt;Outlet /&gt;<\/code> in the layout","A key on the Route","useParams"],"a":1,"why":"Outlet marks where the child route is drawn."},{"q":"Which call goes back one page from code?","o":["<code>navigate(\"back\")<\/code>","<code>useParams(-1)<\/code>","<code>history.pop()<\/code>","<code>navigate(-1)<\/code>"],"a":3,"why":"A number moves through the history like the browser buttons."},{"q":"Which child route shows at the parent's own path <code>/dashboard<\/code>?","o":["<code>path=\"/\"<\/code>","<code>path=\"*\"<\/code>","<code>index<\/code>","<code>path=\"dashboard\"<\/code>"],"a":2,"why":"An index route renders at the parent's URL."},{"q":"A deployed app gives 404 when you refresh <code>/dashboard/courses<\/code>. Why?","o":["The web server must send index.html for every path","The route table is wrong","BrowserRouter is missing","NavLink is broken"],"a":0,"why":"Only index.html exists on the server; a rewrite rule fixes it."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Single-page app","d":"The browser loads one HTML page. The router swaps components as the URL changes, with no reload.","flow":["click Link","URL changes","Routes picks","component shows"],"lvl":"Basic"},{"t":"Route table","d":"BrowserRouter wraps the app, Routes picks the best match, and each Route pairs a path with an element.","flow":["BrowserRouter","Routes","Route path","element"],"lvl":"Basic"},{"t":"Best match wins","d":"Static segments beat parameters, parameters beat *. The order you write the routes in does not decide it.","flow":["/students/new","/students/:id","*"],"lvl":"Core"},{"t":"URL parameters","d":":id matches any value in that segment. useParams returns them as strings.","flow":["/students/:id","/students/7","{ id: \"7\" }"],"lvl":"Core"},{"t":"Nested routes and Outlet","d":"A layout route draws the shared parts and an Outlet where the child page goes.","flow":["/dashboard","Layout","&lt;Outlet /&gt;","Courses"],"lvl":"Deeper"},{"t":"push and replace","d":"Link and navigate add a history entry. replace overwrites the current one, so Back skips it.","flow":["push","replace","Back"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Single-page applications</h3><p>On a traditional website every link click asks the server for a new HTML page, and the whole page is reloaded. A React app is a <b>single-page application (SPA)</b>: the browser downloads one HTML page and one JavaScript bundle, and JavaScript swaps the content when the user moves to another page.</p><p>React Router keeps the address bar in step with what is on screen by using the browser's History API. So the URL changes, the back and forward buttons work and a page can be bookmarked, but nothing is downloaded again.</p></div>
@@ -651,5 +657,6 @@ export default DashboardLayout;
 <script src="../assets/vendor/prism-jsx.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/codelab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

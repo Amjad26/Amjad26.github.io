@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="../assets/css/labs.css">
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -52,12 +53,12 @@
     <span class="eyebrow"><a href="./">Web Engineering</a> · Node.js and Express · Lab 15</span>
     <h1>Building HTTP Servers and Connecting Web Clients with Node.js</h1>
     <p class="summary">Build web servers with Node&#x27;s core http module: routes, a JSON API with query and path parameters, POST bodies, a static page, and HTML and React clients that call the server with fetch.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (5)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (5)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Hello World HTTP Server</a></li>
 <li><a href="#task-2">Routing Requests to Different Pages</a></li>
@@ -74,6 +75,11 @@
   <div class="chips" style="margin-top:1rem"><span>HTTP request and response</span><span>createServer</span><span>Status codes</span><span>Query and path parameters</span><span>Request body stream</span><span>CORS</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every task follows the lab manual. Read the task, try it yourself first, then use the code: it was checked and run, and where the manual had a mistake the page uses a working version. Outputs come from really running the code, not from the manual's screenshots.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Request builder, URL and CORS, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"web-node":"510e6daf"},"tabs":[{"kind":"http","pack":"web-node","label":"Request builder","cfg":{"server":"lab15","url":"/api/students","tries":[["GET","/"],["GET","/api/students?program=BSCS"],["GET","/api/students/2"],["GET","/api/students/9"],["POST","/api/feedback","{\"name\": \"Hina\", \"rating\": 5, \"comment\": \"Great lab\"}"],["POST","/api/feedback","{\"name\": \"Hina\"}"],["POST","/api/feedback","{name: Hina}"],["GET","/api/teachers"]]},"intro":"Send requests to a model of the lab's servers (Tasks 2, 3 and 5). See the raw request, the raw response and the status code explained."},{"kind":"url-cors","pack":"web-node","label":"URL and CORS","cfg":{"url":"http://localhost:5000/api/students?program=BSCS&sort=cgpa#top","page":"http://127.0.0.1:5500"},"intro":"Take a URL apart, then check whether a page from another origin may read the answer."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Which status code means a POST created a new item?","o":["200","201","204","302"],"a":1,"why":"201 Created, usually with the new item in the body."},{"q":"A client sends a body that is not valid JSON. Which status fits?","o":["201","404","500","400"],"a":3,"why":"400 Bad Request: the client's data is wrong."},{"q":"What is <code>url.pathname<\/code> for <code>/api/students?program=BSCS<\/code>?","o":["<code>/api/students?program=BSCS<\/code>","<code>program=BSCS<\/code>","<code>/api/students<\/code>","<code>students<\/code>"],"a":2,"why":"The query string is kept separately in url.search."},{"q":"How does a request body arrive in a bare Node server?","o":["As a stream of chunks: collect them on data, use them on end","In <code>req.body<\/code>","In the URL","Through <code>res.end<\/code>"],"a":0,"why":"You join the chunks and then JSON.parse them."},{"q":"Which header tells the browser what the body is?","o":["Host","Accept","Origin","Content-Type"],"a":3,"why":"For JSON it is application/json."},{"q":"Are <code>http://localhost:5173<\/code> and <code>http://localhost:5000<\/code> the same origin?","o":["Yes, same host","No, the port differs","Yes, both are http","Only in Chrome"],"a":1,"why":"Origin is protocol + host + port."},{"q":"A page cannot read your API's response and the console shows a CORS error. What does the server need?","o":["The Access-Control-Allow-Origin header","A 500 status","A cookie","A bigger body"],"a":0,"why":"The browser shows the response to the page only if the server allows that origin."},{"q":"What does the first digit 4 in a status code mean?","o":["Success","Redirect","The client made a mistake","The server failed"],"a":2,"why":"4xx is a client error, 5xx a server error."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Request and response","d":"A request has a method, a URL, headers and maybe a body. The response has a status, headers and a body.","flow":["method + URL","headers","body","status + body"],"lvl":"Basic"},{"t":"createServer","d":"The callback runs once per request with req (what came in) and res (what you send back).","flow":["request in","callback(req, res)","writeHead","res.end"],"lvl":"Basic"},{"t":"Routing by hand","d":"Without a framework, routing is if statements on req.method and url.pathname.","flow":["new URL(req.url)","method?","pathname?","send"],"lvl":"Core"},{"t":"Status families","d":"2xx success, 3xx redirect, 4xx client error, 5xx server error.","flow":["200 OK","201 Created","404 Not Found","500 Error"],"lvl":"Core"},{"t":"Body as a stream","d":"A POST body arrives in chunks. Collect them on data and parse on end.","flow":["data chunk","data chunk","end","JSON.parse"],"lvl":"Deeper"},{"t":"Origins and CORS","d":"Pages may only read answers from their own origin unless the server sends Access-Control-Allow-Origin.","flow":["page origin","API origin","same?","check header"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>HTTP requests and responses</h3><p>HTTP is a request and response protocol. A <b>request</b> has a <b>method</b> (GET to read, POST to create, PUT or PATCH to update, DELETE to remove), a <b>URL</b> made of a path and an optional query string, <b>headers</b> such as <code>Content-Type</code>, and sometimes a <b>body</b>. A <b>response</b> has a three-digit <b>status code</b>, headers and a body. HTTP is <b>stateless</b>: every request stands alone, and the server remembers nothing between requests unless it uses cookies, tokens or a database.</p><p>For example, the request <code>GET /api/students?program=BSCS</code> with the header <code>Host: localhost:3000</code> might get the response <code>200 OK</code> with <code>Content-Type: application/json</code> and a body such as <code>[{"id":1,"name":"Ayesha Khan",...}]</code>.</p></div>
@@ -661,5 +667,6 @@ Transfer-Encoding: chunked
 <script src="../assets/vendor/prism-jsx.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/codelab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

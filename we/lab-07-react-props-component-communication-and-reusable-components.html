@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="../assets/css/labs.css">
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -52,12 +53,12 @@
     <span class="eyebrow"><a href="./">Web Engineering</a> · React · Lab 07</span>
     <h1>React Props, Component Communication and Reusable Components</h1>
     <p class="summary">Pass data to components with props, build wrapper and reusable button components, send data up with callbacks, and keep a product list and cart in sync by lifting state up.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Passing Props to a Greeting Component</a></li>
 <li><a href="#task-2">Reusable Student Card with Different Prop Types</a></li>
@@ -75,6 +76,11 @@
   <div class="chips" style="margin-top:1rem"><span>Props</span><span>Destructuring</span><span>children</span><span>Callbacks</span><span>Lifting state up</span><span>Immutable updates</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every task follows the lab manual. Read the task, try it yourself first, then use the code: it was checked and run, and where the manual had a mistake the page uses a working version. Outputs come from really running the code, not from the manual's screenshots.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Lifting state up, Star rating, Immutable updates, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"web-react":"6761028a"},"tabs":[{"kind":"props-flow","pack":"web-react","label":"Lifting state up","cfg":{"products":[{"id":1,"name":"Laptop","price":1000},{"id":2,"name":"Mouse","price":25},{"id":3,"name":"Keyboard","price":45}]},"intro":"Add products to the cart. Follow the call up from ProductCard to App and the new cart coming down to Cart."},{"kind":"props-flow","pack":"web-react","label":"Star rating","cfg":{"scene":"rating"},"intro":"Click a star. The child calls the parent's function, the parent changes state, and the new value flows back down."},{"kind":"immutable","pack":"web-react","label":"Immutable updates","cfg":{"items":[{"id":1,"name":"Laptop","qty":1},{"id":2,"name":"Mouse","qty":2}]},"intro":"Try the right and the wrong ways of changing cart state. React re-renders only when it gets a new array."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"For <code>&lt;Greeting name=\"Ali\" /&gt;<\/code>, what is <code>props.name<\/code>?","o":["null","\"Ali\"","{ name: \"Ali\" }","Greeting"],"a":1,"why":"Attributes arrive as properties of one props object."},{"q":"How do you pass the number 3.7 as a prop?","o":["<code>cgpa=\"3.7\"<\/code>","<code>{cgpa: 3.7}<\/code>","<code>cgpa=3.7<\/code>","<code>cgpa={3.7}<\/code>"],"a":3,"why":"Only strings go in quotes; other types go in braces."},{"q":"A child wants to change a value it got as a prop. What should happen?","o":["The child assigns a new value to the prop","The child uses a global variable","The parent passes a function; the child calls it","The child re-imports the parent"],"a":2,"why":"Props are read-only; the owner of the state changes it."},{"q":"Two sibling components need the same data. Where should the state live?","o":["In their nearest common parent","In the first sibling","In both siblings","In localStorage"],"a":0,"why":"Lift the state up and pass it down to both."},{"q":"What arrives in <code>children<\/code> for <code>&lt;Panel&gt;&lt;button&gt;Go&lt;/button&gt;&lt;/Panel&gt;<\/code>?","o":["Nothing","An empty array","The string \"Panel\"","The button element"],"a":3,"why":"Whatever sits between the tags is passed as children."},{"q":"Which line adds an item to cart state correctly?","o":["<code>cart.push(item); setCart(cart)<\/code>","<code>setCart([...cart, item])<\/code>","<code>cart[cart.length] = item<\/code>","<code>setCart(cart.concat)<\/code>"],"a":1,"why":"A new array lets React see the change."},{"q":"Which line increases qty of one item immutably?","o":["<code>setCart(cart.map(i => i.id === id ? { ...i, qty: i.qty + 1 } : i))<\/code>","<code>cart.find(i => i.id === id).qty++<\/code>","<code>setCart(cart)<\/code>","<code>cart.splice(id, 1)<\/code>"],"a":0,"why":"map builds a new array and a new object for the changed item."},{"q":"<code>function Panel({ title = \"Untitled\" })<\/code>: when is \"Untitled\" used?","o":["Always","When title is an empty string","When title is not passed","Never"],"a":2,"why":"A default is used only when the prop is missing; an empty string is still a value."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Props are inputs","d":"Attributes you write on a component arrive as one props object, usually destructured in the parameter list.","flow":["&lt;Card name=\"Ali\" /&gt;","props","{ name }","render"],"lvl":"Basic"},{"t":"One-way data flow","d":"Data goes down as props. Changes go up as function calls. The owner of the state is the only one who changes it.","flow":["state in parent","props down","callback up"],"lvl":"Core"},{"t":"Lifting state up","d":"When siblings need the same data, move the state to their common parent and pass it to both.","flow":["sibling A","common parent","sibling B"],"lvl":"Core"},{"t":"children prop","d":"Whatever is written between a component's tags arrives as children, so one wrapper can hold any content.","flow":["&lt;Panel&gt;","children","&lt;/Panel&gt;"],"lvl":"Basic"},{"t":"New array, new render","d":"React compares old and new state by reference. push changes the same array, so React may skip the update.","flow":["old array","copy with change","new reference","re-render"],"lvl":"Deeper","more":"<p>Add: <code>[...cart, item]<\/code>. Remove: <code>cart.filter(...)<\/code>. Update: <code>cart.map(...)<\/code> with <code>{ ...i, qty }<\/code>.<\/p>"},{"t":"Reusable components","d":"One job, everything through props, sensible defaults, no dependence on one page.","flow":["one job","props in","defaults","use anywhere"],"lvl":"Core"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Props</h3><p>Props are the inputs of a component. You write them as attributes when you use the component, and they arrive as one object:</p><p><code>&lt;Greeting name="Ali" /&gt;</code> gives <code>props.name === "Ali"</code>.</p><p>Strings go in quotes. Every other type goes in curly braces: <code>cgpa={3.7}</code>, <code>isActive={true}</code>, <code>skills={["HTML", "CSS"]}</code>, <code>onAdd={addToCart}</code>. Most developers destructure props in the parameter list: <code>function StudentCard({ name, cgpa }) { ... }</code>.</p></div>
@@ -564,5 +570,6 @@ export default CartSummary;
 <script src="../assets/vendor/prism-jsx.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/codelab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

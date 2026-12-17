@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="../assets/css/labs.css">
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -52,12 +53,12 @@
     <span class="eyebrow"><a href="./">Web Engineering</a> · React · Lab 08</span>
     <h1>React State, Event Handling, Conditional Rendering, Lists and Forms</h1>
     <p class="summary">Build interactive React components: a live name badge, a login view, dynamic cards, a to-do list, a validated registration form and a product finder with search, filter and sort.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (6)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Handling Events: Live Name Badge</a></li>
 <li><a href="#task-2">Conditional Rendering: Login / Logout</a></li>
@@ -75,6 +76,11 @@
   <div class="chips" style="margin-top:1rem"><span>Events</span><span>Conditional rendering</span><span>Lists and keys</span><span>Controlled forms</span><span>Validation</span><span>Derived state</span></div>
   <p class="sol-note" style="margin-top:1.25rem">Every task follows the lab manual. Read the task, try it yourself first, then use the code: it was checked and run, and where the manual had a mistake the page uses a working version. Outputs come from really running the code, not from the manual's screenshots.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Keys in lists, Controlled form, Conditional render, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"web-react":"6761028a"},"tabs":[{"kind":"list-keys","pack":"web-react","label":"Keys in lists","cfg":{"items":["Buy milk","Finish lab report","Call Ali","Revise React"]},"intro":"Tick an item, then delete one or add one at the top. Compare key = index with key = id."},{"kind":"form-state","pack":"web-react","label":"Controlled form","cfg":{},"intro":"Type in the form. Every keystroke updates one state object; the errors are worked out from it on every render."},{"kind":"render-diff","pack":"web-react","label":"Conditional render","cfg":{"scene":"welcome"},"intro":"Log in and out. Conditional rendering swaps whole parts of the tree; changing the name only changes one text."},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Which handler is correct?","o":["<code>onClick={handleClick()}<\/code>","<code>onclick={handleClick}<\/code>","<code>onClick={handleClick}<\/code>","<code>onClick=\"handleClick\"<\/code>"],"a":2,"why":"Pass the function itself in camelCase; with () it runs during render."},{"q":"How do you pass an id to a handler?","o":["<code>onClick={() => remove(id)}<\/code>","<code>onClick={remove(id)}<\/code>","<code>onClick={remove, id}<\/code>","<code>onClick={remove.id}<\/code>"],"a":0,"why":"Wrap the call in an arrow function so it runs on click."},{"q":"What does <code>{count > 0 &amp;&amp; &lt;Badge /&gt;}<\/code> show when count is 3?","o":["Nothing","3","true","The Badge"],"a":3,"why":"With a true left side, && gives the element on the right."},{"q":"Why is the array index a poor key when items can be deleted?","o":["Indexes are not unique","After a delete, indexes shift and state sticks to the wrong item","React forbids numbers as keys","It makes rendering slower only"],"a":1,"why":"Keys must stay with the same item; indexes move."},{"q":"In a controlled input, where does the shown value come from?","o":["State, through <code>value={name}<\/code>","The DOM","localStorage","The defaultValue attribute"],"a":0,"why":"State is the single source of truth."},{"q":"One handler for many fields: which line updates the form object?","o":["<code>form[e.target.name] = e.target.value<\/code>","<code>setForm(e.target.value)<\/code>","<code>setForm({ ...form, [e.target.name]: e.target.value })<\/code>","<code>setForm({ name: value })<\/code>"],"a":2,"why":"A new object with the one field changed, using a computed key."},{"q":"A product list is filtered by a search box. Should the filtered list be another state variable?","o":["Yes, always store it","No, calculate it from the products and the search during render","Only if it is long","Yes, in a ref"],"a":1,"why":"Derived values are calculated, so they can never get out of step."},{"q":"Which removes the todo with id 3 from state?","o":["<code>todos.splice(3, 1)<\/code>","<code>setTodos(todos.pop())<\/code>","<code>delete todos[3]<\/code>","<code>setTodos(todos.filter(t => t.id !== 3))<\/code>"],"a":3,"why":"filter builds a new array without that item."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Events in React","d":"Event props are camelCase and take a function. The handler gets an event object such as e.target.value.","flow":["onClick","handler(e)","setState","render"],"lvl":"Basic"},{"t":"Conditional rendering","d":"Choose with if before return, a ternary inside JSX, && for show or nothing, or an early return.","flow":["if / else","a ? b : c","a &amp;&amp; b","early return"],"lvl":"Core"},{"t":"Keys","d":"A key tells React which item is which between renders. Use a stable id, not the index.","flow":["old list","match by key","keep state","new list"],"lvl":"Core"},{"t":"Controlled forms","d":"value comes from state and onChange writes to state, so state always matches the screen.","flow":["type","onChange","setForm","value={...}"],"lvl":"Core"},{"t":"Derived state","d":"If a value can be calculated from state, calculate it during render instead of storing a second copy.","flow":["state","calculate","show"],"lvl":"Deeper"},{"t":"preventDefault","d":"In onSubmit, e.preventDefault() stops the browser from reloading the page, so your state survives.","flow":["submit","preventDefault","use state"],"lvl":"Basic"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Handling events</h3><p>React events are written in camelCase and take a <b>function</b>: <code>&lt;button onClick={handleClick}&gt;</code>. Write <code>onClick={handleClick}</code>, not <code>onClick={handleClick()}</code>; the second form calls the function immediately during rendering. To pass an argument, wrap the call in an arrow function: <code>onClick={() =&gt; deleteTodo(id)}</code>.</p><p>Common events are <code>onClick</code>, <code>onChange</code>, <code>onSubmit</code>, <code>onKeyUp</code>, <code>onMouseEnter</code> and <code>onMouseLeave</code>. The handler receives an event object: <code>e.target.value</code> is the current value of an input, and <code>e.preventDefault()</code> stops a form from reloading the page.</p></div>
@@ -592,5 +598,6 @@ export default App;
 <script src="../assets/vendor/prism-jsx.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/codelab.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>
