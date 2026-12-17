@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Applied Physics Labs</a> · Waves, semiconductors and signals · Lab 10</span>
     <h1>Amplitude, Time Period, Frequency and Phase with a Cathode Ray Oscilloscope</h1>
     <p class="summary">Use the volts/div and time/div controls of an oscilloscope to measure the peak-to-peak voltage, period and frequency of signals from a function generator, check the scope on its calibrator, and measure a phase shift with a dual trace and with Lissajous figures.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (3)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (3)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Calibrate, then measure Vpp, T and f</a></li>
 <li><a href="#task-2">Phase difference with a dual trace</a></li>
@@ -73,6 +74,11 @@
   <div class="chips" style="margin-top:1rem"><span>Volts/div</span><span>Time/div</span><span>Probe compensation</span><span>Lissajous</span></div>
   <p class="sol-note" style="margin-top:1.25rem">The readings already in each table are sample readings, realistic values chosen to show the method and not measurements from a real bench, so replace them with your own; every derived number was worked out from the formulas and checked in Python, and the Python programs on these pages were run here and show their real output.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">The oscilloscope: read amplitude, period and frequency, then phase and Lissajous figures.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Measure a signal, Phase and Lissajous, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"phys":"b67d1b11"},"tabs":[{"kind":"cro","pack":"phys","label":"Measure a signal","intro":"A hidden sine wave is on the screen. Set volts/div and time/div so one or two cycles fill the screen, read Vpp and f, then check. Watch for the 10× probe.","cfg":{"modes":["read"]}},{"kind":"cro","pack":"phys","label":"Phase and Lissajous","intro":"Dual trace phase for the 1 kΩ and 0.1 µF circuit, and Lissajous figures in X-Y mode.","cfg":{"modes":["phase","xy"]}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"A sine wave spans 4 divisions peak to peak at 2 V/div. What is Vpp?","o":["4 V","2 V","8 V","16 V"],"a":2,"why":"Vpp = divisions × volts/div = 4 × 2 V."},{"q":"One cycle takes 5 divisions at 0.2 ms/div. What is the frequency?","o":["1 kHz","5 kHz","200 Hz","100 Hz"],"a":0,"why":"T = 5 × 0.2 ms = 1 ms, so f = 1/T = 1000 Hz."},{"q":"For a sine wave, how is Vrms related to Vpp?","o":["Vrms = Vpp/2","Vrms = Vpp × √2","Vrms = Vpp","Vrms = Vpp/(2√2)"],"a":3,"why":"The peak is Vpp/2 and Vrms is the peak divided by √2."},{"q":"You use a 10× probe and read 1.2 V peak to peak. What is the real Vpp?","o":["1.2 V","12 V","0.12 V","120 V"],"a":1,"why":"The probe divides the signal by 10, so multiply the reading by 10."},{"q":"What does triggering do?","o":["It sets the volts/div","It starts each sweep at the same point of the wave so the trace stands still","It switches the probe","It measures the frequency"],"a":1,"why":"Without a trigger each sweep starts at a random point and the trace drifts."},{"q":"A wave is shifted by 1.5 divisions and one period is 10 divisions. What is the phase difference?","o":["15°","150°","36°","54°"],"a":3,"why":"θ = d/P × 360° = 1.5/10 × 360° = 54°."},{"q":"A Lissajous figure touches the top edge twice and a side edge once. What is fy/fx?","o":["2","1/2","1","3"],"a":0,"why":"fy/fx = touches on the top edge / touches on a side edge."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"What a CRO shows","d":"Voltage on the vertical axis against time on the horizontal axis, on a grid of divisions.","flow":["Y: volts/div","X: time/div","Count divisions"],"lvl":"Basic"},{"t":"Amplitude","d":"Count divisions from peak to peak and multiply by volts/div, then by the probe factor.","flow":["Count divisions","× volts/div","× probe factor"],"lvl":"Basic"},{"t":"Period and frequency","d":"Count divisions for one full cycle, multiply by time/div to get T, then f = 1/T.","flow":["One cycle","× time/div = T","f = 1/T"],"lvl":"Core"},{"t":"Phase","d":"With two traces, measure the shift d and the period P. The phase is d/P × 360°.","flow":["Two traces","Measure d and P","θ = d/P × 360°"],"lvl":"Core"},{"t":"Lissajous figures","d":"In X-Y mode two sine waves make a closed figure. Its shape gives the frequency ratio and phase.","flow":["X-Y mode","Count touches","fy/fx = top/side"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>How a CRO draws a waveform</h3><p>In a cathode ray tube an electron gun fires a narrow beam at a phosphor screen, which glows where it is hit. Two pairs of deflection plates steer the beam. The <b>horizontal (X) plates</b> get a sawtooth from the time base, which sweeps the spot from left to right at a steady speed and then snaps it back, so the X axis is time. The <b>vertical (Y) plates</b> get the input signal through an amplifier, so the Y axis is voltage. A digital scope samples the signal instead, but the screen and controls work the same way.</p><p>The screen has a grid (graticule) of usually 10 × 8 divisions of 1 cm each. The <b>volts/div</b> knob sets how many volts one vertical division stands for, and the <b>time/div</b> knob sets how much time one horizontal division stands for.</p></div>
@@ -121,5 +127,6 @@
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/labcalc.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

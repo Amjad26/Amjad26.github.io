@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Applied Physics Labs</a> · Waves, semiconductors and signals · Lab 08</span>
     <h1>Transistor Type (NPN or PNP) and Modes of Operation</h1>
     <p class="summary">Identify a bipolar transistor as NPN or PNP with a multimeter&#x27;s diode test, then wire it in a common-emitter circuit, measure VB, VC and VE at several supply voltages, work out the currents and decide whether it is in cutoff, the active region or saturation.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (3)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (3)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Identify the type and the pins with a multimeter</a></li>
 <li><a href="#task-2">Measure VB, VC and VE and find the mode</a></li>
@@ -73,6 +74,11 @@
   <div class="chips" style="margin-top:1rem"><span>NPN and PNP</span><span>Cutoff</span><span>Active region</span><span>Saturation</span></div>
   <p class="sol-note" style="margin-top:1.25rem">The readings already in each table are sample readings, realistic values chosen to show the method and not measurements from a real bench, so replace them with your own; every derived number was worked out from the formulas and checked in Python, and the Python programs on these pages were run here and show their real output.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Find a transistor's type with the diode test, then decide its mode from measured voltages.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Find the pins, Mode from voltages, CE circuit, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"phys":"b67d1b11"},"tabs":[{"kind":"dtest","pack":"phys","label":"Find the pins","intro":"A transistor with unmarked pins. Use the meter's diode test on pairs of pins to find the base and decide NPN or PNP.","cfg":{}},{"kind":"bjt","pack":"phys","label":"Mode from voltages","intro":"Type VB, VC and VE measured against ground. The tool checks both junctions and names the mode. The first example is your bench reading at VCC = 5 V.","cfg":{"mode":"volts"}},{"kind":"bjt","pack":"phys","label":"CE circuit","intro":"The common emitter circuit with RB = 100 kΩ and RC = 2 kΩ. Compare β IB with IC(sat) to see the mode.","cfg":{"mode":"circuit"}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"With the diode test, how do you find the base?","o":["It is the pin that conducts to neither","It is always the middle pin","It is the pin that conducts to both other pins","It is the pin with the highest reading"],"a":2,"why":"Base to emitter and base to collector are the two PN junctions."},{"q":"The base conducts to both pins with the red lead on the base. The transistor is","o":["NPN","PNP","a diode","a FET"],"a":0,"why":"Red is positive, so the base is P type and the other two are N type."},{"q":"In the active region the junctions are","o":["both forward","both reverse","base-emitter reverse, base-collector forward","base-emitter forward, base-collector reverse"],"a":3,"why":"This lets IC = β IB, so the transistor amplifies."},{"q":"VCC = 5 V, RB = 100 kΩ, VB = 0.72 V, β = 100. What is β IB?","o":["About 43 mA","About 4.3 mA","About 0.43 mA","About 2.4 mA"],"a":1,"why":"IB = (5 − 0.72)/100 kΩ = 42.8 µA, and 100 × 42.8 µA = 4.28 mA."},{"q":"With RC = 2 kΩ, IC(sat) ≈ (5 − 0.2)/2 kΩ = 2.4 mA. What is the mode?","o":["Active","Saturation, since β IB is larger than IC(sat)","Cutoff","Inverse active"],"a":1,"why":"RC cannot pass the 4.3 mA the base asks for, so VCE falls to about 0.2 V."},{"q":"In cutoff, VCE is about","o":["0.2 V","0.7 V","zero","VCC"],"a":3,"why":"No collector current flows, so nothing drops across RC."},{"q":"In saturation, why is IC/IB smaller than β?","o":["RC limits IC below β IB","β falls to zero","The base current is zero","The emitter is open"],"a":0,"why":"The transistor is fully on and the collector circuit, not the base, sets the current."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Two junctions","d":"A BJT is two PN junctions back to back sharing a thin base: NPN or PNP.","flow":["Emitter","Thin base","Collector"],"lvl":"Basic"},{"t":"Diode test","d":"The base conducts about 0.6 to 0.7 V to both other pins. The polarity that conducts tells NPN from PNP.","flow":["Find common pin","That is the base","Red on base: NPN"],"lvl":"Basic"},{"t":"Three modes","d":"Cutoff: both reverse. Active: BE forward, BC reverse. Saturation: both forward.","flow":["Cutoff: off","Active: amplifier","Saturation: on"],"lvl":"Core"},{"t":"Active or saturated","d":"Find IB from the base loop, then compare β IB with IC(sat) = (VCC − 0.2)/RC.","flow":["IB = (VCC − VB)/RB","β IB","Compare IC(sat)","Smaller one wins"],"lvl":"Core"},{"t":"Switch use","d":"Cutoff and saturation make the transistor an off and on switch; the active region is for amplifiers.","flow":["Cutoff: open","Saturation: closed","Active: amplify"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Structure and how the transistor works</h3><p>An NPN transistor is a thin, lightly doped P-type base between a heavily doped N-type emitter and a moderately doped N-type collector (PNP is the opposite). The <b>emitter</b> supplies carriers, the <b>base</b> controls how many get through, and the <b>collector</b>, which is larger to get rid of heat, collects them.</p><p>With the base-emitter junction forward biased, electrons are injected from the emitter into the base. The base is so thin that only about 1 % of them recombine there (this makes the small base current IB); the rest are swept into the collector by the reverse-biased collector-base junction (the collector current IC). So a small IB controls a much larger IC: <b>IC = β IB</b>, with the current gain β typically 100 to 300. By KCL, <b>IE = IB + IC</b>.</p><p>For an NPN the base must be about 0.7 V above the emitter to conduct; for a PNP it must be about 0.7 V below.</p></div>
@@ -172,5 +178,6 @@ VCC = 12.0 V: IB = 24.04 uA, IC = 2.404 mA, VCE =  7.19 V, Active</pre><p><b>Wha
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/labcalc.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

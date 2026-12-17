@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Applied Physics Labs</a> · Electric circuits · Lab 04</span>
     <h1>Measuring High Resistance with a Neon Flash Lamp</h1>
     <p class="summary">Use a neon lamp across a charging capacitor as a relaxation oscillator: the flashing period is proportional to the series resistance, so a graph of period against known resistances finds an unknown megaohm resistor.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (2)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (2)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Find the striking voltage of the lamp</a></li>
 <li><a href="#task-2">Flashing period against known resistances</a></li>
@@ -72,6 +73,11 @@
   <div class="chips" style="margin-top:1rem"><span>RC charging</span><span>Time constant</span><span>Striking voltage</span><span>Relaxation oscillator</span></div>
   <p class="sol-note" style="margin-top:1.25rem">The readings already in each table are sample readings, realistic values chosen to show the method and not measurements from a real bench, so replace them with your own; every derived number was worked out from the formulas and checked in Python, and the Python programs on these pages were run here and show their real output.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">The neon flash lamp as a timer: charge, flash, quench, and a graph to find an unknown resistance.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Flash lamp, Find R from a graph, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"phys":"b67d1b11"},"tabs":[{"kind":"neon","pack":"phys","label":"Flash lamp","intro":"Change R, C and the supply, and watch the capacitor charge to the flashing potential and fall back to the quenching potential.","cfg":{"mode":"sim"}},{"kind":"neon","pack":"phys","label":"Find R from a graph","intro":"Time 20 flashes for each known resistor, plot T against R, and read the unknown resistor from its flash time.","cfg":{"mode":"graph"}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What is the flashing potential Vs?","o":["The supply voltage","The voltage at which the lamp goes out","The voltage at which the gas ionises and the lamp starts to glow","The voltage across the resistor"],"a":2,"why":"Above Vs the field ionises the gas and the lamp conducts."},{"q":"What is the quenching potential Vq?","o":["The voltage at which the lamp stops conducting","The voltage at which it lights","The peak supply voltage","Zero"],"a":0,"why":"Below Vq the discharge cannot keep itself going, so the lamp goes out."},{"q":"Which formula gives the time between flashes?","o":["T = 2π√(LC)","T = CR","T = V0/(CR)","T = CR ln((V0 − Vq)/(V0 − Vs))"],"a":3,"why":"The capacitor charges from Vq to Vs through R towards V0."},{"q":"With V0 = 150 V, Vs = 95 V, Vq = 75 V and C = 0.5 µF, what is T/R?","o":["About 0.5 s per MΩ","About 0.155 s per MΩ","About 1.55 s per MΩ","About 0.031 s per MΩ"],"a":1,"why":"ln(75/55) = 0.310, and 0.5 µF × 0.310 = 0.155 s per MΩ."},{"q":"What does the slope of the T against R graph give?","o":["The unknown resistance","C ln((V0 − Vq)/(V0 − Vs))","The supply voltage","1/C"],"a":1,"why":"T is proportional to R, and the constant is everything else in the formula."},{"q":"Why is a high resistance used in series?","o":["To make the lamp brighter","To raise the flashing potential","To stop the capacitor charging","So the capacitor charges slowly enough to time the flashes"],"a":3,"why":"A small R would make the flashes too fast to count."},{"q":"Why time 20 flashes instead of one?","o":["It spreads your reaction time error over many flashes","One flash is too bright","The first flash is always wrong","The lamp needs to warm up"],"a":0,"why":"The start and stop errors stay the same, so dividing by 20 makes them small."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Gas discharge","d":"Free electrons in the gas are speeded up by the field and ionise atoms by collision once the voltage is high enough.","flow":["Low V: no glow","V reaches Vs","Gas ionises","Lamp glows"],"lvl":"Basic"},{"t":"Relaxation oscillator","d":"The capacitor charges through R until Vs, the lamp flashes and drains it to Vq, then the cycle repeats.","flow":["Charge through R","Reach Vs: flash","Drop to Vq","Repeat"],"lvl":"Core"},{"t":"Flash time","d":"T = CR ln((V0 − Vq)/(V0 − Vs)). For fixed C, V0, Vs and Vq, T is proportional to R.","flow":["Fix C and V0","T ∝ R","Slope = T/R"],"lvl":"Core"},{"t":"Unknown resistor","d":"Draw the line for known resistors, then read R at the flash time of the unknown one.","flow":["Time known Rs","Plot T against R","Time unknown","Read R off line"],"lvl":"Core"},{"t":"Why Vs > Vq","d":"Once the gas is ionised it needs less voltage to keep going, so the lamp goes out at a lower voltage than it lights.","flow":["Strike at Vs","Hold down to Vq","Hysteresis"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Charging a capacitor through a resistor</h3><p>When a voltage V0 is applied to R and C in series, the current is i = (V0 − V)/R, where V is the capacitor voltage. This current adds charge to the capacitor: C dV/dt = (V0 − V)/R. Separating the variables and integrating from V = 0 at t = 0 gives</p><p style="text-align:center"><b>V = V0 (1 − e<sup>−t/CR</sup>)</b></p><p>CR is the <b>time constant</b>: after one CR the capacitor reaches 63 % of V0. Taking the natural log of both sides and rearranging gives the time to reach a voltage V:</p><p style="text-align:center"><b>t = CR ln( V0 / (V0 − V) )</b></p><p>With R in MΩ and C in µF, CR comes out directly in seconds.</p></div>
@@ -116,5 +122,6 @@
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/labcalc.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

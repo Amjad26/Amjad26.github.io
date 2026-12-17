@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Applied Physics Labs</a> · Electric circuits · Lab 01</span>
     <h1>Voltage and Current in Series and Parallel Circuits</h1>
     <p class="summary">Connect three resistors in series and then in parallel, measure every voltage and current, and check the voltage divider, the current divider, Ohm&#x27;s law and Kirchhoff&#x27;s laws.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (2)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (2)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Voltage and current in a series circuit</a></li>
 <li><a href="#task-2">Voltage and current in a parallel circuit</a></li>
@@ -72,6 +73,11 @@
   <div class="chips" style="margin-top:1rem"><span>Ohm&#x27;s law</span><span>Voltage divider</span><span>Current divider</span><span>Equivalent resistance</span></div>
   <p class="sol-note" style="margin-top:1.25rem">The readings already in each table are sample readings, realistic values chosen to show the method and not measurements from a real bench, so replace them with your own; every derived number was worked out from the formulas and checked in Python, and the Python programs on these pages were run here and show their real output.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Series and parallel resistor circuits with the values from your bench, and a graph method for the equivalent resistance.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Series circuit, Parallel circuit, Graph to find Req, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"phys":"b67d1b11"},"tabs":[{"kind":"resnet","pack":"phys","label":"Series circuit","intro":"Your three lab resistors in series on a 3 V supply. Click a resistor to make it short or open and watch the current and the drops change.","cfg":{"mode":"series","R":[99.2,218.5,468.0],"V":3,"lock":true}},{"kind":"resnet","pack":"phys","label":"Parallel circuit","intro":"The same resistors in parallel. Every branch sees the supply voltage, and the branch currents add up to the total.","cfg":{"mode":"parallel","R":[99.2,218.5,468.0],"V":3,"lock":true}},{"kind":"ohmgraph","pack":"phys","label":"Graph to find Req","intro":"Take readings of current at several supply voltages. The slope of the I against V line is 1/Req.","cfg":{"R":[99.2,218.5,468.0],"mode":"series"}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Three resistors of 99.2 Ω, 218.5 Ω and 468.0 Ω are in series on 3 V. What is the current?","o":["About 50.4 mA","About 30.2 mA","About 3.82 mA","About 0.38 mA"],"a":2,"why":"Req = 785.7 Ω, so I = 3/785.7 = 3.82 mA."},{"q":"The same three resistors are put in parallel. What is Req?","o":["About 59.5 Ω","About 785.7 Ω","About 99.2 Ω","About 262 Ω"],"a":0,"why":"1/Req = 1/99.2 + 1/218.5 + 1/468.0, which gives 59.5 Ω, less than the smallest resistor."},{"q":"Why is the current the same in every resistor in series?","o":["The largest resistor sets the current in it alone","Each resistor has its own supply","The voltage is the same across each one","There is only one path, and charge cannot pile up anywhere"],"a":3,"why":"The same charge must pass every point each second, so the current is the same."},{"q":"You add a fourth resistor in parallel. What happens to the total resistance?","o":["It goes up","It goes down","It stays the same","It becomes zero"],"a":1,"why":"Each new branch is one more path, so more current flows for the same voltage."},{"q":"In series, which resistor has the largest voltage across it?","o":["The smallest resistor","The largest resistor","All have the same voltage","The one nearest the positive terminal"],"a":1,"why":"V = IR with the same I, so the drop is proportional to R."},{"q":"How is a voltmeter connected to measure the drop across one resistor?","o":["In series with that resistor","In series with the supply","Across the ammeter","In parallel with that resistor"],"a":3,"why":"A voltmeter has a very high resistance and reads the difference between two points."},{"q":"One branch of a parallel circuit comes loose. What happens to the other branches?","o":["Their currents stay the same","They all stop","Their currents double","Their voltages fall to zero"],"a":0,"why":"Each branch still has the full supply voltage across it, so its current is unchanged; only the total falls."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Series: one path","d":"The same current flows through every part, and the supply voltage is shared in proportion to R.","flow":["Same current","V shared as IR","Req = R1 + R2 + R3"],"lvl":"Basic"},{"t":"Parallel: one voltage","d":"Every branch is connected between the same two nodes, so each sees the supply voltage.","flow":["Same voltage","I = V/R per branch","Currents add"],"lvl":"Basic"},{"t":"Equivalent resistance","d":"Req is the single resistor that would draw the same current from the same supply.","flow":["Measure V and I","Req = V/I","Compare with formula"],"lvl":"Core"},{"t":"Slope gives Req","d":"Plot I against V for several supply settings. The line passes near the origin and its slope is 1/Req.","flow":["Readings of V and I","Plot I against V","Req = 1/slope"],"lvl":"Core","more":"<p>A slope uses all the readings at once, so one bad reading matters less than with a single V/I.<\/p>"},{"t":"Meters disturb the circuit","d":"An ammeter adds a small resistance in series and a voltmeter draws a small current. Both shift the readings a little.","flow":["Ammeter in series","Voltmeter in parallel","Small loading error"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Ohm&#x27;s law and the series circuit</h3><p>Ohm's law says the current through a resistor is proportional to the voltage across it: <b>V = I R</b>. In a series circuit there is only one path, so the same current I passes through R1, R2 and R3. The voltage across each one is V1 = I R1, V2 = I R2, V3 = I R3.</p><p>Kirchhoff's voltage law says the supply voltage is used up by the drops around the loop: Vs = V1 + V2 + V3 = I (R1 + R2 + R3). So the circuit behaves like one resistor <b>Req = R1 + R2 + R3</b>, and the current is <b>I = Vs / Req</b>.</p><p>Putting the two together gives the <b>voltage divider rule</b>: V1 = Vs × R1 / Req. The biggest resistor gets the biggest share of the voltage.</p></div>
@@ -118,5 +124,6 @@
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/labcalc.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

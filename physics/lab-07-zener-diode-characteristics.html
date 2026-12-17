@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Applied Physics Labs</a> · Waves, semiconductors and signals · Lab 07</span>
     <h1>Zener Diode Characteristics and Zener Voltage</h1>
     <p class="summary">Plot the forward and reverse characteristic of a 5.1 V Zener diode, read the Zener voltage and dynamic resistance in breakdown, and use the Zener as a simple voltage regulator.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (2)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (2)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Forward and reverse characteristic</a></li>
 <li><a href="#task-2">The Zener as a voltage regulator</a></li>
@@ -72,6 +73,11 @@
   <div class="chips" style="margin-top:1rem"><span>Zener breakdown</span><span>Avalanche breakdown</span><span>Zener voltage Vz</span><span>Voltage regulation</span></div>
   <p class="sol-note" style="margin-top:1.25rem">The readings already in each table are sample readings, realistic values chosen to show the method and not measurements from a real bench, so replace them with your own; every derived number was worked out from the formulas and checked in Python, and the Python programs on these pages were run here and show their real output.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">The Zener diode in breakdown, and the simple shunt regulator built with it on the bench.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Zener curve, Zener regulator, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"phys":"b67d1b11"},"tabs":[{"kind":"diode","pack":"phys","label":"Zener curve","intro":"A 5.1 V Zener (1N4733A type). In reverse bias it breaks down at Vz and then holds the voltage almost steady.","cfg":{"mode":"zener"}},{"kind":"zreg","pack":"phys","label":"Zener regulator","intro":"The bench regulator: Rs = 220 Ω and RL = 1 kΩ. Raise Vin from 7 to 12 V and watch the output stay near 5.1 V.","cfg":{}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What is a Zener diode designed to do?","o":["Conduct only in forward bias","Emit light","Work safely in reverse breakdown and hold a steady voltage","Store charge"],"a":2,"why":"It is heavily doped so that breakdown happens at a set, sharp voltage."},{"q":"What is the Zener voltage of the diode in this lab?","o":["5.1 V","0.7 V","12 V","1.5 V"],"a":0,"why":"The 1N4733A is a 5.1 V, 1 W Zener."},{"q":"Vin = 9 V, Rs = 220 Ω, RL = 1 kΩ, Vz = 5.1 V. What current flows through Rs?","o":["About 5.1 mA","About 40.9 mA","About 9 mA","About 17.7 mA"],"a":3,"why":"(9 − 5.1)/220 = 17.7 mA."},{"q":"In the same circuit, what is the Zener current?","o":["About 17.7 mA","About 12.6 mA","About 5.1 mA","Zero"],"a":1,"why":"The load takes 5.1 V/1 kΩ = 5.1 mA, and the Zener takes the rest: 17.7 − 5.1 = 12.6 mA."},{"q":"Vin rises from 9 V to 12 V. What happens?","o":["The output rises to 12 V","The Zener current rises and the output stays near 5.1 V","The load current doubles","The Zener stops conducting"],"a":1,"why":"The extra current goes through the Zener, and only a little extra voltage appears across its small resistance."},{"q":"How does Zener breakdown differ from avalanche breakdown?","o":["They are the same","Avalanche happens in forward bias","Zener happens only above 100 V","Zener is tunnelling in a thin, heavily doped junction; avalanche is multiplication by collisions"],"a":3,"why":"Zener breakdown dominates below about 5 V and avalanche above about 6 V."},{"q":"Why must Rs never be left out?","o":["Without it the Zener current would be limited only by the supply and would burn the diode","The output would be zero","The diode would not break down","The load would see a negative voltage"],"a":0,"why":"Rs takes up the difference between Vin and Vz."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Breakdown","d":"In reverse bias a Zener conducts strongly once the voltage reaches Vz.","flow":["Reverse bias","Reach Vz","Current rises","V stays near Vz"],"lvl":"Basic"},{"t":"Dynamic resistance","d":"In breakdown the slope of V against I is small, rz ≈ 7 Ω here, so the voltage rises only a little with current.","flow":["ΔV/ΔI","Small rz","Good regulation"],"lvl":"Core"},{"t":"Shunt regulator","d":"Rs drops the extra voltage. The Zener takes whatever current the load does not need.","flow":["Is = (Vin − Vz)/Rs","IL = Vz/RL","Iz = Is − IL"],"lvl":"Core"},{"t":"Limits","d":"Iz must stay above a small minimum to regulate, and Vz × Iz must stay below the power rating.","flow":["Iz above minimum","P = Vz × Iz","Below 1 W"],"lvl":"Deeper"},{"t":"Two mechanisms","d":"Low voltage Zeners break down by tunnelling; higher voltage ones by avalanche multiplication.","flow":["Below 5 V: Zener","Above 6 V: avalanche","Both are reversible"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Two ways to break down</h3><p>A Zener diode is a heavily doped PN junction, so its depletion region is very thin and the field across it is very strong. In reverse bias it breaks down at a sharp, repeatable voltage by one of two mechanisms:</p><ul><li><b>Zener effect</b> (main effect below about 5 V): the field is so strong that electrons tunnel straight through the thin junction from the valence band of the P side to the conduction band of the N side.</li><li><b>Avalanche effect</b> (main effect above about 6 V): carriers crossing the wider junction gain enough energy to knock out more electron-hole pairs by collision, which multiply like an avalanche.</li></ul><p>Between about 5 and 6 V both happen together. A 5.1 V Zener is in this mixed region, which is why its voltage changes very little with temperature.</p></div>
@@ -117,5 +123,6 @@
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/labcalc.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Applied Physics Labs</a> · Electric circuits · Lab 02</span>
     <h1>Kirchhoff&#x27;s Current Law</h1>
     <p class="summary">Feed a node through a series resistor, split the current into three branches, measure every current and the node voltage, and show that the current into the node equals the current out of it.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (2)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (2)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Theoretical values at node A</a></li>
 <li><a href="#task-2">Measure the currents and verify KCL</a></li>
@@ -72,6 +73,11 @@
   <div class="chips" style="margin-top:1rem"><span>KCL</span><span>Conservation of charge</span><span>Node voltage</span><span>Ammeter loading</span></div>
   <p class="sol-note" style="margin-top:1.25rem">The readings already in each table are sample readings, realistic values chosen to show the method and not measurements from a real bench, so replace them with your own; every derived number was worked out from the formulas and checked in Python, and the Python programs on these pages were run here and show their real output.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Kirchhoff's current law with the branch values from your bench, and what a real ammeter does to the readings.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (KCL bench, Current divider, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"phys":"b67d1b11"},"tabs":[{"kind":"kcl","pack":"phys","label":"KCL bench","intro":"Rs = 100 Ω feeds three branches of 220, 330 and 470 Ω from 8 V. Move the ammeter between branches and give it some resistance to see why your sum is a little off.","cfg":{"Rs":100,"R":[220,330,470],"V":8}},{"kind":"resnet","pack":"phys","label":"Current divider","intro":"The three branches alone, with the node voltage VA = 4.06 V across them. The smallest resistor takes the largest share.","cfg":{"mode":"parallel","R":[220,330,470],"V":4.06,"lock":true}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What does Kirchhoff's current law say?","o":["The voltages round a loop add to zero","Current is the same in every branch","The total current into a node equals the total current out","Current is lost in each resistor"],"a":2,"why":"Charge is conserved and cannot collect at a junction."},{"q":"Rs = 100 Ω feeds 220, 330 and 470 Ω in parallel from 8 V. What is the input current?","o":["About 39.4 mA","About 80 mA","About 8.6 mA","About 19.7 mA"],"a":0,"why":"The branches give 103.1 Ω, the total is 203.1 Ω, and 8/203.1 = 39.4 mA."},{"q":"In the same circuit, what is the node voltage VA?","o":["About 8 V","About 3.94 V","About 2.0 V","About 4.06 V"],"a":3,"why":"VA = 39.4 mA × 103.1 Ω = 4.06 V; the other 3.94 V is across Rs."},{"q":"Which branch carries the most current?","o":["The 470 Ω branch","The 220 Ω branch","The 330 Ω branch","All carry the same"],"a":1,"why":"All have the same voltage, so the smallest resistance carries the most current."},{"q":"Why does putting a real ammeter in a branch lower that branch current a little?","o":["It adds a voltage to the circuit","Its internal resistance adds in series with the branch","It is connected in parallel","It reverses the current"],"a":1,"why":"A few ohms in series raise the branch resistance and so lower the current."},{"q":"How can you find a branch current without breaking the branch?","o":["Measure the supply current","Short the branch","Measure the resistance with power on","Measure the voltage across its resistor and divide by R"],"a":3,"why":"I = V/R, and the voltmeter goes in parallel, so nothing is unplugged."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"KCL","d":"At any node the currents in add up to the currents out. It comes from conservation of charge.","flow":["Pick a node","Sum currents in","Equals sum out"],"lvl":"Basic"},{"t":"Current divider","d":"Parallel branches share the input current in inverse proportion to their resistance.","flow":["Same VA","I = VA/R","Small R, big share"],"lvl":"Core"},{"t":"Node voltage method","d":"Work out the parallel resistance, then the input current, then VA, then each branch current.","flow":["R parallel","Iin = Vs/Rtotal","VA = Iin × Rp","Ibranch = VA/R"],"lvl":"Core"},{"t":"Ammeter loading","d":"An ammeter has a small internal resistance. In a branch it lowers that branch current and shifts VA slightly.","flow":["Meter in series","Adds resistance","Current drops a bit"],"lvl":"Deeper"},{"t":"Why sums differ","d":"Meter resistance, supply drift between readings and meter resolution all make the measured sum differ slightly from Iin.","flow":["Loading","Drift","Resolution"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Kirchhoff&#x27;s current law</h3><p>Charge cannot be created or destroyed, and it cannot pile up at a junction of wires. So in any time interval the charge that flows into a node equals the charge that flows out. Dividing by the time gives <b>ΣI<sub>in</sub> = ΣI<sub>out</sub></b>, or, counting currents into the node as positive and out as negative, <b>ΣI = 0</b>. At node A of our circuit this reads Iin = I1 + I2 + I3.</p></div>
@@ -116,5 +122,6 @@
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/labcalc.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

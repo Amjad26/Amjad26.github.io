@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Applied Physics Labs</a> · Measurement and mechanics · Lab 13</span>
     <h1>Displacement, Velocity and Acceleration with a Ticker Tape Timer</h1>
     <p class="summary">Calibrate a ticker tape timer with a stopwatch, then let masses of 200, 300 and 400 g fall while pulling a tape through it. Measure the dot spacings, work out velocities and the acceleration, and compare it with g = 9.81 m/s². Finish by reading the motion from the spacing of dots.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (4)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (4)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Calibrate the timer</a></li>
 <li><a href="#task-2">Acceleration of a falling mass</a></li>
@@ -74,6 +75,11 @@
   <div class="chips" style="margin-top:1rem"><span>Ticker timer</span><span>Velocity</span><span>Acceleration</span><span>g</span></div>
   <p class="sol-note" style="margin-top:1.25rem">The readings already in each table are sample readings, realistic values chosen to show the method and not measurements from a real bench, so replace them with your own; every derived number was worked out from the formulas and checked in Python, and the Python programs on these pages were run here and show their real output.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Use a ticker tape timer to measure speed and acceleration, and estimate g with a falling mass.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Falling mass tape, Read a tape, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"phys":"b67d1b11"},"tabs":[{"kind":"ticker","pack":"phys","label":"Falling mass tape","intro":"Drop a mass and click the gaps AB, CD, EF and GH on the tape. The tool finds v for each gap and the acceleration.","cfg":{"mode":"tape"}},{"kind":"ticker","pack":"phys","label":"Read a tape","intro":"Look at the dot spacing and decide what the object was doing.","cfg":{"mode":"read"}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"A ticker timer on 50 Hz mains makes dots every","o":["0.05 s","0.5 s","0.02 s","0.01 s"],"a":2,"why":"τ = 1/50 s."},{"q":"Evenly spaced dots far apart show","o":["a fast, steady speed","a slow, steady speed","speeding up","slowing down"],"a":0,"why":"Equal gaps in equal times mean steady speed, and long gaps mean fast."},{"q":"Gaps that grow by the same amount each time show","o":["steady speed","slowing down","random motion","steady acceleration"],"a":3,"why":"A constant change in gap per interval means a constant change in speed."},{"q":"AB is between dots 2 and 3 and CD between dots 7 and 8. Which formula gives a?","o":["a = (CD − AB)/τ²","a = (CD − AB)/(5τ²)","a = (CD + AB)/(5τ)","a = CD/(5τ²)"],"a":1,"why":"The two gaps are 5 intervals apart, so their speeds differ by a × 5τ."},{"q":"Two 5-gap sections measure 4.0 cm and 6.5 cm on a 50 Hz tape. What is a?","o":["0.25 m/s²","2.5 m/s²","25 m/s²","1.25 m/s²"],"a":1,"why":"v1 = 0.40 m/s, v2 = 0.65 m/s, and their midpoints are 0.10 s apart."},{"q":"Why does a falling mass pulling a tape give less than 9.81 m/s²?","o":["The tape is too long","The mains frequency is too high","Air pushes it down","Friction of the tape in the timer slows it"],"a":3,"why":"The friction force acts upward on the falling mass."},{"q":"Why does a heavier mass give a result closer to g?","o":["The same friction slows a larger mass less","Heavy objects fall faster in a vacuum","The timer runs faster","The dots are darker"],"a":0,"why":"The friction force is about the same, so its effect on a is smaller for larger m."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Ticker timer","d":"A vibrating arm prints a dot 50 times a second, so each gap is a fixed time of 0.02 s.","flow":["50 Hz mains","τ = 0.02 s","One dot per τ"],"lvl":"Basic"},{"t":"Reading spacing","d":"Equal gaps: steady speed. Growing gaps: speeding up. Shrinking gaps: slowing down.","flow":["Equal: steady","Growing: faster","Shrinking: slower"],"lvl":"Basic"},{"t":"Speed from a gap","d":"The average speed over a gap is its length divided by τ, taken at the middle of the gap.","flow":["Measure gap","v = d/τ","Time at midpoint"],"lvl":"Core"},{"t":"Acceleration","d":"Two gaps 5 intervals apart differ by a × 5τ², so a = (CD − AB)/(5τ²).","flow":["Measure AB, CD","Subtract","÷ 5τ²"],"lvl":"Core"},{"t":"v-t graph","d":"Plot the gap speeds against their mid times. The slope of the line is the acceleration.","flow":["v for each gap","Plot against t","Slope = a"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>How the timer works</h3><p>The timer is like an electric bell. An electromagnet fed with alternating current pulls a steel clapper (vibrator) to and fro; each time it strikes it presses a carbon disc onto the paper tape and leaves a dot. On 50 Hz mains the clapper makes 50 strikes a second, so the <b>period</b> of the timer, the time between dots, is about <b>τ = 0.02 s</b>. The tape moves a distance d between two dots in one period, whatever its speed.</p><figure class="gen-fig"><svg viewBox="0 0 520 300" role="img" aria-label="Ticker timer clamped at the edge of a bench with a paper tape pulled down by a falling mass" font-family="var(--mono)" font-size="12" style="max-width:520px"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 110H250V126H20"/><path d="M40 126V290M230 126V290"/><path d="M20 290H500"/><path d="M190 70H262V110H190Z"/><path d="M200 110V100M252 110V100"/><path d="M262 84H278"/><circle cx="278" cy="84" r="4" fill="currentColor"/><path d="M282 40V250" stroke="var(--accent)" stroke-width="3"/><path d="M272 250H292V276H272Z"/><path d="M120 76H160V100H120Z"/><path d="M160 88H190"/><path d="M300 180L300 230M295.9 223.1L300 230L304.1 223.1" stroke="var(--accent)"/></g><g fill="currentColor" stroke="none"><text x="230" y="60" text-anchor="middle">ticker timer</text><text x="100" y="52" text-anchor="middle">step-down</text><text x="100" y="66" text-anchor="middle">transformer, 6 V AC</text><text x="296" y="44" text-anchor="start">paper tape</text><text x="300" y="266" text-anchor="start">mass (200, 300 or 400 g)</text><text x="306" y="210" text-anchor="start">falls</text><text x="110" y="150" text-anchor="middle">C-clamp holds the timer</text></g></svg><figcaption>Set-up for the falling mass. The timer is clamped at the edge of the bench and fed from a 6 V AC step-down transformer through a switch. The tape hangs through the timer with the mass hooked to its doubled-over end.</figcaption></figure></div>
@@ -125,5 +131,6 @@
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/labcalc.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Applied Physics Labs</a> · Electric circuits · Lab 03</span>
     <h1>Kirchhoff&#x27;s Voltage Law</h1>
     <p class="summary">Go round closed loops of a circuit, add up the rises and drops, and show that they cancel: first on the manual&#x27;s two-source loop, then on a bench loop of 1, 2 and 3 kΩ, then on a circuit with two loops.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (3)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (3)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Solve the manual&#x27;s loop with KVL</a></li>
 <li><a href="#task-2">Measure the drops round a bench loop</a></li>
@@ -73,6 +74,11 @@
   <div class="chips" style="margin-top:1rem"><span>KVL</span><span>Voltage rise and drop</span><span>Percentage error</span><span>Mesh analysis</span></div>
   <p class="sol-note" style="margin-top:1.25rem">The readings already in each table are sample readings, realistic values chosen to show the method and not measurements from a real bench, so replace them with your own; every derived number was worked out from the formulas and checked in Python, and the Python programs on these pages were run here and show their real output.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Kirchhoff's voltage law: a two-source loop, the bench divider and a two-loop circuit solved with mesh currents.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Two-source loop, Bench and mesh, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"phys":"b67d1b11"},"tabs":[{"kind":"kvl","pack":"phys","label":"Two-source loop","intro":"Two sources of 20 V and 30 V with 15, 25 and 10 Ω in one loop. Guess the direction of the current and walk round the loop.","cfg":{"modes":["loop"]}},{"kind":"kvl","pack":"phys","label":"Bench and mesh","intro":"The bench loop of 1, 2 and 3 kΩ, with resistor tolerances, and a two-loop circuit solved with mesh currents.","cfg":{"modes":["divider","mesh"]}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What does Kirchhoff's voltage law say?","o":["The currents into a node add to zero","Every resistor has the same voltage","The voltages round any closed loop add to zero","The voltage drop equals the current"],"a":2,"why":"Rises and drops round a loop must cancel, because potential has one value at each point."},{"q":"KVL follows from which principle?","o":["Conservation of energy","Conservation of charge","Ohm's law","Conservation of momentum"],"a":0,"why":"A charge that goes round a loop returns to the same potential, so it gains and loses the same energy."},{"q":"Sources of 20 V and 30 V oppose each other in a loop with 50 Ω in total. What is the current?","o":["1.0 A","0.4 A, pushed by the 20 V source","0.6 A","0.2 A, pushed by the 30 V source"],"a":3,"why":"The net emf is 30 − 20 = 10 V, and 10/50 = 0.2 A."},{"q":"You guess the current direction and get a negative answer. What does it mean?","o":["You made an arithmetic error","The current flows the other way, with the same size","The current is zero","KVL does not apply"],"a":1,"why":"A minus sign only says the real direction is opposite to the one you chose."},{"q":"A 12 V supply drives 1 kΩ, 2 kΩ and 3 kΩ in series. What is the drop across 3 kΩ?","o":["4 V","6 V","2 V","12 V"],"a":1,"why":"I = 12/6000 = 2 mA, and 2 mA × 3 kΩ = 6 V."},{"q":"Resistors with 5 % tolerance are used. What happens to KVL?","o":["KVL fails by 5 %","The current becomes zero","All drops become equal","Each drop may differ from the calculation, but the drops still add to the supply"],"a":3,"why":"Tolerance changes how the voltage is shared, not the loop sum."},{"q":"What is the main difference between KVL and KCL?","o":["KVL sums voltages round a loop; KCL sums currents at a node","They are the same law","KVL is for AC only","KCL is for series circuits only"],"a":0,"why":"Each law uses a different conserved quantity: energy for KVL and charge for KCL."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"KVL","d":"Round any closed loop the voltage rises equal the voltage drops, so ΣV = 0.","flow":["Choose a loop","Pick a direction","Add rises and drops","Set sum to 0"],"lvl":"Basic"},{"t":"Sign rules","d":"Going through a resistor with the current is a drop of IR. Going through a source from minus to plus is a rise.","flow":["With I: drop IR","Minus to plus: rise","Against: change sign"],"lvl":"Core"},{"t":"Opposing sources","d":"Two sources in one loop that push opposite ways give a net emf equal to their difference.","flow":["Net emf = V2 − V1","I = net emf/ΣR","Bigger one wins"],"lvl":"Core"},{"t":"Mesh currents","d":"Give each window of the circuit its own loop current, write KVL for each, and solve the equations together.","flow":["Name mesh currents","KVL for each mesh","Solve together","Shared R: difference"],"lvl":"Deeper"},{"t":"Tolerance","d":"A resistor marked 1 kΩ ± 5 % can be 950 to 1050 Ω, so measured drops can differ from the nominal ones.","flow":["Nominal value","Real value","Small % error"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Kirchhoff&#x27;s voltage law</h3><p>The voltage between two points is the energy given to (or taken from) each coulomb of charge that moves between them. If a charge goes all the way round a closed loop it ends where it started, at the same potential, so the total energy change per coulomb is zero. That is <b>ΣV = 0</b> round any closed loop.</p><p><b>Sign rules.</b> Choose a direction to go round the loop. Going through a source from − to + is a rise (+V). Going through a resistor in the direction of the current is a drop (−IR). Going through a source from + to − is a drop, and going through a resistor against the current is a rise.</p></div>
@@ -154,5 +160,6 @@ KCL at the node: I(R1) - I(R2) - I(R3) = 0.00e+00 mA</pre><p class="sol-note"><b
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/labcalc.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>

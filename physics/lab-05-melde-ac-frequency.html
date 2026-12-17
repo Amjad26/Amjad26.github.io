@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
 <body class="labs">
@@ -53,12 +54,12 @@
     <span class="eyebrow"><a href="./">Applied Physics Labs</a> · Waves, semiconductors and signals · Lab 05</span>
     <h1>Frequency of AC Mains by Melde&#x27;s Apparatus</h1>
     <p class="summary">Drive a thread with a steel strip vibrating on AC mains, adjust the tension until standing waves form in 1, 2 and 3 loops, and use f = (1/2ℓ)√(T/m) to find the mains frequency.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><a href="#ideas">Ideas</a><a href="#task-1">Tasks (2)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (2)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Mass per unit length of the thread</a></li>
 <li><a href="#task-2">Loops, tension and frequency</a></li>
@@ -72,6 +73,11 @@
   <div class="chips" style="margin-top:1rem"><span>Standing waves</span><span>Tension</span><span>Mass per unit length</span><span>Resonance</span></div>
   <p class="sol-note" style="margin-top:1.25rem">The readings already in each table are sample readings, realistic values chosen to show the method and not measurements from a real bench, so replace them with your own; every derived number was worked out from the formulas and checked in Python, and the Python programs on these pages were run here and show their real output.</p>
 </section>
+<!--lt:sec--><section id="try-it" class="lt-sec">
+  <h2>Try it yourself</h2>
+  <div class="labtabs"><p class="lt-lede">Melde's experiment: find the frequency of the AC mains from steady loops on a stretched thread.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Melde's thread, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"phys":"b67d1b11"},"tabs":[{"kind":"melde","pack":"phys","label":"Melde's thread","intro":"Adjust the load and the length until the loops are steady. Record several trials and find the mains frequency. Try both arrangements and both kinds of strip.","cfg":{}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What is the principle of Melde's experiment?","o":["Electromagnetic induction in the thread","Interference of light","Resonance of a standing wave on a stretched thread","Doppler shift"],"a":2,"why":"The thread vibrates strongly when a whole number of loops fits its length."},{"q":"For p loops on a length L, the transverse formula is","o":["f = (p/2L)√(T/m)","f = (2L/p)√(T/m)","f = (p/2L)√(m/T)","f = pL√(T/m)"],"a":0,"why":"Each loop is half a wavelength, and the wave speed is √(T/m)."},{"q":"With m = 5.2 × 10⁻⁴ g/cm, M = 32 g and one loop on 78 cm, what is f?","o":["About 25 Hz","About 100 Hz","About 12.5 Hz","About 49.8 Hz"],"a":3,"why":"T = 32 × 981 dyn, √(T/m) = 7770 cm/s, and 7770/156 = 49.8 Hz."},{"q":"In the longitudinal arrangement the thread vibrates at","o":["the same frequency as the strip","half the frequency of the strip","twice the frequency of the strip","zero frequency"],"a":1,"why":"The thread is pulled once per cycle of the strip, so it makes one swing for two strip cycles."},{"q":"A plain soft iron strip vibrates at","o":["the mains frequency","twice the mains frequency","half the mains frequency","a frequency set by the load"],"a":1,"why":"It is attracted on both halves of each AC cycle."},{"q":"You add load to the pan. What happens to the number of loops?","o":["It rises","It does not change","It doubles","It falls, because the wave speed rises"],"a":3,"why":"A larger tension makes each loop longer, so fewer fit on the thread."},{"q":"Why is the pan's mass included in M?","o":["The pan is part of the load that sets the tension","It is not; only masses count","To correct for friction","To find m"],"a":0,"why":"Tension is the weight of everything hanging on the thread."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Standing waves","d":"Waves sent by the strip reflect at the pulley. When whole loops fit, they form a steady pattern of nodes and antinodes.","flow":["Strip sends wave","Reflects at pulley","Waves overlap","Steady loops"],"lvl":"Basic"},{"t":"Wave speed","d":"On a thread with tension T and mass per unit length m, the wave speed is √(T/m).","flow":["T = Mg","Speed √(T/m)","λ = 2L/p"],"lvl":"Core"},{"t":"Transverse arrangement","d":"The strip moves across the thread, so the thread vibrates at the strip frequency.","flow":["Strip across","Same frequency","f = (p/2L)√(T/m)"],"lvl":"Core"},{"t":"Longitudinal arrangement","d":"The strip moves along the thread, so the thread vibrates at half the strip frequency.","flow":["Strip along","Half frequency","Strip f = (p/L)√(T/m)"],"lvl":"Core"},{"t":"Strip type","d":"A polarised strip follows the mains at f. A plain iron strip is pulled twice each cycle, so it vibrates at 2f.","flow":["Polarised: f","Iron: 2f","Correct the result"],"lvl":"Deeper"}]}}]}</script></div>
+</section><!--/lt:sec-->
+
 <section id="ideas">
   <h2>The ideas</h2>
 <div class="we-concept"><h3>Standing waves on a string</h3><p>A transverse wave on a stretched string travels at speed <b>v = √(T/m)</b>, where T is the tension and m is the mass per unit length. The wave sent from the strip reflects at the pulley, and the two waves travelling in opposite directions add up. When the length fits a whole number of half wavelengths, the result is a standing wave: points that never move (nodes) and loops between them that vibrate strongly.</p><p>Each loop is half a wavelength long: ℓ = λ/2, so λ = 2ℓ. Using v = f λ:</p><p style="text-align:center"><b>f = v/λ = (1/2ℓ) √(T/m)</b></p><p>If the distance between the extreme nodes is L and there are p loops, ℓ = L/p. In CGS units, with the load M in grams, T = M × 981 dynes and m is in g/cm, which gives f in Hz.</p></div>
@@ -117,5 +123,6 @@
 <script src="../assets/vendor/prism.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/labcalc.js"></script>
+<!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
 </body>
 </html>
