@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css?v=4702ba26">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--iotsim:css--><link rel="stylesheet" href="../assets/css/iotsim.css?v=ce252554"><!--/iotsim:css-->
 <!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
@@ -56,12 +57,12 @@
     <span class="eyebrow"><a href="./">Internet of Things Labs</a> · Arduino: outputs and inputs · Lab 06</span>
     <h1>Measuring Temperature with the LM35</h1>
     <p class="summary">The LM35 gives 10 mV for every degree Celsius. Read it on A0, convert the count to degrees correctly, print it to the Serial Monitor, and smooth the readings.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (3)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><!--iotsim:nav--><a href="#simulator">Simulator</a><!--/iotsim:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (3)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc--><!--iotsim:toc--><li><a href="#simulator">Simulator</a></li><!--/iotsim:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Print the temperature every half second</a></li>
 <li><a href="#task-2">Average several readings and convert to Fahrenheit</a></li>
@@ -80,6 +81,13 @@
   <h2>Try it yourself</h2>
   <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (LM35 converter, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"iot":"e4bff54f"},"tabs":[{"kind":"iot-adc","pack":"iot","label":"LM35 converter","intro":"Set a temperature and follow it through the LM35's millivolts, the ADC count, and both formulas the lab compares.","cfg":{"mode":"lm35","x":27}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"How much does the LM35's output change per degree Celsius?","o":["1 mV","10 mV","100 mV","1 V"],"a":1,"why":"So 27 C gives 270 mV."},{"q":"How many degrees is one ADC count with the LM35 on 5 V?","o":["about 0.49 C","1 C","0.1 C","5 C"],"a":0,"why":"500 / 1023 is about 0.49."},{"q":"What does (reading x 125) >> 8 do?","o":["Divides by 256 after multiplying by 125, an integer shortcut for x 0.488","Adds 125","Converts to Fahrenheit","Reads the sensor"],"a":0,"why":"125 / 256 = 0.488, without floating point."},{"q":"F = C x 9 / 5 + 32. What is 25 C?","o":["57 F","77 F","45 F","98 F"],"a":1,"why":"25 x 1.8 + 32 = 77."},{"q":"Why average several readings?","o":["To slow the program","To reduce noise in the reading","The LM35 requires it","To save memory"],"a":1,"why":"Random noise averages out."},{"q":"Which call starts serial at 9600 baud?","o":["Serial.print(9600)","Serial.begin(9600)","Serial.read(9600)","pinMode(9600)"],"a":1,"why":"begin sets the speed."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"LM35","d":"Three pins: +Vs, output, GND. 10 mV per degree.","flow":["temperature","x 10 mV","voltage"],"lvl":"Basic"},{"t":"Count to degrees","d":"C = reading x 500 / 1023.","flow":["reading","x 500","/ 1023"],"lvl":"Core"},{"t":"Serial monitor","d":"Serial.begin then Serial.println sends text to the PC.","flow":["begin(9600)","println","monitor"],"lvl":"Basic"},{"t":"Averaging","d":"Add several readings and divide to smooth the noise.","flow":["read x 10","sum","/ 10"],"lvl":"Core"}]}}]}</script></div>
 </section><!--/lt:sec-->
+<!--iotsim:sec--><section id="simulator" class="lt-sec">
+  <h2>Simulator</h2>
+  <p>Write the Arduino C code, press <b>Run</b> and watch the data move: readings travel from the sensors to the Arduino Uno, and commands travel from the Arduino Uno to the LEDs, motors and displays. There is a circuit for each of this lab's 3 hardware tasks, wired as in the manual, with starter code to finish and the worked solution to compare. Drag the sliders and press the buttons to change what the sensors see.</p>
+  <details class="iotsim-langs"><summary>What the simulator understands</summary><p>Arduino C++ as used in the labs: int, long, unsigned, byte, bool, float, double, char, String, arrays and enums; #define and #include; functions; if, for, while, do and switch; pinMode, digitalWrite, digitalRead, analogRead, analogWrite, delay, delayMicroseconds, millis, micros, pulseIn, tone, noTone, map, constrain, random, isnan, attachInterrupt, Serial (print, println, available, read), Servo, LiquidCrystal and DHT. Not supported: pointers, structs, classes and sprintf.</p><p>Timing is simulated, so delays and sensors behave like the real parts, but a real board can still differ in small ways (sensor noise, wiring mistakes, power). The desk checks below run with their own Run button.</p></details>
+  <div id="iotsim-mount" class="isim-mount"><noscript><p class="iotsim-nojs">The simulator needs JavaScript.</p></noscript></div>
+  <script type="application/json" id="iotsim-data">{"slug":"lab-06-temperature-sensor-lm35","board":"uno","tasks":[{"id":"task-1","file":"lm35.ino","devices":[{"kind":"lm35","id":"lm35","label":"LM35 temperature sensor","pins":{"o":"A0"},"temp":24}],"starter":"const int LM35_PIN = A0;\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int val = analogRead(LM35_PIN);\n  // TODO: celsius = val * 500.0 / 1024   (10 mV per degree)\n  // TODO: print \"Temp: \", the value with one decimal, and \" C\"\n  delay(500);\n}\n","watch":"Twice a second the temperature is printed. Move the temperature slider and the reading follows, in steps of about 0.5 °C.","tryThis":["Set 37 °C (body temperature) and check the reading.","Why does it jump in steps of about 0.49 °C?"],"title":"Task 1: Print the temperature every half second","solution":"const int LM35_PIN = A0;\n\nvoid setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int val = analogRead(LM35_PIN);\n  float celsius = val * 500.0 / 1024;     // 10 mV per degree\n  Serial.print(\"Temp: \");\n  Serial.print(celsius, 1);\n  Serial.println(\" C\");\n  delay(500);\n}\n"},{"id":"task-2","file":"lm35_avg.ino","devices":[{"kind":"lm35","id":"lm35","label":"LM35 temperature sensor","pins":{"o":"A0"},"temp":24}],"starter":"const int LM35_PIN = A0;\n\nvoid setup() { Serial.begin(9600); }\n\nvoid loop() {\n  long sum = 0;\n  // TODO: add up 10 readings, 10 ms apart\n  // TODO: average them, convert to C and F, and print both\n  delay(500);\n}\n","watch":"Each line shows the averaged temperature in °C and °F, steadier than a single reading.","tryThis":["Check: 25 °C should print about 77 °F.","Watch the Plotter tab while you move the slider."],"title":"Task 2: Average several readings and convert to Fahrenheit","solution":"const int LM35_PIN = A0;\n\nvoid setup() { Serial.begin(9600); }\n\nvoid loop() {\n  long sum = 0;\n  for (int i = 0; i < 10; i++) {\n    sum += analogRead(LM35_PIN);\n    delay(10);\n  }\n  float c = (sum / 10.0) * 500.0 / 1024;\n  float f = c * 9 / 5 + 32;\n  Serial.print(c, 2);\n  Serial.print(\" C   \");\n  Serial.print(f, 2);\n  Serial.println(\" F\");\n  delay(500);\n}\n"},{"id":"home-task","file":"lm35_alarm.ino","devices":[{"kind":"lm35","id":"lm35","label":"LM35 temperature sensor","pins":{"o":"A0"},"temp":28},{"kind":"led","id":"warn","label":"Fan warning LED on D8","pins":{"a":"D8"},"color":"red"}],"starter":"const int LM35_PIN = A0, WARN_LED = 8;\nbool hot = false;\n\nvoid setup() { pinMode(WARN_LED, OUTPUT); Serial.begin(9600); }\n\nvoid loop() {\n  float c = analogRead(LM35_PIN) * 500.0 / 1024;\n  // TODO: hot becomes true above 30.0 and false again only below 29.0\n  // TODO: light the LED while hot, print the temperature\n  delay(500);\n}\n","watch":"The warning LED turns on above 30 °C and only turns off again below 29 °C, so it does not flicker at 30.","tryThis":["Move the slider to 30.5 °C, then back to 29.5 °C: the LED stays on.","Go down to 28.5 °C: now it turns off."],"title":"Home task","solution":"const int LM35_PIN = A0, WARN_LED = 8;\nbool hot = false;\n\nvoid setup() { pinMode(WARN_LED, OUTPUT); Serial.begin(9600); }\n\nvoid loop() {\n  float c = analogRead(LM35_PIN) * 500.0 / 1024;\n  if (!hot && c > 30.0) hot = true;\n  if (hot && c < 29.0) hot = false;\n  digitalWrite(WARN_LED, hot ? HIGH : LOW);\n  Serial.println(c, 1);\n  delay(500);\n}\n"}]}</script>
+</section><!--/iotsim:sec-->
 
 <section id="ideas">
   <h2>The ideas</h2>
@@ -89,7 +97,7 @@
 </section>
 <section id="task-1" class="task">
   <h2>Task 1: Print the temperature every half second</h2>
-  <div class="stmt"><p>Connect the LM35 to 5 V, A0 and GND and print the temperature in &deg;C.</p></div>
+  <div class="stmt"><p>Connect the LM35 to 5 V, A0 and GND and print the temperature in &deg;C.</p></div><!--iotsim:open--><p><a class="iotsim-open" href="#simulator" data-iotsim-task="task-1">&#9654; Open Task 1 in the simulator</a></p><!--/iotsim:open-->
   <details class="sol"><summary>Show the solution</summary><figure class="gen-fig"><svg viewBox="0 0 560 210" role="img" aria-label="LM35 powered from 5 V with its output on A0" font-family="var(--mono)" font-size="11"><rect x="14" y="24" width="170" height="120" rx="10" fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-opacity=".4"/><text x="99" y="46" text-anchor="middle" font-weight="700" fill="currentColor">Arduino Uno</text><rect x="176" y="61" width="10" height="10" rx="2" fill="currentColor" fill-opacity=".55"/><text x="168" y="70" text-anchor="end" fill="currentColor">5V</text><rect x="176" y="87" width="10" height="10" rx="2" fill="currentColor" fill-opacity=".55"/><text x="168" y="96" text-anchor="end" fill="currentColor">A0</text><rect x="176" y="113" width="10" height="10" rx="2" fill="currentColor" fill-opacity=".55"/><text x="168" y="122" text-anchor="end" fill="currentColor">GND</text><rect x="370" y="30" width="176" height="100" rx="9" fill="currentColor" fill-opacity=".04" stroke="var(--accent)" stroke-opacity=".8"/><text x="458" y="50" text-anchor="middle" font-weight="700" fill="currentColor">LM35 (flat face to you)</text><circle cx="370" cy="64" r="4" fill="var(--accent)"/><text x="380" y="68" fill="currentColor">+Vs (left)</text><circle cx="370" cy="86" r="4" fill="var(--accent)"/><text x="380" y="90" fill="currentColor">Vout (middle)</text><circle cx="370" cy="108" r="4" fill="var(--accent)"/><text x="380" y="112" fill="currentColor">GND (right)</text><path d="M184 66C277.0 66 277.0 64 370 64" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-opacity=".9"/><path d="M184 92C277.0 92 277.0 86 370 86" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-opacity=".9"/><path d="M184 118C277.0 118 277.0 108 370 108" fill="none" stroke="#6b7280" stroke-width="2.2" stroke-opacity=".9"/></svg><figcaption>LM35 powered from 5 V with its output on A0</figcaption></figure><div class="codeblock" data-name="lm35.ino"><pre><code class="language-cpp">const int LM35_PIN = A0;
 
 void setup() {
@@ -111,7 +119,7 @@ The value moves in steps of about 0.5 C.</pre><div class="gen-explain"><p class=
 </section>
 <section id="task-2" class="task">
   <h2>Task 2: Average several readings and convert to Fahrenheit</h2>
-  <div class="stmt"><p>Take 10 readings, average them to reduce noise, and print both &deg;C and &deg;F.</p></div>
+  <div class="stmt"><p>Take 10 readings, average them to reduce noise, and print both &deg;C and &deg;F.</p></div><!--iotsim:open--><p><a class="iotsim-open" href="#simulator" data-iotsim-task="task-2">&#9654; Open Task 2 in the simulator</a></p><!--/iotsim:open-->
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="lm35_avg.ino"><pre><code class="language-cpp">const int LM35_PIN = A0;
 
 void setup() { Serial.begin(9600); }
@@ -152,7 +160,7 @@ degrees per count: 0.4883</pre><div class="gen-explain"><p class="sol-label"><b>
 </section>
 <section id="home-task" class="task">
   <h2>Home task</h2>
-  <div class="stmt"><p>Add a fan warning: light an LED on D8 when the temperature is above 30 &deg;C, with 1 &deg;C of hysteresis so it does not flicker at 30.</p></div>
+  <div class="stmt"><p>Add a fan warning: light an LED on D8 when the temperature is above 30 &deg;C, with 1 &deg;C of hysteresis so it does not flicker at 30.</p></div><!--iotsim:open--><p><a class="iotsim-open" href="#simulator" data-iotsim-task="home-task">&#9654; Open Home task in the simulator</a></p><!--/iotsim:open-->
   <details class="sol"><summary>How to approach it</summary><p>Turn on above 30 and off only below 29.</p><div class="codeblock" data-name="lm35_alarm.ino"><pre><code class="language-cpp">const int LM35_PIN = A0, WARN_LED = 8;
 bool hot = false;
 
@@ -190,5 +198,6 @@ void loop() {
 <script src="../assets/vendor/prism-cpp.js"></script>
 <script src="../assets/js/site.js"></script>
 <!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
+<!--iotsim:js--><script src="../assets/js/iotsim.js?v=27b29495" defer></script><!--/iotsim:js-->
 </body>
 </html>

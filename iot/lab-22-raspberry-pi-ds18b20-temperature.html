@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css?v=4702ba26">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--iotsim:css--><link rel="stylesheet" href="../assets/css/iotsim.css?v=ce252554"><!--/iotsim:css-->
 <!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
@@ -56,12 +57,12 @@
     <span class="eyebrow"><a href="./">Internet of Things Labs</a> · Raspberry Pi · Lab 22</span>
     <h1>DS18B20 1-Wire Temperature Sensor on the Raspberry Pi</h1>
     <p class="summary">The DS18B20 is a digital thermometer on the 1-Wire bus. Turn on 1-Wire, find the sensor in /sys/bus/w1/devices, read and check its w1_slave file in Python, and show the temperature on the LCD.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (3)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><!--iotsim:nav--><a href="#simulator">Simulator</a><!--/iotsim:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (3)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc--><!--iotsim:toc--><li><a href="#simulator">Simulator</a></li><!--/iotsim:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Enable 1-Wire and find the sensor</a></li>
 <li><a href="#task-2">Read the temperature in Python and show it on the LCD</a></li>
@@ -80,6 +81,13 @@
   <h2>Try it yourself</h2>
   <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Raw value to degrees, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"iot":"e4bff54f"},"tabs":[{"kind":"iot-ds18","pack":"iot","label":"Raw value to degrees","intro":"The DS18B20 sends a 16-bit signed number in sixteenths of a degree. Try 01b6, then ff5e for a freezer.","cfg":{"raw":"01b6"}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"Which bus does the DS18B20 use?","o":["I2C","SPI","1-Wire","UART"],"a":2,"why":"One data line, shared by many sensors."},{"q":"What does the data line need?","o":["A 4.7 kohm pull-up to 3.3 V","A capacitor to ground","Nothing","A 5 V supply"],"a":0,"why":"1-Wire is open drain."},{"q":"Raw 0x01B6 is:","o":["27.375 C","438 C","1.0 C","-27 C"],"a":0,"why":"438 / 16 = 27.375."},{"q":"Where does the Pi show the sensor's reading?","o":["/sys/bus/w1/devices/28-*/w1_slave","/home/pi/temp.txt","/dev/ttyS0","The LCD only"],"a":0,"why":"After enabling the 1-Wire interface."},{"q":"What does YES at the end of the first line of w1_slave mean?","o":["The sensor is hot","The CRC check passed","The file is new","Nothing"],"a":1,"why":"NO means the reading is corrupt; read again."},{"q":"The value after t= is in:","o":["Degrees","Thousandths of a degree","Fahrenheit","Raw counts"],"a":1,"why":"t=27375 means 27.375 C."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"1-Wire","d":"One data pin with a pull-up; each sensor has a unique ID.","flow":["GPIO4","4.7k pull-up","ID 28-..."],"lvl":"Basic"},{"t":"Kernel driver","d":"The Pi reads the sensor and writes a text file.","flow":["enable 1-Wire","w1_slave","parse"],"lvl":"Core"},{"t":"CRC check","d":"Use the reading only when the first line ends in YES.","flow":["line 1","YES?","line 2 t="],"lvl":"Core"},{"t":"Resolution","d":"12 bits give steps of 0.0625 C.","flow":["raw","/ 16","C"],"lvl":"Deeper"}]}}]}</script></div>
 </section><!--/lt:sec-->
+<!--iotsim:sec--><section id="simulator" class="lt-sec">
+  <h2>Simulator</h2>
+  <p>Write the Python code, press <b>Run</b> and watch the data move: readings travel from the sensors to the Raspberry Pi, and commands travel from the Raspberry Pi to the LEDs, motors and displays. There is a circuit for each of this lab's 2 hardware tasks, wired as in the manual, with starter code to finish and the worked solution to compare. Drag the sliders and press the buttons to change what the sensors see.</p>
+  <details class="iotsim-langs"><summary>What the simulator understands</summary><p>Python 3 as used in the labs: if, for, while, def, lambda, try/except/finally, with, global and import; int, float, str, bytes, list, tuple, dict and set, comprehensions, f-strings and % formatting; the modules RPi.GPIO, gpiozero, time, datetime, signal, adafruit_dht, board, RPLCD, glob, csv, statistics, math, random, json, os, threading and socket (Bluetooth), plus open() for files. Not supported: writing your own classes.</p><p>Timing is simulated, so delays and sensors behave like the real parts, but a real board can still differ in small ways (sensor noise, wiring mistakes, power). The desk checks below run with their own Run button.</p></details>
+  <div id="iotsim-mount" class="isim-mount"><noscript><p class="iotsim-nojs">The simulator needs JavaScript.</p></noscript></div>
+  <script type="application/json" id="iotsim-data">{"slug":"lab-22-raspberry-pi-ds18b20-temperature","board":"pi","tasks":[{"id":"task-2","file":"ds18b20_lcd.py","devices":[{"kind":"ds18b20","id":"ds","label":"DS18B20 1-Wire sensor","pins":{"dq":4},"temp":23.125},{"kind":"lcd","id":"lcd","label":"16x2 LCD","pins":{"rs":7,"e":8,"d4":25,"d5":24,"d6":23,"d7":18}}],"starter":"import glob, time\nfrom RPLCD.gpio import CharLCD\nfrom RPi import GPIO\n\nlcd = CharLCD(numbering_mode=GPIO.BCM, cols=16, rows=2,\n              pin_rs=7, pin_e=8, pins_data=[25, 24, 23, 18])\ndevice_file = glob.glob(\"/sys/bus/w1/devices/28*\")[0] + \"/w1_slave\"\n\ndef get_temp():\n    for _ in range(5):                       # try a few times if the CRC fails\n        # TODO: read the two lines of device_file\n        # TODO: if line 1 ends with YES, return the number after t= divided by 1000\n        time.sleep(0.2)\n    return None\n\nlcd.write_string(\"DS18B20 with Pi\")\ntime.sleep(2)\ntry:\n    while True:\n        t = get_temp()\n        lcd.clear()\n        lcd.write_string(\"Temp = %.1f C\" % t if t is not None else \"Read error\")\n        print(t)\n        time.sleep(1)\nfinally:\n    lcd.close(clear=True)\n","watch":"The program finds the sensor's w1_slave file, checks the CRC (YES) and shows the temperature on the LCD about once a second.","tryThis":["Set the temperature below zero.","Tick 'bad reading' to see the CRC retry and then 'Read error'."],"title":"Task 2: Read the temperature in Python and show it on the LCD","solution":"import glob, time\nfrom RPLCD.gpio import CharLCD\nfrom RPi import GPIO\n\nlcd = CharLCD(numbering_mode=GPIO.BCM, cols=16, rows=2,\n              pin_rs=7, pin_e=8, pins_data=[25, 24, 23, 18])\n\ndevice_file = glob.glob(\"/sys/bus/w1/devices/28*\")[0] + \"/w1_slave\"\n\ndef get_temp():\n    for _ in range(5):                       # try a few times if the CRC fails\n        with open(device_file) as f:\n            lines = f.readlines()\n        if lines[0].strip().endswith(\"YES\"):\n            pos = lines[1].find(\"t=\")\n            return int(lines[1][pos + 2:]) / 1000.0\n        time.sleep(0.2)\n    return None\n\nlcd.write_string(\"DS18B20 with Pi\")\ntime.sleep(2)\ntry:\n    while True:\n        t = get_temp()\n        lcd.clear()\n        lcd.write_string(\"Temp = %.1f C\" % t if t is not None else \"Read error\")\n        print(t)\n        time.sleep(1)\nfinally:\n    lcd.close(clear=True)\n"},{"id":"home-task","file":"two_sensors.py","devices":[{"kind":"ds18b20","id":"ds1","label":"DS18B20 sensor 1","pins":{"dq":4},"temp":23.125,"addr":"28-0316a2797aff"},{"kind":"ds18b20","id":"ds2","label":"DS18B20 sensor 2","pins":{"dq":4},"temp":19.5,"addr":"28-0417b1c4e2ff"}],"starter":"import glob\n\n# TODO: for each folder matching /sys/bus/w1/devices/28*,\n#       read its w1_slave file and, if the CRC says YES,\n#       print the sensor's address and its temperature in C\n","watch":"Both sensors share the three wires, and the program prints each one's address with its temperature.","tryThis":["Change one sensor's temperature and run again.","Wrap it in a loop that prints every 2 seconds."],"title":"Home task","solution":"import glob\nfor folder in glob.glob(\"/sys/bus/w1/devices/28*\"):\n    with open(folder + \"/w1_slave\") as f:\n        lines = f.readlines()\n    if lines[0].strip().endswith(\"YES\"):\n        print(folder.split(\"/\")[-1], int(lines[1].split(\"t=\")[1]) / 1000, \"C\")\n"}]}</script>
+</section><!--/iotsim:sec-->
 
 <section id="ideas">
   <h2>The ideas</h2>
@@ -102,7 +110,7 @@ Your sensor&#x27;s address will be different.</pre><div class="gen-explain"><p c
 </section>
 <section id="task-2" class="task">
   <h2>Task 2: Read the temperature in Python and show it on the LCD</h2>
-  <div class="stmt"><p>Find the sensor's file with glob, read it, check for YES, convert to &deg;C and show it on the LCD once a second.</p></div>
+  <div class="stmt"><p>Find the sensor's file with glob, read it, check for YES, convert to &deg;C and show it on the LCD once a second.</p></div><!--iotsim:open--><p><a class="iotsim-open" href="#simulator" data-iotsim-task="task-2">&#9654; Open Task 2 in the simulator</a></p><!--/iotsim:open-->
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="ds18b20_lcd.py"><pre><code class="language-python">import glob, time
 from RPLCD.gpio import CharLCD
 from RPi import GPIO
@@ -164,7 +172,7 @@ raw 0x01b6 / 16 = 27.375 C  (each step is 1/16 = 0.0625 C)</pre><div class="gen-
 </section>
 <section id="home-task" class="task">
   <h2>Home task</h2>
-  <div class="stmt"><p>Connect a second DS18B20 to the same three wires and print both temperatures with their addresses.</p></div>
+  <div class="stmt"><p>Connect a second DS18B20 to the same three wires and print both temperatures with their addresses.</p></div><!--iotsim:open--><p><a class="iotsim-open" href="#simulator" data-iotsim-task="home-task">&#9654; Open Home task in the simulator</a></p><!--/iotsim:open-->
   <details class="sol"><summary>How to approach it</summary><p>Every sensor appears as its own <code>28-</code> folder, so loop over all of them.</p><div class="codeblock" data-name="two_sensors.py"><pre><code class="language-python">import glob
 for folder in glob.glob(&quot;/sys/bus/w1/devices/28*&quot;):
     with open(folder + &quot;/w1_slave&quot;) as f:
@@ -196,5 +204,6 @@ for folder in glob.glob(&quot;/sys/bus/w1/devices/28*&quot;):
 <script src="../assets/vendor/prism-bash.js"></script>
 <script src="../assets/js/site.js"></script>
 <!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
+<!--iotsim:js--><script src="../assets/js/iotsim.js?v=27b29495" defer></script><!--/iotsim:js-->
 </body>
 </html>

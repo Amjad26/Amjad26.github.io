@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css?v=4702ba26">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--iotsim:css--><link rel="stylesheet" href="../assets/css/iotsim.css?v=ce252554"><!--/iotsim:css-->
 <!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
@@ -56,12 +57,12 @@
     <span class="eyebrow"><a href="./">Internet of Things Labs</a> · Arduino: sensors and actuators · Lab 08</span>
     <h1>Positioning a Servo Motor</h1>
     <p class="summary">A hobby servo turns to an angle set by the width of a pulse sent every 20 ms. Sweep it with the Servo library, then let a potentiometer set the angle.</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (3)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><!--iotsim:nav--><a href="#simulator">Simulator</a><!--/iotsim:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (3)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc--><!--iotsim:toc--><li><a href="#simulator">Simulator</a></li><!--/iotsim:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Sweep from 0° to 180° and back</a></li>
 <li><a href="#task-2">Set the angle with a potentiometer</a></li>
@@ -80,6 +81,13 @@
   <h2>Try it yourself</h2>
   <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Angle to pulse, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"iot":"e4bff54f"},"tabs":[{"kind":"iot-servo","pack":"iot","label":"Angle to pulse","intro":"Set an angle and see the pulse width, with the textbook range and the Servo library's default range.","cfg":{"angle":90}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"How often does a hobby servo expect a control pulse?","o":["Every 1 ms","Every 20 ms (50 Hz)","Every second","Only once"],"a":1,"why":"The pulse repeats 50 times a second."},{"q":"What sets the servo angle?","o":["The supply voltage","The width of the pulse","The current","The number of pulses"],"a":1,"why":"About 1 ms to 2 ms in the textbook range."},{"q":"What pulse width does the Servo library use for 0 degrees by default?","o":["1000 us","544 us","0 us","1500 us"],"a":1,"why":"Its default range is 544 to 2400 us."},{"q":"What are the servo's three wires?","o":["Power, ground, signal","Two motor leads and ground","TX, RX, GND","Three phases"],"a":0,"why":"Usually red, brown or black, and orange or yellow."},{"q":"To set the angle from a potentiometer you use:","o":["map(analogRead(A0), 0, 1023, 0, 180)","analogWrite(9, 180)","tone(9, 180)","digitalWrite(9, HIGH)"],"a":0,"why":"Rescale the reading to degrees, then servo.write."},{"q":"Why power a bigger servo from a separate 5 V supply?","o":["It looks better","Its current can make the Arduino reset","The signal needs it","It is faster"],"a":1,"why":"Share the ground, not the supply."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Servo parts","d":"A motor, gears, a position sensor and a control circuit.","flow":["pulse in","compare","turn"],"lvl":"Basic"},{"t":"Pulse width","d":"About 1 ms for 0 degrees, 2 ms for 180, every 20 ms.","flow":["1 ms","1.5 ms","2 ms"],"lvl":"Core"},{"t":"Servo library","d":"attach a pin, then write an angle.","flow":["attach(9)","write(90)"],"lvl":"Basic"},{"t":"Sweep","d":"Step the angle up then down with a short delay.","flow":["0","180","0"],"lvl":"Basic"}]}}]}</script></div>
 </section><!--/lt:sec-->
+<!--iotsim:sec--><section id="simulator" class="lt-sec">
+  <h2>Simulator</h2>
+  <p>Write the Arduino C code, press <b>Run</b> and watch the data move: readings travel from the sensors to the Arduino Uno, and commands travel from the Arduino Uno to the LEDs, motors and displays. There is a circuit for each of this lab's 3 hardware tasks, wired as in the manual, with starter code to finish and the worked solution to compare. Drag the sliders and press the buttons to change what the sensors see.</p>
+  <details class="iotsim-langs"><summary>What the simulator understands</summary><p>Arduino C++ as used in the labs: int, long, unsigned, byte, bool, float, double, char, String, arrays and enums; #define and #include; functions; if, for, while, do and switch; pinMode, digitalWrite, digitalRead, analogRead, analogWrite, delay, delayMicroseconds, millis, micros, pulseIn, tone, noTone, map, constrain, random, isnan, attachInterrupt, Serial (print, println, available, read), Servo, LiquidCrystal and DHT. Not supported: pointers, structs, classes and sprintf.</p><p>Timing is simulated, so delays and sensors behave like the real parts, but a real board can still differ in small ways (sensor noise, wiring mistakes, power). The desk checks below run with their own Run button.</p></details>
+  <div id="iotsim-mount" class="isim-mount"><noscript><p class="iotsim-nojs">The simulator needs JavaScript.</p></noscript></div>
+  <script type="application/json" id="iotsim-data">{"slug":"lab-08-servo-motor","board":"uno","tasks":[{"id":"task-1","file":"servo_sweep.ino","devices":[{"kind":"servo","id":"servo","label":"Servo motor (SG90)","pins":{"sig":"D9"}}],"starter":"#include <Servo.h>\n\nServo myServo;\n\nvoid setup() {\n  myServo.attach(9);              // signal wire on D9\n}\n\nvoid loop() {\n  // TODO: step pos from 0 to 180, writing it to the servo every 15 ms\n  // TODO: wait 1 s, sweep back from 180 to 0, wait 1 s\n}\n","watch":"The arm sweeps slowly from 0° to 180°, waits a second, sweeps back and waits again.","tryThis":["Change delay(15) to delay(5): the arm cannot keep up and lags behind.","Sweep only from 45° to 135°."],"title":"Task 1: Sweep from 0° to 180° and back","solution":"#include <Servo.h>\n\nServo myServo;\n\nvoid setup() {\n  myServo.attach(9);              // signal wire on D9\n}\n\nvoid loop() {\n  for (int pos = 0; pos <= 180; pos++) {\n    myServo.write(pos);\n    delay(15);                    // about 2.7 s for the full sweep\n  }\n  delay(1000);\n  for (int pos = 180; pos >= 0; pos--) {\n    myServo.write(pos);\n    delay(15);\n  }\n  delay(1000);\n}\n"},{"id":"task-2","file":"servo_pot.ino","devices":[{"kind":"pot","id":"pot","label":"Potentiometer (10 kΩ)","pins":{"w":"A0"},"value":300},{"kind":"servo","id":"servo","label":"Servo motor (SG90)","pins":{"sig":"D9"}}],"starter":"#include <Servo.h>\n\nServo myServo;\nconst int POT_PIN = A0;\n\nvoid setup() {\n  myServo.attach(9);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int reading = analogRead(POT_PIN);\n  // TODO: map the reading to an angle of 0 to 180 and write it to the servo\n  // TODO: print the voltage and the angle\n  delay(20);\n}\n","watch":"The servo arm follows the knob. Each line shows the wiper voltage and the angle for your table.","tryThis":["Fill in the table for 0, 1.25, 2.5, 3.75 and 5 V.","Reverse the direction by mapping to 180..0."],"title":"Task 2: Set the angle with a potentiometer","solution":"#include <Servo.h>\n\nServo myServo;\nconst int POT_PIN = A0;\n\nvoid setup() {\n  myServo.attach(9);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int reading = analogRead(POT_PIN);\n  int angle = map(reading, 0, 1023, 0, 180);\n  myServo.write(angle);\n  Serial.print(reading * 5.0 / 1023, 2);\n  Serial.print(\" V -> \");\n  Serial.print(angle);\n  Serial.println(\" degrees\");\n  delay(20);\n}\n"},{"id":"home-task","file":"temp_gauge.ino","devices":[{"kind":"lm35","id":"lm35","label":"LM35 temperature sensor","pins":{"o":"A1"},"temp":30},{"kind":"servo","id":"needle","label":"Gauge needle (servo)","pins":{"sig":"D9"}}],"starter":"#include <Servo.h>\n\nServo needle;\n\nvoid setup() { needle.attach(9); }\n\nvoid loop() {\n  float c = analogRead(A1) * 500.0 / 1024;       // LM35 on A1\n  // TODO: keep c between 20 and 40, then turn 20..40 C into 0..180 degrees\n  delay(500);\n}\n","watch":"The needle points to 0° at 20 °C, 90° at 30 °C and 180° at 40 °C.","tryThis":["Set 25 °C: the needle should be near 45°.","What happens above 40 °C?"],"title":"Home task","solution":"#include <Servo.h>\nServo needle;\n\nvoid setup() { needle.attach(9); }\n\nvoid loop() {\n  float c = analogRead(A1) * 500.0 / 1024;       // LM35 on A1\n  c = constrain(c, 20, 40);\n  needle.write((int)((c - 20) * 180 / 20));\n  delay(500);\n}\n"}]}</script>
+</section><!--/iotsim:sec-->
 
 <section id="ideas">
   <h2>The ideas</h2>
@@ -89,7 +97,7 @@
 </section>
 <section id="task-1" class="task">
   <h2>Task 1: Sweep from 0° to 180° and back</h2>
-  <div class="stmt"><p>Connect the signal wire to D9 and sweep the servo slowly across its range, pausing one second at each end.</p></div>
+  <div class="stmt"><p>Connect the signal wire to D9 and sweep the servo slowly across its range, pausing one second at each end.</p></div><!--iotsim:open--><p><a class="iotsim-open" href="#simulator" data-iotsim-task="task-1">&#9654; Open Task 1 in the simulator</a></p><!--/iotsim:open-->
   <details class="sol"><summary>Show the solution</summary><figure class="gen-fig"><svg viewBox="0 0 560 210" role="img" aria-label="Servo powered from 5 V with its signal on D9" font-family="var(--mono)" font-size="11"><rect x="14" y="24" width="170" height="120" rx="10" fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-opacity=".4"/><text x="99" y="46" text-anchor="middle" font-weight="700" fill="currentColor">Arduino Uno</text><rect x="176" y="61" width="10" height="10" rx="2" fill="currentColor" fill-opacity=".55"/><text x="168" y="70" text-anchor="end" fill="currentColor">5V</text><rect x="176" y="87" width="10" height="10" rx="2" fill="currentColor" fill-opacity=".55"/><text x="168" y="96" text-anchor="end" fill="currentColor">D9</text><rect x="176" y="113" width="10" height="10" rx="2" fill="currentColor" fill-opacity=".55"/><text x="168" y="122" text-anchor="end" fill="currentColor">GND</text><rect x="370" y="30" width="176" height="100" rx="9" fill="currentColor" fill-opacity=".04" stroke="var(--accent)" stroke-opacity=".8"/><text x="458" y="50" text-anchor="middle" font-weight="700" fill="currentColor">Servo</text><circle cx="370" cy="64" r="4" fill="var(--accent)"/><text x="380" y="68" fill="currentColor">red (power)</text><circle cx="370" cy="86" r="4" fill="var(--accent)"/><text x="380" y="90" fill="currentColor">orange (signal)</text><circle cx="370" cy="108" r="4" fill="var(--accent)"/><text x="380" y="112" fill="currentColor">brown (GND)</text><path d="M184 66C277.0 66 277.0 64 370 64" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-opacity=".9"/><path d="M184 92C277.0 92 277.0 86 370 86" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-opacity=".9"/><path d="M184 118C277.0 118 277.0 108 370 108" fill="none" stroke="#6b7280" stroke-width="2.2" stroke-opacity=".9"/></svg><figcaption>Servo powered from 5 V with its signal on D9</figcaption></figure><div class="codeblock" data-name="servo_sweep.ino"><pre><code class="language-cpp">#include &lt;Servo.h&gt;
 
 Servo myServo;
@@ -113,7 +121,7 @@ void loop() {
 </section>
 <section id="task-2" class="task">
   <h2>Task 2: Set the angle with a potentiometer</h2>
-  <div class="stmt"><p>Add a potentiometer on A0 and make the servo follow the knob. Fill in a table of wiper voltage against shaft angle.</p></div>
+  <div class="stmt"><p>Add a potentiometer on A0 and make the servo follow the knob. Fill in a table of wiper voltage against shaft angle.</p></div><!--iotsim:open--><p><a class="iotsim-open" href="#simulator" data-iotsim-task="task-2">&#9654; Open Task 2 in the simulator</a></p><!--/iotsim:open-->
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="servo_pot.ino"><pre><code class="language-cpp">#include &lt;Servo.h&gt;
 
 Servo myServo;
@@ -153,7 +161,7 @@ for a in [0, 45, 90, 135, 180]:
 </section>
 <section id="home-task" class="task">
   <h2>Home task</h2>
-  <div class="stmt"><p>Make a simple gauge: show the LM35 temperature from Lab 6 as a needle angle, 0&deg; for 20 &deg;C and 180&deg; for 40 &deg;C.</p></div>
+  <div class="stmt"><p>Make a simple gauge: show the LM35 temperature from Lab 6 as a needle angle, 0&deg; for 20 &deg;C and 180&deg; for 40 &deg;C.</p></div><!--iotsim:open--><p><a class="iotsim-open" href="#simulator" data-iotsim-task="home-task">&#9654; Open Home task in the simulator</a></p><!--/iotsim:open-->
   <details class="sol"><summary>How to approach it</summary><p>Convert the reading to &deg;C, constrain it to 20 to 40, and map it to 0 to 180.</p><div class="codeblock" data-name="temp_gauge.ino"><pre><code class="language-cpp">#include &lt;Servo.h&gt;
 Servo needle;
 
@@ -189,5 +197,6 @@ void loop() {
 <script src="../assets/vendor/prism-cpp.js"></script>
 <script src="../assets/js/site.js"></script>
 <!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
+<!--iotsim:js--><script src="../assets/js/iotsim.js?v=27b29495" defer></script><!--/iotsim:js-->
 </body>
 </html>

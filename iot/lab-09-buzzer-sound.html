@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css?v=4702ba26">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
+<!--iotsim:css--><link rel="stylesheet" href="../assets/css/iotsim.css?v=ce252554"><!--/iotsim:css-->
 <!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
@@ -56,12 +57,12 @@
     <span class="eyebrow"><a href="./">Internet of Things Labs</a> · Arduino: sensors and actuators · Lab 09</span>
     <h1>Making Sound with a Buzzer</h1>
     <p class="summary">An active buzzer beeps when given power; a passive one needs a square wave. Turn a buzzer on and off, make tones by toggling a pin, and play notes with tone().</p>
-    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (4)</a><a href="#viva">Questions</a></nav>
+    <nav class="modes" aria-label="Parts of this lab"><a href="#overview" class="on">Overview</a><!--lt:nav--><a href="#try-it">Try it</a><!--/lt:nav--><!--iotsim:nav--><a href="#simulator">Simulator</a><!--/iotsim:nav--><a href="#ideas">Ideas</a><a href="#task-1">Tasks (4)</a><a href="#viva">Questions</a></nav>
   </div>
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc-->
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc--><!--iotsim:toc--><li><a href="#simulator">Simulator</a></li><!--/iotsim:toc-->
 <li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Beep the buzzer</a></li>
 <li><a href="#task-2">Two tones by toggling the pin, with the frequency table</a></li>
@@ -81,6 +82,13 @@
   <h2>Try it yourself</h2>
   <div class="labtabs"><p class="lt-lede">Learn by doing. Pick a tab: everything runs in your browser, nothing is sent anywhere.</p><div class="lt-mount"><noscript><p class="lt-note">These activities (Tone and half period, Quiz, Concept cards) need JavaScript.</p></noscript></div><script type="application/json" class="lt-data">{"v":{"iot":"e4bff54f"},"tabs":[{"kind":"iot-tone","pack":"iot","label":"Tone and half period","intro":"Pick a frequency or a note. See the half period the toggling sketch needs, and play it if your browser allows sound.","cfg":{"f":440}},{"kind":"quiz","label":"Quiz","cfg":{"qs":[{"q":"What is the difference between an active and a passive buzzer?","o":["Size only","An active buzzer makes its own tone; a passive one needs a changing signal","A passive buzzer is louder","There is none"],"a":1,"why":"Give a passive buzzer a square wave."},{"q":"A half period of 1 ms gives a frequency of:","o":["1000 Hz","500 Hz","250 Hz","2000 Hz"],"a":1,"why":"The period is 2 ms, and 1 / 0.002 s = 500 Hz."},{"q":"What half period gives A4 (440 Hz)?","o":["about 2,273 us","about 1,136 us","440 us","880 us"],"a":1,"why":"1,000,000 / 440 / 2."},{"q":"What does tone(8, 262, 500) do?","o":["Plays 262 Hz on pin 8 for 500 ms","Plays 500 Hz for 262 ms","Sets pin 8 to 262","Reads a tone"],"a":0,"why":"Pin, frequency, duration."},{"q":"Which function stops a tone?","o":["stop()","noTone()","delay()","digitalWrite(8, 0)"],"a":1,"why":"noTone(pin)."},{"q":"Doubling the frequency raises the note by:","o":["A semitone","An octave","Nothing","Two octaves"],"a":1,"why":"C4 262 Hz, C5 523 Hz."}]}},{"kind":"cards","label":"Concept cards","cfg":{"cards":[{"t":"Period and frequency","d":"f = 1 / period; the half period is half of that.","flow":["half period","x 2","1 / period"],"lvl":"Core"},{"t":"Toggling a pin","d":"HIGH, wait, LOW, wait makes a square wave.","flow":["HIGH","wait","LOW","wait"],"lvl":"Basic"},{"t":"tone()","d":"Generates the square wave in the background.","flow":["tone(pin, f)","noTone(pin)"],"lvl":"Basic"},{"t":"Notes","d":"Each note is a frequency; an octave doubles it.","flow":["C4 262","A4 440","C5 523"],"lvl":"Basic"}]}}]}</script></div>
 </section><!--/lt:sec-->
+<!--iotsim:sec--><section id="simulator" class="lt-sec">
+  <h2>Simulator</h2>
+  <p>Write the Arduino C code, press <b>Run</b> and watch the data move: readings travel from the sensors to the Arduino Uno, and commands travel from the Arduino Uno to the LEDs, motors and displays. There is a circuit for each of this lab's 4 hardware tasks, wired as in the manual, with starter code to finish and the worked solution to compare. Drag the sliders and press the buttons to change what the sensors see.</p>
+  <details class="iotsim-langs"><summary>What the simulator understands</summary><p>Arduino C++ as used in the labs: int, long, unsigned, byte, bool, float, double, char, String, arrays and enums; #define and #include; functions; if, for, while, do and switch; pinMode, digitalWrite, digitalRead, analogRead, analogWrite, delay, delayMicroseconds, millis, micros, pulseIn, tone, noTone, map, constrain, random, isnan, attachInterrupt, Serial (print, println, available, read), Servo, LiquidCrystal and DHT. Not supported: pointers, structs, classes and sprintf.</p><p>Timing is simulated, so delays and sensors behave like the real parts, but a real board can still differ in small ways (sensor noise, wiring mistakes, power). The desk checks below run with their own Run button.</p></details>
+  <div id="iotsim-mount" class="isim-mount"><noscript><p class="iotsim-nojs">The simulator needs JavaScript.</p></noscript></div>
+  <script type="application/json" id="iotsim-data">{"slug":"lab-09-buzzer-sound","board":"uno","tasks":[{"id":"task-1","file":"beep.ino","devices":[{"kind":"buzzer","id":"bz","label":"Active buzzer","pins":{"p":"D9"},"type":"active"}],"starter":"const int BUZZER = 9;\n\nvoid setup() { pinMode(BUZZER, OUTPUT); }\n\nvoid loop() {\n  // TODO: buzzer on for 200 ms, off for 800 ms\n}\n","watch":"The buzzer beeps for 200 ms once a second.","tryThis":["Press 🔇 to hear it through your speakers.","Make a double beep: two short beeps, then a pause."],"title":"Task 1: Beep the buzzer","solution":"const int BUZZER = 9;\n\nvoid setup() { pinMode(BUZZER, OUTPUT); }\n\nvoid loop() {\n  digitalWrite(BUZZER, HIGH);   // active buzzer sounds\n  delay(200);\n  digitalWrite(BUZZER, LOW);\n  delay(800);\n}\n"},{"id":"task-2","file":"two_tones.ino","devices":[{"kind":"buzzer","id":"bz","label":"Passive buzzer","pins":{"p":"D9"},"type":"passive"}],"starter":"const int BUZZER = 9;\n\nvoid playHalfPeriod(int halfMs, int cycles) {\n  // TODO: repeat 'cycles' times: HIGH, wait halfMs, LOW, wait halfMs\n}\n\nvoid setup() { pinMode(BUZZER, OUTPUT); }\n\nvoid loop() {\n  playHalfPeriod(1, 250);   // 500 Hz for 0.5 s\n  // TODO: 250 Hz for 0.5 s\n}\n","watch":"Two tones take turns: 500 Hz (1 ms half period) and 250 Hz (2 ms). The buzzer card shows the frequency it hears.","tryThis":["Fill in the frequency table for half periods of 1, 2, 3 and 4 ms.","Turn on the sound to hear the two notes."],"title":"Task 2: Two tones by toggling the pin, with the frequency table","solution":"const int BUZZER = 9;\n\nvoid playHalfPeriod(int halfMs, int cycles) {\n  for (int i = 0; i < cycles; i++) {\n    digitalWrite(BUZZER, HIGH);\n    delay(halfMs);\n    digitalWrite(BUZZER, LOW);\n    delay(halfMs);\n  }\n}\n\nvoid setup() { pinMode(BUZZER, OUTPUT); }\n\nvoid loop() {\n  playHalfPeriod(1, 250);   // 500 Hz for 0.5 s\n  playHalfPeriod(2, 125);   // 250 Hz for 0.5 s\n}\n"},{"id":"task-3","file":"scale.ino","devices":[{"kind":"buzzer","id":"bz","label":"Passive buzzer","pins":{"p":"D9"},"type":"passive"}],"starter":"const int BUZZER = 9;\nconst int notes[8] = {262, 294, 330, 349, 392, 440, 494, 523};   // C4 to C5 in Hz\n\nvoid setup() {\n  // TODO: play each note for 300 ms with tone(), waiting 350 ms between notes\n}\n\nvoid loop() {}\n","watch":"The C major scale plays once, from 262 Hz up to 523 Hz. Press Run again to hear it again.","tryThis":["Play the scale back down too.","Play a tune of your own by changing the notes."],"title":"Task 3: Play a scale with tone()","solution":"const int BUZZER = 9;\nconst int notes[8] = {262, 294, 330, 349, 392, 440, 494, 523};   // C4 to C5 in Hz\n\nvoid setup() {\n  for (int i = 0; i < 8; i++) {\n    tone(BUZZER, notes[i], 300);\n    delay(350);                  // tone() returns at once, so wait for it\n  }\n}\n\nvoid loop() {}\n"},{"id":"home-task","file":"siren.ino","devices":[{"kind":"buzzer","id":"bz","label":"Passive buzzer","pins":{"p":"D9"},"type":"passive"}],"starter":"const int BUZZER = 9;\n\nvoid setup() {}\n\nvoid loop() {\n  // TODO: tone() from 400 Hz up to 1000 Hz in steps of 10 Hz, 10 ms per step\n  // TODO: then back down from 1000 Hz to 400 Hz\n}\n","watch":"The pitch rises from 400 Hz to 1000 Hz and falls back, like a siren.","tryThis":["Turn on the sound.","Make it rise faster with steps of 20 Hz."],"title":"Home task","solution":"const int BUZZER = 9;\nvoid setup() {}\nvoid loop() {\n  for (int f = 400; f <= 1000; f += 10) { tone(BUZZER, f); delay(10); }\n  for (int f = 1000; f >= 400; f -= 10) { tone(BUZZER, f); delay(10); }\n}\n"}]}</script>
+</section><!--/iotsim:sec-->
 
 <section id="ideas">
   <h2>The ideas</h2>
@@ -90,7 +98,7 @@
 </section>
 <section id="task-1" class="task">
   <h2>Task 1: Beep the buzzer</h2>
-  <div class="stmt"><p>Connect the buzzer's + leg to D9 and the other leg to GND. Beep it for 200 ms once a second.</p></div>
+  <div class="stmt"><p>Connect the buzzer's + leg to D9 and the other leg to GND. Beep it for 200 ms once a second.</p></div><!--iotsim:open--><p><a class="iotsim-open" href="#simulator" data-iotsim-task="task-1">&#9654; Open Task 1 in the simulator</a></p><!--/iotsim:open-->
   <details class="sol"><summary>Show the solution</summary><figure class="gen-fig"><svg viewBox="0 0 560 210" role="img" aria-label="Buzzer between D9 and GND" font-family="var(--mono)" font-size="11"><rect x="14" y="24" width="170" height="120" rx="10" fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-opacity=".4"/><text x="99" y="46" text-anchor="middle" font-weight="700" fill="currentColor">Arduino Uno</text><rect x="176" y="61" width="10" height="10" rx="2" fill="currentColor" fill-opacity=".55"/><text x="168" y="70" text-anchor="end" fill="currentColor">D9</text><rect x="176" y="87" width="10" height="10" rx="2" fill="currentColor" fill-opacity=".55"/><text x="168" y="96" text-anchor="end" fill="currentColor">GND</text><rect x="370" y="30" width="176" height="78" rx="9" fill="currentColor" fill-opacity=".04" stroke="var(--accent)" stroke-opacity=".8"/><text x="458" y="50" text-anchor="middle" font-weight="700" fill="currentColor">Buzzer</text><circle cx="370" cy="64" r="4" fill="var(--accent)"/><text x="380" y="68" fill="currentColor">+ (longer leg)</text><circle cx="370" cy="86" r="4" fill="var(--accent)"/><text x="380" y="90" fill="currentColor">−</text><path d="M184 66C277.0 66 277.0 64 370 64" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-opacity=".9"/><path d="M184 92C277.0 92 277.0 86 370 86" fill="none" stroke="#6b7280" stroke-width="2.2" stroke-opacity=".9"/></svg><figcaption>Buzzer between D9 and GND</figcaption></figure><div class="codeblock" data-name="beep.ino"><pre><code class="language-cpp">const int BUZZER = 9;
 
 void setup() { pinMode(BUZZER, OUTPUT); }
@@ -105,7 +113,7 @@ Passive buzzer: only a faint click each time, because DC does not make it vibrat
 </section>
 <section id="task-2" class="task">
   <h2>Task 2: Two tones by toggling the pin, with the frequency table</h2>
-  <div class="stmt"><p>Make one tone by toggling the pin every 1 ms for a while, then another by toggling every 2 ms. Fill in the manual's table of the value changed against the frequency.</p></div>
+  <div class="stmt"><p>Make one tone by toggling the pin every 1 ms for a while, then another by toggling every 2 ms. Fill in the manual's table of the value changed against the frequency.</p></div><!--iotsim:open--><p><a class="iotsim-open" href="#simulator" data-iotsim-task="task-2">&#9654; Open Task 2 in the simulator</a></p><!--/iotsim:open-->
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="two_tones.ino"><pre><code class="language-cpp">const int BUZZER = 9;
 
 void playHalfPeriod(int halfMs, int cycles) {
@@ -127,7 +135,7 @@ With an active buzzer the two sound almost the same, because its own oscillator 
 </section>
 <section id="task-3" class="task">
   <h2>Task 3: Play a scale with tone()</h2>
-  <div class="stmt"><p>Use <code>tone()</code> to play the eight notes of the C major scale, each for 300 ms.</p></div>
+  <div class="stmt"><p>Use <code>tone()</code> to play the eight notes of the C major scale, each for 300 ms.</p></div><!--iotsim:open--><p><a class="iotsim-open" href="#simulator" data-iotsim-task="task-3">&#9654; Open Task 3 in the simulator</a></p><!--/iotsim:open-->
   <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="scale.ino"><pre><code class="language-cpp">const int BUZZER = 9;
 const int notes[8] = {262, 294, 330, 349, 392, 440, 494, 523};   // C4 to C5 in Hz
 
@@ -161,7 +169,7 @@ C5: 523 Hz needs a half period of 956 us</pre><div class="gen-explain"><p class=
 </section>
 <section id="home-task" class="task">
   <h2>Home task</h2>
-  <div class="stmt"><p>Make a two-tone siren that rises from 400 Hz to 1000 Hz and falls back, using tone().</p></div>
+  <div class="stmt"><p>Make a two-tone siren that rises from 400 Hz to 1000 Hz and falls back, using tone().</p></div><!--iotsim:open--><p><a class="iotsim-open" href="#simulator" data-iotsim-task="home-task">&#9654; Open Home task in the simulator</a></p><!--/iotsim:open-->
   <details class="sol"><summary>How to approach it</summary><p>Step the frequency up and down in a loop with a short delay.</p><div class="codeblock" data-name="siren.ino"><pre><code class="language-cpp">const int BUZZER = 9;
 void setup() {}
 void loop() {
@@ -192,5 +200,6 @@ void loop() {
 <script src="../assets/vendor/prism-cpp.js"></script>
 <script src="../assets/js/site.js"></script>
 <!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
+<!--iotsim:js--><script src="../assets/js/iotsim.js?v=27b29495" defer></script><!--/iotsim:js-->
 </body>
 </html>
