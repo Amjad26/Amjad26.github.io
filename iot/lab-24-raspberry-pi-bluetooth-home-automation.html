@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css?v=4702ba26">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
-<!--iotsim:css--><link rel="stylesheet" href="../assets/css/iotsim.css?v=ce252554"><!--/iotsim:css-->
+<!--iotsim:css--><link rel="stylesheet" href="../assets/css/iotsim.css?v=0c12afea"><!--/iotsim:css-->
 <!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
@@ -62,8 +62,7 @@
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc--><!--iotsim:toc--><li><a href="#simulator">Simulator</a></li><!--/iotsim:toc-->
-<li><a href="#ideas">The ideas</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc--><!--iotsim:toc--><li><a href="#simulator">Simulator</a></li><!--/iotsim:toc--><li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Set up and pair</a></li>
 <li><a href="#task-2">RFCOMM server that switches the relay</a></li>
 <li><a href="#task-3">Desk check: the command handler</a></li>
@@ -120,8 +119,7 @@ Pairing successful</pre><div class="gen-explain"><p class="sol-label"><b>How it 
 </section>
 <section id="task-2" class="task">
   <h2>Task 2: RFCOMM server that switches the relay</h2>
-  <div class="stmt"><p>Wait for the phone to connect. When it sends 1, switch the relay on; 0, off; q, close the connection. Reply with the new state, and go back to waiting if the phone disconnects.</p></div><!--iotsim:open--><p><a class="iotsim-open" href="#simulator" data-iotsim-task="task-2">&#9654; Open Task 2 in the simulator</a></p><!--/iotsim:open-->
-  <details class="sol"><summary>Show the solution</summary><figure class="gen-fig"><svg viewBox="0 0 560 210" role="img" aria-label="Relay module powered from 5 V with its input on GPIO21; the load is switched through COM and NO on its own supply" font-family="var(--mono)" font-size="11"><rect x="14" y="24" width="170" height="120" rx="10" fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-opacity=".4"/><text x="99" y="46" text-anchor="middle" font-weight="700" fill="currentColor">Raspberry Pi</text><rect x="176" y="61" width="10" height="10" rx="2" fill="currentColor" fill-opacity=".55"/><text x="168" y="70" text-anchor="end" fill="currentColor">pin 2 5V</text><rect x="176" y="87" width="10" height="10" rx="2" fill="currentColor" fill-opacity=".55"/><text x="168" y="96" text-anchor="end" fill="currentColor">pin 40 GPIO21</text><rect x="176" y="113" width="10" height="10" rx="2" fill="currentColor" fill-opacity=".55"/><text x="168" y="122" text-anchor="end" fill="currentColor">pin 6 GND</text><rect x="370" y="30" width="176" height="100" rx="9" fill="currentColor" fill-opacity=".04" stroke="var(--accent)" stroke-opacity=".8"/><text x="458" y="50" text-anchor="middle" font-weight="700" fill="currentColor">Relay module</text><circle cx="370" cy="64" r="4" fill="var(--accent)"/><text x="380" y="68" fill="currentColor">VCC</text><circle cx="370" cy="86" r="4" fill="var(--accent)"/><text x="380" y="90" fill="currentColor">IN</text><circle cx="370" cy="108" r="4" fill="var(--accent)"/><text x="380" y="112" fill="currentColor">GND</text><path d="M184 66C277.0 66 277.0 64 370 64" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-opacity=".9"/><path d="M184 92C277.0 92 277.0 86 370 86" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-opacity=".9"/><path d="M184 118C277.0 118 277.0 108 370 108" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-opacity=".9"/></svg><figcaption>Relay module powered from 5 V with its input on GPIO21; the load is switched through COM and NO on its own supply</figcaption></figure><div class="codeblock" data-name="bt_home.py"><pre><code class="language-python">import socket
+  <div class="stmt"><p>Wait for the phone to connect. When it sends 1, switch the relay on; 0, off; q, close the connection. Reply with the new state, and go back to waiting if the phone disconnects.</p></div><!--iotsim:open--><p><a class="iotsim-open" href="#simulator" data-iotsim-task="task-2">&#9654; Open Task 2 in the simulator</a></p><!--/iotsim:open-->  <details class="sol"><summary>Show the solution</summary><figure class="gen-fig"><svg viewBox="0 0 560 210" role="img" aria-label="Relay module powered from 5 V with its input on GPIO21; the load is switched through COM and NO on its own supply" font-family="var(--mono)" font-size="11"><rect x="14" y="24" width="170" height="120" rx="10" fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-opacity=".4"/><text x="99" y="46" text-anchor="middle" font-weight="700" fill="currentColor">Raspberry Pi</text><rect x="176" y="61" width="10" height="10" rx="2" fill="currentColor" fill-opacity=".55"/><text x="168" y="70" text-anchor="end" fill="currentColor">pin 2 5V</text><rect x="176" y="87" width="10" height="10" rx="2" fill="currentColor" fill-opacity=".55"/><text x="168" y="96" text-anchor="end" fill="currentColor">pin 40 GPIO21</text><rect x="176" y="113" width="10" height="10" rx="2" fill="currentColor" fill-opacity=".55"/><text x="168" y="122" text-anchor="end" fill="currentColor">pin 6 GND</text><rect x="370" y="30" width="176" height="100" rx="9" fill="currentColor" fill-opacity=".04" stroke="var(--accent)" stroke-opacity=".8"/><text x="458" y="50" text-anchor="middle" font-weight="700" fill="currentColor">Relay module</text><circle cx="370" cy="64" r="4" fill="var(--accent)"/><text x="380" y="68" fill="currentColor">VCC</text><circle cx="370" cy="86" r="4" fill="var(--accent)"/><text x="380" y="90" fill="currentColor">IN</text><circle cx="370" cy="108" r="4" fill="var(--accent)"/><text x="380" y="112" fill="currentColor">GND</text><path d="M184 66C277.0 66 277.0 64 370 64" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-opacity=".9"/><path d="M184 92C277.0 92 277.0 86 370 86" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-opacity=".9"/><path d="M184 118C277.0 118 277.0 108 370 108" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-opacity=".9"/></svg><figcaption>Relay module powered from 5 V with its input on GPIO21; the load is switched through COM and NO on its own supply</figcaption></figure><div class="codeblock" data-name="bt_home.py"><pre><code class="language-python">import socket
 import RPi.GPIO as GPIO
 
 BULB = 21                                # relay input
@@ -201,8 +199,7 @@ b&#x27;Q&#x27;       -&gt; [&#x27;Bye&#x27;]  relay=1  (close connection)</pre><
 </section>
 <section id="home-task" class="task">
   <h2>Home task</h2>
-  <div class="stmt"><p>Extend the protocol to two relays (GPIO21 and GPIO20): send "a1", "a0", "b1", "b0", and "s" to get the state of both.</p></div><!--iotsim:open--><p><a class="iotsim-open" href="#simulator" data-iotsim-task="home-task">&#9654; Open Home task in the simulator</a></p><!--/iotsim:open-->
-  <details class="sol"><summary>How to approach it</summary><p>Read whole lines instead of single characters, and look up the relay pin by the first letter.</p><div class="codeblock" data-name="two_relays.py" data-run="python"><pre><code class="language-python">RELAYS = {&quot;a&quot;: 21, &quot;b&quot;: 20}
+  <div class="stmt"><p>Extend the protocol to two relays (GPIO21 and GPIO20): send "a1", "a0", "b1", "b0", and "s" to get the state of both.</p></div><!--iotsim:open--><p><a class="iotsim-open" href="#simulator" data-iotsim-task="home-task">&#9654; Open Home task in the simulator</a></p><!--/iotsim:open-->  <details class="sol"><summary>How to approach it</summary><p>Read whole lines instead of single characters, and look up the relay pin by the first letter.</p><div class="codeblock" data-name="two_relays.py" data-run="python"><pre><code class="language-python">RELAYS = {&quot;a&quot;: 21, &quot;b&quot;: 20}
 state = {&quot;a&quot;: 0, &quot;b&quot;: 0}
 
 def command(line):
@@ -245,6 +242,6 @@ s   -&gt; a=OFF b=ON</pre></details>
 <script src="../assets/vendor/prism-bash.js"></script>
 <script src="../assets/js/site.js"></script>
 <!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
-<!--iotsim:js--><script src="../assets/js/iotsim.js?v=27b29495" defer></script><!--/iotsim:js-->
+<!--iotsim:js--><script src="../assets/js/iotsim.js?v=641894b2" defer></script><!--/iotsim:js-->
 </body>
 </html>

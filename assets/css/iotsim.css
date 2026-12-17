@@ -33,20 +33,21 @@
 .isim-goal li { margin: .1rem 0; }
 
 /* ---------- layout ---------- */
-.isim-stage { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
-.isim-side { display: flex; flex-direction: column; border-left: 1px solid var(--line); min-width: 0; }
-@media (max-width: 1020px) { .isim-stage { grid-template-columns: minmax(0, 1fr); } .isim-side { border-left: 0; border-top: 1px solid var(--line); } }
+.isim-stage { display: grid; grid-template-columns: minmax(0, 1fr); }
+.isim-side { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); border-top: 1px solid var(--line); min-width: 0; }
+.isim-side > .isim-edwrap { border-bottom: 0; border-right: 1px solid var(--line); }
+@media (max-width: 860px) { .isim-side { grid-template-columns: minmax(0, 1fr); } .isim-side > .isim-edwrap { border-right: 0; border-bottom: 1px solid var(--line); } }
 
 /* ---------- circuit ---------- */
 .isim-circuit { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(150px, .85fr) minmax(0, 1fr); gap: 2.2rem; padding: 1rem .9rem 1.2rem; align-items: start; min-height: 260px;
   background-image: radial-gradient(color-mix(in srgb, var(--paper-dim) 22%, transparent) 1px, transparent 1px); background-size: 18px 18px; }
 .isim-wires { position: absolute; inset: 0; pointer-events: none; overflow: visible; z-index: 1; }
 .isim-col { display: flex; flex-direction: column; gap: .8rem; position: relative; z-index: 2; min-width: 0; }
-.isim-col.board { align-self: stretch; justify-content: center; }
+.isim-col.c-board { align-self: stretch; justify-content: center; }
 .isim-empty { color: var(--paper-dim); font-size: .85rem; margin: .4rem 0; }
 @media (max-width: 620px) {
   .isim-circuit { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; padding: .8rem .7rem 1rem; }
-  .isim-col.in { order: 1; } .isim-col.board { order: 2; } .isim-col.out { order: 3; }
+  .isim-col.c-in { order: 1; } .isim-col.c-board { order: 2; } .isim-col.c-out { order: 3; }
 }
 
 /* board card */
@@ -71,7 +72,7 @@
 /* device cards */
 .isim-dev { border: 1px solid var(--line); border-radius: var(--r-md); background: var(--ink); padding: .45rem .6rem .6rem; box-shadow: 0 2px 10px rgba(0,0,0,.12); min-width: 0; }
 .isim-dev-head { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; margin-bottom: .4rem; }
-.isim-col.out .isim-dev-head { flex-direction: row; }
+.isim-col.c-out .isim-dev-head { flex-direction: row; }
 .isim-dev-name { font-weight: 700; font-size: .85rem; }
 .isim-dev-pins { font-family: var(--mono); font-size: .68rem; color: var(--paper-dim); margin-left: auto; }
 .isim-dev-body { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .7rem; }
@@ -153,11 +154,11 @@
 .isim-wire { fill: none; stroke: var(--isim-wire); stroke-width: 2.2; stroke-linecap: round; }
 .isim-wire.bt { stroke: var(--violet); stroke-dasharray: 2 6; opacity: .8; }
 .isim-pk circle { stroke: var(--ink); stroke-width: 1.5; }
-.isim-pk.in circle { fill: var(--teal); }
-.isim-pk.out circle { fill: var(--accent); }
+.isim-pk.pk-in circle { fill: var(--teal); }
+.isim-pk.pk-out circle { fill: var(--accent); }
 .isim-pk text { font-family: var(--mono); font-size: 10.5px; font-weight: 700; paint-order: stroke; stroke: var(--ink-2); stroke-width: 3px; }
-.isim-pk.in text { fill: var(--teal); }
-.isim-pk.out text { fill: var(--accent); }
+.isim-pk.pk-in text { fill: var(--teal); }
+.isim-pk.pk-out text { fill: var(--accent); }
 
 /* ---------- editor ---------- */
 .isim-edwrap { display: flex; flex-direction: column; border-bottom: 1px solid var(--line); background: var(--code-bg); min-width: 0; }
@@ -165,7 +166,7 @@
 .isim-file { font-family: var(--mono); font-size: .78rem; color: var(--paper-dim); }
 .isim-edbtns { display: flex; flex-wrap: wrap; gap: .3rem; }
 .isim-ed { display: grid; grid-template-columns: auto minmax(0, 1fr); height: 340px; min-height: 160px; resize: vertical; overflow: hidden; }
-.isim.isim-full .isim-ed { height: 46vh; }
+.isim.isim-full .isim-ed { height: 40vh; }
 .isim-gutter { font-family: var(--mono); font-size: .82rem; line-height: 1.55; padding: .6rem .35rem .6rem .5rem; color: var(--tok-comment); text-align: right; user-select: none; overflow: hidden; border-right: 1px solid var(--line); min-width: 2.6em; }
 .isim-gutter span { display: block; padding: 0 .2rem; border-radius: 3px; }
 .isim-gutter span.err { background: var(--rose); color: var(--ink); font-weight: 700; }
@@ -196,7 +197,7 @@
 .isim-status { margin-left: auto; font-family: var(--mono); font-size: .72rem; color: var(--paper-dim); padding: .25rem .3rem; }
 .isim[data-state="run"] .isim-status { color: var(--teal); }
 .isim[data-state="error"] .isim-status { color: var(--rose); }
-.isim-out { margin: 0; flex: 1; min-height: 150px; max-height: 260px; overflow: auto; padding: .55rem .7rem; background: var(--code-bg); font-family: var(--mono); font-size: .8rem; line-height: 1.45; white-space: pre-wrap; word-break: break-word; color: var(--paper); }
+.isim-out { margin: 0; flex: 1; min-height: 150px; max-height: 300px; overflow: auto; padding: .55rem .7rem; background: var(--code-bg); font-family: var(--mono); font-size: .8rem; line-height: 1.45; white-space: pre-wrap; word-break: break-word; color: var(--paper); }
 .isim.isim-full .isim-out { max-height: none; }
 .isim-echo { color: var(--paper-dim); }
 .isim-plot { width: 100%; height: 170px; display: block; background: var(--code-bg); }

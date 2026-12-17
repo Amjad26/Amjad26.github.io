@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css?v=4702ba26">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
-<!--iotsim:css--><link rel="stylesheet" href="../assets/css/iotsim.css?v=ce252554"><!--/iotsim:css-->
+<!--iotsim:css--><link rel="stylesheet" href="../assets/css/iotsim.css?v=0c12afea"><!--/iotsim:css-->
 <!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
@@ -62,8 +62,7 @@
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc--><!--iotsim:toc--><li><a href="#simulator">Simulator</a></li><!--/iotsim:toc-->
-<li><a href="#ideas">The ideas</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc--><!--iotsim:toc--><li><a href="#simulator">Simulator</a></li><!--/iotsim:toc--><li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Write the card and boot</a></li>
 <li><a href="#task-2">Configure with raspi-config and connect over SSH</a></li>
 <li><a href="#task-3">Map the GPIO pins</a></li>
@@ -127,8 +126,7 @@ You now have a terminal on the Pi from your own computer.</pre><div class="gen-e
 </section>
 <section id="task-3" class="task">
   <h2>Task 3: Map the GPIO pins</h2>
-  <div class="stmt"><p>Print the pinout on the Pi, then use the desk check to convert between BOARD and BCM numbers for every pin used in this course.</p></div><!--iotsim:open--><p><a class="iotsim-open" href="#simulator" data-iotsim-task="task-3">&#9654; Open Task 3 in the simulator</a></p><!--/iotsim:open-->
-  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="terminal"><pre><code class="language-bash">pinout        # draws the header with every pin&#x27;s name (from the gpiozero package)</code></pre></div><div class="codeblock" data-name="pin_map.py" data-run="python"><pre><code class="language-python"># physical pin -&gt; function on the 40-pin header (all models since the Pi B+)
+  <div class="stmt"><p>Print the pinout on the Pi, then use the desk check to convert between BOARD and BCM numbers for every pin used in this course.</p></div><!--iotsim:open--><p><a class="iotsim-open" href="#simulator" data-iotsim-task="task-3">&#9654; Open Task 3 in the simulator</a></p><!--/iotsim:open-->  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="terminal"><pre><code class="language-bash">pinout        # draws the header with every pin&#x27;s name (from the gpiozero package)</code></pre></div><div class="codeblock" data-name="pin_map.py" data-run="python"><pre><code class="language-python"># physical pin -&gt; function on the 40-pin header (all models since the Pi B+)
 header = {1: &quot;3V3&quot;, 2: &quot;5V&quot;, 3: &quot;GPIO2&quot;, 4: &quot;5V&quot;, 5: &quot;GPIO3&quot;, 6: &quot;GND&quot;, 7: &quot;GPIO4&quot;, 8: &quot;GPIO14&quot;,
           9: &quot;GND&quot;, 10: &quot;GPIO15&quot;, 11: &quot;GPIO17&quot;, 12: &quot;GPIO18&quot;, 13: &quot;GPIO27&quot;, 14: &quot;GND&quot;, 15: &quot;GPIO22&quot;,
           16: &quot;GPIO23&quot;, 17: &quot;3V3&quot;, 18: &quot;GPIO24&quot;, 19: &quot;GPIO10&quot;, 20: &quot;GND&quot;, 21: &quot;GPIO9&quot;, 22: &quot;GPIO25&quot;,
@@ -193,6 +191,6 @@ GPIO27    13   yellow / stepper</pre><div class="gen-explain"><p class="sol-labe
 <script src="../assets/vendor/prism-bash.js"></script>
 <script src="../assets/js/site.js"></script>
 <!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
-<!--iotsim:js--><script src="../assets/js/iotsim.js?v=27b29495" defer></script><!--/iotsim:js-->
+<!--iotsim:js--><script src="../assets/js/iotsim.js?v=641894b2" defer></script><!--/iotsim:js-->
 </body>
 </html>

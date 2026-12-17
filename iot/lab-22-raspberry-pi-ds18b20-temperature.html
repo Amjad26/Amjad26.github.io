@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css?v=4702ba26">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
-<!--iotsim:css--><link rel="stylesheet" href="../assets/css/iotsim.css?v=ce252554"><!--/iotsim:css-->
+<!--iotsim:css--><link rel="stylesheet" href="../assets/css/iotsim.css?v=0c12afea"><!--/iotsim:css-->
 <!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
@@ -62,8 +62,7 @@
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc--><!--iotsim:toc--><li><a href="#simulator">Simulator</a></li><!--/iotsim:toc-->
-<li><a href="#ideas">The ideas</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc--><!--iotsim:toc--><li><a href="#simulator">Simulator</a></li><!--/iotsim:toc--><li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Enable 1-Wire and find the sensor</a></li>
 <li><a href="#task-2">Read the temperature in Python and show it on the LCD</a></li>
 <li><a href="#task-3">Desk check: parsing w1_slave text</a></li>
@@ -110,8 +109,7 @@ Your sensor&#x27;s address will be different.</pre><div class="gen-explain"><p c
 </section>
 <section id="task-2" class="task">
   <h2>Task 2: Read the temperature in Python and show it on the LCD</h2>
-  <div class="stmt"><p>Find the sensor's file with glob, read it, check for YES, convert to &deg;C and show it on the LCD once a second.</p></div><!--iotsim:open--><p><a class="iotsim-open" href="#simulator" data-iotsim-task="task-2">&#9654; Open Task 2 in the simulator</a></p><!--/iotsim:open-->
-  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="ds18b20_lcd.py"><pre><code class="language-python">import glob, time
+  <div class="stmt"><p>Find the sensor's file with glob, read it, check for YES, convert to &deg;C and show it on the LCD once a second.</p></div><!--iotsim:open--><p><a class="iotsim-open" href="#simulator" data-iotsim-task="task-2">&#9654; Open Task 2 in the simulator</a></p><!--/iotsim:open-->  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="ds18b20_lcd.py"><pre><code class="language-python">import glob, time
 from RPLCD.gpio import CharLCD
 from RPi import GPIO
 
@@ -172,8 +170,7 @@ raw 0x01b6 / 16 = 27.375 C  (each step is 1/16 = 0.0625 C)</pre><div class="gen-
 </section>
 <section id="home-task" class="task">
   <h2>Home task</h2>
-  <div class="stmt"><p>Connect a second DS18B20 to the same three wires and print both temperatures with their addresses.</p></div><!--iotsim:open--><p><a class="iotsim-open" href="#simulator" data-iotsim-task="home-task">&#9654; Open Home task in the simulator</a></p><!--/iotsim:open-->
-  <details class="sol"><summary>How to approach it</summary><p>Every sensor appears as its own <code>28-</code> folder, so loop over all of them.</p><div class="codeblock" data-name="two_sensors.py"><pre><code class="language-python">import glob
+  <div class="stmt"><p>Connect a second DS18B20 to the same three wires and print both temperatures with their addresses.</p></div><!--iotsim:open--><p><a class="iotsim-open" href="#simulator" data-iotsim-task="home-task">&#9654; Open Home task in the simulator</a></p><!--/iotsim:open-->  <details class="sol"><summary>How to approach it</summary><p>Every sensor appears as its own <code>28-</code> folder, so loop over all of them.</p><div class="codeblock" data-name="two_sensors.py"><pre><code class="language-python">import glob
 for folder in glob.glob(&quot;/sys/bus/w1/devices/28*&quot;):
     with open(folder + &quot;/w1_slave&quot;) as f:
         lines = f.readlines()
@@ -204,6 +201,6 @@ for folder in glob.glob(&quot;/sys/bus/w1/devices/28*&quot;):
 <script src="../assets/vendor/prism-bash.js"></script>
 <script src="../assets/js/site.js"></script>
 <!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
-<!--iotsim:js--><script src="../assets/js/iotsim.js?v=27b29495" defer></script><!--/iotsim:js-->
+<!--iotsim:js--><script src="../assets/js/iotsim.js?v=641894b2" defer></script><!--/iotsim:js-->
 </body>
 </html>

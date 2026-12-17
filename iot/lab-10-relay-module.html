@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="../assets/css/codelab.css">
 <link rel="stylesheet" href="../assets/css/genlab.css?v=4702ba26">
 <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t="light";document.documentElement.dataset.theme=t;document.documentElement.classList.add("js");})();</script>
-<!--iotsim:css--><link rel="stylesheet" href="../assets/css/iotsim.css?v=ce252554"><!--/iotsim:css-->
+<!--iotsim:css--><link rel="stylesheet" href="../assets/css/iotsim.css?v=0c12afea"><!--/iotsim:css-->
 <!--lt:css--><link rel="stylesheet" href="../assets/css/labtabs.css?v=da2c8822"><!--/lt:css-->
 </head>
 
@@ -62,8 +62,7 @@
 </div>
 <div class="wrap lab-layout">
   <nav class="toc" aria-label="On this page"><ol>
-<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc--><!--iotsim:toc--><li><a href="#simulator">Simulator</a></li><!--/iotsim:toc-->
-<li><a href="#ideas">The ideas</a></li>
+<li><a href="#overview">What this lab covers</a></li><!--lt:toc--><li><a href="#try-it">Try it yourself</a></li><!--/lt:toc--><!--iotsim:toc--><li><a href="#simulator">Simulator</a></li><!--/iotsim:toc--><li><a href="#ideas">The ideas</a></li>
 <li><a href="#task-1">Click the relay every two seconds</a></li>
 <li><a href="#task-2">Control the relay from the Serial Monitor</a></li>
 <li><a href="#task-3">Desk check: why the module needs a transistor</a></li>
@@ -97,8 +96,7 @@
 </section>
 <section id="task-1" class="task">
   <h2>Task 1: Click the relay every two seconds</h2>
-  <div class="stmt"><p>Connect the module to 5 V, GND and D6. Put the load in series with COM and NO. Switch the relay on for two seconds and off for two seconds, and note the relay state against the delay.</p></div><!--iotsim:open--><p><a class="iotsim-open" href="#simulator" data-iotsim-task="task-1">&#9654; Open Task 1 in the simulator</a></p><!--/iotsim:open-->
-  <details class="sol"><summary>Show the solution</summary><figure class="gen-fig"><svg viewBox="0 0 560 292" role="img" aria-label="Relay module on D6. The load and its own supply are wired in series through COM and NO, fully separate from the Arduino." font-family="var(--mono)" font-size="11"><rect x="14" y="24" width="170" height="120" rx="10" fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-opacity=".4"/><text x="99" y="46" text-anchor="middle" font-weight="700" fill="currentColor">Arduino Uno</text><rect x="176" y="61" width="10" height="10" rx="2" fill="currentColor" fill-opacity=".55"/><text x="168" y="70" text-anchor="end" fill="currentColor">5V</text><rect x="176" y="87" width="10" height="10" rx="2" fill="currentColor" fill-opacity=".55"/><text x="168" y="96" text-anchor="end" fill="currentColor">GND</text><rect x="176" y="113" width="10" height="10" rx="2" fill="currentColor" fill-opacity=".55"/><text x="168" y="122" text-anchor="end" fill="currentColor">D6</text><rect x="370" y="30" width="176" height="100" rx="9" fill="currentColor" fill-opacity=".04" stroke="var(--accent)" stroke-opacity=".8"/><text x="458" y="50" text-anchor="middle" font-weight="700" fill="currentColor">Relay module</text><circle cx="370" cy="64" r="4" fill="var(--accent)"/><text x="380" y="68" fill="currentColor">VCC</text><circle cx="370" cy="86" r="4" fill="var(--accent)"/><text x="380" y="90" fill="currentColor">GND</text><circle cx="370" cy="108" r="4" fill="var(--accent)"/><text x="380" y="112" fill="currentColor">IN</text><rect x="370" y="146" width="176" height="100" rx="9" fill="currentColor" fill-opacity=".04" stroke="var(--accent)" stroke-opacity=".8"/><text x="458" y="166" text-anchor="middle" font-weight="700" fill="currentColor">Load circuit (separate supply)</text><circle cx="370" cy="180" r="4" fill="var(--accent)"/><text x="380" y="184" fill="currentColor">COM</text><circle cx="370" cy="202" r="4" fill="var(--accent)"/><text x="380" y="206" fill="currentColor">NO</text><circle cx="370" cy="224" r="4" fill="var(--accent)"/><text x="380" y="228" fill="currentColor">NC (unused)</text><path d="M184 66C277.0 66 277.0 64 370 64" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-opacity=".9"/><path d="M184 92C277.0 92 277.0 86 370 86" fill="none" stroke="#6b7280" stroke-width="2.2" stroke-opacity=".9"/><path d="M184 118C277.0 118 277.0 108 370 108" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-opacity=".9"/></svg><figcaption>Relay module on D6. The load and its own supply are wired in series through COM and NO, fully separate from the Arduino.</figcaption></figure><div class="codeblock" data-name="relay_blink.ino"><pre><code class="language-cpp">const int RELAY_PIN = 6;
+  <div class="stmt"><p>Connect the module to 5 V, GND and D6. Put the load in series with COM and NO. Switch the relay on for two seconds and off for two seconds, and note the relay state against the delay.</p></div><!--iotsim:open--><p><a class="iotsim-open" href="#simulator" data-iotsim-task="task-1">&#9654; Open Task 1 in the simulator</a></p><!--/iotsim:open-->  <details class="sol"><summary>Show the solution</summary><figure class="gen-fig"><svg viewBox="0 0 560 292" role="img" aria-label="Relay module on D6. The load and its own supply are wired in series through COM and NO, fully separate from the Arduino." font-family="var(--mono)" font-size="11"><rect x="14" y="24" width="170" height="120" rx="10" fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-opacity=".4"/><text x="99" y="46" text-anchor="middle" font-weight="700" fill="currentColor">Arduino Uno</text><rect x="176" y="61" width="10" height="10" rx="2" fill="currentColor" fill-opacity=".55"/><text x="168" y="70" text-anchor="end" fill="currentColor">5V</text><rect x="176" y="87" width="10" height="10" rx="2" fill="currentColor" fill-opacity=".55"/><text x="168" y="96" text-anchor="end" fill="currentColor">GND</text><rect x="176" y="113" width="10" height="10" rx="2" fill="currentColor" fill-opacity=".55"/><text x="168" y="122" text-anchor="end" fill="currentColor">D6</text><rect x="370" y="30" width="176" height="100" rx="9" fill="currentColor" fill-opacity=".04" stroke="var(--accent)" stroke-opacity=".8"/><text x="458" y="50" text-anchor="middle" font-weight="700" fill="currentColor">Relay module</text><circle cx="370" cy="64" r="4" fill="var(--accent)"/><text x="380" y="68" fill="currentColor">VCC</text><circle cx="370" cy="86" r="4" fill="var(--accent)"/><text x="380" y="90" fill="currentColor">GND</text><circle cx="370" cy="108" r="4" fill="var(--accent)"/><text x="380" y="112" fill="currentColor">IN</text><rect x="370" y="146" width="176" height="100" rx="9" fill="currentColor" fill-opacity=".04" stroke="var(--accent)" stroke-opacity=".8"/><text x="458" y="166" text-anchor="middle" font-weight="700" fill="currentColor">Load circuit (separate supply)</text><circle cx="370" cy="180" r="4" fill="var(--accent)"/><text x="380" y="184" fill="currentColor">COM</text><circle cx="370" cy="202" r="4" fill="var(--accent)"/><text x="380" y="206" fill="currentColor">NO</text><circle cx="370" cy="224" r="4" fill="var(--accent)"/><text x="380" y="228" fill="currentColor">NC (unused)</text><path d="M184 66C277.0 66 277.0 64 370 64" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-opacity=".9"/><path d="M184 92C277.0 92 277.0 86 370 86" fill="none" stroke="#6b7280" stroke-width="2.2" stroke-opacity=".9"/><path d="M184 118C277.0 118 277.0 108 370 108" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-opacity=".9"/></svg><figcaption>Relay module on D6. The load and its own supply are wired in series through COM and NO, fully separate from the Arduino.</figcaption></figure><div class="codeblock" data-name="relay_blink.ino"><pre><code class="language-cpp">const int RELAY_PIN = 6;
 const unsigned long INTERVAL = 2000;   // ms
 
 void setup() {
@@ -117,8 +115,7 @@ void loop() {
 </section>
 <section id="task-2" class="task">
   <h2>Task 2: Control the relay from the Serial Monitor</h2>
-  <div class="stmt"><p>Type 1 in the Serial Monitor to switch the relay on and 0 to switch it off, and reply with the new state.</p></div><!--iotsim:open--><p><a class="iotsim-open" href="#simulator" data-iotsim-task="task-2">&#9654; Open Task 2 in the simulator</a></p><!--/iotsim:open-->
-  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="relay_serial.ino"><pre><code class="language-cpp">const int RELAY_PIN = 6;
+  <div class="stmt"><p>Type 1 in the Serial Monitor to switch the relay on and 0 to switch it off, and reply with the new state.</p></div><!--iotsim:open--><p><a class="iotsim-open" href="#simulator" data-iotsim-task="task-2">&#9654; Open Task 2 in the simulator</a></p><!--/iotsim:open-->  <details class="sol"><summary>Show the solution</summary><div class="codeblock" data-name="relay_serial.ino"><pre><code class="language-cpp">const int RELAY_PIN = 6;
 
 void setup() {
   pinMode(RELAY_PIN, OUTPUT);
@@ -163,8 +160,7 @@ coil power = 0.36 W
 </section>
 <section id="home-task" class="task">
   <h2>Home task</h2>
-  <div class="stmt"><p>Make an automatic night light: switch the relay on when the LDR from Lab 5 says it is dark, and off when it is light.</p></div><!--iotsim:open--><p><a class="iotsim-open" href="#simulator" data-iotsim-task="home-task">&#9654; Open Home task in the simulator</a></p><!--/iotsim:open-->
-  <details class="sol"><summary>How to approach it</summary><p>Combine the LDR threshold test with the relay output, with a margin so the relay does not chatter.</p><div class="codeblock" data-name="relay_night_light.ino"><pre><code class="language-cpp">const int LDR_PIN = A0, RELAY_PIN = 6;
+  <div class="stmt"><p>Make an automatic night light: switch the relay on when the LDR from Lab 5 says it is dark, and off when it is light.</p></div><!--iotsim:open--><p><a class="iotsim-open" href="#simulator" data-iotsim-task="home-task">&#9654; Open Home task in the simulator</a></p><!--/iotsim:open-->  <details class="sol"><summary>How to approach it</summary><p>Combine the LDR threshold test with the relay output, with a margin so the relay does not chatter.</p><div class="codeblock" data-name="relay_night_light.ino"><pre><code class="language-cpp">const int LDR_PIN = A0, RELAY_PIN = 6;
 bool on = false;
 
 void setup() { pinMode(RELAY_PIN, OUTPUT); }
@@ -200,6 +196,6 @@ void loop() {
 <script src="../assets/vendor/prism-cpp.js"></script>
 <script src="../assets/js/site.js"></script>
 <!--lt:js--><script src="../assets/js/labtabs.js?v=2d291abe" defer></script><!--/lt:js-->
-<!--iotsim:js--><script src="../assets/js/iotsim.js?v=27b29495" defer></script><!--/iotsim:js-->
+<!--iotsim:js--><script src="../assets/js/iotsim.js?v=641894b2" defer></script><!--/iotsim:js-->
 </body>
 </html>

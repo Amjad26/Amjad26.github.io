@@ -5311,7 +5311,7 @@ IoTSimUI.prototype = {
   buildCircuit: function () {
     var self = this, sim = this.sim, c = this.circuit; c.innerHTML = "";
     this.svg = isimSvg("svg", { class: "isim-wires", "aria-hidden": "true" }); c.appendChild(this.svg);
-    var colIn = isimEl("div", "isim-col in"), colB = isimEl("div", "isim-col board"), colOut = isimEl("div", "isim-col out");
+    var colIn = isimEl("div", "isim-col c-in"), colB = isimEl("div", "isim-col c-board"), colOut = isimEl("div", "isim-col c-out");
     c.appendChild(colIn); c.appendChild(colB); c.appendChild(colOut);
     /* the board card */
     var bd = isimEl("div", "isim-board");
@@ -5357,7 +5357,13 @@ IoTSimUI.prototype = {
     this.paths = [];
     this.layoutWires();
   },
+  layoutSig: function () {
+    var c = this.circuit, b = c && c.querySelector(".isim-board"); if (!b) return "";
+    var r = c.getBoundingClientRect(), q = b.getBoundingClientRect();
+    return [Math.round(r.width), Math.round(r.height), Math.round(q.left - r.left), Math.round(q.top - r.top), Math.round(q.height)].join(",");
+  },
   layoutWires: function () {
+    this.sig = this.layoutSig();
     if (!this.svg || !this.wires) return;
     var self = this, base = this.circuit.getBoundingClientRect(), svg = this.svg;
     svg.setAttribute("width", base.width); svg.setAttribute("height", base.height); svg.setAttribute("viewBox", "0 0 " + base.width + " " + base.height);
@@ -5408,7 +5414,7 @@ IoTSimUI.prototype = {
   pulseNode: function (n, dir) { if (!n) return; n.classList.remove("ping"); void n.offsetWidth; n.classList.add("ping"); },
   spawn: function (w, dir, text) {
     if (!this.packLayer || this.packets.length > 60) return;
-    var g = isimSvg("g", { class: "isim-pk " + (dir > 0 ? "out" : "in") });
+    var g = isimSvg("g", { class: "isim-pk " + (dir > 0 ? "pk-out" : "pk-in") });
     g.appendChild(isimSvg("circle", { r: 4.5 }));
     var label = String(text || ""); if (label.length > 22) label = label.slice(0, 21) + "…";
     var t = isimSvg("text", { x: 7, y: -6 }); t.textContent = label; g.appendChild(t);
@@ -5589,6 +5595,7 @@ IoTSimUI.prototype = {
       this.inp.classList.toggle("want", !!sim.waitingInput);
       this.renderStatus();
     }
+    if (t - (this.lastSig || 0) > 300) { this.lastSig = t; var sg = this.layoutSig(); if (sg !== this.sig) { this.sig = sg; this.layoutWires(); } }
     this.flows();
     this.updateDevices(dt * (this.state === "run" ? Math.min(this.speed, 3) : 0));
     this.animPackets();
