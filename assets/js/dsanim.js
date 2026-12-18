@@ -2069,7 +2069,7 @@
   /* ---- SQL INSERT, UPDATE and DELETE ---- */
   D.def("crud", function (A, spec) {
     var W = 560, H = 300;
-    var base = [[1, "Ali", 72], [2, "Sara", 91], [3, "Usman", 55], [4, "Bilal", 48]];
+    var base = [[1, "Omar", 72], [2, "Noor", 91], [3, "Kamran", 55], [4, "Rabia", 48]];
     var wd = [50, 110, 80], tx = 120, ty = 82, rh = 32;
     var sqlT = A.text(W / 2, 26, "", { size: 13.5, cls: "mono" });
     var hd = A.g("mv"), x = 0;
@@ -2080,7 +2080,7 @@
       r.forEach(function (v, k) { g.b.push(A.box(xx, 0, wd[k] - 4, 26, "p0", g, 4)); g.t.push(A.text(xx + (wd[k] - 4) / 2, 14, String(v), { size: 13, cls: "mono" }, g)); xx += wd[k]; });
       return g;
     }
-    var rs = base.map(mkRow), nr = mkRow([5, "Hina", 84]);
+    var rs = base.map(mkRow), nr = mkRow([5, "Saad", 84]);
     function paint(g, cls) { g.b.forEach(function (b) { b.classList.remove("p0", "p1", "p2", "p4"); b.classList.add(cls); }); }
     var info = A.text(W / 2, 262, "", { size: 14, cls: "hand" });
     function render(i) {
@@ -2090,17 +2090,17 @@
       if (i === 2) { paint(rs[2], "p4"); }
       if (i === 3) { paint(rs[3], "p2"); }
       if (i >= 4) { A.op(rs[3], 0); A.move(nr, tx, ty + 3 * rh); }
-      A.set(sqlT, ["SELECT * FROM students;", "INSERT INTO students VALUES (5, 'Hina', 84);", "UPDATE students SET marks = marks + 5 WHERE name = 'Usman';",
-        "DELETE FROM students WHERE marks < 50;", "DELETE FROM students WHERE marks < 50;", "SELECT * FROM students;"][i]);
+      A.set(sqlT, ["SELECT * FROM members;", "INSERT INTO members VALUES (5, 'Saad', 84);", "UPDATE members SET marks = marks + 5 WHERE name = 'Kamran';",
+        "DELETE FROM members WHERE marks < 50;", "DELETE FROM members WHERE marks < 50;", "SELECT * FROM members;"][i]);
       A.set(info, ["4 rows", "5 rows", "1 row changed", "1 row matches WHERE", "4 rows", "always test the WHERE with a SELECT first"][i]);
     }
     return {
       w: W, h: H, title: spec.title || "Changing a table: INSERT, UPDATE, DELETE",
-      caps: ["The students table has four rows.",
+      caps: ["A small members table with four rows (not the school database).",
         "<b>INSERT</b> adds a new row at the end of the table.",
-        "<b>UPDATE</b> changes only the rows that match WHERE: Usman's marks go from 55 to 60.",
-        "<b>DELETE</b> first finds the rows that match WHERE. Only Bilal has marks below 50.",
-        "Bilal's row is removed. The other rows are untouched.",
+        "<b>UPDATE</b> changes only the rows that match WHERE: Kamran's marks go from 55 to 60.",
+        "<b>DELETE</b> first finds the rows that match WHERE. Only Rabia has marks below 50.",
+        "Rabia's row is removed. The other rows are untouched.",
         "Without a WHERE clause, UPDATE and DELETE change <b>every</b> row. Run the same WHERE in a SELECT first to see which rows it hits."],
       render: render, ms: 2400
     };
