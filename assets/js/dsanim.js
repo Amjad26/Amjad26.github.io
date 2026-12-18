@@ -2444,8 +2444,9 @@
       if (nw && guessing && !revealed[i + "|out"]) pre.innerHTML = esc(acc) + '<button type="button" class="dr-q" data-k="' + i + '|out">? what does it print</button>';
       else pre.innerHTML = esc(acc) + (nw ? '<span class="new">' + esc(nw) + "</span>" : "");
       pre.scrollTop = pre.scrollHeight;
+      var hid = guessing && ((nw && !revealed[i + "|out"]) || /class="dr-q"/.test(h2));
       var at = s.ev === "call" ? "Call" : s.ev === "ret" ? "Line " + s.l + ", return" : "Line " + s.l;
-      note.innerHTML = '<span class="dr-at' + (s.ev === "call" ? " call" : "") + '">' + at + "</span>" + (s.note || (s.o ? "The line prints the highlighted output." : "The line runs."));
+      note.innerHTML = '<span class="dr-at' + (s.ev === "call" ? " call" : "") + '">' + at + "</span>" + (s.note || (s.o ? "The line prints the highlighted output." : "The line runs.")).replace(hid ? /<code class="dv">[\s\S]*?<\/code>/g : /$^/, '<code class="dv">?</code>');
       prog.firstChild.style.width = (n > 1 ? 100 * i / (n - 1) : 100) + "%";
       if (host._tbl) host._tbl.forEach(function (tr, k) { tr.classList.toggle("on", k === i); });
     }
