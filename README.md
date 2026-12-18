@@ -281,7 +281,7 @@ Live: https://amjad26.github.io/cg/
 
 ### Data Science Labs
 
-Data Science (ds/): 21 labs that follow a data scientist roadmap. They cover statistics, probability, hypothesis tests and linear algebra with calculus; Python with NumPy and Pandas; SQL from basics and joins to window functions, indexing and query plans; data cleaning and merging; charts with Matplotlib, Seaborn, Plotly and Bokeh and dashboard design; machine learning with regression, trees, k means, hierarchical clustering, evaluation, ROC curves and cross validation, plus deep learning frameworks and multi GPU training; and problem solving, storytelling and teamwork. Every program was run for its output, 33 original animated diagrams explain the ideas, and Python and SQL run in the browser. Tableau, Power BI and Looker are taught through the same ideas with tools that run in the page.
+Data Science (ds/): 21 labs that follow a data scientist roadmap. They cover statistics, probability, hypothesis tests and linear algebra with calculus; Python with NumPy and Pandas; SQL from basics and joins to window functions, indexing and query plans; data cleaning and merging; charts with Matplotlib, Seaborn, Plotly and Bokeh and dashboard design; machine learning with regression, trees, k means, hierarchical clustering, evaluation, ROC curves and cross validation, plus deep learning frameworks and multi GPU training; and problem solving, storytelling and teamwork. Every program was run for its output, 44 original animated diagrams and 37 line by line dry runs explain the ideas, and Python and SQL run in the browser. Tableau, Power BI and Looker are taught through the same ideas with tools that run in the page.
 
 Live: https://amjad26.github.io/ds/
 

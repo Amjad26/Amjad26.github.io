@@ -1811,3 +1811,764 @@
     return { w: W, h: H, title: spec.title || "The data science workflow", caps: caps, render: render, ms: 1700 };
   });
 })();
+/* More scenes: spread, Bayes, confidence intervals, Python names, NumPy axes, pandas masks,
+   SQL changes, filling gaps, histograms, Gini impurity and confounders. */
+(function () {
+  "use strict";
+  var D = window.DSA, F = D.fmt;
+
+  /* ---- standard deviation: deviations, squares, average, square root ---- */
+  D.def("stdev", function (A, spec) {
+    var vals = spec.vals || [4, 6, 8, 10];
+    var n = vals.length, W = 560, H = 300, axisY = 250;
+    var mean = vals.reduce(function (a, b) { return a + b; }, 0) / n;
+    var devs = vals.map(function (v) { return v - mean; });
+    var ss = devs.reduce(function (a, d) { return a + d * d; }, 0), vr = ss / (n - 1), sd = Math.sqrt(vr);
+    function X(v) { return 60 + v * 32; }
+    A.line(X(0) - 10, axisY, X(14) + 10, axisY);
+    for (var v = 0; v <= 14; v += 2) { A.line(X(v), axisY - 4, X(v), axisY + 4, "thin"); A.text(X(v), axisY + 16, String(v), { size: 11, cls: "mono" }); }
+    var sqs = vals.map(function (v, k) {
+      var s = Math.abs(devs[k]) * 26, g = A.g("mv");
+      A.box(0, -s, s, s, k % 2 ? "p2" : "p1", g, 3);
+      A.text(s / 2, -s / 2, F(devs[k] * devs[k]), { size: 13, cls: "mono", bold: true }, g);
+      return g;
+    });
+    var arrows = vals.map(function (v, k) {
+      var g = A.g("mv");
+      A.arrow(X(mean), axisY - 22, X(v), axisY - 22, "", g);
+      A.text((X(mean) + X(v)) / 2, axisY - 36, (devs[k] > 0 ? "+" : "") + F(devs[k]), { size: 12, cls: "mono" }, g);
+      return g;
+    });
+    var dots = vals.map(function (v) { return A.dot(X(v), axisY - 8, 7, "s1 mv"); });
+    var meanG = A.g("mv"); A.line(X(mean), axisY - 60, X(mean), axisY + 4, "strk4", meanG); A.text(X(mean), axisY - 70, "mean " + F(mean), { cls: "hand t4", size: 14 }, meanG);
+    var sumT = A.text(W - 18, 40, "", { a: "end", size: 15, cls: "mono" });
+    var sdG = A.g("mv");
+    A.path("M" + X(mean - sd) + " " + (axisY - 100) + " L" + X(mean + sd) + " " + (axisY - 100), "ink strk3", sdG);
+    A.line(X(mean - sd), axisY - 108, X(mean - sd), axisY - 92, "strk3", sdG); A.line(X(mean + sd), axisY - 108, X(mean + sd), axisY - 92, "strk3", sdG);
+    A.text(X(mean), axisY - 116, "mean ± 1 std", { cls: "hand t3", size: 14 }, sdG);
+    function render(i) {
+      A.op(meanG, i >= 1 ? 1 : 0);
+      arrows.forEach(function (g) { A.op(g, i === 2 ? 1 : 0); });
+      sqs.forEach(function (g, k) {
+        var s = Math.abs(devs[k]) * 26;
+        var x = i >= 4 ? 40 + sqs.slice(0, k).reduce(function (a, _, m) { return a + Math.abs(devs[m]) * 26 + 6; }, 0) : X(vals[k]) - s / 2;
+        A.move(g, x, i >= 4 ? 120 : axisY - 18);
+        A.op(g, i >= 3 && i <= 4 ? 1 : i >= 5 ? 0.25 : 0);
+      });
+      dots.forEach(function (d) { A.op(d, 1); });
+      A.op(sdG, i >= 5 ? 1 : 0);
+      A.set(sumT, ["", "mean = " + F(mean), "deviations: " + devs.map(function (d) { return F(d); }).join(", "),
+        "squares: " + devs.map(function (d) { return F(d * d); }).join(" + "),
+        "sum = " + F(ss) + ", ÷ (n − 1) = " + F(vr, 2), "std = √" + F(vr, 2) + " = " + F(sd, 2)][i]);
+    }
+    return {
+      w: W, h: H, title: spec.title || "Where the standard deviation comes from",
+      caps: ["Four values on a number line: " + vals.join(", ") + ".",
+        "The <b>mean</b> is " + F(mean) + ", the balance point.",
+        "Each <b>deviation</b> is the distance from the mean. They add up to zero, so their plain average is useless.",
+        "Square each deviation. Squares are never negative, and large distances count much more: " + devs.map(function (d) { return F(d * d); }).join(", ") + ".",
+        "Add the squares (" + F(ss) + ") and divide by n − 1 = " + (n - 1) + " for a sample. That is the <b>variance</b>, " + F(vr, 2) + ", in squared units.",
+        "The square root gives the <b>standard deviation</b>, " + F(sd, 2) + ", back in the original units: a typical distance from the mean."],
+      render: render, ms: 2600
+    };
+  });
+
+  /* ---- Bayes' theorem as a tree of counts ---- */
+  D.def("bayes", function (A, spec) {
+    var W = 560, H = 300;
+    var N = spec.n || 10000, prev = 0.01, sens = 0.95, fpr = 0.05;
+    var sick = N * prev, well = N - sick, tp = sick * sens, fn = sick - tp, fp = well * fpr, tn = well - fp;
+    function num(x) { return Math.round(x).toLocaleString("en-US"); }
+    function node(x, y, w, s, cls) { return A.cell(x, y, w, 40, s, cls, null, { size: 13, tcls: "hand", r: 10 }); }
+    var root = node(205, 8, 150, num(N) + " people", "p3");
+    var nS = node(60, 92, 150, num(sick) + " sick", "p2"), nW = node(350, 92, 150, num(well) + " healthy", "p1");
+    var l3 = [node(10, 186, 120, num(tp) + " test +", "p4"), node(140, 186, 120, num(fn) + " test −", "p0"),
+      node(300, 186, 120, num(fp) + " test +", "p4"), node(430, 186, 120, num(tn) + " test −", "p0")];
+    var a1 = A.g("mv"); A.arrow(250, 50, 150, 90, "", a1); A.arrow(310, 50, 420, 90, "", a1);
+    A.text(180, 64, "1%", { size: 12, cls: "mono" }, a1); A.text(386, 64, "99%", { size: 12, cls: "mono" }, a1);
+    var a2 = A.g("mv"); A.arrow(110, 134, 70, 184, "", a2); A.arrow(160, 134, 200, 184, "", a2);
+    A.text(70, 156, "95%", { size: 12, cls: "mono" }, a2); A.text(200, 156, "5%", { size: 12, cls: "mono" }, a2);
+    var a3 = A.g("mv"); A.arrow(400, 134, 360, 184, "", a3); A.arrow(450, 134, 490, 184, "", a3);
+    A.text(358, 156, "5%", { size: 12, cls: "mono" }, a3); A.text(498, 156, "95%", { size: 12, cls: "mono" }, a3);
+    var res = A.text(W / 2, 262, "", { size: 15, cls: "mono", bold: true });
+    var res2 = A.text(W / 2, 284, "", { size: 13, cls: "hand" });
+    function render(i) {
+      A.op(nS, i >= 1 ? 1 : 0); A.op(nW, i >= 1 ? 1 : 0); A.op(a1, i >= 1 ? 1 : 0);
+      A.op(l3[0], i >= 2 ? 1 : 0); A.op(l3[1], i >= 2 ? 1 : 0); A.op(a2, i >= 2 ? 1 : 0);
+      A.op(l3[2], i >= 3 ? 1 : 0); A.op(l3[3], i >= 3 ? 1 : 0); A.op(a3, i >= 3 ? 1 : 0);
+      A.cls(l3[0].b, "hl", i >= 4); A.cls(l3[2].b, "hl", i >= 4);
+      A.op(l3[1], i >= 4 ? 0.35 : i >= 2 ? 1 : 0); A.op(l3[3], i >= 4 ? 0.35 : i >= 3 ? 1 : 0);
+      A.set(res, i >= 4 ? "positives: " + num(tp) + " + " + num(fp) + " = " + num(tp + fp) : "");
+      A.set(res2, i >= 5 ? "P(sick | positive) = " + num(tp) + " / " + num(tp + fp) + " = " + F(100 * tp / (tp + fp), 1) + "%" : "");
+    }
+    return {
+      w: W, h: H, title: spec.title || "Bayes' theorem with counts",
+      caps: ["Imagine " + num(N) + " people take the test. Counting people is easier than juggling probabilities.",
+        "1% have the disease: " + num(sick) + " sick and " + num(well) + " healthy.",
+        "The test finds 95% of the sick: " + num(tp) + " test positive and " + num(fn) + " are missed.",
+        "It also flags 5% of the healthy by mistake: " + num(fp) + " <b>false alarms</b>.",
+        "Everyone who tests positive is in the two highlighted boxes: " + num(tp + fp) + " people.",
+        "Only " + num(tp) + " of them are sick, so a positive result means a " + F(100 * tp / (tp + fp), 1) + "% chance of disease. The healthy group is so large that its 5% swamps the sick group."],
+      render: render, ms: 2500
+    };
+  });
+
+  /* ---- confidence intervals: most of them catch the true mean ---- */
+  D.def("ci", function (A, spec) {
+    var W = 560, H = 300, mu = 280, k = 20;
+    var r = D.rng(spec.seed || 5), iv = [];
+    for (var j = 0; j < k; j++) {
+      var z = (r() + r() + r() + r() - 2) * 1.55;   // roughly normal
+      iv.push({ c: mu + z * 38, h: 62 + (r() - 0.5) * 18 });
+    }
+    iv[13] = { c: mu + 112, h: 60 };               // one sample that misses
+    iv.forEach(function (o) { o.miss = Math.abs(o.c - mu) > o.h; });
+    var misses = iv.filter(function (o) { return o.miss; }).length;
+    A.line(mu, 30, mu, 276, "strk4");
+    A.text(mu, 18, "true mean (unknown)", { cls: "hand t4", size: 14 });
+    var rows = iv.map(function (o, j) {
+      var g = A.g("mv"), y = 42 + j * 11.6;
+      A.el("path", { d: "M" + F(o.c - o.h, 1) + " " + y + " L" + F(o.c + o.h, 1) + " " + y, "class": "ink " + (o.miss ? "strk2" : "strk1"), "stroke-width": 3 }, g);
+      A.dot(o.c, y, 3.2, o.miss ? "s2" : "s1", g);
+      return g;
+    });
+    var cnt = A.text(W - 12, 288, "", { a: "end", size: 14, cls: "mono" });
+    var shows = [0, 1, 5, 10, 20, 20];
+    function render(i) {
+      var m = shows[i];
+      rows.forEach(function (g, j) { A.op(g, j < m ? 1 : 0); });
+      var hit = iv.slice(0, m).filter(function (o) { return !o.miss; }).length;
+      A.set(cnt, m ? hit + " of " + m + " intervals contain the true mean" : "");
+    }
+    return {
+      w: W, h: H, title: spec.title || "What 95% confidence means",
+      caps: ["The orange line is the true mean of the population. In real life we never get to see it.",
+        "One sample gives one mean (the dot) and one 95% interval around it (the bar).",
+        "A new sample gives a different mean and a different interval.",
+        "Each interval is built the same way from its own sample of data.",
+        "Out of " + k + " samples, " + (k - misses) + " intervals cover the true mean and " + misses + " misses it (red).",
+        "<b>95% confidence</b> describes the method: about 95 out of 100 intervals built this way catch the true mean. Any single interval either does or does not."],
+      render: render, ms: 2300
+    };
+  });
+
+  /* ---- Python names point at objects ---- */
+  D.def("pyvars", function (A, spec) {
+    var W = 560, H = 300;
+    var code = ["x = 5", "y = x", "y = y + 1", "a = [1, 2]", "b = a", "b.append(3)"];
+    var codeT = code.map(function (c, k) { return A.text(24, 40 + k * 32, c, { a: "start", size: 15, cls: "mono" }); });
+    var hl = A.box(14, 26, 160, 28, "p4", null, 6);
+    A.svg.insertBefore(hl, A.svg.firstChild);
+    var nm = {}, ob = {};
+    function chip(s, y) { return A.cell(250, y, 44, 30, s, "p3", null, { size: 15, bold: true, r: 12 }); }
+    nm.x = chip("x", 30); nm.y = chip("y", 80); nm.a = chip("a", 170); nm.b = chip("b", 220);
+    ob.five = A.cell(400, 30, 70, 32, "5", "p1", null, { size: 15 });
+    ob.six = A.cell(400, 86, 70, 32, "6", "p1", null, { size: 15 });
+    ob.lst = A.cell(390, 190, 120, 34, "[1, 2]", "p1", null, { size: 15 });
+    var arr = A.g();
+    function link(n, o) {
+      var a = nm[n], b = ob[o];
+      A.arrow(a._x + 44, a._y + 15, b._x - 4, b._y + 16, "", arr);
+    }
+    var note = A.text(400, 268, "", { size: 14, cls: "hand" });
+    function render(i) {
+      A.move(hl, 0, i * 32);
+      codeT.forEach(function (t, k) { A.op(t, k <= i ? 1 : 0.3); });
+      A.op(nm.x, 1); A.op(nm.y, i >= 1 ? 1 : 0); A.op(nm.a, i >= 3 ? 1 : 0); A.op(nm.b, i >= 4 ? 1 : 0);
+      A.op(ob.five, 1); A.op(ob.six, i >= 2 ? 1 : 0); A.op(ob.lst, i >= 3 ? 1 : 0);
+      A.set(ob.lst.t, i >= 5 ? "[1, 2, 3]" : "[1, 2]");
+      A.cls(ob.lst.b, "hl", i === 5);
+      while (arr.firstChild) arr.removeChild(arr.firstChild);
+      link("x", "five");
+      if (i >= 1) link("y", i >= 2 ? "six" : "five");
+      if (i >= 3) link("a", "lst");
+      if (i >= 4) link("b", "lst");
+      A.set(note, ["", "two names, one object", "x is still 5", "", "two names, one list", "a sees the change too"][i]);
+    }
+    return {
+      w: W, h: H, title: spec.title || "Names point at objects",
+      caps: ["<b>x = 5</b> makes an object 5 and attaches the name x to it.",
+        "<b>y = x</b> does not copy anything. y is a second name for the same object.",
+        "Numbers cannot change, so <b>y = y + 1</b> makes a new object 6 and moves the name y to it. x is still 5.",
+        "<b>a = [1, 2]</b> makes a list. A list can be changed in place.",
+        "<b>b = a</b> attaches a second name to the same list.",
+        "<b>b.append(3)</b> changes that one list, so a shows [1, 2, 3] too. Use <code>b = a.copy()</code> when you need a separate list."],
+      render: render, ms: 2400
+    };
+  });
+
+  /* ---- NumPy: sum along axis 0 and axis 1 ---- */
+  D.def("axis", function (A, spec) {
+    var W = 560, H = 300, m = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]];
+    var cw = 54, ch = 38, gx = 120, gy = 60;
+    var cells = m.map(function (r, i) { return r.map(function (v, j) { return A.cell(gx + j * cw, gy + i * ch, cw - 4, ch - 4, String(v), "p0", null, { size: 15 }); }); });
+    var colS = [0, 1, 2, 3].map(function (j) { var s = m[0][j] + m[1][j] + m[2][j]; return A.cell(gx + j * cw, gy + 3 * ch + 30, cw - 4, ch - 4, String(s), "p1", null, { size: 15, bold: true }); });
+    var rowS = [0, 1, 2].map(function (i) { var s = m[i].reduce(function (a, b) { return a + b; }, 0); return A.cell(gx + 4 * cw + 40, gy + i * ch, cw - 4, ch - 4, String(s), "p3", null, { size: 15, bold: true }); });
+    var down = A.g("mv"); [0, 1, 2, 3].forEach(function (j) { A.arrow(gx + j * cw + 25, gy - 14, gx + j * cw + 25, gy + 3 * ch + 22, "strk1", down); });
+    var across = A.g("mv"); [0, 1, 2].forEach(function (i) { A.arrow(gx - 18, gy + i * ch + 17, gx + 4 * cw + 30, gy + i * ch + 17, "strk3", across); });
+    var lab = A.text(gx - 20, 30, "", { a: "start", size: 15, cls: "mono" });
+    var shp = A.text(W - 14, 284, "", { a: "end", size: 14, cls: "mono" });
+    function render(i) {
+      A.op(down, i === 1 ? 1 : 0); A.op(across, i === 2 ? 1 : 0);
+      colS.forEach(function (c) { A.op(c, i === 1 || i === 3 ? 1 : 0); });
+      rowS.forEach(function (c) { A.op(c, i >= 2 ? 1 : 0); });
+      cells.forEach(function (r) { r.forEach(function (c, j) { A.fill(c, i === 1 ? "p1" : i === 2 ? "p3" : "p0"); }); });
+      A.set(lab, ["a = np.arange(1, 13).reshape(3, 4)", "a.sum(axis=0)", "a.sum(axis=1)", "a.sum(axis=0)  and  a.sum(axis=1)"][i]);
+      A.set(shp, ["shape (3, 4)", "result shape (4,)", "result shape (3,)", "axis 0 goes down, axis 1 goes across"][i]);
+    }
+    return {
+      w: W, h: H, title: spec.title || "Which way does axis go?",
+      caps: ["A 2D array with 3 rows and 4 columns: shape (3, 4).",
+        "<b>axis=0</b> collapses the rows: NumPy adds <b>down</b> each column and gives one number per column, 4 in all.",
+        "<b>axis=1</b> collapses the columns: NumPy adds <b>across</b> each row and gives one number per row, 3 in all.",
+        "The axis you name is the one that disappears. pandas uses the same rule: <code>df.sum(axis=0)</code> totals each column."],
+      render: render, ms: 2600
+    };
+  });
+
+  /* ---- pandas: a boolean mask selects rows ---- */
+  D.def("mask", function (A, spec) {
+    var W = 560, H = 300;
+    var rows = [["Lahore", 420], ["Karachi", 180], ["Multan", 350], ["Quetta", 90], ["Sialkot", 510]], thr = 300;
+    var wd = [110, 80], rh = 34, tx = 40, ty = 80;
+    A.text(tx, 26, 'df[df["sales"] > 300]', { a: "start", size: 15, cls: "mono" });
+    var hd = A.g("mv"); A.box(0, 0, 106, 28, "p3", hd, 4); A.text(53, 15, "city", { size: 13 }, hd); A.box(110, 0, 76, 28, "p3", hd, 4); A.text(148, 15, "sales", { size: 13 }, hd);
+    A.move(hd, tx, ty - 34);
+    var rs = rows.map(function (r) {
+      var g = A.g("mv");
+      g.c = [A.box(0, 0, 106, 28, "p0", g, 4), A.box(110, 0, 76, 28, "p0", g, 4)];
+      A.text(53, 15, r[0], { size: 13, cls: "mono" }, g); A.text(148, 15, String(r[1]), { size: 13, cls: "mono" }, g);
+      return g;
+    });
+    var mk = rows.map(function (r) { var ok = r[1] > thr; return A.cell(0, 0, 66, 28, ok ? "True" : "False", ok ? "p1" : "p2", null, { size: 13 }); });
+    var mh = A.text(tx + 260, ty - 20, "mask", { size: 14, cls: "hand" });
+    var kept = rows.map(function (r, k) { return k; }).filter(function (k) { return rows[k][1] > thr; });
+    function render(i) {
+      rows.forEach(function (r, k) {
+        var ok = r[1] > thr;
+        var y = ty + k * rh;
+        if (i >= 3 && ok) y = ty + kept.indexOf(k) * rh;
+        A.move(rs[k], tx, y);
+        A.op(rs[k], i >= 2 && !ok ? (i >= 3 ? 0 : 0.25) : 1);
+        rs[k].c.forEach(function (b) { b.classList.remove("p0", "p1"); b.classList.add(i >= 2 && ok ? "p1" : "p0"); });
+        A.move(mk[k], tx + 228, ty + k * rh);
+        A.op(mk[k], i >= 1 && i < 3 ? 1 : 0);
+      });
+      A.op(mh, i >= 1 && i < 3 ? 1 : 0);
+    }
+    return {
+      w: W, h: H, title: spec.title || "Filtering rows with a boolean mask",
+      caps: ["A table of sales by city.",
+        '<b>df["sales"] &gt; 300</b> tests every row at once and gives a column of True and False: the <b>mask</b>.',
+        "Putting the mask inside <b>df[...]</b> keeps the rows where it is True.",
+        "The result is a new, smaller table with " + kept.length + " rows. The original df is not changed."],
+      render: render, ms: 2400
+    };
+  });
+
+  /* ---- SQL INSERT, UPDATE and DELETE ---- */
+  D.def("crud", function (A, spec) {
+    var W = 560, H = 300;
+    var base = [[1, "Ali", 72], [2, "Sara", 91], [3, "Usman", 55], [4, "Bilal", 48]];
+    var wd = [50, 110, 80], tx = 120, ty = 82, rh = 32;
+    var sqlT = A.text(W / 2, 26, "", { size: 13.5, cls: "mono" });
+    var hd = A.g("mv"), x = 0;
+    ["id", "name", "marks"].forEach(function (c, k) { A.box(x, 0, wd[k] - 4, 26, "p3", hd, 4); A.text(x + (wd[k] - 4) / 2, 14, c, { size: 13 }, hd); x += wd[k]; });
+    A.move(hd, tx, ty - 32);
+    function mkRow(r) {
+      var g = A.g("mv"), xx = 0; g.b = []; g.t = [];
+      r.forEach(function (v, k) { g.b.push(A.box(xx, 0, wd[k] - 4, 26, "p0", g, 4)); g.t.push(A.text(xx + (wd[k] - 4) / 2, 14, String(v), { size: 13, cls: "mono" }, g)); xx += wd[k]; });
+      return g;
+    }
+    var rs = base.map(mkRow), nr = mkRow([5, "Hina", 84]);
+    function paint(g, cls) { g.b.forEach(function (b) { b.classList.remove("p0", "p1", "p2", "p4"); b.classList.add(cls); }); }
+    var info = A.text(W / 2, 262, "", { size: 14, cls: "hand" });
+    function render(i) {
+      rs.forEach(function (g, k) { A.move(g, tx, ty + k * rh); A.op(g, 1); paint(g, "p0"); });
+      A.set(rs[2].t[2], i >= 2 ? "60" : "55");
+      A.move(nr, i >= 1 ? tx : tx + 300, ty + 4 * rh); A.op(nr, i >= 1 ? 1 : 0); paint(nr, i === 1 ? "p1" : "p0");
+      if (i === 2) { paint(rs[2], "p4"); }
+      if (i === 3) { paint(rs[3], "p2"); }
+      if (i >= 4) { A.op(rs[3], 0); A.move(nr, tx, ty + 3 * rh); }
+      A.set(sqlT, ["SELECT * FROM students;", "INSERT INTO students VALUES (5, 'Hina', 84);", "UPDATE students SET marks = marks + 5 WHERE name = 'Usman';",
+        "DELETE FROM students WHERE marks < 50;", "DELETE FROM students WHERE marks < 50;", "SELECT * FROM students;"][i]);
+      A.set(info, ["4 rows", "5 rows", "1 row changed", "1 row matches WHERE", "4 rows", "always test the WHERE with a SELECT first"][i]);
+    }
+    return {
+      w: W, h: H, title: spec.title || "Changing a table: INSERT, UPDATE, DELETE",
+      caps: ["The students table has four rows.",
+        "<b>INSERT</b> adds a new row at the end of the table.",
+        "<b>UPDATE</b> changes only the rows that match WHERE: Usman's marks go from 55 to 60.",
+        "<b>DELETE</b> first finds the rows that match WHERE. Only Bilal has marks below 50.",
+        "Bilal's row is removed. The other rows are untouched.",
+        "Without a WHERE clause, UPDATE and DELETE change <b>every</b> row. Run the same WHERE in a SELECT first to see which rows it hits."],
+      render: render, ms: 2400
+    };
+  });
+
+  /* ---- filling gaps: mean or median ---- */
+  D.def("impute", function (A, spec) {
+    var W = 560, H = 300;
+    var vals = [25, null, 31, 40, null, 28, 95];
+    var have = vals.filter(function (v) { return v !== null; });
+    var mean = have.reduce(function (a, b) { return a + b; }, 0) / have.length;
+    var srt = have.slice().sort(function (a, b) { return a - b; }), med = srt[Math.floor(srt.length / 2)];
+    var cx = 70, cy = 40, rh = 32;
+    A.text(cx + 40, cy - 14, "age", { size: 14, cls: "hand" });
+    var cells = vals.map(function (v, k) { return A.cell(cx, cy + k * rh, 80, 28, v === null ? "NaN" : String(v), v === null ? "p2" : "p0", null, { size: 14 }); });
+    var meanC = A.chip(240, 70, 170, 36, "mean " + F(mean, 1), "p4", 15);
+    var medC = A.chip(240, 130, 170, 36, "median " + F(med), "p1", 15);
+    var outA = A.g("mv"); A.arrow(cx + 90, cy + 6 * rh + 14, 300, 110, "strk2", outA, 0.2); A.text(320, 220, "95 pulls the mean up", { size: 13, cls: "hand t2" }, outA);
+    var cnt = A.text(W - 16, 30, "", { a: "end", size: 14, cls: "mono" });
+    function render(i) {
+      vals.forEach(function (v, k) {
+        if (v !== null) return;
+        A.set(cells[k].t, i >= 3 ? String(med) : "NaN");
+        A.fill(cells[k], i >= 3 ? "p1" : "p2");
+        A.cls(cells[k].b, "hl", i === 1);
+      });
+      A.op(meanC, i >= 2 ? 1 : 0); A.op(medC, i >= 2 ? 1 : 0); A.op(outA, i === 2 ? 1 : 0);
+      A.set(cnt, ["", "df['age'].isna().sum() = 2", "", "df['age'].fillna(df['age'].median())"][i]);
+    }
+    return {
+      w: W, h: H, title: spec.title || "Filling missing values",
+      caps: ["A column of ages with two gaps. pandas marks each missing number with a special not-a-number value.",
+        "<code>isna()</code> finds the gaps: 2 of 7 values are missing.",
+        "Work out a fill value from the values that exist. The mean is " + F(mean, 1) + " because one age of 95 pulls it up; the median is " + F(med) + ".",
+        "Fill both gaps with the median. It is the safer choice when the column has outliers or is skewed."],
+      render: render, ms: 2600
+    };
+  });
+
+  /* ---- a histogram is a count per bin ---- */
+  D.def("hist", function (A, spec) {
+    var W = 560, H = 300, vals = spec.vals || [3, 7, 8, 12, 14, 15, 19];
+    var bw = 100, bx = 70, base = 262, unit = 30;
+    for (var b = 0; b <= 4; b++) { A.line(bx + b * bw, base - 4, bx + b * bw, base + 4, "thin"); A.text(bx + b * bw, base + 16, String(b * 5), { size: 12, cls: "mono" }); }
+    A.line(bx - 10, base, bx + 4 * bw + 10, base);
+    var bars = [0, 1, 2, 3].map(function (k) { var g = A.box(bx + k * bw + 6, base - 1, bw - 12, 1, "p3", null, 4); return g; });
+    var balls = vals.map(function (v, k) { var g = A.cell(60 + k * 62, 34, 46, 30, String(v), "p1", null, { size: 14, r: 14 }); return g; });
+    var cntT = [0, 1, 2, 3].map(function (k) { return A.text(bx + k * bw + bw / 2, base - 10, "", { size: 14, cls: "mono", bold: true }); });
+    function render(i) {
+      var c = [0, 0, 0, 0];
+      vals.forEach(function (v, k) {
+        var bin = Math.min(Math.floor(v / 5), 3);
+        if (k < i) {
+          A.move(balls[k], bx + bin * bw + bw / 2 - 23, base - 34 - c[bin] * 32);
+          c[bin]++;
+        } else A.move(balls[k], 60 + k * 62, 34);
+        A.op(balls[k], i > vals.length ? 0 : 1);
+      });
+      var done = i > vals.length;
+      bars.forEach(function (bar, k) {
+        var h = done ? c[k] * 32 : 1;
+        bar.setAttribute("d", A.rrect(bx + k * bw + 6, base - h, bw - 12, Math.max(1, h), 4));
+        A.op(bar, done ? 1 : 0);
+        A.set(cntT[k], done ? String(c[k]) : "");
+        if (done) cntT[k].setAttribute("y", base - h - 12);
+      });
+    }
+    var caps = ["Seven values and four bins of width 5: 0 to 5, 5 to 10, 10 to 15 and 15 to 20."];
+    vals.forEach(function (v) { var bin = Math.min(Math.floor(v / 5), 3); caps.push(v + " falls in the bin " + bin * 5 + " to " + (bin * 5 + 5) + "."); });
+    caps.push("Each bar's height is just the count in its bin. That is all a <b>histogram</b> is; the bin width changes how it looks, so try a few.");
+    return { w: W, h: H, title: spec.title || "How a histogram is built", caps: caps, render: render, ms: 1500 };
+  });
+
+  /* ---- Gini impurity before and after a split ---- */
+  D.def("gini", function (A, spec) {
+    var W = 560, H = 300;
+    var lab = ["yes", "yes", "yes", "no", "no", "no"], goLeft = [1, 1, 1, 1, 0, 0];
+    var px = 230, py = 40;
+    var node = A.box(px - 20, py - 18, 140, 58, "p0", null, 12);
+    var q = A.text(px + 50, py + 54, "hours > 4 ?", { size: 13, cls: "mono" });
+    var dots = lab.map(function (l) { return A.dot(0, 0, 9, (l === "yes" ? "s1" : "s2") + " mv"); });
+    function put(d, x, y) { A.move(d, x, y); }
+    var lBox = A.box(60, 160, 170, 58, "p0", null, 12), rBox = A.box(330, 160, 170, 58, "p0", null, 12);
+    var arr = A.g("mv"); A.arrow(px + 20, py + 66, 150, 156, "", arr); A.arrow(px + 80, py + 66, 410, 156, "", arr);
+    A.text(170, 120, "no", { size: 13, cls: "hand" }, arr); A.text(390, 120, "yes", { size: 13, cls: "hand" }, arr);
+    var gP = A.text(px + 170, py + 12, "", { a: "start", size: 14, cls: "mono" });
+    var gL = A.text(145, 236, "", { size: 14, cls: "mono" }), gR = A.text(415, 236, "", { size: 14, cls: "mono" });
+    var tot = A.text(W / 2, 278, "", { size: 14.5, cls: "mono", bold: true });
+    function render(i) {
+      var li = 0, ri = 0;
+      lab.forEach(function (l, k) {
+        if (i >= 2) {
+          if (goLeft[k]) { put(dots[k], 102 + li * 22, 189); li++; }
+          else { put(dots[k], 402 + ri * 26, 189); ri++; }
+        } else put(dots[k], px - 2 + k * 20, py + 11);
+      });
+      A.op(q, i >= 1 ? 1 : 0); A.op(arr, i >= 2 ? 1 : 0); A.op(lBox, i >= 2 ? 1 : 0); A.op(rBox, i >= 2 ? 1 : 0);
+      A.set(gP, i >= 1 ? "Gini = 1 − 0.5² − 0.5² = 0.5" : "");
+      A.set(gL, i >= 3 ? "1 − 0.75² − 0.25² = 0.375" : "");
+      A.set(gR, i >= 3 ? "pure: Gini = 0" : "");
+      A.set(tot, i >= 4 ? "after = 4/6 × 0.375 + 2/6 × 0 = 0.25,  gain = 0.5 − 0.25 = 0.25" : "");
+    }
+    return {
+      w: W, h: H, title: spec.title || "Choosing a split with Gini impurity",
+      caps: ["A node with six rows: three <b>yes</b> (teal) and three <b>no</b> (red).",
+        "A half-and-half node is as mixed as two classes can be: <b>Gini impurity</b> 0.5.",
+        "Try the question <code>hours &gt; 4</code>. Four rows go left and two go right.",
+        "The left child is mostly yes (impurity 0.375). The right child is all no, so it is pure (0).",
+        "Weight each child by its size and compare with the parent. The tree tries every question and keeps the one with the biggest <b>gain</b>."],
+      render: render, ms: 2600
+    };
+  });
+
+  /* ---- a confounder makes two things move together ---- */
+  D.def("confounder", function (A, spec) {
+    var W = 560, H = 300;
+    function spark(g, x, y, cls) {
+      var d = "M" + x + " " + (y + 20), pts = [20, 16, 8, 2, 6, 14, 20];
+      pts.forEach(function (v, k) { d += " L" + (x + k * 14) + " " + (y + v); });
+      A.path(d, "ink " + cls, g);
+    }
+    var ice = A.g("mv"); A.box(30, 190, 170, 72, "p1", ice, 12); A.text(115, 208, "ice cream sales", { size: 14, cls: "hand" }, ice); spark(ice, 72, 222, "strk1");
+    var drown = A.g("mv"); A.box(360, 190, 170, 72, "p2", drown, 12); A.text(445, 208, "drownings", { size: 14, cls: "hand" }, drown); spark(drown, 402, 222, "strk2");
+    var temp = A.g("mv"); A.box(195, 26, 170, 72, "p4", temp, 12); A.text(280, 44, "hot weather", { size: 14, cls: "hand" }, temp); spark(temp, 237, 58, "strk4");
+    var link = A.g("mv"); A.arrow(206, 226, 354, 226, "", link); A.text(280, 212, "causes?", { size: 13, cls: "hand" }, link);
+    var cross = A.g("mv"); A.line(262, 210, 298, 242, "strk2", cross); A.line(298, 210, 262, 242, "strk2", cross);
+    var arrs = A.g("mv"); A.arrow(230, 100, 130, 186, "strk4", arrs); A.arrow(330, 100, 430, 186, "strk4", arrs);
+    var r = A.text(280, 282, "", { size: 14, cls: "mono" });
+    function render(i) {
+      A.op(temp, i >= 1 ? 1 : 0); A.op(arrs, i >= 1 ? 1 : 0);
+      A.op(link, i === 0 ? 1 : i >= 2 ? 0.35 : 0.6); A.op(cross, i >= 2 ? 1 : 0);
+      A.set(r, ["correlation is high", "both follow the weather", "", "compare days with the same weather"][i]);
+    }
+    return {
+      w: W, h: H, title: spec.title || "Correlation is not causation",
+      caps: ["Ice cream sales and drownings rise and fall together, month after month. Does ice cream cause drowning?",
+        "A third thing, <b>hot weather</b>, drives both: more people buy ice cream and more people swim.",
+        "The weather is a <b>confounder</b>. Once you know it, ice cream tells you nothing more about drownings.",
+        "To test a cause, compare like with like (days with the same weather) or run an experiment."],
+      render: render, ms: 2600
+    };
+  });
+})();
+/* Dry run viewer: step through a real, recorded run of a short program, line by line.
+   Original code for amjad26.github.io (Muhammad Amjad Raza). Licensed with the site under CC BY-NC-ND 4.0.
+   Markup: <div class="dsdry" data-spec='{"lines":[...],"steps":[...]}'></div>        (Python)
+           <div class="dsdry" data-spec='{"sql":"...","steps":[...]}'></div>          (SQL, clause by clause) */
+(function () {
+  "use strict";
+  if (window.DSDRY) return;
+  var css = [
+    ".dsdry-fig{margin:1.25rem 0 1.75rem}",
+    ".dsdry-fig>figcaption{font-size:.92rem;opacity:.8;margin-top:.4rem}",
+    ".dsdry{border:1.5px solid var(--line);border-radius:14px;padding:.7rem;background:var(--ink-2,transparent);color:var(--paper)}",
+    ".dr-head{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin:0 .1rem .55rem}",
+    ".dr-badge{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:.15rem .55rem;border-radius:999px;background:var(--accent);color:var(--ink)}",
+    ".dr-head b{font-size:1rem}",
+    ".dr-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:.6rem}",
+    "@media (max-width:760px){.dr-grid{grid-template-columns:minmax(0,1fr)}}",
+    ".dr-box{border:1px solid var(--line);border-radius:10px;background:var(--code-bg,rgba(127,127,127,.06));min-width:0}",
+    ".dr-lbl{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin:0;padding:.35rem .6rem;border-bottom:1px solid var(--line)}",
+    ".dr-code{max-height:23.5rem;overflow:auto;padding:.3rem 0;font-family:var(--mono);font-size:.84rem;line-height:1.55}",
+    ".dr-ln{display:flex;white-space:pre;padding:0 .6rem 0 0;border-left:3px solid transparent;transition:background .25s ease}",
+    ".dr-ln .dr-no{flex:none;width:2.4rem;text-align:right;padding-right:.7rem;opacity:.45;user-select:none}",
+    ".dr-ln code{font:inherit;background:none;padding:0;color:inherit}",
+    ".dr-ln.cur{background:var(--accent-soft,rgba(245,158,11,.18));border-left-color:var(--accent)}",
+    ".dr-ln.cur .dr-no{opacity:1;color:var(--accent);font-weight:700}",
+    ".dr-ln.call{background:rgba(139,92,246,.16);border-left-color:var(--violet)}",
+    ".dr-ln.seen .dr-no{opacity:.75}",
+    ".dr-k{color:var(--violet)}.dr-s{color:var(--teal)}.dr-c{opacity:.55;font-style:italic}.dr-d{color:var(--rose)}",
+    ".dr-side{display:flex;flex-direction:column;gap:.6rem;min-width:0}",
+    ".dr-vars{padding:.35rem .5rem .5rem;max-height:17rem;overflow:auto}",
+    ".dr-frame+.dr-frame{margin-top:.45rem;padding-top:.4rem;border-top:1px dashed var(--line)}",
+    ".dr-fn{font-family:var(--mono);font-size:.78rem;color:var(--violet);margin:.1rem 0 .2rem}",
+    ".dr-vt{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:.82rem}",
+    ".dr-vt td{padding:.18rem .35rem;vertical-align:top;border-bottom:1px solid rgba(127,127,127,.15)}",
+    ".dr-vt td:first-child{width:1%;white-space:nowrap;opacity:.8}",
+    ".dr-vt td:last-child{word-break:break-word}",
+    ".dr-vt tr.chg td{background:var(--accent-soft,rgba(245,158,11,.18))}",
+    ".dr-vt tr.chg td:first-child{opacity:1;font-weight:700}",
+    ".dr-old{opacity:.5;text-decoration:line-through;margin-right:.4rem}",
+    ".dr-none{font-size:.85rem;opacity:.6;margin:.2rem 0}",
+    ".dr-df{border-collapse:collapse;font-size:.76rem;margin:.15rem 0}",
+    ".dr-df th,.dr-df td{border:1px solid rgba(127,127,127,.3);padding:.08rem .35rem;text-align:right;white-space:nowrap}",
+    ".dr-df th{font-weight:600;background:rgba(127,127,127,.1)}",
+    ".dr-df .ix{opacity:.6;text-align:left}",
+    ".dr-dfm{font-size:.72rem;opacity:.65}",
+    ".dr-out pre{margin:0;padding:.45rem .6rem;min-height:3.2rem;max-height:12rem;overflow:auto;font-family:var(--mono);font-size:.82rem;white-space:pre-wrap;background:none;border:0}",
+    ".dr-out .new{background:var(--accent-soft,rgba(245,158,11,.18));border-radius:3px}",
+    ".dr-note{margin:.6rem .15rem .1rem;min-height:2.6em;font-size:.98rem;line-height:1.45}",
+    ".dr-note .dr-at{font-family:var(--mono);font-size:.8rem;padding:.08rem .45rem;border-radius:6px;background:var(--accent);color:var(--ink);margin-right:.45rem;white-space:nowrap}",
+    ".dr-note .dr-at.call{background:var(--violet);color:#fff}",
+    ".dr-note code{font-size:.9em}",
+    ".dr-guess{display:inline-flex;align-items:center;gap:.35rem;font-size:.85rem;opacity:.85;cursor:pointer;margin-left:.2rem}",
+    ".dr-q{font:inherit;font-family:var(--mono);font-size:.8rem;border:1.5px dashed var(--accent);background:transparent;color:var(--accent);border-radius:6px;padding:0 .45rem;cursor:pointer}",
+    ".dr-sql{font-family:var(--mono);font-size:.86rem;line-height:1.6;padding:.45rem .7rem;white-space:pre-wrap;word-break:break-word}",
+    ".dr-sql mark{background:var(--accent-soft,rgba(245,158,11,.25));color:inherit;border-bottom:2px solid var(--accent);border-radius:3px;padding:0 .1rem}",
+    ".dr-tbl{padding:.4rem .5rem .5rem;overflow:auto;max-height:20rem}",
+    ".dr-tbl table{border-collapse:collapse;font-family:var(--mono);font-size:.8rem}",
+    ".dr-tbl th,.dr-tbl td{border:1px solid rgba(127,127,127,.3);padding:.15rem .5rem;text-align:left;white-space:nowrap}",
+    ".dr-tbl th{background:rgba(127,127,127,.12)}",
+    ".dr-tbl tr.drop td{opacity:.4;text-decoration:line-through}",
+    ".dr-tbl tr.g0 td{background:rgba(20,184,166,.14)}.dr-tbl tr.g1 td{background:rgba(139,92,246,.14)}.dr-tbl tr.g2 td{background:rgba(245,158,11,.16)}.dr-tbl tr.g3 td{background:rgba(244,63,94,.12)}.dr-tbl tr.g4 td{background:rgba(59,130,246,.13)}",
+    ".dr-tcap{font-size:.82rem;opacity:.75;margin:.35rem 0 0}",
+    ".dsdry-table{margin-top:.6rem}",
+    ".dsdry-table table{border-collapse:collapse;font-family:var(--mono);font-size:.78rem;margin-top:.4rem}",
+    ".dsdry-table th,.dsdry-table td{border:1px solid var(--line);padding:.18rem .45rem;text-align:left;vertical-align:top}",
+    ".dsdry-table th{background:rgba(127,127,127,.12);white-space:nowrap}",
+    ".dsdry-table td.u{opacity:.45}",
+    ".dsdry-table td.c{font-weight:700}",
+    ".dsdry-table tbody tr{cursor:pointer}",
+    ".dsdry-table tbody tr:hover td,.dsdry-table tbody tr.on td{background:var(--accent-soft,rgba(245,158,11,.18))}",
+    ".dsdry-table .tw{overflow:auto;max-height:26rem}"
+  ].join("\n");
+
+  function addCss() {
+    if (document.getElementById("dsdry-css")) return;
+    var st = document.createElement("style");
+    st.id = "dsdry-css";
+    st.textContent = css;
+    document.head.appendChild(st);
+  }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+
+  var KW = /\b(def|return|for|in|if|elif|else|while|import|from|as|print|and|or|not|True|False|None|lambda|break|continue|with|range|len|sum)\b/g;
+  function hiPy(line) {
+    var out = "", i = 0, m;
+    var re = /(#.*$)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/g;
+    while ((m = re.exec(line))) {
+      out += hiRest(line.slice(i, m.index));
+      out += m[1] ? '<span class="dr-c">' + esc(m[1]) + "</span>" : '<span class="dr-s">' + esc(m[2]) + "</span>";
+      i = re.lastIndex;
+    }
+    return out + hiRest(line.slice(i));
+  }
+  function hiRest(s) {
+    return esc(s).replace(KW, '<span class="dr-k">$1</span>').replace(/\b(\d+(?:\.\d+)?)\b/g, '<span class="dr-d">$1</span>');
+  }
+
+  function dfHtml(v) {
+    var h = '<table class="dr-df"><thead><tr><th class="ix"></th>' + v.df.map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("") + "</tr></thead><tbody>";
+    v.rows.forEach(function (r, k) { h += '<tr><td class="ix">' + esc(v.ix[k]) + "</td>" + r.map(function (x) { return "<td>" + esc(typeof x === "string" ? x : "…") + "</td>"; }).join("") + "</tr>"; });
+    h += "</tbody></table>";
+    var meta = v.series ? "Series, " + v.shape[0] + " values" : "DataFrame, " + v.shape[0] + " rows × " + v.shape[1] + " columns";
+    if (v.more) meta += ", first 8 shown";
+    return h + '<div class="dr-dfm">' + meta + "</div>";
+  }
+  function valHtml(v) { return typeof v === "string" ? esc(v) : dfHtml(v); }
+
+  /* ---------- Python dry run ---------- */
+  function mountPy(host, spec) {
+    var steps = spec.steps, n = steps.length;
+    host.innerHTML = "";
+    var head = el("div", "dr-head", '<span class="dr-badge">Dry run</span><b></b>');
+    head.lastChild.textContent = spec.title || "Step through the program";
+    host.appendChild(head);
+    var grid = el("div", "dr-grid");
+    var codeBox = el("div", "dr-box");
+    codeBox.appendChild(el("p", "dr-lbl", "Code"));
+    var code = el("div", "dr-code");
+    var lineEls = spec.lines.map(function (ln, k) {
+      var d = el("div", "dr-ln", '<span class="dr-no">' + (k + 1) + "</span><code>" + (hiPy(ln) || " ") + "</code>");
+      code.appendChild(d);
+      return d;
+    });
+    codeBox.appendChild(code);
+    var side = el("div", "dr-side");
+    var varBox = el("div", "dr-box");
+    varBox.appendChild(el("p", "dr-lbl", "Variables after the line runs"));
+    var vars = el("div", "dr-vars");
+    varBox.appendChild(vars);
+    var outBox = el("div", "dr-box dr-out");
+    outBox.appendChild(el("p", "dr-lbl", "Output"));
+    var pre = el("pre");
+    outBox.appendChild(pre);
+    side.appendChild(varBox); side.appendChild(outBox);
+    grid.appendChild(codeBox); grid.appendChild(side);
+    host.appendChild(grid);
+    var note = el("p", "dr-note"); note.setAttribute("aria-live", "polite");
+    host.appendChild(note);
+    var prog = el("div", "da-prog", "<i></i>");
+    host.appendChild(prog);
+    var bar = el("div", "da-bar");
+    host.appendChild(bar);
+    var guessing = false, revealed = {};
+    var ctl = controls(bar, n, function (i) { draw(i); });
+    var lab = el("label", "dr-guess", '<input type="checkbox"> Guess first');
+    lab.title = "Hide each new value until you have worked it out";
+    bar.insertBefore(lab, bar.lastChild);
+    lab.firstChild.addEventListener("change", function () { guessing = this.checked; revealed = {}; draw(ctl.i()); });
+
+    function prevVal(i, fn, name) {
+      for (var j = i - 1; j >= 0; j--) {
+        var fr = steps[j].fr;
+        for (var a = 0; a < fr.length; a++) if (fr[a].n === fn) {
+          for (var b = 0; b < fr[a].v.length; b++) if (fr[a].v[b][0] === name) return fr[a].v[b][1];
+        }
+      }
+      return null;
+    }
+    function draw(i) {
+      var s = steps[i];
+      lineEls.forEach(function (e, k) { e.classList.remove("cur", "call"); });
+      for (var j = 0; j <= i; j++) { var le = lineEls[steps[j].l - 1]; if (le) le.classList.add("seen"); }
+      for (j = i + 1; j < n; j++) { le = lineEls[steps[j].l - 1]; if (le && !seenBefore(steps[j].l, i)) le.classList.remove("seen"); }
+      var cur = lineEls[s.l - 1];
+      var endL = (spec.span && spec.span[s.l] && s.ev !== "call") ? spec.span[s.l] : s.l;
+      for (j = s.l; j <= endL; j++) if (lineEls[j - 1]) lineEls[j - 1].classList.add(s.ev === "call" ? "call" : "cur");
+      if (cur) {
+        var top = cur.offsetTop - code.offsetTop, h = code.clientHeight;
+        if (top < code.scrollTop + 8 || top > code.scrollTop + h - 40) code.scrollTop = Math.max(0, top - h / 3);
+      }
+      // variables
+      var h2 = "";
+      s.fr.forEach(function (fr) {
+        h2 += '<div class="dr-frame"><p class="dr-fn">' + esc(fr.n === "Variables" ? "Program" : "Inside " + fr.n) + "</p>";
+        if (!fr.v.length) h2 += '<p class="dr-none">No variables yet.</p>';
+        else {
+          h2 += '<table class="dr-vt"><tbody>';
+          fr.v.forEach(function (it) {
+            var chg = it[2] && s.ev !== "ret";
+            var key = i + "|" + fr.n + "|" + it[0];
+            var cell;
+            if (chg && guessing && !revealed[key]) cell = '<button type="button" class="dr-q" data-k="' + esc(key) + '">? show</button>';
+            else {
+              var old = chg ? prevVal(i, fr.n, it[0]) : null;
+              cell = (old !== null && typeof old === "string" && typeof it[1] === "string" && old.length < 40 ? '<span class="dr-old">' + esc(old) + "</span>" : "") + valHtml(it[1]);
+            }
+            h2 += "<tr" + (chg ? ' class="chg"' : "") + "><td>" + esc(it[0]) + "</td><td>" + cell + "</td></tr>";
+          });
+          h2 += "</tbody></table>";
+        }
+        h2 += "</div>";
+      });
+      vars.innerHTML = h2;
+      // output so far
+      var acc = "";
+      for (j = 0; j < i; j++) acc += steps[j].o;
+      var nw = s.o;
+      if (nw && guessing && !revealed[i + "|out"]) pre.innerHTML = esc(acc) + '<button type="button" class="dr-q" data-k="' + i + '|out">? what does it print</button>';
+      else pre.innerHTML = esc(acc) + (nw ? '<span class="new">' + esc(nw) + "</span>" : "");
+      pre.scrollTop = pre.scrollHeight;
+      var at = s.ev === "call" ? "Call" : s.ev === "ret" ? "Line " + s.l + ", return" : "Line " + s.l;
+      note.innerHTML = '<span class="dr-at' + (s.ev === "call" ? " call" : "") + '">' + at + "</span>" + (s.note || (s.o ? "The line prints the highlighted output." : "The line runs."));
+      prog.firstChild.style.width = (n > 1 ? 100 * i / (n - 1) : 100) + "%";
+      if (host._tbl) host._tbl.forEach(function (tr, k) { tr.classList.toggle("on", k === i); });
+    }
+    function seenBefore(line, i) { for (var j = 0; j <= i; j++) if (steps[j].l === line) return true; return false; }
+    host.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest(".dr-q");
+      if (!b) return;
+      revealed[b.getAttribute("data-k")] = true;
+      draw(ctl.i());
+    });
+    linkTable(host, ctl);
+    ctl.go(0);
+  }
+
+  /* ---------- SQL dry run: one step per clause, in the order the database runs them ---------- */
+  function mountSql(host, spec) {
+    var steps = spec.steps, n = steps.length;
+    host.innerHTML = "";
+    var head = el("div", "dr-head", '<span class="dr-badge">Dry run</span><b></b>');
+    head.lastChild.textContent = spec.title || "Step through the query";
+    host.appendChild(head);
+    var qBox = el("div", "dr-box");
+    qBox.appendChild(el("p", "dr-lbl", "Query"));
+    var q = el("div", "dr-sql");
+    qBox.appendChild(q);
+    host.appendChild(qBox);
+    var tBox = el("div", "dr-box");
+    tBox.style.marginTop = ".6rem";
+    var tl = el("p", "dr-lbl", "Rows at this step");
+    tBox.appendChild(tl);
+    var tw = el("div", "dr-tbl");
+    tBox.appendChild(tw);
+    host.appendChild(tBox);
+    var note = el("p", "dr-note"); note.setAttribute("aria-live", "polite");
+    host.appendChild(note);
+    var prog = el("div", "da-prog", "<i></i>");
+    host.appendChild(prog);
+    var bar = el("div", "da-bar");
+    host.appendChild(bar);
+    var ctl = controls(bar, n, draw);
+    function draw(i) {
+      var s = steps[i], sql = spec.sql, h = "";
+      var a = s.hl ? sql.indexOf(s.hl) : -1;
+      if (a >= 0) h = esc(sql.slice(0, a)) + "<mark>" + esc(s.hl) + "</mark>" + esc(sql.slice(a + s.hl.length));
+      else h = esc(sql);
+      q.innerHTML = h;
+      var t = s.table, th = "<table><thead><tr>" + t.cols.map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("") + "</tr></thead><tbody>";
+      t.rows.forEach(function (r, k) {
+        var m = t.mark ? t.mark[k] : "";
+        th += "<tr" + (m ? ' class="' + m + '"' : "") + ">" + r.map(function (x) { return "<td>" + esc(x === null ? "NULL" : x) + "</td>"; }).join("") + "</tr>";
+      });
+      th += "</tbody></table>";
+      if (s.tcap) th += '<p class="dr-tcap">' + s.tcap + "</p>";
+      tw.innerHTML = th;
+      note.innerHTML = '<span class="dr-at">' + (i + 1) + ". " + esc(s.clause) + "</span>" + s.note;
+      prog.firstChild.style.width = (n > 1 ? 100 * i / (n - 1) : 100) + "%";
+      if (host._tbl) host._tbl.forEach(function (tr, k) { tr.classList.toggle("on", k === i); });
+    }
+    linkTable(host, ctl);
+    ctl.go(0);
+  }
+
+  function controls(bar, n, draw) {
+    var i = 0, playing = false, timer = null;
+    function B(label, title, fn) {
+      var b = document.createElement("button");
+      b.type = "button"; b.innerHTML = label; b.title = title; b.setAttribute("aria-label", title);
+      b.addEventListener("click", fn); bar.appendChild(b); return b;
+    }
+    var bFirst = B("&#8634;", "Start again", function () { stop(); go(0); });
+    var bBack = B("&#9664;", "Previous step", function () { stop(); go(i - 1); });
+    var bPlay = B("&#9654; Play", "Play or pause", function () { if (playing) stop(); else { if (i >= n - 1) go(0); play(); } });
+    var bNext = B("Next &#9654;", "Next step", function () { stop(); go(i + 1); });
+    var cnt = el("span", "da-n");
+    bar.appendChild(cnt);
+    function go(k) {
+      i = Math.max(0, Math.min(n - 1, k));
+      draw(i);
+      cnt.textContent = "Step " + (i + 1) + " / " + n;
+      bBack.disabled = i === 0; bNext.disabled = i === n - 1;
+    }
+    function play() {
+      playing = true; bPlay.innerHTML = "&#10074;&#10074; Pause"; bPlay.classList.add("on");
+      (function tick() { timer = setTimeout(function () { if (!playing) return; if (i >= n - 1) { stop(); return; } go(i + 1); tick(); }, 1500); })();
+    }
+    function stop() { playing = false; clearTimeout(timer); bPlay.innerHTML = "&#9654; Play"; bPlay.classList.remove("on"); }
+    bar.parentNode && bar.parentNode.addEventListener("keydown", function (e) {
+      if (e.target.tagName === "INPUT") return;
+      if (e.key === "ArrowRight") { stop(); go(i + 1); e.preventDefault(); }
+      else if (e.key === "ArrowLeft") { stop(); go(i - 1); e.preventDefault(); }
+    });
+    return { go: go, i: function () { return i; }, stop: stop };
+  }
+
+  /* the static trace table next to the viewer: a click on a row jumps to that step */
+  function linkTable(host, ctl) {
+    var fig = host.closest(".dsdry-fig");
+    var t = fig && fig.querySelector(".dsdry-table tbody");
+    if (!t) return;
+    host._tbl = Array.prototype.slice.call(t.querySelectorAll("tr"));
+    host._tbl.forEach(function (tr, k) {
+      tr.addEventListener("click", function () { ctl.stop(); ctl.go(k); host.scrollIntoView({ block: "nearest", behavior: "smooth" }); });
+    });
+  }
+
+  function mount(host) {
+    if (host._dr) return;
+    host._dr = true;
+    var spec;
+    try { spec = JSON.parse(host.getAttribute("data-spec")); } catch (e) { return; }
+    host.setAttribute("tabindex", "0");
+    host.setAttribute("role", "region");
+    host.setAttribute("aria-label", "Dry run: " + (spec.title || "step through the code"));
+    try { if (spec.sql) mountSql(host, spec); else mountPy(host, spec); }
+    catch (err) { host.innerHTML = '<p class="sol-note">This dry run could not be shown here. The table below has every step.</p>'; if (window.console) console.error(err); }
+  }
+  function init(root) {
+    var list = (root || document).querySelectorAll(".dsdry");
+    if (!list.length) return;
+    addCss();
+    for (var k = 0; k < list.length; k++) mount(list[k]);
+  }
+  window.DSDRY = { init: init };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { init(); });
+  else setTimeout(function () { init(); }, 0);
+})();
