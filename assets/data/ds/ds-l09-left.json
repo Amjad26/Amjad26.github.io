@@ -1,0 +1,1 @@
+{"play": "SELECT c.name, COUNT(o.order_id) AS orders\nFROM customers AS c\nLEFT JOIN orders AS o ON o.customer_id = c.customer_id\nGROUP BY c.customer_id\nORDER BY orders DESC, c.name;", "setup": "", "stmts": []}

@@ -1,0 +1,1 @@
+{"play": "SELECT dept, month, sales,\n       SUM(sales) OVER (PARTITION BY dept ORDER BY month_no)  AS running_total,\n       ROUND(AVG(sales) OVER (PARTITION BY dept ORDER BY month_no\n                              ROWS BETWEEN 1 PRECEDING AND CURRENT ROW), 1) AS moving_avg\nFROM monthly_sales\nORDER BY dept, month_no;", "setup": "", "stmts": []}

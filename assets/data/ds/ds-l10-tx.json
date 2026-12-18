@@ -1,0 +1,1 @@
+{"play": "BEGIN TRANSACTION;\nDELETE FROM order_items;\nSELECT COUNT(*) AS items_inside_transaction FROM order_items;\nROLLBACK;\nSELECT COUNT(*) AS items_after_rollback FROM order_items;", "setup": "", "stmts": []}

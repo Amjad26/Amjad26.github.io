@@ -1,0 +1,1 @@
+{"play": "UPDATE orders SET status = 'delivered' WHERE order_id IN (106, 108);\nSELECT * FROM status_log;", "setup": "CREATE TABLE status_log (order_id INTEGER, old_status TEXT, new_status TEXT);\nCREATE TRIGGER log_status AFTER UPDATE OF status ON orders\nBEGIN\n  INSERT INTO status_log VALUES (OLD.order_id, OLD.status, NEW.status);\nEND;", "stmts": []}

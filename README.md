@@ -21,7 +21,7 @@ Contactless sensing · Biomedical AI · IoT and embedded systems · Cybersecurit
 
 ## Featured: Interactive Lab Manuals
 
-<a href="https://amjad26.github.io/"><img src="readme-assets/labs-card.svg" alt="Interactive Lab Manuals: 24 subjects and 399 labs at amjad26.github.io" width="100%"></a>
+<a href="https://amjad26.github.io/"><img src="readme-assets/labs-card.svg" alt="Interactive Lab Manuals: 25 subjects and 420 labs at amjad26.github.io" width="100%"></a>
 
 <div align="center">
 
@@ -31,7 +31,7 @@ Contactless sensing · Biomedical AI · IoT and embedded systems · Cybersecurit
 
 Free lab manuals I built as interactive pages for my students, from programming fundamentals, data structures and databases to networks, data communication, operating systems, assembly, web, mobile and AI. Step through ciphers, trees and packets one move at a time, edit code and see the result, and check every task against a tested solution. Every lab also has a Try it yourself section with interactive tools, a quiz and concept cards. All pages are licensed under CC BY-NC-ND 4.0 (see License below).
 
-<img src="readme-assets/stats.svg" alt="24 journal articles, 7 in Q1 journals, co-authors in 13 countries, 399 interactive labs built" width="100%">
+<img src="readme-assets/stats.svg" alt="24 journal articles, 7 in Q1 journals, co-authors in 13 countries, 420 interactive labs built" width="100%">
 
 ## About
 
@@ -43,7 +43,7 @@ researcher = {
     "teaches": "Computer Science",
     "studies": "PhD Computer Science, KFUEIT (2023 to present)",
     "senses":  ["UWB radar", "cameras", "pressure sensors", "microphones"],
-    "builds":  "399 interactive labs across 24 subjects",
+    "builds":  "420 interactive labs across 25 subjects",
 }
 ```
 
@@ -278,6 +278,12 @@ Live: https://amjad26.github.io/cc/
 Computer Graphics and Multimedia (cg/): 12 labs. They draw lines with DDA and Bresenham and circles and ellipses with the midpoint method, apply 2D and 3D transformations, clip lines and polygons, map a window to a viewport, project 3D objects and convert between RGB, HSV and CMY, with the pictures each C++ program draws. The multimedia labs cover motion and shape tweening, guide layers, masks, onion skin and image editing tools, all running in the browser.
 
 Live: https://amjad26.github.io/cg/
+
+### Data Science Labs
+
+Data Science (ds/): 21 labs that follow a data scientist roadmap. They cover statistics, probability, hypothesis tests and linear algebra with calculus; Python with NumPy and Pandas; SQL from basics and joins to window functions, indexing and query plans; data cleaning and merging; charts with Matplotlib, Seaborn, Plotly and Bokeh and dashboard design; machine learning with regression, trees, k means, hierarchical clustering, evaluation, ROC curves and cross validation, plus deep learning frameworks and multi GPU training; and problem solving, storytelling and teamwork. Every program was run for its output, 33 original animated diagrams explain the ideas, and Python and SQL run in the browser. Tableau, Power BI and Looker are taught through the same ideas with tools that run in the page.
+
+Live: https://amjad26.github.io/ds/
 
 ### Advanced Database Labs
 

@@ -1,0 +1,1 @@
+{"play": "SELECT d.dept_name,\n       COUNT(*)             AS students,\n       ROUND(AVG(s.marks), 1) AS avg_marks\nFROM students AS s\nJOIN departments AS d ON d.dept_id = s.dept_id\nGROUP BY d.dept_name\nORDER BY avg_marks DESC;", "setup": "", "stmts": []}

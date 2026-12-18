@@ -1,0 +1,1 @@
+{"play": "CREATE VIEW order_totals AS\nSELECT o.order_id, o.customer_id, o.status, SUM(oi.qty * p.price) AS total\nFROM orders AS o\nJOIN order_items AS oi ON oi.order_id = o.order_id\nJOIN products AS p ON p.product_id = oi.product_id\nGROUP BY o.order_id;\n\nSELECT * FROM order_totals WHERE customer_id = 2;", "setup": "", "stmts": []}

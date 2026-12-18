@@ -1,0 +1,1 @@
+{"play": "SELECT o.order_id, o.order_date, c.name, c.city, o.status\nFROM orders AS o\nINNER JOIN customers AS c ON c.customer_id = o.customer_id\nORDER BY o.order_date DESC;", "setup": "", "stmts": []}

@@ -1,0 +1,1 @@
+{"play": "SELECT name, price\nFROM products\nWHERE price > (SELECT AVG(price) FROM products)\nORDER BY price DESC;", "setup": "", "stmts": []}

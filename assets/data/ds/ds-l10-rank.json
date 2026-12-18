@@ -1,0 +1,1 @@
+{"play": "SELECT name, dept_id, marks,\n       RANK()       OVER (PARTITION BY dept_id ORDER BY marks DESC) AS rank_in_dept,\n       ROW_NUMBER() OVER (ORDER BY marks DESC)                      AS overall\nFROM students\nWHERE dept_id IS NOT NULL\nORDER BY dept_id, rank_in_dept;", "setup": "", "stmts": []}

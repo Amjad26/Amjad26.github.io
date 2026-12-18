@@ -424,4 +424,26 @@
   <url><loc>https://amjad26.github.io/cg/lab-10-motion-and-shape-tweening.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
   <url><loc>https://amjad26.github.io/cg/lab-11-guide-layer-masking-onion-skin.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
   <url><loc>https://amjad26.github.io/cg/lab-12-image-editing-tools.html</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/ds/</loc><lastmod>2026-12-18</lastmod><priority>0.9</priority></url>
+  <url><loc>https://amjad26.github.io/ds/lab-01-descriptive-statistics.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/ds/lab-02-probability-and-distributions.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/ds/lab-03-inferential-statistics-hypothesis-testing.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/ds/lab-04-linear-algebra-and-calculus.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/ds/lab-05-python-essentials-for-data-science.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/ds/lab-06-numpy-arrays-and-broadcasting.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/ds/lab-07-pandas-data-analysis.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/ds/lab-08-sql-basics-select-insert-update-delete.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/ds/lab-09-sql-joins-and-subqueries.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/ds/lab-10-window-functions-indexing-query-optimisation.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/ds/lab-11-missing-values-and-data-cleaning.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/ds/lab-12-data-transformation-normalisation-merging.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/ds/lab-13-data-visualisation-matplotlib-seaborn.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/ds/lab-14-interactive-charts-and-dashboards.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/ds/lab-15-linear-and-logistic-regression.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/ds/lab-16-decision-trees.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/ds/lab-17-k-means-and-hierarchical-clustering.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/ds/lab-18-model-evaluation-cross-validation-roc.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/ds/lab-19-multi-gpu-training-strategies.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/ds/lab-20-problem-solving-and-critical-thinking.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://amjad26.github.io/ds/lab-21-storytelling-presentation-and-teamwork.html</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
 </urlset>

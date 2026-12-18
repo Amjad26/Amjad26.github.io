@@ -1,0 +1,1 @@
+{"play": "SELECT p.category,\n       SUM(oi.qty * p.price)        AS revenue,\n       COUNT(DISTINCT o.customer_id) AS customers\nFROM orders AS o\nJOIN order_items AS oi ON oi.order_id = o.order_id\nJOIN products    AS p  ON p.product_id = oi.product_id\nWHERE o.status <> 'cancelled'\nGROUP BY p.category\nORDER BY revenue DESC;", "setup": "", "stmts": []}

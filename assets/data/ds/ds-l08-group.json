@@ -1,0 +1,1 @@
+{"play": "SELECT city,\n       COUNT(*)              AS students,\n       ROUND(AVG(marks), 1)  AS avg_marks,\n       MAX(marks)            AS best\nFROM students\nGROUP BY city\nHAVING COUNT(*) > 1\nORDER BY avg_marks DESC;", "setup": "", "stmts": []}

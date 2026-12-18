@@ -1,0 +1,1 @@
+{"play": "CREATE INDEX idx_orders_customer ON orders(customer_id);\n\nEXPLAIN QUERY PLAN\nSELECT * FROM orders WHERE customer_id = 2;", "setup": "", "stmts": []}

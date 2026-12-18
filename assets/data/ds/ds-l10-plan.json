@@ -1,0 +1,1 @@
+{"play": "EXPLAIN QUERY PLAN\nSELECT * FROM orders WHERE customer_id = 2;", "setup": "", "stmts": []}

@@ -1,0 +1,1 @@
+{"play": "SELECT p.name\nFROM products AS p\nWHERE NOT EXISTS (\n  SELECT 1\n  FROM order_items AS oi\n  JOIN orders AS o ON o.order_id = oi.order_id\n  WHERE oi.product_id = p.product_id\n    AND o.status = 'delivered'\n);", "setup": "", "stmts": []}

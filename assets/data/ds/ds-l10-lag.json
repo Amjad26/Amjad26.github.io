@@ -1,0 +1,1 @@
+{"play": "SELECT customer_id, order_id, order_date,\n       LAG(order_date) OVER (PARTITION BY customer_id ORDER BY order_date) AS previous_order,\n       CAST(julianday(order_date)\n            - julianday(LAG(order_date) OVER (PARTITION BY customer_id ORDER BY order_date)) AS INTEGER) AS days_since\nFROM orders\nORDER BY customer_id, order_date;", "setup": "", "stmts": []}

@@ -1,0 +1,1 @@
+{"play": "INSERT INTO students (id, name, city, dept_id, marks)\nVALUES (9, 'Omar', 'Karachi', 10, 59);\n\nUPDATE students\nSET marks = MIN(marks + 5, 100)\nWHERE dept_id = 10;\n\nDELETE FROM students\nWHERE marks < 65;\n\nSELECT id, name, dept_id, marks FROM students ORDER BY id;", "setup": "", "stmts": []}

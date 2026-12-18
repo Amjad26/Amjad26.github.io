@@ -1,0 +1,1 @@
+{"play": "SELECT name, city, marks\nFROM students\nWHERE city = 'Lahore' AND marks > 60\nORDER BY marks DESC;", "setup": "", "stmts": []}

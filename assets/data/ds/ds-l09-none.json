@@ -1,0 +1,1 @@
+{"play": "SELECT c.name, c.city\nFROM customers AS c\nLEFT JOIN orders AS o ON o.customer_id = c.customer_id\nWHERE o.order_id IS NULL;", "setup": "", "stmts": []}
