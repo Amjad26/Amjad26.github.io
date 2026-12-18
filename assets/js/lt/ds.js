@@ -118,7 +118,7 @@
       for (var i = 0; i < N; i++) dots.appendChild(h("i" + (i < rtp ? ".tp" : i < rtp + rfn ? ".fn" : i < rtp + rfn + rfp ? ".fp" : "")));
       out.append(dots, h("div.ds-key", h("span", { style: { "--c": "var(--rose)" } }, "sick, test positive"), h("span", { style: { "--c": "var(--violet)" } }, "sick, test negative"),
         h("span", { style: { "--c": "var(--accent)" } }, "healthy, test positive"), h("span", { style: { "--c": "var(--line)" } }, "healthy, test negative")),
-        LT.stats([["sick people", F(sick, 4)], ["true positives", F(tp, 4)], ["false positives", F(fp, 4)], ["P(sick | positive)", F(post * 100, 3) + "%"]]),
+        LT.stats([["sick people", F(sick, 4)], ["true positives", F(tp, 4)], ["false positives", F(fp, 4)], ["P(sick | positive)", F(post * 100, 1) + "%"]]),
         LT.note("Of the " + F(tp + fp, 4) + " people who test positive, only " + F(tp, 4) + " are sick. Bayes' rule: P(sick | +) = P(+ | sick) P(sick) / P(+) = " + F(post, 4) + "."));
     }
     el.append(LT.slider("How common the disease is (%)", 0.1, 30, 0.1, st.prev, function (v) { st.prev = v; draw(); }),
@@ -417,7 +417,7 @@
       f.forEach(function (r) { rev += r[3]; units += r[4]; byM[months.indexOf(r[0])] += r[3]; byR[r[1]] = (byR[r[1]] || 0) + r[3]; });
       var best = byM.indexOf(Math.max.apply(null, byM));
       out.append(h("div.ds-kpis", h("div", h("small", "Revenue (thousands)"), h("b", F(rev, 6))), h("div", h("small", "Units sold"), h("b", String(units))),
-        h("div", h("small", "Average price"), h("b", units ? F(rev * 1000 / units, 4) : "none")), h("div", h("small", "Best month"), h("b", f.length ? months[best] : "none"))));
+        h("div", h("small", "Average price"), h("b", units ? String(Math.round(rev * 1000 / units)) : "none")), h("div", h("small", "Best month"), h("b", f.length ? months[best] : "none"))));
       var W = 520, H = 190, mx = Math.max.apply(null, byM.concat([cfg.target || 0, 1])) * 1.1, g = svgBox(W, H, "Revenue by month");
       byM.forEach(function (v, i) {
         var x = 40 + i * (W - 50) / months.length, w = (W - 50) / months.length - 8, bh = v / mx * (H - 50);
@@ -427,7 +427,7 @@
       });
       if (cfg.target) { var ty = H - 25 - cfg.target / mx * (H - 50); g.appendChild(S("line", { x1: 36, x2: W - 6, y1: ty, y2: ty, class: "dash" })); g.appendChild(S("text", { x: W - 8, y: ty - 4, "text-anchor": "end", class: "dim" }, "target " + cfg.target)); }
       g.appendChild(S("line", { x1: 36, x2: W - 6, y1: H - 25, y2: H - 25, class: "ax" }));
-      out.append(g, LT.table(["region", "revenue", "share"], Object.keys(byR).sort().map(function (k) { return [k, F(byR[k], 6), F(byR[k] / rev * 100, 3) + "%"]; }), { caption: "Revenue by region for the current slicers" }));
+      out.append(g, LT.table(["region", "revenue", "share"], Object.keys(byR).sort().map(function (k) { return [k, F(byR[k], 6), (byR[k] / rev * 100).toFixed(1) + "%"]; }), { caption: "Revenue by region for the current slicers" }));
     }
     el.append(LT.row(LT.field("Region", rs), LT.field("Product", ps)), out,
       LT.note("This is what a slicer does in Power BI, a filter in Tableau or a filter control in Looker: every card, chart and table is recalculated from the filtered rows."));
@@ -489,7 +489,7 @@
         var row = h("div" + (f === s - 1 ? ".on" : ""), { style: { gridTemplateColumns: "3.2rem repeat(" + pts.length + ",1fr) 3.5rem" } });
         row.appendChild(h("b", "fold " + (f + 1)));
         for (var i = 0; i < pts.length; i++) row.appendChild(h("i" + (i % k === f ? ".te" : ""), { title: "x = " + pts[i][0] + ", class " + pts[i][1] }));
-        row.appendChild(h("b", f < s ? F(folds[f].acc * 100, 3) + "%" : ""));
+        row.appendChild(h("b", f < s ? F(folds[f].acc * 100, 1) + "%" : ""));
         grid.appendChild(row);
       }
       out.append(grid, h("div.ds-key", h("span", { style: { "--c": "color-mix(in srgb,var(--teal) 45%,transparent)" } }, "training rows"), h("span", { style: { "--c": "var(--rose)" } }, "test rows")));
@@ -527,7 +527,7 @@
             if (u > 16) { g.appendChild(S("text", { x: 56 + tf * u + u / 2, y: 30 + s * 26, "text-anchor": "middle" }, "F" + (i + 1))); g.appendChild(S("text", { x: 56 + tb * u + u / 2, y: 30 + s * 26, "text-anchor": "middle" }, "B" + (i + 1))); }
           }
         }
-        out.append(h("div.ds-gantt", g), LT.stats([["time for one batch", r.time + " slots"], ["busy slots per GPU", r.busy], ["idle (bubble)", F(r.bubble * 100, 3) + "%"]]),
+        out.append(h("div.ds-gantt", g), LT.stats([["time for one batch", r.time + " slots"], ["busy slots per GPU", r.busy], ["idle (bubble)", F(r.bubble * 100, 1) + "%"]]),
           LT.note("Each GPU holds a slice of the layers. Each forward pass (F) and backward pass (B) of a micro-batch takes one time slot, as in the lab. The idle share is (GPUs - 1) / (micro-batches + GPUs - 1), so more micro-batches shrink the bubble."));
       } else {
         var full = params * 16, split = full / p;
@@ -561,7 +561,7 @@
     function draw() {
       err.textContent = ""; out.innerHTML = "";
       if (cur.some(function (v) { return !isFinite(v) || v < 0; }) || cur[0] > cur[1] || cur[2] > cur[3] || cur[4] > cur[5] || cur[6] > cur[7] || !cur[1] || !cur[3] || !cur[5] || !cur[7]) { err.textContent = "Each total must be above 0 and at least as big as its successes."; return; }
-      var r = core.simpson(cur), P = function (x) { return F(x * 100, 3) + "%"; };
+      var r = core.simpson(cur), P = function (x) { return F(x * 100, 1) + "%"; };
       out.append(LT.table(["", "A", "B", "better"], [[g[0], P(r.a1), P(r.b1), r.a1 > r.b1 ? "A" : r.a1 < r.b1 ? "B" : "tie"], [g[1], P(r.a2), P(r.b2), r.a2 > r.b2 ? "A" : r.a2 < r.b2 ? "B" : "tie"], ["<b>all together</b>", "<b>" + P(r.A) + "</b>", "<b>" + P(r.B) + "</b>", "<b>" + (r.pooled || "tie") + "</b>"]], { caption: "Success rates" }),
         h("p.ds-flag." + (r.paradox ? "bad" : "ok"), r.paradox ? "Simpson's paradox: " + r.groupWin + " wins in every group but " + r.pooled + " wins when the groups are pooled, because the groups are of different sizes for A and B." : "No reversal here: the pooled result agrees with the groups (or the groups disagree with each other)."),
         LT.note("A gets " + F(cur[3] / (cur[1] + cur[3]) * 100, 3) + "% of its cases from " + g[1] + ", B gets " + F(cur[7] / (cur[5] + cur[7]) * 100, 3) + "%."));
