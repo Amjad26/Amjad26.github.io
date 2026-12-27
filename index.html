@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://amjad26.github.io/">
 <meta property="og:image" content="https://amjad26.github.io/assets/img/amjad-raza.jpg">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://amjad26.github.io/", "mainEntity": {"@type": "Person", "name": "Muhammad Amjad Raza", "url": "https://amjad26.github.io/", "jobTitle": "Lecturer in Computer Science", "sameAs": ["https://www.linkedin.com/in/amjadraza26", "https://github.com/Amjad26"], "knowsAbout": ["Machine learning", "Contactless human sensing", "UWB radar", "Healthcare AI", "Information security"]}, "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "copyrightHolder": {"@type": "Person", "name": "Muhammad Amjad Raza"}, "copyrightYear": 2026}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://amjad26.github.io/", "mainEntity": {"@type": "Person", "name": "Muhammad Amjad Raza", "url": "https://amjad26.github.io/", "jobTitle": "Lecturer in Computer Science", "sameAs": ["https://www.linkedin.com/in/amjadraza26", "https://github.com/Amjad26"], "knowsAbout": ["Machine learning", "Contactless human sensing", "UWB radar", "Healthcare AI", "Information security"], "award": ["World Top 20% Scholar, Computer Science and Information Technology, ScholarlyIndex 2026"]}, "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/", "copyrightHolder": {"@type": "Person", "name": "Muhammad Amjad Raza"}, "copyrightYear": 2026}</script>
 <meta name="claude:search" content="Academic portfolio of a computer science lecturer and machine learning researcher. Visitors browse his journal papers, each with a method diagram and key result, filter them by research area, open his fourteen interactive information security labs of journal publications with DOI links, and see his teaching experience, projects, education and contact details. A floating pill menu, a full-screen hero where radar pulses ripple out from his portrait, bento cards and a teal-to-violet gradient.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -248,6 +248,18 @@ body.home .paper h3 a:hover { color: var(--a); }
 .nx-trow h3 { margin: 10px 0 0; font: 700 13px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--c); }
 .nx-trow:nth-child(3) h3 { color: var(--a); }
 .nx-trow .chips { margin-top: 0; }
+.nx-award { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 26px; align-items: center; margin-top: 16px; }
+.nx-award-img { display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--bd); background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.nx-award-img img { display: block; width: 100%; height: auto; }
+.nx-award-badge { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--bd); background: var(--card); border-radius: 999px; padding: 5px 13px 5px 8px; font-size: 13.5px; color: var(--mut); }
+.nx-award h3 { font: 700 clamp(26px, 3.2vw, 34px)/1.15 var(--display); margin: 12px 0 10px; }
+.nx-award-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 16px 0 14px; }
+.nx-award-nums div { border: 1px solid var(--bd); border-radius: 14px; background: var(--card); text-align: center; padding: 12px 6px; }
+.nx-award-nums b { display: block; font: 700 clamp(24px, 3vw, 30px)/1.1 var(--display); color: var(--c); }
+.nx-award-nums div:nth-child(2) b { color: var(--a); }
+.nx-award-nums span { color: var(--mut); font-size: 13.5px; }
+.nx-award .small a { color: var(--a); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 900px) { .nx-award { grid-template-columns: 1fr; } }
 .nx-hon { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
 .nx-hon .cell { display: flex; gap: 16px; align-items: flex-start; }
 .nx-hon .cell p { font-size: 14.5px; }
@@ -372,6 +384,16 @@ body.home .paper h3 a:hover { color: var(--a); }
     <s>"builds"</s>:  <u>"420 interactive labs across 25 subjects"</u>,
 }</code></pre>
   </div>
+  <div class="cell rv nx-award" id="recognition">
+    <a class="nx-award-img" href="assets/img/home/scholarlyindex-2026-certificate.jpg" target="_blank" rel="noopener"><img src="assets/img/home/scholarlyindex-2026-certificate.jpg" alt="ScholarlyIndex 2026 Verified Ranking Certificate: Muhammad Amjad Raza, World Top 20% Scholar in Computer Science and Information Technology" width="1098" height="759" loading="lazy"></a>
+    <div>
+      <span class="nx-award-badge"><img src="assets/img/home/medal.svg" width="22" height="22" alt="">ScholarlyIndex 2026 Official Edition</span>
+      <h3>World Top <span class="grad">20%</span> Scholar</h3>
+      <p>Ranked among the top 20% of scholars worldwide in Computer Science and Information Technology, in a ranking built from publication and citation data up to 31 December 2025.</p>
+      <div class="nx-award-nums"><div><b>450</b><span>citations</span></div><div><b>9</b><span>h-index</span></div><div><b>24</b><span>publications</span></div></div>
+      <p class="small">Certificate ID SI2026-V-207D008E-28048A3A, issued 26 December 2026. <a href="https://scholarlyindex.com/scholar/SI-207d008e0419f2b2/certificate.pdf" target="_blank" rel="noopener">View the certificate</a></p>
+    </div>
+  </div>
 </section>
 
 <section class="hsec" id="research">
@@ -492,7 +514,7 @@ body.home .paper h3 a:hover { color: var(--a); }
   <h2 class="rv">What I work with</h2>
   <div class="cell rv nx-tool"><div class="nx-trow"><h3>Research</h3><div class="chips"><span>Python</span><span>Deep learning</span><span>Ensemble models</span><span>Transformers</span><span>CNN-LSTM</span><span>XGBoost</span><span>GAN augmentation</span><span>PoseNet</span></div></div><div class="nx-trow"><h3>Signals and hardware</h3><div class="chips"><span>UWB radar</span><span>Signal processing</span><span>Force-sensing resistors</span><span>Arduino</span><span>ESP32</span><span>Raspberry Pi</span></div></div><div class="nx-trow"><h3>Teaching stack</h3><div class="chips"><span>C++</span><span>Java</span><span>Python</span><span>SQL Server</span><span>Oracle</span><span>MongoDB</span><span>Linux and Bash</span><span>Packet Tracer</span><span>8086 assembly</span><span>React</span><span>Flutter</span></div></div></div>
   <div class="nx-hon">
-    <div class="cell rv"><img src="assets/img/home/medal.svg" width="48" height="48" alt=""><div><h3>Honours</h3><p><b>Certificate of Merit, Machine Learning</b>, CORVIT, Pakistan, 2021</p><p><b>USAID Millennium Award, Entrepreneurship Program</b>, USAID and The Islamia University of Bahawalpur, 2015</p></div></div>
+    <div class="cell rv"><img src="assets/img/home/medal.svg" width="48" height="48" alt=""><div><h3>Honours</h3><p><b>World Top 20% Scholar, Computer Science and IT</b>, <a class="inl" href="#recognition">ScholarlyIndex 2026</a></p><p><b>Certificate of Merit, Machine Learning</b>, CORVIT, Pakistan, 2021</p><p><b>USAID Millennium Award, Entrepreneurship Program</b>, USAID and The Islamia University of Bahawalpur, 2015</p></div></div>
     <div class="cell rv"><img src="assets/img/home/certificate.svg" width="48" height="48" alt=""><div><h3>Training</h3><p><b>Faculty Development Program on Outcome-Based Education</b>, 2026</p><p><b>Image and Signal Processing of Real-time Biomedical Data</b>, international workshop, Universiti Tun Hussein Onn Malaysia, 2022</p></div></div>
   </div>
 </section>
