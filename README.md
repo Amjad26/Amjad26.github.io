@@ -269,7 +269,7 @@ Live: https://amjad26.github.io/iot/
 
 ### Compiler Construction Labs
 
-Compiler Construction (cc/): 16 labs. They turn an NFA into a DFA, write a scanner for C in LEX and look inside a flex scanner, build LL(1), LR(0), SLR, canonical LR and LALR parsing tables, compute FIRST and FOLLOW sets, write a recursive descent parser, a yacc calculator and an ANTLR calculator, unify terms, generate three address code as quadruples, triples and indirect triples, generate register code, and optimise it. Every program was compiled and run for its output, and each lab has step by step tools for automata, scanners, parse tables and code.
+Compiler Construction (cc/): 16 labs. They turn an NFA into a DFA, write a scanner for C in LEX and look inside a flex scanner, build LL(1), LR(0), SLR, canonical LR and LALR parsing tables, compute FIRST and FOLLOW sets, write a recursive descent parser, a yacc calculator and an ANTLR calculator, unify terms, generate three address code as quadruples, triples and indirect triples, generate register code, and optimise it. Every program was compiled and run for its output, and each lab has step by step tools for automata, scanners, parse tables and code. Each lab also has an animated dry run of its program on the lab's input (78 dry runs, played step by step from the programs' real runs) and three practice tasks with solutions.
 
 Live: https://amjad26.github.io/cc/
 
