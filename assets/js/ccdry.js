@@ -150,8 +150,8 @@
     svg.setAttribute("aria-label", def.label || "diagram");
     var mid = "ccdarr" + Math.random().toString(36).slice(2, 8);
     var defs = document.createElementNS(SVGNS, "defs");
-    defs.innerHTML = '<marker id="' + mid + '" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ccd-ah"/></marker>' +
-      '<marker id="' + mid + 'h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ccd-ah hi"/></marker>';
+    defs.innerHTML = '<marker id="' + mid + '" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ccd-ah"/></marker>' +
+      '<marker id="' + mid + 'h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ccd-ah hi"/></marker>';
     svg.appendChild(defs);
     var g = "";
     edges.forEach(function (e, i) {

@@ -97,13 +97,15 @@
 .ccd-at.ccd-q{background:var(--violet)}
 .ccd-rev{font:inherit;font-size:.85rem;margin-left:.4rem;border:1.5px dashed var(--accent);background:transparent;color:var(--accent);border-radius:7px;padding:.05rem .55rem;cursor:pointer}
 .ccd-bar{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.ccd-bar select{width:auto;flex:none}
 .ccd-bar button,.ccd-bar select{font:inherit;font-size:.88rem;border:1.5px solid var(--line);background:var(--ink);color:var(--paper);border-radius:8px;padding:.28rem .7rem;cursor:pointer}
 .ccd-bar button:hover:not(:disabled),.ccd-bar select:hover{border-color:var(--accent)}
 .ccd-bar button:disabled{opacity:.4;cursor:default}
 .ccd-bar button.ccd-play{border-color:var(--accent)}
 .ccd-bar button.on{background:var(--accent);color:var(--ink)}
-.ccd-scrub{flex:1 1 9rem;min-width:7rem;accent-color:var(--accent)}
+.ccd-bar input.ccd-scrub{flex:1 1 9rem;min-width:7rem;width:auto;accent-color:var(--accent);border:0;padding:0;background:none;box-shadow:none;height:auto}
 .ccd-cnt{font-family:var(--mono);font-size:.8rem;opacity:.8;min-width:6.5rem}
+.ccd-ask input{width:auto;margin:0}
 .ccd-ask{font-size:.85rem;display:inline-flex;gap:.3rem;align-items:center;cursor:pointer;opacity:.9}
 /* every step as a list, and practice tasks */
 .ccd-steps{margin:.55rem 0 0}
