@@ -69,7 +69,7 @@
 .ccd-chip.new{background:var(--teal);color:var(--ink);animation:ccd-in .45s ease}
 .ccd-com{opacity:.55}
 /* graph */
-.ccd-g{width:100%;height:auto;display:block;font-family:var(--mono);font-size:13px}
+.ccd-g{width:100%;height:auto;max-height:22rem;display:block;font-family:var(--mono);font-size:13px}
 .ccd-g .ccd-n circle,.ccd-g .ccd-n rect{fill:var(--ink-2);stroke:var(--paper-dim);stroke-width:1.6;transition:fill .35s,stroke .35s}
 .ccd-g .ccd-n circle.ccd-in{fill:none}
 .ccd-g .ccd-n text{fill:var(--paper)}
